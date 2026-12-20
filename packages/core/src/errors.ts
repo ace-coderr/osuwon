@@ -19,3 +19,5 @@ export const linkNotAllowed = (message: string) => new MinerError("link_not_allo
 export const upstreamError = (message: string) => new MinerError("upstream_error", message, 502, true);
 export const upstreamTimeout = (message: string) => new MinerError("upstream_timeout", message, 504, true);
 export const unavailable = (message: string) => new MinerError("unavailable", message, 503, true);
+/** The caller's link answered, but with nothing this miner can use. A fault of the request, not of the miner. */
+export const linkUnreadable = (message: string) => new MinerError("link_unreadable", message, 422);

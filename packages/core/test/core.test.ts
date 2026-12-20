@@ -127,7 +127,7 @@ test("money, grounding and HTML", () => {
 });
 
 const miner = createMiner<{}>({
-  miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 2, health: () => ({ model: "none" }),
+  miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 2, deadlineMs: 5000, health: () => ({ model: "none" }),
   answer: async (p) => {
     if (p.boom) throw new Error("secret detail");
     if (p.bad) throw invalidInput("bad is bad");
@@ -148,4 +148,38 @@ test("worker routes, envelopes, errors and rate limit", async () => {
   const boom = await call("/do?boom=1", undefined, "c");
   assert.equal(boom.status, 500);
   assert.ok(!(await boom.text()).includes("secret detail"));
+});
+
+test("a request that takes too long ends with a labelled 504, never a hang", async () => {
+  const slow = createMiner({
+    miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 2, deadlineMs: 20, health: () => ({}),
+    answer: () => new Promise<never>(() => {}),
+  });
+  const res = await slow.fetch(new Request("https://m.test/do"), {});
+  assert.equal(res.status, 504);
+  assert.equal(((await res.json()) as any).error.code, "deadline_exceeded");
+});
+
+test("a long page can be kept up to the cap instead of refused", async () => {
+  const fetcher = async () => new Response("x".repeat(500));
+  const res = await safeFetch("https://ok.test/a", { allow: ["ok.test"], timeoutMs: 1000, maxBytes: 100, truncate: true, fetcher });
+  assert.deepEqual([res.text.length, res.truncated], [100, true]);
+});
+
+test("hostile markup and number runs take a moment, not seconds", () => {
+  const fill = (unit: string, n: number) => unit.repeat(Math.ceil(n / unit.length)).slice(0, n);
+  const started = Date.now();
+  for (const html of [fill("<script ", 150_000), fill("<!--", 150_000), fill("< ", 150_000), fill("<head>", 150_000)]) htmlToText(html);
+  findMoney(fill("1,", 12_000));
+  findDates(fill("1 May 2026 ", 12_000));
+  isGrounded("aa", fill("a", 12_000));
+  assert.ok(Date.now() - started < 500, `took ${Date.now() - started} ms`);
+});
+
+test("a burst is refused even when the platform limiter lets it through", async () => {
+  const env = { RATE_LIMITER: { limit: async () => ({ success: true }) } };
+  const app = createMiner({ miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 2, deadlineMs: 1000, health: () => ({}),
+    answer: async () => ({ inputs: {}, sources: [], method: "m", result: {}, limits: [] }) });
+  const status = async () => (await app.fetch(new Request("https://m.test/do"), env)).status;
+  assert.deepEqual([await status(), await status(), await status()], [200, 200, 429]);
 });

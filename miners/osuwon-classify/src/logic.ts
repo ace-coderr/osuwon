@@ -37,7 +37,7 @@ export function lexicalScores(text: string, categories: string[]): number[] {
   const words = new Set((normalise(text).match(/\p{L}{3,}/gu) ?? []).map(stem));
   return categories.map((c) => {
     const names = normalise(c).match(/\p{L}{2,}/gu) ?? [];
-    const related = new Set([...names, ...names.flatMap((n) => (HINTS[n] ?? "").split(" "))].filter((w) => w.length >= 3).map(stem));
+    const related = new Set([...names, ...names.flatMap((n) => (Object.hasOwn(HINTS, n) ? HINTS[n] : "").split(" "))].filter((w) => w.length >= 3).map(stem));
     return [...related].filter((w) => words.has(w)).length;
   });
 }

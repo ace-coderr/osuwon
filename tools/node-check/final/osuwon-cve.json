@@ -1,0 +1,335 @@
+{
+ "path": "/cve",
+ "cases": [
+  {
+   "q": "What is the CVSS v3 base score of CVE-2021-3156?",
+   "params": {
+    "cve_id": "CVE-2021-3156"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2021-3156"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2021-01-26"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "How severe is CVE-2021-45046?",
+   "params": {
+    "cve_id": "CVE-2021-45046"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2021-45046"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.0
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2021-12-14"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS score for CVE-2022-3602?",
+   "params": {
+    "cve_id": "CVE-2022-3602"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2022-3602"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.5
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2022-11-01"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "Give the severity rating of CVE-2024-6387.",
+   "params": {
+    "cve_id": "CVE-2024-6387"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2024-6387"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     8.1
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2024-07-01"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3.1 base score of CVE-2022-42889?",
+   "params": {
+    "cve_id": "CVE-2022-42889"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2022-42889"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2022-10-13"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "When was CVE-2023-38545 published, and how bad is it?",
+   "params": {
+    "cve_id": "CVE-2023-38545"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2023-38545"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2023-10-18"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "Look up CVE-2019-11043.",
+   "params": {
+    "cve_id": "CVE-2019-11043"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2019-11043"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2019-10-28"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "Is CVE-2021-4034 being actively exploited, and what is its score?",
+   "params": {
+    "cve_id": "CVE-2021-4034"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2021-4034"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2022-01-28"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "CVSS and severity for CVE-2018-8174?",
+   "params": {
+    "cve_id": "CVE-2018-8174"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2018-8174"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.5
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2018-05-09"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2016-2183?",
+   "params": {
+    "cve_id": "CVE-2016-2183"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2016-2183"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.5
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ],
+    [
+     "result.published",
+     "eq",
+     "2016-09-01"
+    ],
+    [
+     "result.kev.listed",
+     "eq",
+     false
+    ]
+   ]
+  }
+ ]
+}

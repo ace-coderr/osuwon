@@ -14,3 +14,7 @@ period = 60
 
 [observability]
 enabled = true
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "e66e475713af4c29994cdafa026b5020"

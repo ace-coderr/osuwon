@@ -60,12 +60,15 @@ export function nvdRatings(cve: any): Rating[] {
   return out;
 }
 
-export function ghsaRating(advisory: any): Rating | null {
-  const vector = (advisory?.severity ?? []).find((s: any) => s?.type === "CVSS_V3")?.score;
+function vectorRating(record: any, source: string): Rating | null {
+  const vector = (Array.isArray(record?.severity) ? record.severity : []).find((s: any) => s?.type === "CVSS_V3")?.score;
   if (typeof vector !== "string") return null;
   const score = cvss3BaseScore(vector);
-  return score === null ? null : { source: "GitHub Security Advisory", version: vector.slice(5, 8), score, severity: severityOf(score), vector, primary: false };
+  return score === null ? null : { source, version: vector.slice(5, 8), score, severity: severityOf(score), vector, primary: false };
 }
+
+export const ghsaRating = (advisory: any) => vectorRating(advisory, "GitHub Security Advisory");
+export const osvRating = (record: any) => vectorRating(record, "OSV CVE record");
 
 /** The score to report: CVSS 3.1 before 3.0, 4.0 and 2.0, and NVD's own before anyone else's. */
 export function pickRating(ratings: Rating[]): Rating | null {
@@ -81,23 +84,10 @@ export function disagreements(ratings: Rating[], chosen: Rating | null): string[
     .map((r) => `${r.source} scores it ${r.score.toFixed(1)} (CVSS ${r.version}), against ${chosen.score.toFixed(1)} from ${chosen.source}.`);
 }
 
-/** The one entry for a CVE in the CISA KEV file, without parsing the whole file. */
-export function kevEntry(catalogue: string, id: string): any | null {
-  const at = catalogue.indexOf(`"${id}"`);
+/** [date added, due date] for a CVE in the KEV snapshot. */
+export function kevDates(snapshot: string, id: string): [string, string] | null {
+  const at = snapshot.indexOf(`\n${id},`);
   if (at < 0) return null;
-  const start = catalogue.lastIndexOf("{", at);
-  let inString = false;
-  for (let i = start, depth = 0; start >= 0 && i < catalogue.length; i++) {
-    const c = catalogue[i];
-    if (inString) {
-      if (c === "\\") i++;
-      else if (c === '"') inString = false;
-    } else if (c === '"') inString = true;
-    else if (c === "{") depth++;
-    else if (c === "}" && --depth === 0) {
-      const entry = JSON.parse(catalogue.slice(start, i + 1));
-      return entry.cveID === id ? entry : null;
-    }
-  }
-  return null;
+  const [, added, due] = snapshot.slice(at + 1, snapshot.indexOf("\n", at + 1)).split(",");
+  return [added, due];
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import miner from "../src/index.ts";
-import { asOfDate, groundObligations, missingClauses, splitClauses, verdictFor } from "../src/logic.ts";
+import { asOfDate, citeClauses, groundObligations, groupClauses, missingClauses, splitClauses, verdictFor } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // The exact contract two incumbents failed on (MCP_EVIDENCE.md W17, W18).
@@ -74,6 +74,82 @@ test("a clause quoted back as a second entry is not a second duty", () => {
   assert.equal(asOfDate(text, new Date("2026-12-20")).iso, "2026-10-01");
 });
 
+test("junk entries in the model's list are skipped", async () => {
+  const res = await post(TRAP, env({ obligations: [null, 7, "x", { clause: 1, party: "Vendor", action: "delivers the design document" }] }));
+  assert.equal(res.status, 200);
+});
+
+test("a long contract is read in several pieces and put back together", async () => {
+  const text = Array.from({ length: 25 }, (_, i) => `${i + 1}. The Vendor shall deliver report ${i + 1} by 1 November 2026 to the Buyer${", with every supporting schedule and annex as described in the statement of work".repeat(4)}.`).join(" ") + " Today is 20 December 2026 and nothing has been delivered.";
+  const seen: string[] = [];
+  const AI = { run: async (_m: string, input: any) => {
+    const data = input.messages[1].content as string;
+    seen.push(data);
+    const first = /\[(\d+)\]/.exec(data)![1];
+    return { response: JSON.stringify({ obligations: [{ clause: Number(first), party: "Vendor", action: `deliver report ${first}` }] }) };
+  } };
+  const body = (await (await post(text, { AI })).json()) as any;
+  assert.ok(seen.length >= 3 && seen.length <= 5);
+  assert.ok(seen.every((d) => d.includes("nothing has been delivered")));
+  assert.equal(body.result.obligations.length, seen.length);
+  assert.equal(body.result.verdict, "Non-compliant");
+  assert.equal(groupClauses(splitClauses(TRAP)).length, 1);
+});
+
+test("more duties than a reply can carry are read by rule, without the model", async () => {
+  const text = Array.from({ length: 40 }, (_, i) => `${i + 1}. The Contractor shall finish work package ${i + 1} by 1 March 2027 and the Client shall pay USD ${1000 + i} within 30 days.`).join(" ");
+  const res = await post(text, { AI: { run: async () => { throw new Error("must not be called"); } } });
+  assert.equal(res.status, 200);
+  const body = (await res.json()) as any;
+  assert.equal(body.result.obligations.length, 80);
+  assert.match(body.result.obligations[0], /^The Contractor: finish work package 1 by .*due 2027-03-01/);
+  assert.match(body.result.obligations[1], /^the Client: pay USD 1000 within 30 days; timing: within 30 days; payment USD 1000/i);
+  assert.ok(body.limits.some((l: string) => /read by rule/.test(l)));
+});
+
+test("no payment made means every amount is unpaid, unless it is only a condition", () => {
+  const run = (after: string) => {
+    const text = `The Donor shall remit USD 2,500 by 1 December 2026. ${after}`;
+    return groundObligations([{ clause: 1, party: "The Donor", action: "remit USD 2,500" }], splitClauses(text), text, "2026-12-20")[0].status;
+  };
+  assert.equal(run("No payment has been made."), "overdue");
+  assert.equal(run("If no payment has been made, interest accrues."), "past due date, performance not stated");
+});
+
+test("an indemnity with no cap is flagged", () => {
+  const cited = citeClauses(splitClauses("The Contractor shall indemnify the Owner against all losses without limit."), []);
+  assert.deepEqual(cited.map((c) => c.flags), [["unlimited liability"]]);
+});
+
+test("instalments under one verb keep their own amount and timing", () => {
+  const text = "The Client shall pay USD 2,000 on signature and the balance of USD 6,000 within 14 days after delivery.";
+  const out = groundObligations([
+    { clause: 1, party: "The Client", action: "pay USD 2,000 on signature" },
+    { clause: 1, party: "The Client", action: "pay the balance of USD 6,000" },
+  ], splitClauses(text), text, "2026-12-20");
+  assert.deepEqual(out.map((o) => [o.payment, o.trigger]), [["USD 2,000", "on signature"], ["USD 6,000", "within 14 days after delivery"]]);
+});
+
+test("two duties in one clause keep their own dates", () => {
+  const text = "The Consultant shall submit a study by 15 March 2027 and shall present its findings by 30 April 2027.";
+  const out = groundObligations([
+    { clause: 1, party: "The Consultant", action: "submit a study" },
+    { clause: 1, party: "The Consultant", action: "present its findings" },
+  ], splitClauses(text), text, "2026-12-20");
+  assert.deepEqual(out.map((o) => o.deadline), ["2027-03-15", "2027-04-30"]);
+});
+
+test("a sentence reporting what happened settles performance, a duty or a condition does not", () => {
+  const run = (after: string) => {
+    const text = `1. The Supplier shall install the servers by 10 June 2026. ${after}`;
+    return groundObligations([{ clause: 1, party: "The Supplier", action: "install the servers" }], splitClauses(text), text, "2026-07-01")[0].status;
+  };
+  assert.equal(run("The servers were installed on 8 June 2026."), "met");
+  assert.equal(run("The servers have not been installed."), "overdue");
+  assert.equal(run("If the servers were not installed, the fee is waived."), "past due date, performance not stated");
+  assert.equal(run("The servers shall be tested once installed."), "past due date, performance not stated");
+});
+
 test("verdicts: met, partly met, unknown performance", () => {
   const o = (status: any) => ({ status }) as any;
   assert.equal(verdictFor([o("met"), o("met")]), "Compliant");
@@ -120,5 +196,7 @@ test("an allow-listed link is read, and a failing one is an error", async () => 
   const ok = await post("https://raw.githubusercontent.com/a/b/main/c.txt", { ...env(), FETCHER: fetcher });
   assert.equal(((await ok.json()) as any).result.verdict, "Non-compliant");
   const gone = await post("https://raw.githubusercontent.com/a/b/main/c.txt", { ...env(), FETCHER: async () => new Response("", { status: 404 }) });
-  assert.equal(gone.status, 502);
+  assert.deepEqual([gone.status, ((await gone.json()) as any).error.code], [422, "link_unreadable"]);
+  const down = await post("https://raw.githubusercontent.com/a/b/main/c.txt", { ...env(), FETCHER: async () => new Response("", { status: 503 }) });
+  assert.deepEqual([down.status, ((await down.json()) as any).error.code], [502, "upstream_error"]);
 });

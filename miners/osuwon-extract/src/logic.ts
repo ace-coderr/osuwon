@@ -5,7 +5,7 @@ export function parseFields(fields: string): string[] {
   const parts = fields
     .split(/[,;|\n]|\band\b|&/i)
     .map((f) => f.replace(/^\s*(?:the|a|an)\s+/i, "").replace(/["'.]+/g, "").replace(/\s+/g, " ").trim())
-    .filter((f) => f && f.length <= 60);
+    .filter((f) => f && f.length <= 60 && f !== "__proto__");
   return [...new Map(parts.map((p) => [p.toLowerCase(), p])).values()].slice(0, 12);
 }
 
@@ -14,16 +14,18 @@ export function parseFields(fields: string): string[] {
  * document when the rest is clearly a request, else the content as sent.
  */
 export function documentIn(content: string): string {
+  // The pattern below backtracks, so it only runs when a request verb is near the end.
+  if (!/\b(?:extract|pull|get|list|find|return)\b/i.test(content.slice(-260))) return content;
   const m = /^[^'"“]{0,80}?(?:['"“])([\s\S]{20,})(?:['"”])\s*[.:]?\s*(?:extract|pull|get|list|find|return)\b[\s\S]{0,200}$/i.exec(content);
   return m ? m[1].trim() : content;
 }
 
 const DATE_LIKE = /\b(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})\b/;
-const EMAIL = /\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b/g;
+const EMAIL = /\b[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}\b/g;
 const URL_RE = /\bhttps?:\/\/[^\s"'<>)\]]+/g;
-const PERCENT = /\b\d+(?:\.\d+)?\s?%/g;
+const PERCENT = /\b\d{1,12}(?:\.\d{1,8})?\s?%/g;
 const PHONE = /(?<![\w\/.-])\+?\d{1,3}[ -]?(?:\(\d{2,4}\)[ -]?)?\d{3}[ -]\d{3,4}(?:[ -]\d{2,4})?(?![\w\/-])/g;
-const AMOUNT = "([$€£₦]?\\s?\\d[\\d,]*(?:\\.\\d{1,2})?)";
+const AMOUNT = "([$€£₦]?\\s?\\d[\\d,]{0,30}(?:\\.\\d{1,2})?)";
 
 const firstDate = (doc: string) => {
   const written = findDates(doc)[0];
@@ -33,7 +35,7 @@ const firstDate = (doc: string) => {
 };
 
 const labelled = (doc: string, label: string) =>
-  new RegExp(`(?<![\\w-])(?:${label})\\b\\s*(?:no\\b\\.?|number\\b|#)?\\s*[:=#-]?\\s+${AMOUNT}`, "i").exec(doc)?.[1]?.trim() ?? null;
+  new RegExp(`(?<![\\w-])(?:${label})\\b\\s{0,20}(?:no\\b\\.?|number\\b|#)?\\s{0,20}[:=#-]?\\s{1,20}${AMOUNT}`, "i").exec(doc)?.[1]?.trim() ?? null;
 
 /** Values that rules can find more reliably than a model: labelled amounts, dates, addresses. */
 export function ruleValue(field: string, doc: string): string | null {
@@ -44,14 +46,14 @@ export function ruleValue(field: string, doc: string): string | null {
     return labelled(doc, "grand total|total due|amount due|balance due") ?? labelled(doc, "total(?: amount)?");
   }
   if (/due date|date due|deadline/.test(f)) {
-    const m = /(?:due(?: date| on| by)?|deadline)\s*[:=]?\s*([^\n;]{4,30})/i.exec(doc);
+    const m = /(?:due(?: date| on| by)?|deadline)\s{0,20}[:=]?\s{0,20}([^\n;]{4,30})/i.exec(doc);
     return m ? firstDate(m[1]) : null;
   }
   if (/^(?:invoice |order |receipt |purchase )?date$/.test(f)) return firstDate(doc);
   if (/e-?mail/.test(f)) return doc.match(EMAIL)?.[0] ?? null;
   if (/phone|telephone/.test(f)) return doc.match(PHONE)?.[0] ?? null;
   if (/invoice (?:no|number|id|#)|order (?:no|number|id|#)/.test(f)) {
-    return /\b(?:invoice|order)\b\s*(?:no\b\.?|number\b|id\b|#)\s*[:=#]?\s*((?=[A-Z\/-]*\d)[A-Z0-9][A-Z0-9\/-]{2,})/i.exec(doc)?.[1] ?? null;
+    return /\b(?:invoice|order)\b\s{0,20}(?:no\b\.?|number\b|id\b|#)\s{0,20}[:=#]?\s{0,20}((?=[A-Z\/-]{0,30}\d)[A-Z0-9][A-Z0-9\/-]{2,40})/i.exec(doc)?.[1] ?? null;
   }
   return null;
 }
@@ -59,7 +61,7 @@ export function ruleValue(field: string, doc: string): string | null {
 export function ruleEntities(doc: string): string[] {
   const out: string[] = [];
   const add = (type: string, values: string[]) => {
-    for (const v of values) out.push(`${type}: ${v.trim().replace(/[.,;:]+$/, "")}`);
+    for (const v of values.slice(0, 25)) out.push(`${type}: ${v.trim().replace(/[.,;:]+$/, "")}`);
   };
   add("date", [...findDates(doc).map((d) => d.text), ...(doc.match(new RegExp(DATE_LIKE, "g")) ?? [])]);
   add("amount", findMoney(doc));
@@ -77,11 +79,11 @@ export function resolveFields(requested: string[], model: Record<string, unknown
   for (const field of requested) {
     const raw = byName.get(normalise(field));
     const candidate = Array.isArray(raw) ? raw.join("; ") : typeof raw === "string" || typeof raw === "number" ? String(raw).trim() : "";
-    let grounded: string | null = candidate && candidate.split("; ").every((v) => isGrounded(v, doc)) ? candidate : null;
+    let grounded: string | null = candidate && candidate.length <= 500 && candidate.split("; ").slice(0, 20).every((v) => isGrounded(v, doc)) ? candidate : null;
     if (!grounded && candidate) {
       // A list written as one string ("A, B and C") is accepted only if every item is in the document.
-      const items = candidate.split(/\s*(?:;|,|\band\b)\s*/).filter(Boolean);
-      if (items.length > 1 && items.every((v) => isGrounded(v, doc))) grounded = items.join("; ");
+      const items = candidate.slice(0, 501).split(/(?:;|,|\band\b)/).map((s) => s.trim()).filter(Boolean);
+      if (candidate.length <= 500 && items.length > 1 && items.length <= 20 && items.every((v) => isGrounded(v, doc))) grounded = items.join("; ");
     }
     out[field] = ruleValue(field, doc) ?? grounded;
   }

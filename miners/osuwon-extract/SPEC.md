@@ -13,7 +13,8 @@ domain.
 | `@cf/mistralai/mistral-small-3.1-24b-instruct` (Workers AI), primary | Apache-2.0 | allowed |
 | `@cf/ibm-granite/granite-4.0-h-micro` (Workers AI), fallback | Apache-2.0 | allowed |
 
-Links are fetched only from the allow-list in `packages/core/src/text.ts`.
+Links are fetched only from the allow-list in `packages/core/src/text.ts`. A Wikipedia article is read as plain text
+from Wikipedia's API (CC BY-SA content, credited through the caller's link); other pages are read up to 120 kB.
 
 ## Method
 The model finds the requested fields; a value is kept only if it appears in the document. Totals, tax, dates,
@@ -32,6 +33,8 @@ Extra: `fields`, a map of every requested field to its value or null.
 
 ## Limits
 - At most 12000 characters; 30 requests a minute per IP.
+- Answers within 45 s or returns a labelled 504; each model attempt has 20 s.
+- If the model's reply is cut off, the fields are kept and the entity list is left to the rules.
 - Values are copied, never computed or converted.
 - `brief` drops later fields when they do not fit; `fields` holds them all.
 - No images or PDFs; send their text.

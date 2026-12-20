@@ -23,6 +23,7 @@ export const miner = createMiner<Env>({
   path: "/classify",
   maxBodyBytes: 40_000,
   perMinute: 30,
+  deadlineMs: 40_000,
   health: () => ({ models: MODELS.map((m) => m.id), max_text_chars: MAX_CHARS }),
   async answer(params, env) {
     const text = requireText(params, "text", MAX_CHARS);
@@ -35,7 +36,7 @@ export const miner = createMiner<Env>({
         task: TASK,
         data: { text, categories: shown.map((c, i) => `${i + 1}. ${c}`).join("\n") },
         maxTokens: 200,
-        timeoutMs: 20_000,
+        timeoutMs: 12_000,
         check: (v) => readVote(v, shown, categories),
       });
       models.add(model);
@@ -43,10 +44,12 @@ export const miner = createMiner<Env>({
     };
 
     // Two readings with the list in opposite order, so position cannot decide; a third only if they differ.
+    const started = Date.now();
     const settled = await Promise.allSettled([ask(categories), ask([...categories].reverse())]);
     const votes = settled.flatMap((s) => (s.status === "fulfilled" ? [s.value] : []));
     if (!votes.length) throw (settled[0] as PromiseRejectedResult).reason;
-    if (votes.length === 2 && votes[0].index !== votes[1].index) {
+    // Skipped when the first two were slow: two readings that disagree still give an answer, at low confidence.
+    if (votes.length === 2 && votes[0].index !== votes[1].index && Date.now() - started < 12_000) {
       const half = Math.ceil(categories.length / 2);
       await ask([...categories.slice(half), ...categories.slice(0, half)]).then((v) => votes.push(v), () => {});
     }

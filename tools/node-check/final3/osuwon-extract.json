@@ -1,0 +1,290 @@
+{
+ "path": "/extract",
+ "cases": [
+  {
+   "q": "Delivery note.",
+   "params": {
+    "content": "DELIVERY NOTE DN-3307\nShipped to: Amara Foods Ltd\nDate: 11 January 2027\nItems: 24 crates of bottled juice\nDriver: Musa Bello",
+    "fields": "delivery note number, recipient, date, driver"
+   },
+   "expect": [
+    [
+     "result.fields.delivery note number",
+     "has",
+     "3307"
+    ],
+    [
+     "result.fields.recipient",
+     "has",
+     "amara foods"
+    ],
+    [
+     "result.fields.date",
+     "has",
+     "11 january 2027"
+    ],
+    [
+     "result.fields.driver",
+     "has",
+     "musa bello"
+    ]
+   ]
+  },
+  {
+   "q": "Job advert.",
+   "params": {
+    "content": "We are hiring a Senior Accountant in Abuja. Salary: NGN 650,000 monthly. Apply to hr@northfield.example before 5 February 2027.",
+    "fields": "job title, location, salary, email, deadline"
+   },
+   "expect": [
+    [
+     "result.fields.job title",
+     "has",
+     "senior accountant"
+    ],
+    [
+     "result.fields.location",
+     "has",
+     "abuja"
+    ],
+    [
+     "result.fields.salary",
+     "has",
+     "650,000"
+    ],
+    [
+     "result.fields.email",
+     "has",
+     "hr@northfield.example"
+    ],
+    [
+     "result.fields.deadline",
+     "has",
+     "5 february 2027"
+    ]
+   ]
+  },
+  {
+   "q": "Email.",
+   "params": {
+    "content": "From: Lena Ortiz\nSubject: Budget review\nHi all, the review moves to Thursday 14 January at 3pm in Room 2. Please bring the Q4 figures.",
+    "fields": "sender, subject, time, room"
+   },
+   "expect": [
+    [
+     "result.fields.sender",
+     "has",
+     "lena ortiz"
+    ],
+    [
+     "result.fields.subject",
+     "has",
+     "budget review"
+    ],
+    [
+     "result.fields.time",
+     "has",
+     "3pm"
+    ],
+    [
+     "result.fields.room",
+     "has",
+     "2"
+    ]
+   ]
+  },
+  {
+   "q": "Fuel receipt.",
+   "params": {
+    "content": "GREENLINE FUEL STATION\n08/12/2026\nDiesel 42.6 L @ 1.15\nTOTAL 48.99\nPaid: VISA",
+    "fields": "station, date, litres, total, payment method"
+   },
+   "expect": [
+    [
+     "result.fields.station",
+     "has",
+     "greenline"
+    ],
+    [
+     "result.fields.date",
+     "has",
+     "08/12/2026"
+    ],
+    [
+     "result.fields.litres",
+     "has",
+     "42.6"
+    ],
+    [
+     "result.fields.total",
+     "has",
+     "48.99"
+    ],
+    [
+     "result.fields.payment method",
+     "has",
+     "visa"
+    ]
+   ]
+  },
+  {
+   "q": "Insurance certificate.",
+   "params": {
+    "content": "Certificate of Insurance. Policy PL-88213. Insured: Kofi Mensah. Vehicle: Toyota Corolla GR-4471-22. Cover from 1 May 2026 to 30 April 2027. Premium GHS 1,860.",
+    "fields": "policy number, insured, vehicle, expiry date, premium"
+   },
+   "expect": [
+    [
+     "result.fields.policy number",
+     "has",
+     "88213"
+    ],
+    [
+     "result.fields.insured",
+     "has",
+     "kofi mensah"
+    ],
+    [
+     "result.fields.vehicle",
+     "has",
+     "corolla"
+    ],
+    [
+     "result.fields.expiry date",
+     "has",
+     "30 april 2027"
+    ],
+    [
+     "result.fields.premium",
+     "has",
+     "1,860"
+    ]
+   ]
+  },
+  {
+   "q": "Minutes.",
+   "params": {
+    "content": "Minutes of the Residents Association, 2 December 2026. Chair: Mrs. Ifeoma Nwosu. Resolved to raise the security levy to NGN 7,500 from February.",
+    "fields": "date, chair, new levy"
+   },
+   "expect": [
+    [
+     "result.fields.date",
+     "has",
+     "2 december 2026"
+    ],
+    [
+     "result.fields.chair",
+     "has",
+     "ifeoma nwosu"
+    ],
+    [
+     "result.fields.new levy",
+     "has",
+     "7,500"
+    ]
+   ]
+  },
+  {
+   "q": "Lab result.",
+   "params": {
+    "content": "Patient ID: LB-0092\nTest: Fasting blood glucose\nResult: 5.4 mmol/L\nReference range: 3.9 - 5.6\nCollected: 17 December 2026",
+    "fields": "patient id, test, result, collection date"
+   },
+   "expect": [
+    [
+     "result.fields.patient id",
+     "has",
+     "0092"
+    ],
+    [
+     "result.fields.test",
+     "has",
+     "glucose"
+    ],
+    [
+     "result.fields.result",
+     "has",
+     "5.4"
+    ],
+    [
+     "result.fields.collection date",
+     "has",
+     "17 december 2026"
+    ]
+   ]
+  },
+  {
+   "q": "Flight.",
+   "params": {
+    "content": "Your flight AW204 departs Lagos (LOS) on 22 January 2027 at 07:40 and arrives in Accra (ACC) at 07:50. Seat 14C.",
+    "fields": "flight number, origin, destination, departure time, seat"
+   },
+   "expect": [
+    [
+     "result.fields.flight number",
+     "has",
+     "aw204"
+    ],
+    [
+     "result.fields.origin",
+     "has",
+     "lagos"
+    ],
+    [
+     "result.fields.destination",
+     "has",
+     "accra"
+    ],
+    [
+     "result.fields.departure time",
+     "has",
+     "07:40"
+    ],
+    [
+     "result.fields.seat",
+     "has",
+     "14c"
+    ]
+   ]
+  },
+  {
+   "q": "Absent field.",
+   "params": {
+    "content": "Thank you for your order of two office chairs. It will arrive next week.",
+    "fields": "item, price"
+   },
+   "expect": [
+    [
+     "result.fields.item",
+     "has",
+     "office chair"
+    ],
+    [
+     "result.fields.price",
+     "eq",
+     null
+    ]
+   ]
+  },
+  {
+   "q": "Web article.",
+   "params": {
+    "content": "https://en.wikipedia.org/wiki/Kilimanjaro",
+    "fields": "title"
+   },
+   "expect": [
+    [
+     "result.fields.title",
+     "has",
+     "kilimanjaro"
+    ],
+    [
+     "result.url",
+     "has",
+     "en.wikipedia.org/wiki/kilimanjaro"
+    ]
+   ]
+  }
+ ]
+}

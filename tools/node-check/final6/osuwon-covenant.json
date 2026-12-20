@@ -1,0 +1,230 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "How is the builder paid?",
+   "params": {
+    "contract": "The Owner shall pay NGN 2,000,000 on signing and a further NGN 3,500,000 within 7 days after completion."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2,000,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "3,500,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "7 days"
+    ]
+   ]
+  },
+  {
+   "q": "Did they publish?",
+   "params": {
+    "contract": "The Magazine shall publish the advertisement by 5 October 2026. The advertisement was published on 3 October 2026. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ]
+   ]
+  },
+  {
+   "q": "Is the plumber in breach?",
+   "params": {
+    "contract": "The Plumber shall complete the drainage works by 20 November 2026. As of 20 December 2026 nothing has been done."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "plumber"
+    ]
+   ]
+  },
+  {
+   "q": "Deadlines in this agreement?",
+   "params": {
+    "contract": "The Sponsor shall confirm the venue by 11 January 2027. The Organiser shall send invitations no later than 14 days before the event."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-01-11"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "14 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "organiser"
+    ]
+   ]
+  },
+  {
+   "q": "Anything unusual?",
+   "params": {
+    "contract": "The licence is irrevocable and perpetual. The deposit of USD 750 is non-refundable. This agreement renews automatically each year."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "perpetual"
+    ],
+    [
+     "result.risks",
+     "has",
+     "non-refundable"
+    ],
+    [
+     "result.risks",
+     "has",
+     "automatic renewal"
+    ]
+   ]
+  },
+  {
+   "q": "Progress report.",
+   "params": {
+    "contract": "(1) The Surveyor shall deliver the boundary map by 3 August 2026. (2) The Surveyor shall file the registration by 3 September 2026. The map was delivered on 1 August 2026. The registration has not been filed. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Partially compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ]
+   ]
+  },
+  {
+   "q": "What must the gym do?",
+   "params": {
+    "contract": "The Gym must keep the equipment safe, must provide towels, and must notify members of closures 48 hours in advance."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "gym"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "towels"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "48 hours"
+    ]
+   ]
+  },
+  {
+   "q": "Unpaid invoice?",
+   "params": {
+    "contract": "The Retailer shall pay invoice 2231 of GBP 640 by 10 November 2026. As of 20 December 2026 no payment has been made."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "640"
+    ]
+   ]
+  },
+  {
+   "q": "Future work.",
+   "params": {
+    "contract": "The Architect shall submit drawings by 30 March 2027 and the Engineer shall approve them by 15 April 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-03-30"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-04-15"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "engineer"
+    ]
+   ]
+  },
+  {
+   "q": "What is absent?",
+   "params": {
+    "contract": "The Coach shall train the team twice a week. The Club shall pay ZAR 3,000 monthly. Either party may terminate on 30 days notice."
+   },
+   "expect": [
+    [
+     "result.missing_clauses",
+     "has",
+     "governing law"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "coach"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "3,000"
+    ]
+   ]
+  }
+ ]
+}

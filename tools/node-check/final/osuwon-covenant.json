@@ -1,0 +1,230 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "What must the consultant deliver, and when?",
+   "params": {
+    "contract": "The Consultant shall submit a feasibility study by 15 March 2027 and shall present its findings to the Board by 30 April 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "consultant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-03-15"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-04-30"
+    ]
+   ]
+  },
+  {
+   "q": "Is anything overdue?",
+   "params": {
+    "contract": "1. Delta Foods shall deliver 300 crates by 2 October 2026. 2. Mart Ltd shall pay NGN 900,000 by 1 February 2027. As at today nothing has been delivered. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ]
+   ]
+  },
+  {
+   "q": "Has the supplier complied?",
+   "params": {
+    "contract": "The Supplier shall install the servers by 10 June 2026. The servers were installed on 8 June 2026. As of 1 July 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "supplier"
+    ]
+   ]
+  },
+  {
+   "q": "Which payments are required?",
+   "params": {
+    "contract": "Clause 1. The Client shall pay a deposit of GBP 2,500 on signature. Clause 2. The Client shall pay the balance of GBP 7,500 within 14 days of completion."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2,500"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "7,500"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "14 days"
+    ]
+   ]
+  },
+  {
+   "q": "Flag the risky terms.",
+   "params": {
+    "contract": "The Provider may change the service terms at any time without notice. This subscription shall renew automatically every month. The User waives all claims."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "automatic renewal"
+    ],
+    [
+     "result.risks",
+     "has",
+     "waiver"
+    ],
+    [
+     "result.risks",
+     "has",
+     "alone"
+    ]
+   ]
+  },
+  {
+   "q": "What are the maintenance duties?",
+   "params": {
+    "contract": "The Landlord shall repair structural defects within 21 days of notice. The Tenant shall keep the garden tidy and shall not alter the wiring."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "landlord"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "21 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "wiring"
+    ]
+   ]
+  },
+  {
+   "q": "Does this cover termination and governing law?",
+   "params": {
+    "contract": "The Agent shall send a sales report every Friday. Either party may terminate on 30 days notice. This agreement is governed by the laws of Ghana."
+   },
+   "expect": [
+    [
+     "result.missing_clauses",
+     "lacks",
+     "termination"
+    ],
+    [
+     "result.missing_clauses",
+     "lacks",
+     "governing law"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "sales report"
+    ]
+   ]
+  },
+  {
+   "q": "Partially met?",
+   "params": {
+    "contract": "(a) The Studio shall deliver the logo by 1 September 2026. (b) The Studio shall deliver the brand book by 1 October 2026. As of 1 November 2026, the logo was delivered on 28 August 2026. The brand book has not been delivered."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Partially compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ]
+   ]
+  },
+  {
+   "q": "List who owes what.",
+   "params": {
+    "contract": "Northgate Ltd shall lease two vehicles to Oru Logistics. Oru Logistics shall insure the vehicles and shall return them by 31 December 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "northgate"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "oru logistics"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-12-31"
+    ]
+   ]
+  },
+  {
+   "q": "Audit the penalty wording.",
+   "params": {
+    "contract": "The Builder shall hand over the flat by 1 July 2027. For each week of delay the Builder shall pay the Buyer a penalty of USD 250."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-07-01"
+    ],
+    [
+     "result.risks",
+     "has",
+     "penalty"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "builder"
+    ]
+   ]
+  }
+ ]
+}

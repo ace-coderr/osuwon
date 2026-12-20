@@ -87,9 +87,9 @@ test("brief never exceeds 80 characters and never cuts a value in the middle", (
 test("an HTML page from an allowed host gives title, text and url", async () => {
   const fetcher = async () => new Response("<html><head><title>Release notes</title></head><body><p>Version 2.1 shipped on 4 May 2026.</p></body></html>", { headers: { "content-type": "text/html" } });
   const e = { ...env({ fields: { version: "2.1" }, entities: [] }), FETCHER: fetcher };
-  const body = (await (await post("https://en.wikipedia.org/wiki/X", "version", e)).json()) as any;
+  const body = (await (await post("https://www.gov.uk/x", "version", e)).json()) as any;
   assert.equal(body.result.title, "Release notes");
-  assert.equal(body.result.url, "https://en.wikipedia.org/wiki/X");
+  assert.equal(body.result.url, "https://www.gov.uk/x");
   assert.equal(body.result.brief, "version: 2.1");
 });
 
@@ -102,4 +102,27 @@ test("failures are labelled", async () => {
   assert.deepEqual(await code(await post(RECEIPT, "date", env("junk"))), [502, "model_bad_output"]);
   const down = { ...env(good), FETCHER: async () => { throw new TypeError("x"); } };
   assert.deepEqual(await code(await post("https://en.wikipedia.org/wiki/X", "a", down)), [502, "upstream_error"]);
+});
+
+test("a reply cut off in its entity list still yields the fields", async () => {
+  const cut = '{"fields":{"merchant name":"BLUE BOTTLE COFFEE","date":"12/03/2026"},"entities":[{"type":"organization","value":"BLUE';
+  const res = await post(RECEIPT, "merchant name, date", { AI: { run: async () => ({ response: cut }) } });
+  assert.equal(res.status, 200);
+  assert.equal(((await res.json()) as any).result.fields["merchant name"], "BLUE BOTTLE COFFEE");
+  const none = await post(RECEIPT, "merchant name", { AI: { run: async () => ({ response: '{"fields":{"merchant name":"BLU' }) } });
+  assert.equal(none.status, 502);
+});
+
+test("a Wikipedia link is read as plain text from Wikipedia's API, even when cut off", async () => {
+  const asked: string[] = [];
+  const reply = JSON.stringify({ query: { pages: [{ pageid: 1, title: "Lagos", extract: "Lagos is a city in \"Nigeria\".\nIt is large.\u0007 More text follows here." }] } });
+  for (const cut of [reply.length, reply.indexOf("u0007") + 3, reply.indexOf("Nigeria") - 1]) {
+    const e = { ...env({ fields: { title: null }, entities: [] }), FETCHER: async (u: string) => (asked.push(u), new Response(reply.slice(0, cut), { headers: { "content-type": "application/json" } })) };
+    const res = await post("https://en.wikipedia.org/wiki/Lagos", "title", e);
+    const body = (await res.json()) as any;
+    assert.deepEqual([res.status, body.result.fields.title, body.result.url], [200, "Lagos", "https://en.wikipedia.org/wiki/Lagos"]);
+  }
+  assert.match(asked[0], /api\.php\?action=query&prop=extracts.*titles=Lagos$/);
+  const missing = { ...env(good), FETCHER: async () => new Response(JSON.stringify({ query: { pages: [{ title: "Nope", missing: true }] } }), { headers: { "content-type": "application/json" } }) };
+  assert.equal((await post("https://en.wikipedia.org/wiki/Nope", "title", missing)).status, 422);
 });

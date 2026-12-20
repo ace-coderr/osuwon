@@ -1,8 +1,9 @@
-import { invalidInput, upstreamError } from "../../../packages/core/src/errors.ts";
+import { invalidInput, linkUnreadable, upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
-import { askJson, looksLikeInjection, MODELS, type Ai } from "../../../packages/core/src/llm.ts";
+import { askJson, looksLikeInjection, MODELS, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
+import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, isGrounded, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type RateLimiter } from "../../../packages/core/src/worker.ts";
 import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities } from "./logic.ts";
@@ -29,6 +30,7 @@ export const miner = createMiner<Env>({
   path: "/extract",
   maxBodyBytes: 64_000,
   perMinute: 30,
+  deadlineMs: 45_000,
   health: () => ({ models: MODELS.map((m) => m.id), max_content_chars: MAX_CHARS }),
   async answer(params, env) {
     const content = requireText(params, "content", MAX_CHARS);
@@ -39,41 +41,54 @@ export const miner = createMiner<Env>({
     let doc = documentIn(content);
     let title: string | null = null;
     let url: string | null = null;
+    let pageCut = false;
     const link = soleUrl(content);
     if (link) {
-      const page = await safeFetch(link, { allow: DOCUMENT_HOSTS, timeoutMs: 8000, maxBytes: 200_000, fetcher: env.FETCHER, headers: { "user-agent": "osuwon-extract/1.0" } });
-      if (page.status !== 200) throw upstreamError(`the link answered ${page.status}`);
-      url = page.url;
-      if (/html/i.test(page.contentType)) {
+      const api = wikiApiUrl(link);
+      const page = await safeFetch(api ?? link, { allow: DOCUMENT_HOSTS, timeoutMs: 8000, maxBytes: api ? 30_000 : 120_000, truncate: true, fetcher: env.FETCHER, headers: { "user-agent": "osuwon-extract/1.0" } });
+      if (page.status !== 200) throw (page.status < 500 ? linkUnreadable : upstreamError)(`the link answered ${page.status}`);
+      url = api ? link : page.url;
+      if (api) {
+        ({ text: doc, title } = wikiArticle(page.text));
+      } else if (/html/i.test(page.contentType)) {
         const parsed = htmlToText(page.text);
         doc = parsed.text;
         title = parsed.title || null;
       } else {
         doc = page.text.trim();
       }
-      if (!doc) throw upstreamError("the link holds no readable text");
-      sources.push({ name: "caller's link", url: page.url, date: page.date, licence: "content belongs to its publisher" });
+      if (!doc) throw linkUnreadable("the link holds no readable text");
+      pageCut = page.truncated;
+      sources.push({ name: "caller's link", url, date: page.date, licence: "content belongs to its publisher" });
     }
-    const truncated = doc.length > MAX_CHARS;
+    const truncated = pageCut || doc.length > MAX_CHARS;
     doc = doc.slice(0, MAX_CHARS);
 
-    const { value, model } = await askJson(env.AI, {
+    const { value, model } = await askJson<{ fields: Record<string, unknown>; entities?: unknown; title?: unknown }>(env.AI, {
       task: TASK,
       data: { document: doc, requested_fields: JSON.stringify(requested) },
       maxTokens: 900,
-      timeoutMs: 25_000,
+      timeoutMs: 20_000,
       check: (v) => (v.fields && typeof v.fields === "object" ? (v as { fields: Record<string, unknown>; entities?: unknown; title?: unknown }) : null),
+      // A long entity list can run past the token limit; the fields come first and are still whole.
+      salvage: (text) => {
+        const at = text.indexOf('"fields"');
+        const fields = at < 0 ? null : parseJsonObject(text.slice(at));
+        return fields ? { fields } : null;
+      },
     });
     sources.push({ name: model, licence: MODELS.find((m) => m.id === model)!.licence, note: "Cloudflare Workers AI" });
 
     const resolved = resolveFields(requested, value.fields, doc);
-    const named = (Array.isArray(value.entities) ? value.entities : [])
-      .filter((e: any) => typeof e?.value === "string" && typeof e?.type === "string" && isGrounded(e.value, doc))
+    const named = (Array.isArray(value.entities) ? value.entities.slice(0, 60) : [])
+      .filter((e: any) => typeof e?.value === "string" && e.value.length <= 200 && typeof e?.type === "string" && isGrounded(e.value, doc))
       .map((e: any) => `${e.type}: ${e.value.trim()}`);
     const values = fillFromEntities(resolved, named);
     const firstLine = doc.split("\n")[0].trim();
     if (!title && typeof value.title === "string" && value.title.length <= 150 && isGrounded(value.title, doc)) title = value.title.trim();
     if (!title && doc.includes("\n") && firstLine.length <= 80) title = firstLine;
+    // A page's own title answers a request for "title".
+    for (const field of requested) if (title && values[field] === null && /^(?:page )?title$/i.test(field)) values[field] = title;
 
     const missing = requested.filter((f) => values[f] === null);
     const limits = ["Every value is copied from the content sent. A field that is not there is null, never guessed."];

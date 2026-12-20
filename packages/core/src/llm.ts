@@ -66,6 +66,8 @@ export interface AskOptions<T> {
   timeoutMs: number;
   /** Turn the parsed object into the wanted value, or null if it is unusable. */
   check: (value: Record<string, unknown>) => T | null;
+  /** Read what is usable from a reply that is not a whole object, typically one cut off at the token limit. */
+  salvage?: (text: string) => T | null;
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
@@ -101,8 +103,9 @@ export async function askJson<T>(ai: Ai, options: AskOptions<T>): Promise<{ valu
         }),
         options.timeoutMs,
       );
-      const parsed = parseJsonObject(replyText(reply));
-      const value = parsed && options.check(parsed);
+      const text = replyText(reply);
+      const parsed = parseJsonObject(text);
+      const value = (parsed && options.check(parsed)) ?? options.salvage?.(text);
       if (value !== null && value !== undefined) return { value, model: model.id };
       console.warn("model gave unusable output", model.id);
     } catch (error) {

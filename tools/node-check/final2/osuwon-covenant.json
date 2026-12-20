@@ -1,0 +1,240 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "What are the deadlines?",
+   "params": {
+    "contract": "The Translator shall return the first draft by 5 February 2027 and shall supply the final text by 26 February 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-02-05"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-02-26"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "translator"
+    ]
+   ]
+  },
+  {
+   "q": "Did the cleaner do the job?",
+   "params": {
+    "contract": "The Cleaner shall clean the warehouse by 3 April 2026. The warehouse was cleaned on 2 April 2026. As of 10 April 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ]
+   ]
+  },
+  {
+   "q": "Was the fee paid?",
+   "params": {
+    "contract": "1. The Member shall pay the joining fee of USD 120 by 1 May 2026. Today is 20 December 2026. The joining fee has not been paid."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "usd 120"
+    ]
+   ]
+  },
+  {
+   "q": "What does the carrier owe?",
+   "params": {
+    "contract": "The Carrier must collect the cargo within 48 hours of notification and must deliver it to Tema port by 9 January 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "carrier"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "48 hours"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-01-09"
+    ]
+   ]
+  },
+  {
+   "q": "Any risks here?",
+   "params": {
+    "contract": "The Customer accepts unlimited liability for all claims. The licence granted to the Company is perpetual and irrevocable. The Company shall send statements monthly."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "unlimited liability"
+    ],
+    [
+     "result.risks",
+     "has",
+     "perpetual"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "statements"
+    ]
+   ]
+  },
+  {
+   "q": "Which obligations are still open?",
+   "params": {
+    "contract": "(1) The Sponsor shall transfer EUR 40,000 by 1 June 2027. (2) The Club shall display the Sponsor's logo on all kits during the season."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "40,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-06-01"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "logo"
+    ],
+    [
+     "result.verdict",
+     "eq",
+     "Unclear"
+    ]
+   ]
+  },
+  {
+   "q": "Is anything late?",
+   "params": {
+    "contract": "Section 1. The Printer shall print 5,000 ballots by 20 November 2026. Section 2. The Printer shall destroy the plates by 20 February 2027. As of 20 December 2026 nothing has been delivered."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ]
+   ]
+  },
+  {
+   "q": "Mixed performance.",
+   "params": {
+    "contract": "1. Vega Ltd shall file the permit by 2 March 2026. 2. Vega Ltd shall begin excavation by 1 April 2026. As of 1 May 2026, the permit was filed on 1 March 2026. Excavation has not been started."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Partially compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "vega"
+    ]
+   ]
+  },
+  {
+   "q": "What is missing from this contract?",
+   "params": {
+    "contract": "The Tutor shall give two lessons each week. The Parent shall pay NGN 15,000 per month."
+   },
+   "expect": [
+    [
+     "result.missing_clauses",
+     "has",
+     "termination"
+    ],
+    [
+     "result.missing_clauses",
+     "has",
+     "governing law"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "tutor"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "15,000"
+    ]
+   ]
+  },
+  {
+   "q": "Summarise the duties.",
+   "params": {
+    "contract": "The Franchisee shall open the outlet by 1 August 2027, shall use only approved suppliers, and shall pay a royalty of 6% of monthly sales."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-08-01"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "approved suppliers"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "royalty"
+    ],
+    [
+     "result.summary",
+     "has",
+     "obligation"
+    ]
+   ]
+  }
+ ]
+}

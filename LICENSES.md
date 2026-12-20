@@ -47,5 +47,7 @@ This is an engineering reading of the published terms, not legal advice.
 | NVD CVE API 2.0 | cve | NVD API terms | notice in every answer and in the YAML |
 | CISA KEV | cve | CC0-1.0 | no logo, no implied endorsement |
 | FIRST EPSS | cve | free use with attribution | attributed in `sources` |
-| OSV: GitHub Advisory records only | cve | CC-BY-4.0 | attributed and linked in `sources` |
+| OSV: GitHub Advisory records | cve | CC-BY-4.0 | attributed and linked in `sources` |
+| OSV: CVE records converted from NVD and CVE List data | cve, only when NVD cannot answer | CC-BY-4.0 (OSV data page) | attributed and linked in `sources` |
+| Wikipedia article text, through Wikipedia's API | extract, covenant, only for a link the caller sends | CC BY-SA 4.0 | returned with the article's link |
 | `wrangler`, `typescript`, `js-yaml`, `@types/node` | build and tests only | MIT, Apache-2.0, MIT, MIT | not shipped in the Workers |

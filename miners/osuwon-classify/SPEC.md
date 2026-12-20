@@ -29,4 +29,5 @@ node-check cases are too few to calibrate it.
 
 ## Limits
 - Text at most 8000 characters; 2 to 30 categories of at most 80 characters; 30 requests a minute per IP.
+- Answers within 40 s or returns a labelled 504; each model attempt has 12 s.
 - One label only. If none fits, the closest is returned.

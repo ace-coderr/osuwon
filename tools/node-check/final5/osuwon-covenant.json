@@ -1,0 +1,235 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "What is due and when?",
+   "params": {
+    "contract": "The Importer shall pay customs duty of GHS 9,300 by 22 February 2027 and shall clear the container by 1 March 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "9,300"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-02-22"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-03-01"
+    ]
+   ]
+  },
+  {
+   "q": "Was the van serviced?",
+   "params": {
+    "contract": "The Garage shall service the van by 15 November 2026. The van was serviced on 11 November 2026. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ]
+   ]
+  },
+  {
+   "q": "Overdue items?",
+   "params": {
+    "contract": "The Tenant shall return the keys by 1 December 2026. The keys have not been returned. As of 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "keys"
+    ]
+   ]
+  },
+  {
+   "q": "Duties of the school.",
+   "params": {
+    "contract": "The School must provide a qualified nurse during all examinations and must report any incident to the Board within 24 hours."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "school"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "nurse"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "24 hours"
+    ]
+   ]
+  },
+  {
+   "q": "Risky clauses?",
+   "params": {
+    "contract": "The Subscriber waives any right to a refund. Late fees of 3% per month apply to overdue invoices. The Provider may amend these terms without notice."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "waiver"
+    ],
+    [
+     "result.risks",
+     "has",
+     "late fee"
+    ],
+    [
+     "result.risks",
+     "has",
+     "change or end"
+    ]
+   ]
+  },
+  {
+   "q": "Is anything still pending?",
+   "params": {
+    "contract": "1. Orion Ltd shall file the returns by 30 June 2026. 2. Orion Ltd shall audit the accounts by 30 June 2027. As of 20 December 2026 the returns have been filed."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "orion"
+    ]
+   ]
+  },
+  {
+   "q": "Payment terms.",
+   "params": {
+    "contract": "The Client shall pay 40% of the fee on signature and the balance of USD 6,000 within 14 days after delivery."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "40%"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "6,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "14 days"
+    ]
+   ]
+  },
+  {
+   "q": "Missing protections?",
+   "params": {
+    "contract": "The Volunteer shall work four hours every Saturday at the shelter."
+   },
+   "expect": [
+    [
+     "result.missing_clauses",
+     "has",
+     "termination"
+    ],
+    [
+     "result.missing_clauses",
+     "has",
+     "governing law"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "volunteer"
+    ]
+   ]
+  },
+  {
+   "q": "Settlement status.",
+   "params": {
+    "contract": "The Debtor shall settle NGN 500,000 by 30 November 2026. As of 20 December 2026 the debt has not been settled."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "500,000"
+    ]
+   ]
+  },
+  {
+   "q": "Two parties, two dates.",
+   "params": {
+    "contract": "The Designer shall send three logo concepts by 9 April 2027. The Owner shall choose one concept by 16 April 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-04-09"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-04-16"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "designer"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "owner"
+    ]
+   ]
+  }
+ ]
+}

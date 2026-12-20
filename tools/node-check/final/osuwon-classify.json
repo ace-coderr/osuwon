@@ -1,0 +1,195 @@
+{
+ "path": "/classify",
+ "cases": [
+  {
+   "q": "Ticket",
+   "params": {
+    "text": "My invoice shows two users but we only have one.",
+    "categories": "billing, technical, account, sales"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "billing"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Ticket",
+   "params": {
+    "text": "The export button does nothing when I click it.",
+    "categories": "billing, bug, feature request, how-to question"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "bug"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Question",
+   "params": {
+    "text": "How do I add a second signature to my emails?",
+    "categories": "billing, bug, feature request, how-to question"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "how-to question"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "News",
+   "params": {
+    "text": "Scientists report a new vaccine candidate reduced malaria cases in early trials.",
+    "categories": "politics, health, sport, business"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "health"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Review",
+   "params": {
+    "text": "It does the job. Nothing special, nothing broken.",
+    "categories": "positive, neutral, negative"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "neutral"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Message",
+   "params": {
+    "text": "URGENT: your account will be closed. Send your password now to keep it.",
+    "categories": "phishing, newsletter, personal"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "phishing"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Intent",
+   "params": {
+    "text": "I would like to move my booking from Tuesday to Thursday.",
+    "categories": "new booking, reschedule, cancellation, complaint"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "reschedule"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Department",
+   "params": {
+    "text": "My payslip is missing my overtime for October.",
+    "categories": "it support, payroll, facilities, legal"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "payroll"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Topic",
+   "params": {
+    "text": "The striker signed a four-year contract with the club.",
+    "categories": "sports, finance, technology, law"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "sports"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Priority",
+   "params": {
+    "text": "The whole production site is down and customers cannot order.",
+    "categories": "low, medium, critical"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "critical"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  }
+ ]
+}

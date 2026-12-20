@@ -8,6 +8,8 @@ export interface SafeFetchOptions {
   allow: readonly string[];
   timeoutMs: number;
   maxBytes: number;
+  /** Keep the first `maxBytes` of a longer response instead of failing. */
+  truncate?: boolean;
   headers?: Record<string, string>;
   /** Cache successful responses at the edge for this many seconds. */
   cacheTtl?: number;
@@ -20,6 +22,7 @@ export interface SafeResponse {
   url: string;
   contentType: string;
   date: string;
+  truncated: boolean;
 }
 
 export function checkUrl(raw: string, allow: readonly string[]): URL {
@@ -53,9 +56,11 @@ export async function safeFetch(raw: string, options: SafeFetchOptions): Promise
         url = checkUrl(new URL(location, url).toString(), options.allow);
         continue;
       }
+      let truncated = false;
       const text = await readCapped(response.body, options.maxBytes, () =>
-        upstreamError(`${url.hostname} response is over ${options.maxBytes} bytes`));
+        upstreamError(`${url.hostname} response is over ${options.maxBytes} bytes`), options.truncate ? () => { truncated = true; } : undefined);
       return {
+        truncated,
         status: response.status,
         text,
         url: url.toString(),

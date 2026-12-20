@@ -6,3 +6,10 @@ node_modules/
 # local node-check output
 tools/node-check/results/
 tools/node-check/holdout-results/
+tools/cpu/results/
+tools/node-check/final-results/
+tools/node-check/final2-results/
+tools/node-check/final3-results/
+tools/node-check/final4-results/
+tools/node-check/final5-results/
+tools/node-check/final6-results/

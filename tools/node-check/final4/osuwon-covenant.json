@@ -1,0 +1,245 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "Any arrears?",
+   "params": {
+    "contract": "The Lessee shall pay EUR 1,150 for the van by 5 November 2026. Today is 20 December 2026 and no payment has been received."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "1,150"
+    ]
+   ]
+  },
+  {
+   "q": "What must the baker do?",
+   "params": {
+    "contract": "The Baker shall supply 300 loaves every Monday and shall invoice the School by the fifth day of each month."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "baker"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "300 loaves"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "invoice"
+    ]
+   ]
+  },
+  {
+   "q": "Is the contract kept?",
+   "params": {
+    "contract": "1. The Fabricator shall deliver the steel gates by 12 October 2026. The gates were delivered on 9 October 2026. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ]
+   ]
+  },
+  {
+   "q": "When is each thing due?",
+   "params": {
+    "contract": "The Author shall submit the manuscript by 15 April 2027. The Publisher shall pay an advance of USD 4,000 within 30 days of signature and shall publish the book by 1 December 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-04-15"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "4,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "30 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-12-01"
+    ]
+   ]
+  },
+  {
+   "q": "Where is the exposure?",
+   "params": {
+    "contract": "The Contractor shall indemnify the Owner against all losses without limit. The Owner may terminate this agreement at any time without cause."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "terminat"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "indemnify"
+    ],
+    [
+     "result.missing_clauses",
+     "has",
+     "governing law"
+    ]
+   ]
+  },
+  {
+   "q": "Part done?",
+   "params": {
+    "contract": "(1) The Installer shall fit the panels by 1 September 2026. (2) The Installer shall connect the inverter by 15 September 2026. As of 20 December 2026 the panels were fitted on 28 August 2026. The inverter has not been connected."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Partially compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ]
+   ]
+  },
+  {
+   "q": "Summarise what is owed.",
+   "params": {
+    "contract": "The Member shall pay annual dues of NGN 24,000 by 31 January 2027 and shall attend at least two general meetings each year."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "24,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-01-31"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "meetings"
+    ],
+    [
+     "result.summary",
+     "has",
+     "obligation"
+    ]
+   ]
+  },
+  {
+   "q": "Notice periods?",
+   "params": {
+    "contract": "The Employee must give four weeks' notice of resignation. The Employer must pay outstanding wages within 7 days of the last working day."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "employee"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "employer"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "7 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "notice"
+    ]
+   ]
+  },
+  {
+   "q": "Is it late yet?",
+   "params": {
+    "contract": "The Courier shall deliver the documents to the registry by 18 January 2027. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-01-18"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "courier"
+    ]
+   ]
+  },
+  {
+   "q": "Did the caterer deliver?",
+   "params": {
+    "contract": "The Caterer shall provide lunch for 80 guests on 6 December 2026. Lunch was not provided. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "caterer"
+    ]
+   ]
+  }
+ ]
+}

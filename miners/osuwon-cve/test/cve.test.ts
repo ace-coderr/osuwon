@@ -2,13 +2,15 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import miner from "../src/index.ts";
-import { cveId, cvss3BaseScore, disagreements, kevEntry, pickRating } from "../src/logic.ts";
+import { cveId, cvss3BaseScore, disagreements, kevDates, pickRating } from "../src/logic.ts";
+import { ghsaAlias, slimNvd, type KvStore } from "../src/nvd.ts";
+import { KEV } from "../src/kev-snapshot.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
-// Fixtures are trimmed copies of real NVD, CISA KEV and GitHub Advisory records fetched on 2026-12-20.
+// Fixtures are trimmed copies of real NVD and GitHub Advisory records fetched on 2026-12-20.
 const fixture = (name: string) => readFileSync(new URL(`fixtures/${name}`, import.meta.url), "utf8");
 
-type Down = { nvd?: number | "throw"; kev?: boolean; epss?: boolean; osv?: boolean };
+type Down = { nvd?: number | "throw"; epss?: boolean; osv?: boolean };
 function upstream(down: Down = {}) {
   const seen: string[] = [];
   const reply = (body: string, status = 200) => new Response(body, { status });
@@ -21,11 +23,12 @@ function upstream(down: Down = {}) {
       const id = url.searchParams.get("cveId")!;
       try { return reply(fixture(`nvd-${id}.json`)); } catch { return reply('{"totalResults":0,"vulnerabilities":[]}'); }
     }
-    if (url.hostname === "raw.githubusercontent.com") return down.kev ? reply("", 500) : reply(fixture("kev.json"));
     if (url.hostname === "api.first.org") return down.epss ? reply("", 500) : reply('{"data":[{"cve":"x","epss":"0.99999","percentile":"1.0","date":"2026-12-20"}]}');
     if (down.osv) return reply("", 500);
     if (url.pathname.endsWith("CVE-2021-44228")) return reply('{"id":"CVE-2021-44228","aliases":["GHSA-jfh8-c2jp-5v3q"]}');
     if (url.pathname.includes("GHSA-jfh8")) return reply(fixture("ghsa-log4j.json"));
+    // Heartbleed: OSV has a converted CVE record and no GitHub advisory.
+    if (url.pathname.endsWith("CVE-2014-0160")) return reply('{"id":"CVE-2014-0160","details":"Heartbleed","published":"2014-04-07T00:00:00Z","severity":[{"type":"CVSS_V3","score":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}]}');
     return reply('{"code":5}', 404);
   };
   return { env: { FETCHER: fetcher }, seen };
@@ -97,14 +100,65 @@ test("optional sources failing are stated, not filled in", async () => {
   assert.equal(body.result.epss, null);
 });
 
-test("CISA's file is read only when NVD cannot answer", async () => {
-  const up = upstream();
-  await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), up.env);
-  assert.ok(!up.seen.some((u) => u.includes("known_exploited")));
-  assert.equal((await ask("CVE-2021-44228", { nvd: 503 })).body.result.kev.date_added, "2021-12-10");
-  const blind = await ask("CVE-2021-44228", { nvd: 503, kev: true });
-  assert.deepEqual(blind.body.result.kev, { listed: null });
-  assert.ok(blind.body.limits.some((l: string) => /KEV list could not be checked/.test(l)));
+const store = () => {
+  const map = new Map<string, string>();
+  const kv: KvStore = { get: async (k) => (map.has(k) ? JSON.parse(map.get(k)!) : null), put: async (k, v) => void map.set(k, v) };
+  return { kv, map };
+};
+const through = async (kv: KvStore, down: Down = {}, id = "CVE-2017-0144") => {
+  const up = upstream(down);
+  const res = await miner.fetch(new Request(`https://m.test/cve?cve_id=${id}`), { ...up.env, CACHE: kv });
+  return { status: res.status, body: (await res.json()) as any, asked: up.seen.length };
+};
+const age = (map: Map<string, string>, hours: number) => {
+  for (const [k, v] of map) map.set(k, JSON.stringify({ ...JSON.parse(v), at: Date.now() - hours * 3600_000 }));
+};
+
+test("a repeat lookup is served from cache and asks no upstream", async () => {
+  const { kv } = store();
+  const first = await through(kv);
+  const again = await through(kv, { nvd: 403 });
+  assert.deepEqual([again.asked, again.status, again.body.result], [0, 200, first.body.result]);
+  assert.ok(again.body.limits.some((l: string) => /Served from cache/.test(l)));
+  assert.equal(await verifyEnvelope(again.body), true);
+});
+
+test("when NVD refuses, an older cached answer is used and says so", async () => {
+  const { kv, map } = store();
+  await through(kv);
+  age(map, 8);
+  const { status, body, asked } = await through(kv, { nvd: 429 });
+  assert.ok(asked > 0);
+  assert.deepEqual([status, body.result.cvss_score, body.result.score_source], [200, 8.8, "NVD"]);
+  assert.ok(body.limits.some((l: string) => /NVD did not answer just now/.test(l)));
+});
+
+test("an answer made without NVD is not cached, and a broken cache is ignored", async () => {
+  const { kv, map } = store();
+  assert.equal((await through(kv, { nvd: 503 }, "CVE-2021-44228")).status, 200);
+  assert.equal(map.size, 0);
+  const broken: KvStore = { get: async () => { throw new Error("kv"); }, put: async () => { throw new Error("kv"); } };
+  assert.equal((await through(broken)).status, 200);
+});
+
+test("the advisory id is read without parsing the OSV record", () => {
+  assert.equal(ghsaAlias('{"aliases":["BIT-x","GHSA-jfh8-c2jp-5v3q"],"x":1}'), "GHSA-jfh8-c2jp-5v3q");
+  assert.equal(ghsaAlias('{"related":["GHSA-jfh8-c2jp-5v3q"]}'), null);
+});
+
+test("NVD down with no advisory: OSV's converted CVE record answers", async () => {
+  const { status, body } = await ask("CVE-2014-0160", { nvd: 503 });
+  assert.deepEqual([status, body.result.cvss_score, body.result.score_source], [200, 7.5, "OSV CVE record"]);
+  assert.equal(body.result.kev.listed, true);
+  assert.equal(body.result.published, "2014-04-07");
+  assert.ok(body.sources.some((s: any) => s.licence === "CC-BY-4.0" && /OSV CVE record/.test(s.name)));
+});
+
+test("the affected-product list is cut out before parsing", () => {
+  const big = { timestamp: "t", vulnerabilities: [{ cve: { published: "2020-01-01", metrics: {}, configurations: [{ nodes: ["x"] }], references: [{ url: "https://e.test" }] } }] };
+  assert.deepEqual(slimNvd(JSON.stringify(big)).cve.references, [{ url: "https://e.test", tags: undefined }]);
+  assert.equal(slimNvd('{"vulnerabilities":[]}').cve, null);
+  assert.throws(() => slimNvd('{"message":"rate limited"}'), /unknown shape/);
 });
 
 test("an unknown CVE gets no score, and bad input no lookup", async () => {
@@ -116,7 +170,14 @@ test("an unknown CVE gets no score, and bad input no lookup", async () => {
   assert.equal(cveId("see cve-2021-44228."), "CVE-2021-44228");
 });
 
-test("the KEV entry is read without parsing the file", () => {
-  assert.equal(kevEntry(fixture("kev.json"), "CVE-2021-44228").vendorProject, "Apache");
-  assert.equal(kevEntry(fixture("kev.json"), "CVE-2024-3094"), null);
+test("the KEV snapshot is searched without being parsed", () => {
+  assert.deepEqual(kevDates(KEV, "CVE-2021-44228"), ["2021-12-10", "2021-12-24"]);
+  assert.equal(kevDates(KEV, "CVE-2021-4422"), null);
+  assert.equal(kevDates(KEV, "CVE-2024-3094"), null);
+});
+
+test("an upstream that answers with something other than JSON is not a crash", async () => {
+  const fetcher = async (u: string) => new Response(u.includes("nvd.nist.gov") ? "<html>busy" : "<html>oops");
+  const res = await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), { FETCHER: fetcher });
+  assert.deepEqual([res.status, ((await res.json()) as any).error.code], [503, "unavailable"]);
 });

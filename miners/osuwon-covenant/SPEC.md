@@ -14,12 +14,15 @@ agencies.
 | `@cf/ibm-granite/granite-4.0-h-micro` (Workers AI), fallback | Apache-2.0 | allowed |
 
 No outside data. Only the contract sent is read. A link is fetched only from the allow-list in
-`packages/core/src/text.ts`.
+`packages/core/src/text.ts`; a Wikipedia article is read as plain text from Wikipedia's API.
 
 ## Method
 The text is split into numbered clauses with character positions. The model lists candidate obligations; code then
 keeps only those tied to a real clause, with a party, penalty and trigger that appear in the text. Dates and amounts
 are read from the clause by rule. The verdict, overdue flags, risk flags and missing-clause checklist are rules.
+
+A long contract is split into up to five parts read in parallel. A part with more than 15 duties, more than one model
+reply can carry, is read by rule from its "shall", "must" and "will" sentences, and the answer says so.
 
 ## Answer fields
 | Intent field | Path | Content |
@@ -33,6 +36,9 @@ Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
 
 ## Limits
 - At most 12000 characters; 30 requests a minute per IP.
+- A linked page too large to read whole is refused (422), never audited in part.
+- Answers within 55 s or returns a labelled 504; each model attempt has 25 s.
+- The model sometimes lists only one of two instalments written under one verb.
 - Without statements about what was delivered, the verdict is `Unclear`: the miner does not assume performance.
 - The missing-clause and risk checks are a fixed wording checklist, not legal review or legal advice.
 - English. Dates written as "1 November 2026" or ISO form.

@@ -23,6 +23,8 @@ export interface MinerConfig<Env> {
   maxBodyBytes: number;
   /** Requests per minute per client address, used when no rate-limit binding is configured. */
   perMinute: number;
+  /** Longest a request may take. Past it the caller gets a labelled 504 instead of waiting. */
+  deadlineMs: number;
   health: (env: Env) => Record<string, unknown>;
   answer: (params: Record<string, string>, env: Env) => Promise<Answer>;
 }
@@ -36,12 +38,25 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
 export const errorResponse = (error: MinerError, headers: Record<string, string> = {}) =>
   json({ error: { code: error.code, message: error.message, retryable: error.retryable } }, error.status, headers);
 
+async function within<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new MinerError("deadline_exceeded", `no answer within ${ms} ms; the model or an upstream is slow`, 504, true)), ms);
+  });
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export function createMiner<Env extends { RATE_LIMITER?: RateLimiter }>(config: MinerConfig<Env>) {
   const windows = new Map<string, { start: number; count: number }>();
 
   async function allowed(request: Request, env: Env): Promise<boolean> {
     const key = request.headers.get("cf-connecting-ip") ?? "unknown";
-    if (env.RATE_LIMITER) return (await env.RATE_LIMITER.limit({ key })).success;
+    // Cloudflare's limiter is approximate and can let a fast burst through, so each instance also counts.
+    if (env.RATE_LIMITER && !(await env.RATE_LIMITER.limit({ key })).success) return false;
     const now = Date.now();
     if (windows.size > 5000) windows.clear();
     const w = windows.get(key);
@@ -64,8 +79,7 @@ export function createMiner<Env extends { RATE_LIMITER?: RateLimiter }>(config: 
         if (!(await allowed(request, env))) {
           return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
         }
-        const params = await readParams(request, config.maxBodyBytes);
-        const answer = await config.answer(params, env);
+        const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, env)), config.deadlineMs);
         return json(await buildEnvelope({
           miner: config.miner,
           version: config.version,

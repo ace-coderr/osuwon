@@ -1,0 +1,240 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "When is payment due?",
+   "params": {
+    "contract": "The Buyer shall pay GBP 8,250 for the equipment by 14 April 2027. The Seller shall provide a two-year warranty."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-04-14"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "8,250"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "warranty"
+    ]
+   ]
+  },
+  {
+   "q": "Did the roofer deliver?",
+   "params": {
+    "contract": "The Roofer shall replace the roof by 30 September 2026. The roof was not replaced. Today is 20 December 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "roofer"
+    ]
+   ]
+  },
+  {
+   "q": "Was everything done?",
+   "params": {
+    "contract": "1. The Agency shall design the brochure by 2 February 2026. 2. The Agency shall print 2,000 copies by 16 February 2026. As of 1 March 2026 the brochure was designed on 30 January 2026 and 2,000 copies were printed on 12 February 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "agency"
+    ]
+   ]
+  },
+  {
+   "q": "List each side's duties.",
+   "params": {
+    "contract": "The Landlord must repair structural defects within 14 days of notice and the Tenant must pay rent of KES 45,000 on the first day of each month."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "landlord"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "tenant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "14 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "45,000"
+    ]
+   ]
+  },
+  {
+   "q": "Flag the risky terms.",
+   "params": {
+    "contract": "The Supplier may change prices at any time without notice. This agreement renews automatically for successive one-year terms. The deposit is non-refundable."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "automatic"
+    ],
+    [
+     "result.risks",
+     "has",
+     "non-refundable"
+    ],
+    [
+     "result.missing_clauses",
+     "has",
+     "governing law"
+    ]
+   ]
+  },
+  {
+   "q": "What happens if delivery is late?",
+   "params": {
+    "contract": "The Vendor shall deliver 40 laptops by 6 March 2027, failing which the Vendor shall refund 5% of the price for each week of delay."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-03-06"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "40 laptops"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "5%"
+    ]
+   ]
+  },
+  {
+   "q": "Where do we stand?",
+   "params": {
+    "contract": "(a) Delta Co shall submit the audit report by 31 October 2026. (b) Delta Co shall hold the training session by 28 February 2027. Today is 20 December 2026. The audit report has been submitted."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "delta"
+    ]
+   ]
+  },
+  {
+   "q": "Deadlines please.",
+   "params": {
+    "contract": "The Developer will provide a working prototype by 1 July 2027, and the Client will give written feedback within 10 business days of receipt."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "2027-07-01"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "10 business days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "client"
+    ]
+   ]
+  },
+  {
+   "q": "Does it have the usual clauses?",
+   "params": {
+    "contract": "This agreement is governed by the laws of Ghana. Either party may terminate on 60 days written notice. The Consultant shall keep all information confidential."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "confidential"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "consultant"
+    ],
+    [
+     "result.summary",
+     "has",
+     "obligation"
+    ]
+   ]
+  },
+  {
+   "q": "Is the donor's pledge overdue?",
+   "params": {
+    "contract": "The Donor shall remit USD 2,500 to the school by 1 December 2026. As of 20 December 2026 no payment has been made."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2,500"
+    ]
+   ]
+  }
+ ]
+}

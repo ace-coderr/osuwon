@@ -70,3 +70,9 @@ test("failures are labelled", async () => {
   assert.deepEqual(await code(await post({ text: "x".repeat(9000), categories: LABELS })), [413, "input_too_large"]);
   assert.deepEqual(await code(await post({ text: "t", categories: LABELS }, { AI: { run: async () => { throw new Error("quota"); } } })), [503, "model_unavailable"]);
 });
+
+test("labels that are also object property names are ordinary labels", async () => {
+  const res = await post({ text: "please fix the constructor", categories: "constructor, __proto__, toString" }, ai(() => ({ category: "constructor", reason: "r" })));
+  assert.equal(res.status, 200);
+  assert.equal(((await res.json()) as any).result.category, "constructor");
+});

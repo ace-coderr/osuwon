@@ -18,8 +18,23 @@ This is an engineering reading of the published terms, not legal advice.
 | scikit-learn | **OK** | "BSD 3-Clause License" | BSD-3 | https://github.com/scikit-learn/scikit-learn/blob/main/COPYING |
 | NIST CODATA | **OK for values; NOT OK to republish the database** | "empowers the Secretary of Commerce to secure copyright" | The constants page is Standard Reference Database 121, which the SRD Act can protect. Use individual values (for example through `scipy.constants`); do not copy the table or database wholesale | https://physics.nist.gov/cuu/Constants/ , https://www.nist.gov/open/license |
 
+## Sources for candidate Miners (added for MINER_GAPS.md)
+
+| Source | Verdict | What the terms say | Conditions | Link |
+|---|---|---|---|---|
+| NVD API | **OK** | Meant for building services that display and analyse NVD data | Show the notice "This product uses the NVD API but is not endorsed or certified by the NVD." Rate limits; free key available. Do not attribute modified data to NVD | https://nvd.nist.gov/developers/terms-of-use |
+| CISA KEV | **OK** | Distributed under CC0 1.0 | No CISA logo or implied endorsement; third-party links keep their own terms | https://github.com/cisagov/kev-data |
+| Cloudflare Workers AI | **OK within free limit** | 10,000 Neurons a day free on the Free plan | Each model carries its own licence; check the one used | https://developers.cloudflare.com/workers-ai/platform/pricing/ |
+| URLhaus (abuse.ch) | **NOT OK for paid use** on the free API | Community API is fair use; commercial or for-profit needs may require a paid subscription | Auth key required | https://urlhaus.abuse.ch/api/ |
+| PublicNode RPC | **OK for chain data inside an app** | Data may be used and shown in your services; reselling it as a standalone RPC or data API needs written consent | A balance or transaction lookup Miner is close to that line: ask first | https://www.publicnode.com/terms |
+| Fintraffic Digitraffic | **OK** | "even commercially, as long as you credit the source" (CC BY 4.0) | Credit, link the licence, note changes. Finnish coverage only | https://www.digitraffic.fi/en/terms-of-service/ |
+| Cloudflare 1.1.1.1 resolver | **Probably OK; terms not read in detail** | Use is under Cloudflare's website and online services terms | Read those terms before charging | https://developers.cloudflare.com/1.1.1.1/terms-of-use/ |
+
 ## Not checked
 
+- Model licences for Workers AI (BGE, Whisper, MeloTTS, Llama): check each model card before use.
+
+- FAA airport status feed, ISO grid price feeds (CAISO, NYISO, ERCOT), Wikipedia API terms for automated paid use, other RPC providers.
 - Nigeria NBS terms (needed if CPI comes from NBS).
 - CBP MPF/HMF publications (US federal; the MPF figures used here came from a freight forwarder's summary).
 - Any translation model for Yoruba. Pick one and check its licence first; some popular ones are non-commercial.

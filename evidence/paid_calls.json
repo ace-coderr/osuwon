@@ -2110,6 +2110,110 @@
   "verdict": "REJECTED: record type could not be read from the question"
  },
  {
+  "n": "W56",
+  "at": "2026-12-20T14:44:26.765Z",
+  "package": "2.4.3",
+  "tool": "telegraph_ask_miner",
+  "intent": "VIDEO_VERIFICATION_GENERAL",
+  "miner": "a1-preflight",
+  "miner_id": "6255",
+  "input": {
+   "miner": "a1-preflight",
+   "intent": "VIDEO_VERIFICATION_GENERAL",
+   "question": "Is the video at https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4 real camera footage or computer-generated?"
+  },
+  "output": {
+   "truncated": true,
+   "chars": 3359,
+   "start": "{\"answer\": {\"verdict\": \"Synthetic\", \"confidence\": 0.6, \"evidence\": [\"The link was fetched at 2026-12-20T14:44 UTC and the URL answered HTTP 403.\", \"Without the file there are no frames, container metadata, encoder history or C2PA provenance to weigh.\", \"A working link or the file itself would settle it: its embedded metadata and provenance are read first, then the video is assessed visually.\"], \"summary\": \"The video shows animated cartoon characters such as a giant rabbit and forest animals interacting in a stylized 3D environment, which is physically impossible as real-life footage. A genuine, unedited recording of these events cannot exist. The file itself was not examined.\"}, \"intent\": \"VIDEO_VERIFICATION_GENERAL\", \"miner\": \"PREFLIGHT Infrastructure Signals (id 6255)\", \"result_shape\": \"intent\", \"field_status\": {\"verdict\": \"ok\", \"confidence\": \"ok\", \"evidence\": \"ok\", \"summary\": \"ok\"}, \"cost_usd\": 0.01, \"payments\": [{\"miner\": \"a1-preflight\", \"intent\": \"VIDEO_VERIFICATION_GENERAL\", \"amount_uusdc\": 10000, \"receipt_hash\": \"0x579ebe886a7557be6c0730be848732a4bd9eac3f1f5d3f25b71befc1bb22095d\", \"signal_hash\": \"0x078572677f7945a648e0920f9717dcbc797db928830e5399338ecf21d6783a58\", \"raw_result\": {\"checked_at\": \"2026-12-20T14:44:38.954Z\", \"confidence\": 0.6, \"evidence\": [\"The link was fetched at 2026-12-20T14:44 UTC and the URL answered HTTP 403.\", \"Without the file there are no frames, container metadata, encoder history or C2PA provenance to weigh.\", \"A working link or the file itself w"
+  },
+  "cost_usd": 0.01,
+  "receipt_hash": "0x579ebe886a7557be6c0730be848732a4bd9eac3f1f5d3f25b71befc1bb22095d",
+  "signal_hash": "0x078572677f7945a648e0920f9717dcbc797db928830e5399338ecf21d6783a58",
+  "epoch": 235,
+  "ms": 14730,
+  "expected": "Computer-generated: Big Buck Bunny is an animated open film by the Blender Foundation",
+  "verdict": "Right conclusion, but the file was not examined (its fetch got HTTP 403)"
+ },
+ {
+  "n": "W57",
+  "at": "2026-12-20T14:44:41.498Z",
+  "package": "2.4.3",
+  "tool": "telegraph_ask_miner",
+  "intent": "VIDEO_VERIFICATION_GENERAL",
+  "miner": "vidv-epic-enh",
+  "miner_id": "4255",
+  "input": {
+   "miner": "vidv-epic-enh",
+   "intent": "VIDEO_VERIFICATION_GENERAL",
+   "question": "Is the video at https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4 real camera footage or computer-generated?"
+  },
+  "output": {
+   "truncated": true,
+   "chars": 13068,
+   "start": "{\"answer\": {\"verdict\": null, \"confidence\": null, \"evidence\": [\"This image was taken by NASA's EPIC camera onboard the NOAA DSCOVR spacecraft\"], \"summary\": null}, \"intent\": \"VIDEO_VERIFICATION_GENERAL\", \"miner\": \"EPIC Enhanced Video (id 4255)\", \"result_shape\": \"intent\", \"field_status\": {\"verdict\": \"missing\", \"confidence\": \"missing\", \"evidence\": \"ok\", \"summary\": \"missing\"}, \"cost_usd\": 0.01, \"payments\": [{\"miner\": \"vidv-epic-enh\", \"intent\": \"VIDEO_VERIFICATION_GENERAL\", \"amount_uusdc\": 10000, \"receipt_hash\": \"0xe671d708df2b77932ed8edde086a1640e3e593135c529334674f7eca016fdbbb\", \"signal_hash\": \"0x5ab84ea73e4d28be0793e9960bbcd273291f1ae5519d204334257546d58fe27f\", \"raw_result\": [{\"attitude_quaternions\": {\"q0\": -0.73942, \"q1\": -0.619428, \"q2\": -0.252467, \"q3\": 0.076331}, \"caption\": \"This image was taken by NASA's EPIC camera onboard the NOAA DSCOVR spacecraft\", \"centroid_coordinates\": {\"lat\": -27.897949, \"lon\": 170.852051}, \"coords\": {\"attitude_quaternions\": {\"q0\": -0.73942, \"q1\": -0.619428, \"q2\": -0.252467, \"q3\": 0.076331}, \"centroid_coordinates\": {\"lat\": -27.897949, \"lon\": 170.852051}, \"dscovr_j2000_position\": {\"x\": -145060.30896, \"y\": -1211532.443892, \"z\": -646083.498523}, \"lunar_j2000_position\": {\"x\": 337877.031496, \"y\": -198129.348439, \"z\": -81968.274711}, \"sun_j2000_position\": {\"x\": -18814116.499979, \"y\": -134000950.183826, \"z\": -58086394.000001}}, \"date\": \"2026-12-15 00:31:45\", \"dscovr_j2000_position\": {\"x\": -145060.30896, \"y\": -1211532.443892, \"z\": -646083.498523}, \"identifi"
+  },
+  "cost_usd": 0.01,
+  "receipt_hash": "0xe671d708df2b77932ed8edde086a1640e3e593135c529334674f7eca016fdbbb",
+  "signal_hash": "0x5ab84ea73e4d28be0793e9960bbcd273291f1ae5519d204334257546d58fe27f",
+  "epoch": 235,
+  "ms": 15672,
+  "expected": "Computer-generated: Big Buck Bunny is an animated open film by the Blender Foundation",
+  "verdict": "WRONG: a note about a NASA satellite image, no verdict"
+ },
+ {
+  "n": "W58",
+  "at": "2026-12-20T14:44:57.172Z",
+  "package": "2.4.3",
+  "tool": "telegraph_ask_miner",
+  "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+  "miner": "por-attest",
+  "miner_id": "4865",
+  "input": {
+   "miner": "por-attest",
+   "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+   "question": "Are USDC's reserves fully attested? Give the date of the latest attestation report and the reserve total compared with USDC in circulation."
+  },
+  "output": {
+   "truncated": true,
+   "chars": 5198,
+   "start": "{\"answer\": {\"attested_reserve\": 73956687701000000, \"asset\": \"USDC\", \"block\": \"2026-09-30\", \"source\": \"Independent accountants' examination (Big Four firm per Circle; AICPA attestation standards) report for Circle\"}, \"intent\": \"ASSET_RESERVE_ATTESTATION_GENERAL\", \"miner\": \"por-attest (id 4865)\", \"result_shape\": \"intent\", \"field_status\": {\"attested_reserve\": \"ok\", \"asset\": \"ok\", \"block\": \"ok\", \"source\": \"ok\"}, \"cost_usd\": 0.01, \"payments\": [{\"miner\": \"por-attest\", \"intent\": \"ASSET_RESERVE_ATTESTATION_GENERAL\", \"amount_uusdc\": 10000, \"receipt_hash\": \"0x079c8cd869a8edd9f72e65eced71a9fce6a6114ef1ecb9714bd219445a377b9b\", \"signal_hash\": \"0xb4a727387feaa56c2c98d06156ab2417fba8aa8d22d7a61b606e19646ad3a698\", \"raw_result\": {\"as_of\": \"2026-12-20T14:45:03.049Z\", \"asset\": \"USDC\", \"confidence\": 0, \"fully_backed\": null, \"headline\": {\"as_of\": \"2026-09-30\", \"block\": \"2026-09-30\", \"ratio\": 1.001053432411055, \"reserves\": 73956687701, \"source\": \"Independent accountants' examination (Big Four firm per Circle; AICPA attestation standards) report for Circle\", \"supply\": 73878861314, \"unit\": \"USD\"}, \"intent\": \"ASSET_RESERVE_ATTESTATION_GENERAL\", \"live_comparison\": {\"chains\": [{\"block_number\": 483839263, \"block_timestamp\": \"2026-12-20T14:44:35.327Z\", \"chain\": \"solana\", \"circulating\": 7941138359.925892, \"decimals\": 6, \"token\": \"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\", \"total_supply\": 7941138359.925892, \"treasury_balance\": 0}, {\"block_number\": 99381567, \"block_timestamp\": \"2026-12-20T14:44:35.000Z\""
+  },
+  "cost_usd": 0.01,
+  "receipt_hash": "0x079c8cd869a8edd9f72e65eced71a9fce6a6114ef1ecb9714bd219445a377b9b",
+  "signal_hash": "0xb4a727387feaa56c2c98d06156ab2417fba8aa8d22d7a61b606e19646ad3a698",
+  "epoch": 235,
+  "ms": 6495,
+  "expected": "Circle publishes monthly reserve attestations; figures not independently checked here",
+  "verdict": "Partial: 30 September figure in raw 6-decimal units; no comparison with circulation"
+ },
+ {
+  "n": "W59",
+  "at": "2026-12-20T14:45:03.671Z",
+  "package": "2.4.3",
+  "tool": "telegraph_ask_miner",
+  "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+  "miner": "a1-preflight",
+  "miner_id": "6255",
+  "input": {
+   "miner": "a1-preflight",
+   "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+   "question": "Are USDC's reserves fully attested? Give the date of the latest attestation report and the reserve total compared with USDC in circulation."
+  },
+  "output": {
+   "truncated": true,
+   "chars": 1683,
+   "start": "{\"answer\": {\"attested_reserve\": null, \"asset\": \"USDC\", \"block\": null, \"source\": null}, \"intent\": \"ASSET_RESERVE_ATTESTATION_GENERAL\", \"miner\": \"PREFLIGHT Infrastructure Signals (id 6255)\", \"result_shape\": \"intent\", \"field_status\": {\"attested_reserve\": \"missing\", \"asset\": \"ok\", \"block\": \"missing\", \"source\": \"missing\"}, \"cost_usd\": 0.01, \"payments\": [{\"miner\": \"a1-preflight\", \"intent\": \"ASSET_RESERVE_ATTESTATION_GENERAL\", \"amount_uusdc\": 10000, \"receipt_hash\": \"0x3808a858a0bb6bf684c04ecd3f8d7224c8d7c2534045af99a59eea2af576e532\", \"signal_hash\": \"0x09e129b4d4a93300eb48d381f893b7694dd96a87b32a2b59a014f95f32464cef\", \"raw_result\": {\"asset\": \"USDC\", \"attested_reserve\": null, \"block\": null, \"checked_at\": \"2026-12-20T14:45:06.343Z\", \"collateral_ratio_pct\": null, \"confidence\": 0.8, \"found\": false, \"reason\": \"No Chainlink proof-of-reserve feed on Ethereum is known for that asset. Covered: WBTC, cbBTC, stETH, TUSD, LBTC, eETH, FBTC, SolvBTC, uniBTC.\", \"reserve\": null, \"round_id\": null, \"source\": null, \"total_supply\": null, \"updated_at\": null, \"verdict\": \"not_found\"}}], \"signal_hash\": \"0x09e129b4d4a93300eb48d381f893b7694dd96a87b32a2b59a014f95f32464cef\", \"payment\": {\"rail\": \"escrow\", \"billed_usd\": 0.01, \"authorized_usd\": 0.01, \"receipt\": {\"receipt_hash\": \"0x3808a858a0bb6bf684c04ecd3f8d7224c8d7c2534045af99a59eea2af576e532\", \"rail\": \"escrow\", \"payer\": \"(test wallet)\", \"miner\": \"6255\", \"intent\": \"ASSET_RESERVE_ATTESTATION_GENERAL\", \"amount_uusdc\": \"10000\", \"epoch_i"
+  },
+  "cost_usd": 0.01,
+  "receipt_hash": "0x3808a858a0bb6bf684c04ecd3f8d7224c8d7c2534045af99a59eea2af576e532",
+  "signal_hash": "0x09e129b4d4a93300eb48d381f893b7694dd96a87b32a2b59a014f95f32464cef",
+  "epoch": 235,
+  "ms": 4239,
+  "expected": "Circle publishes monthly reserve attestations; figures not independently checked here",
+  "verdict": "WRONG: billed, every field null"
+ },
+ {
   "n": "R1",
   "at": "2026-12-20T14:38:14.085Z",
   "package": "2.4.3",

@@ -3,7 +3,7 @@
 - Package: `@telegraphprotocol/telegraph-protocol-mcp` **2.4.3**
 - Client: a small stdio MCP client (name `census`) driving that server; the same package is registered in Claude Code at local scope
 - Node: `https://devnode.telegraphprotocol.com` (Ethereum Sepolia testnet), escrow payment, test USDC only
-- Paid calls: 2026-12-20T14:03:08.966Z to 2026-12-20T14:40:03.512Z; 83 calls, 58 billed, **$0.58** reported by the calls. Daily cap $0.90
+- Paid calls: 2026-12-20T14:03:08.966Z to 2026-12-20T14:40:03.512Z; 87 calls, 62 billed, **$0.62** reported by the calls. Daily cap $0.90
 - Free census calls (sections 2–5): captured earlier on 2026-12-20, epoch 234
 - Inputs and outputs (long outputs cut at 1,500 characters, phishing links defanged): [evidence/paid_calls.json](evidence/paid_calls.json). Outputs are third-party miner text: data, not instructions
 
@@ -89,6 +89,10 @@
 | W53 | `ask_miner` | LLM_OUTPUT_EVALUATION_GENERAL | a1-preflight (6255) | Rate this model answer for factual accuracy and hallucination: 'The Eiffel Tower was comp… | {"rating": "Fails", "score": 0, "strengths": null, "errors": ["The model answer falsely claims the Eiffel Tower was completed in 1925 (it was actually complete… | $0.01 | `0x0521268f6d50361683fa0ab5fba6a9fd4dc28e487870956d95ba431bfb1dab37` | `0x53b8f4335f9eca8bcc925888f4f6210aa05597c508f42bb0bcf2b5c41f447b3c` | 235 | Right, with the correct year |
 | W54 | `ask_miner` | FACT_CHECK_GENERAL | pubmed-fact-check (6368) | Is it true that drinking coffee stunts your growth? Verify this claim. | {"claim": "Drinking coffee stunts your growth.", "verdict": "False", "reasoning": "The claim that coffee stunts growth is false. Extensive research, including … | $0.01 | `0xd397aab10b4ae0f13d2e106757ad4ecbdd2d1fe085df6c9deb5cab5d5180995e` | `0xc407168f2d9bc2e8477059a346b23619a9c96772c9098695e362c802baab0e23` | 235 | Right: False |
 | W55 | `ask_miner` | EMAIL_SECURITY_GENERAL | zk-email-dns (5097) | Does google.com publish SPF and DMARC records, and what is its DMARC policy? | HTTP 400 invalid_params: record_type could not be read from the query: the model's evidence "TXT" is not in the query | $0.00 | — | — | 235 | REJECTED: record type could not be read from the question |
+| W56 | `ask_miner` | VIDEO_VERIFICATION_GENERAL | a1-preflight (6255) | Is the video at https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x1… | The video shows animated cartoon characters such as a giant rabbit and forest animals interacting in a stylized 3D environment, which is physically impossible … | $0.01 | `0x579ebe886a7557be6c0730be848732a4bd9eac3f1f5d3f25b71befc1bb22095d` | `0x078572677f7945a648e0920f9717dcbc797db928830e5399338ecf21d6783a58` | 235 | Right conclusion, but the file was not examined (its fetch got HTTP 403) |
+| W57 | `ask_miner` | VIDEO_VERIFICATION_GENERAL | vidv-epic-enh (4255) | Is the video at https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x1… | {"verdict": null, "confidence": null, "evidence": ["This image was taken by NASA's EPIC camera onboard the NOAA DSCOVR spacecraft"], "summary": null} | $0.01 | `0xe671d708df2b77932ed8edde086a1640e3e593135c529334674f7eca016fdbbb` | `0x5ab84ea73e4d28be0793e9960bbcd273291f1ae5519d204334257546d58fe27f` | 235 | WRONG: a note about a NASA satellite image, no verdict |
+| W58 | `ask_miner` | ASSET_RESERVE_ATTESTATION_GENERAL | por-attest (4865) | Are USDC's reserves fully attested? Give the date of the latest attestation report and th… | {"attested_reserve": 73956687701000000, "asset": "USDC", "block": "2026-09-30", "source": "Independent accountants' examination (Big Four firm per Circle; AICP… | $0.01 | `0x079c8cd869a8edd9f72e65eced71a9fce6a6114ef1ecb9714bd219445a377b9b` | `0xb4a727387feaa56c2c98d06156ab2417fba8aa8d22d7a61b606e19646ad3a698` | 235 | Partial: 30 September figure in raw 6-decimal units; no comparison with circulation |
+| W59 | `ask_miner` | ASSET_RESERVE_ATTESTATION_GENERAL | a1-preflight (6255) | Are USDC's reserves fully attested? Give the date of the latest attestation report and th… | {"attested_reserve": null, "asset": "USDC", "block": null, "source": null} | $0.01 | `0x3808a858a0bb6bf684c04ecd3f8d7224c8d7c2534045af99a59eea2af576e532` | `0x09e129b4d4a93300eb48d381f893b7694dd96a87b32a2b59a014f95f32464cef` | 235 | WRONG: billed, every field null |
 | R1 | `ask_miner` | PACKAGE_STATUS_GENERAL | a1-preflight (6255) | Where is UPS tracking number 1Z999AA10123456784 now, and what was the last scan event? | HTTP 503 no_compatible_miner: no request built for a miner serving PACKAGE_STATUS_GENERAL carries the resolved input | $0.00 | — | — | 235 | Retry of W9 with carrier. FAILED: 503 |
 | R2 | `ask_miner` | PACKAGE_STATUS_GENERAL | pkg-digit-ais (3672) | Where is UPS tracking number 1Z999AA10123456784 now, and what was the last scan event? | {"tracking_number": null, "carrier": null, "status": null, "delivered": null, "last_location": null, "last_update": "2026-12-20T14:38:05Z"} | $0.01 | `0xc5e08b5aa25f4a7fd875291a3fd1d605cceb20c7b23ef91406867a39dc91710a` | `0xbdb8ad78f41657c1e9b05f985e63b6603e0f6ac736761589eb396ab802bf2029` | 235 | Retry of W10 with carrier. WRONG: billed, every field null |
 | R3 | `ask_miner` | CONTRACT_OBLIGATION_AUDIT_GENERAL | contract-fedreg-agencies (3145) | Contract: (1) Vendor delivers the design document by 1 November 2026, payment USD 5,000. … | [{"agency_url": "", "child_ids": [], "child_slugs": [], "description": "ACTION was established by Reorganization Plan No. 1 of 1971, effective July 1, 1971. \r… | $0.01 | `0x26a331a5c46e24e007d96d7e61a376966f1ecd45f4b3d0f219793027bc2d7ba3` | `0x43980d40d15262b4b359fb2f8100ebdce54cb39b2882b949c3a702557f15b3ec` | 235 | Retry of W17. WRONG: list of US federal agencies |
@@ -107,10 +111,10 @@
  "wallet_usdc": 4,
  "wallet_eth": 0.09999999513303862,
  "escrow": {
-  "spendable_usdc": 0.46,
+  "spendable_usdc": 0.42,
   "balance_usdc": 1,
   "deposited_usdc": 1,
-  "unbilled_usdc": 0.54,
+  "unbilled_usdc": 0.58,
   "pending_withdrawal_usdc": 0,
   "withdrawal_status": "none"
  },
@@ -118,7 +122,7 @@
  "limits": {
   "max_per_ask_usd": 0.05,
   "daily_usd": 0.9,
-  "spent_today_usd": 0.58,
+  "spent_today_usd": 0.62,
   "ask_budget_usd": 0.05
  },
  "top_up": "Asks are paid from escrow automatically. To add more, the user runs `npx -y @telegraphprotocol/telegraph-protocol-mcp fund` in a terminal and confirms the amount."
@@ -302,17 +306,17 @@ Cost $0 for every row. Free calls return no receipt_hash or signal_hash.
 
 ## 6. Ranking sweep (all 136 Intents)
 
-`telegraph_ranking` 2.4.3, `limit` 3, free (no receipt or signal hash). Run at about 14:02–14:25 UTC in three passes while epoch 235 was still being scored; the table shows the last pass (2026-12-20T14:21:12.991Z).
+`telegraph_ranking` 2.4.3, `limit` 3, free (no receipt or signal hash). Run at about 14:02–14:25 UTC in three passes while epoch 235 was still being scored; the table shows the last pass (2026-12-20T14:21:12.991Z), plus a fourth pass at 14:43 over the 51 Intents still unread, which added 12.
 Where the tool returned no ranking yet, the previous epoch's row from `GET /api/miners` is shown only if it includes the #1 miner; otherwise the Intent is marked unreadable. No miner output is involved.
 
 | Intent | Source | Epoch | #1 (score) | #2 (score) |
 |---|---|---|---|---|
 | ACADEMIC_SEARCH_GENERAL | tool | 235 | zk-scholar (0.9986) | praman-compliance-miner (0.9894) |
-| AGENT_TASK_GENERAL | no readable ranking | — | — | — |
+| AGENT_TASK_GENERAL | tool | 235 | a1-preflight (0.9954) | atask-cf (0.0193) |
 | AIR_QUALITY_INDEX_GENERAL | no readable ranking | — | — | — |
-| AI_TEXT_DETECTION_GENERAL | no readable ranking | — | — | — |
+| AI_TEXT_DETECTION_GENERAL | tool | 235 | a1-preflight (0.9964) | sentinel-risk-oracle (0.2014) |
 | API_HEALTH_CHECK_GENERAL | no readable ranking | — | — | — |
-| ASSET_RESERVE_ATTESTATION_GENERAL | no readable ranking | — | — | — |
+| ASSET_RESERVE_ATTESTATION_GENERAL | tool | 235 | por-attest (0.8250) | a1-preflight (0.8153) |
 | B2B_IDENTITY_ENRICHMENT_GENERAL | no readable ranking | — | — | — |
 | CARRIER_SERVICEABILITY_GENERAL | tool | 235 | zk-carr-address (0.9550) | zk-carr-finite (0.9550) |
 | CHATBOT_CONVERSATION_GENERAL | no readable ranking | — | — | — |
@@ -323,7 +327,7 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 | CODE_REVIEW_GENERAL | api/miners | 234 | code-review-static-scan (1.0000) | — |
 | COMMERCE_PURCHASE_VERIFY_GENERAL | no readable ranking | — | — | — |
 | CONTENT_EXTRACTION_GENERAL | tool | 235 | livecert (0.9147) | praman-compliance-miner (0.8770) |
-| CONTENT_MODERATION_GENERAL | no readable ranking | — | — | — |
+| CONTENT_MODERATION_GENERAL | tool | 235 | a1-preflight (0.9971) | elcaro-ipi-detection (0.9828) |
 | CONTENT_VERIFICATION_GENERAL | tool | 235 | txlens (0.9912) | cver-hn-best (0.2125) |
 | CONTRACT_OBLIGATION_AUDIT_GENERAL | tool | 235 | contract-fedreg-agencies (0.0539) | contract-chicago-po (0.0139) |
 | CORPORATE_REGISTRY_LOOKUP_GENERAL | no readable ranking | — | — | — |
@@ -345,7 +349,7 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 | ENTITY_EXTRACTION_GENERAL | no readable ranking | — | — | — |
 | EVENT_OUTCOME_RESOLUTION_GENERAL | tool | 235 | praman-compliance-miner (0.9967) | livecert (0.9956) |
 | FACT_CHECK_GENERAL | api/miners | 234 | pubmed-fact-check (0.9426) | — |
-| FARE_RULE_VERIFY_GENERAL | no readable ranking | — | — | — |
+| FARE_RULE_VERIFY_GENERAL | tool | 235 | a1-preflight (0.9968) | fare-port (0.0129) |
 | FINANCIAL_DATA_GENERAL | tool | 235 | fin-worldbank-inflation (0.0039) | fin-worldbank-unemp (0.0039) |
 | FLIGHT_AVAILABILITY_GENERAL | tool | 235 | flight-taf-lax (0.9909) | a1-preflight (0.9843) |
 | FRAUD_DETECTION_GENERAL | tool | 235 | livecert (0.9957) | a1-preflight (0.8774) |
@@ -358,8 +362,8 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 | GRAMMAR_SPELL_CHECK_GENERAL | tool | 235 | txlens (0.9563) | a1-preflight (0.9053) |
 | GRID_POWER_PRICE_GENERAL | tool | 235 | pecos-ercot (0.3251) | grid-ci-factors (0.2769) |
 | HOTEL_AVAILABILITY_GENERAL | tool | 235 | txlens (0.9922) | hotel-zip-las (0.0118) |
-| IMAGE_CAPTIONING_GENERAL | no readable ranking | — | — | — |
-| IMAGE_VERIFICATION_GENERAL | no readable ranking | — | — | — |
+| IMAGE_CAPTIONING_GENERAL | tool | 235 | visionwire-image-captioning (0.9911) | a1-preflight (0.9877) |
+| IMAGE_VERIFICATION_GENERAL | tool | 235 | txlens (0.9955) | imgv-crossref (0.0150) |
 | INVOICE_LEDGER_RECONCILE_GENERAL | tool | 235 | a1-preflight (1.0000) | praman-compliance-miner (0.9998) |
 | IP_GEOLOCATION_GENERAL | tool | 235 | verireceipt (1.0000) | nightshift-ipgeo (0.9999) |
 | KEYWORD_EXTRACTION_GENERAL | tool | 235 | txlens (0.9938) | praman-compliance-miner (0.9913) |
@@ -383,7 +387,7 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 | OPTIMAL_EXECUTION_ROUTE_GENERAL | no readable ranking | — | — | — |
 | PACKAGE_STATUS_GENERAL | tool | 235 | a1-preflight (0.0128) | pkg-digit-ais (0.0121) |
 | PAYMENT_METHOD_VERIFY_GENERAL | no readable ranking | — | — | — |
-| PLAGIARISM_DETECTION_GENERAL | no readable ranking | — | — | — |
+| PLAGIARISM_DETECTION_GENERAL | tool | 235 | telegraph-verity-intelligence (0.9999) | a1-preflight (0.9993) |
 | PORT_SCAN_AUDIT_GENERAL | api/miners | 234 | guardwire-port-scan-audit (0.0050) | psa-openphish (0.0048) |
 | PRODUCT_AUTHENTICITY_GENERAL | api/miners | 234 | factwire-product-authenticity (1.0000) | — |
 | PURCHASE_ORDER_VERIFY_GENERAL | no readable ranking | — | — | — |
@@ -400,7 +404,7 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 | SEMANTIC_SIMILARITY_GENERAL | api/miners | 234 | zk-sts-cal (0.9178) | — |
 | SENSOR_TELEMETRY_VERIFY_GENERAL | tool | 235 | telemetry-anomaly-verifier (1.0000) | verireceipt (1.0000) |
 | SENTIMENT_ANALYSIS_GENERAL | tool | 235 | praman-compliance-miner (0.9888) | livecert (0.9870) |
-| SERVER_UPTIME_MONITOR_GENERAL | no readable ranking | — | — | — |
+| SERVER_UPTIME_MONITOR_GENERAL | tool | 235 | zk-uptime-evidence (0.9994) | txlens (0.9994) |
 | SHIPMENT_DELAY_RISK_GENERAL | no readable ranking | — | — | — |
 | SHIP_RATE_ETA_GENERAL | tool | 235 | txlens (0.8484) | a1-preflight (0.0116) |
 | SKU_IN_STOCK_GENERAL | tool | 235 | txlens (0.1306) | a1-preflight (0.0020) |
@@ -427,19 +431,19 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 | TRANSACTION_RISK_GENERAL | tool | 235 | txr-ipwho (0.9999) | sentinel-risk-oracle (0.9997) |
 | TRAVEL_DISRUPTION_GENERAL | api/miners | 234 | trav-airsigmet (0.0576) | trav-taf (0.0107) |
 | TRAVEL_TRANSIT_LOCK_GENERAL | api/miners | 234 | ttl-airsigmet (0.0094) | ttl-taf (0.0041) |
-| TVL_LOOKUP_GENERAL | no readable ranking | — | — | — |
+| TVL_LOOKUP_GENERAL | tool | 235 | paydate-solana-pool-depth (0.9790) | finwire-tvl (0.9487) |
 | TWITTER_SEARCH_GENERAL | tool | 235 | tw-hn-new (0.2770) | tw-hn-show (0.2129) |
 | URL_SAFE_GENERAL | tool | 235 | picket (0.8719) | guardwire-url-safe (0.8552) |
 | URL_SCAN_VERDICT | no readable ranking | — | — | — |
 | VALIDATOR_PERFORMANCE_VERIFY_GENERAL | api/miners | 234 | 0-zk-beacon-validator (0.9999) | — |
 | VENDOR_VERIFY_GENERAL | tool | 235 | vendor-onboarding-verifier (1.0000) | txlens (1.0000) |
 | VESSEL_TELEMETRY_VERIFY_GENERAL | api/miners | 234 | zk-vessel-area (0.9195) | zk-vessel-verbatim (0.9179) |
-| VIDEO_VERIFICATION_GENERAL | no readable ranking | — | — | — |
+| VIDEO_VERIFICATION_GENERAL | tool | 235 | a1-preflight (0.1895) | vidv-epic-enh (0.0440) |
 | VULNERABILITY_TRIAGE_GENERAL | tool | 235 | a1-preflight (1.0000) | txlens (1.0000) |
 | WALLET_BALANCE_CHECK_GENERAL | api/miners | 234 | chainwire-wallet-balance (0.9123) | — |
 | WAREHOUSE_INVENTORY_GENERAL | tool | 235 | warehouse-bin-auditor (1.0000) | a1-preflight (0.9998) |
 | WASH_TRADING_DETECTION_GENERAL | no readable ranking | — | — | — |
 | WEATHER_CHECK_TEMPERATURE | api/miners | 234 | sadio-wttr-weather (1.0000) | — |
 | WEATHER_FORECAST_GENERAL | tool | 235 | pinpoint-weather (0.9920) | weather-record (0.9392) |
-| WEATHER_FORECAST_VERIFY_GENERAL | no readable ranking | — | — | — |
+| WEATHER_FORECAST_VERIFY_GENERAL | tool | 235 | a1-preflight (0.9925) | zk-wxobs (0.9924) |
 | WEB_SEARCH_GENERAL | no readable ranking | — | — | — |

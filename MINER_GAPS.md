@@ -4,7 +4,7 @@
 
 ## How to read this
 
-- 85 of 136 Intents had a readable #1 at sweep time; 31 of those were below 0.95. The other 51 are **unread, not strong**.
+- 97 of 136 Intents had a readable #1; 33 of those were below 0.95. The other 39 are **unread, not strong**: the node had not ranked them yet in this epoch.
 - A low score is not the same as a wrong answer. The #1 on EMBEDDING_GENERATION scores 0.848 and returns Hacker News item ids.
 - **Fits 10 ms** is a design judgement; nothing was built or measured. On Workers, time spent waiting on `fetch` or a Workers AI call is not CPU time. Parsing large bodies is.
 - **GO**: build. **STRETCH**: build only after the named condition is cleared. **NO-GO**: skip.
@@ -42,6 +42,8 @@ TEXT_TO_SPEECH, SPEECH_TO_TEXT, EMBEDDING_GENERATION, SEMANTIC_SIMILARITY, PORT_
 
 | Intent | #1 score | Proof | Why skip |
 |---|---|---|---|
+| VIDEO_VERIFICATION | 0.190 | W56 judged without seeing the file; W57 returned a NASA image note | Frame analysis does not fit 10 ms |
+| ASSET_RESERVE_ATTESTATION | 0.825 | W58 gave raw units, no comparison; W59 billed with every field empty | Attestation reports' reuse terms not read; could be added later |
 | FINANCIAL_DATA | 0.004 | W3, W4 failed (503) | Market prices need a paid licence; World Bank inflation is IMF-restricted |
 | PORT_SCAN_AUDIT | 0.005 | W5 unverified; W6 returned phishing links | Scanning hosts the caller may not own |
 | TRAVEL_TRANSIT_LOCK | 0.009 | W7, W8 sent a seat question to aviation weather | Needs airline booking access |

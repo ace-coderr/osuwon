@@ -11,8 +11,19 @@ name = "RATE_LIMITER"
 namespace_id = "2001"
 
 [ratelimits.simple]
-limit = 30
+limit = 6
 period = 60
 
 [observability]
 enabled = true
+
+# The day's neuron count, shared by the three model miners (packages/core/src/budget.ts).
+[[d1_databases]]
+binding = "BUDGET"
+database_name = "osuwon-budget"
+database_id = "28e7a0fb-62af-4477-971d-18bf64aaf61d"
+
+# Callers that may use the reserved part of the budget. devnode.telegraphprotocol.com resolved to this on
+# 2026-12-20; not yet confirmed as the address it calls from.
+[vars]
+NODE_IPS = "13.237.89.59"

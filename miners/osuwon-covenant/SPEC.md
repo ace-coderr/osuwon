@@ -21,8 +21,8 @@ The text is split into numbered clauses with character positions. The model list
 keeps only those tied to a real clause, with a party, penalty and trigger that appear in the text. Dates and amounts
 are read from the clause by rule. The verdict, overdue flags, risk flags and missing-clause checklist are rules.
 
-A long contract is split into up to five parts read in parallel. A part with more than 15 duties, more than one model
-reply can carry, is read by rule from its "shall", "must" and "will" sentences, and the answer says so.
+A contract with more than 10 duties, more than one model reply holds, is read by rule from its "shall", "must" and
+"will" sentences, and the answer says so.
 
 ## Answer fields
 | Intent field | Path | Content |
@@ -35,7 +35,7 @@ reply can carry, is read by rule from its "shall", "must" and "will" sentences, 
 Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
 
 ## Limits
-- At most 12000 characters; 30 requests a minute per IP.
+- At most 6000 characters, and about 1,850 tokens when the model is used; the dearest request is near 150 neurons.
 - A linked page too large to read whole is refused (422), never audited in part.
 - Answers within 55 s or returns a labelled 504; each model attempt has 25 s.
 - The model sometimes lists only one of two instalments written under one verb.
@@ -43,3 +43,9 @@ Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
 - The missing-clause and risk checks are a fixed wording checklist, not legal review or legal advice.
 - English. Dates written as "1 November 2026" or ISO form.
 - Workers AI free allocation is 10,000 neurons a day, shared by the three model miners.
+
+## Cost limits
+- 6 requests a minute per IP.
+- The three model miners share a daily count of neurons. From 8,000 only the node's addresses (`NODE_IPS`) are
+  answered, up to 10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
+- `miner.yaml` still states 30 requests a minute and the longer input limits it was validated with.

@@ -1,5 +1,7 @@
+import { budgeted, PUBLIC_LIMIT, usedToday, type Db } from "./budget.ts";
 import { MinerError } from "./errors.ts";
 import { readParams } from "./input.ts";
+import type { Ai } from "./llm.ts";
 import { buildEnvelope, describeInputs, type Source } from "./receipt.ts";
 
 export interface RateLimiter {
@@ -50,7 +52,19 @@ async function within<T>(work: Promise<T>, ms: number): Promise<T> {
   }
 }
 
-export function createMiner<Env extends { RATE_LIMITER?: RateLimiter }>(config: MinerConfig<Env>) {
+/** What the core itself reads from a Worker's bindings. */
+export interface CoreEnv {
+  RATE_LIMITER?: RateLimiter;
+  AI?: Ai;
+  /** Where the day's neuron count is kept. Without it there is no budget guard. */
+  BUDGET?: Db;
+  /** Addresses of the Telegraph node, comma separated: its calls may use the reserved part of the budget. */
+  NODE_IPS?: string;
+}
+
+const addresses = (list?: string) => (list ?? "").split(",").map((a) => a.trim()).filter(Boolean);
+
+export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
   const windows = new Map<string, { start: number; count: number }>();
 
   async function allowed(request: Request, env: Env): Promise<boolean> {
@@ -71,7 +85,14 @@ export function createMiner<Env extends { RATE_LIMITER?: RateLimiter }>(config: 
     async fetch(request: Request, env: Env): Promise<Response> {
       try {
         const { pathname } = new URL(request.url);
-        if (pathname === "/health") return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...config.health(env) });
+        if (pathname === "/health") {
+          const budget = env.BUDGET && {
+            neurons_counted_today: await usedToday(env.BUDGET).catch(() => null),
+            others_refused_from: PUBLIC_LIMIT,
+            node_addresses: addresses(env.NODE_IPS).length,
+          };
+          return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...config.health(env), ...(budget && { budget }) });
+        }
         if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
         if (request.method !== "GET" && request.method !== "POST") {
           return errorResponse(new MinerError("method_not_allowed", "use GET or POST", 405), { allow: "GET, POST" });
@@ -79,7 +100,9 @@ export function createMiner<Env extends { RATE_LIMITER?: RateLimiter }>(config: 
         if (!(await allowed(request, env))) {
           return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
         }
-        const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, env)), config.deadlineMs);
+        const fromNode = addresses(env.NODE_IPS).includes(request.headers.get("cf-connecting-ip") ?? "");
+        const scoped = env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode) } : env;
+        const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, scoped)), config.deadlineMs);
         return json(await buildEnvelope({
           miner: config.miner,
           version: config.version,

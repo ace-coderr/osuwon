@@ -5,6 +5,8 @@ import { decide, lexicalScores, parseCategories, readVote } from "../src/logic.t
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // MCP_EVIDENCE.md W29: the incumbent failed (503) on this ticket.
+// Each request comes from its own address, so the per-address limit stays out of the way.
+let caller = 0;
 const TICKET = "I was charged twice for my subscription this month.";
 const LABELS = "billing, technical, account issue";
 
@@ -15,7 +17,7 @@ const ai = (pick: (call: number, shown: string) => unknown) => {
 };
 const billing = ai(() => ({ category: "billing", reason: "It reports a double charge.", confidence: 0.9 }));
 const post = (body: unknown, e: any = billing) =>
-  miner.fetch(new Request("https://m.test/classify", { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json" } }), e);
+  miner.fetch(new Request("https://m.test/classify", { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", "cf-connecting-ip": String(++caller) } }), e);
 
 test("labels are parsed as written", () => {
   assert.deepEqual(parseCategories(LABELS), ["billing", "technical", "account issue"]);

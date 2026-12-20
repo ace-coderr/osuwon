@@ -52,32 +52,6 @@ const NEGATED = /\b(?:not|never|neither|nor)\b|\bno\s+[a-z]|n't\b/i;
 /** "No payment has been made": says nothing about other duties, but every amount owed is unpaid. */
 const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?(?:been )?(?:made|received)\b/i;
 
-/** Sentences that say what has or has not happened, for a reader that is only shown part of the contract. */
-export const statusStatements = (contract: string) =>
-  contract
-    .split(/(?<=[.!?;])\s+|\n+/)
-    .filter((s) => NOTHING_DELIVERED.test(s) || UNPAID.test(s) || (REPORTED.test(s) && !NOT_A_REPORT.test(s)) || /\b(?:today is|as of)\b/i.test(s))
-    .slice(0, 20)
-    .map((s) => s.trim().slice(0, 300));
-
-/**
- * Clauses in groups small enough that the obligations of one group fit in a reply. At most `limit` groups; a
- * short contract is one group.
- */
-export function groupClauses(clauses: Clause[], size = 3500, limit = 5): Clause[][] {
-  const groups: Clause[][] = [];
-  let used = 0;
-  for (const clause of clauses) {
-    if (!groups.length || (used + clause.text.length > size && groups.length < limit)) {
-      groups.push([]);
-      used = 0;
-    }
-    groups[groups.length - 1].push(clause);
-    used += clause.text.length;
-  }
-  return groups;
-}
-
 /** Where one duty ends and the next begins: "... and shall", "... and the Client must". */
 // Space runs are bounded: an unbounded one makes splitting quadratic on text with thousands of spaces.
 const DUTY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:[Tt]he\s{1,4})?[A-Z][\w&'-]{0,30}(?:\s{1,4}[A-Z][\w&'-]{0,30}){0,3}\s{1,4})?(?:shall|must|will)\b)/;

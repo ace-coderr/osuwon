@@ -32,9 +32,15 @@ emails, phone and invoice numbers are also read by rule, and the rule wins.
 Extra: `fields`, a map of every requested field to its value or null.
 
 ## Limits
-- At most 12000 characters; 30 requests a minute per IP.
+- At most 8000 characters, and about 2,800 tokens; the dearest request is near 150 neurons.
 - Answers within 45 s or returns a labelled 504; each model attempt has 20 s.
 - If the model's reply is cut off, the fields are kept and the entity list is left to the rules.
 - Values are copied, never computed or converted.
 - `brief` drops later fields when they do not fit; `fields` holds them all.
 - No images or PDFs; send their text.
+
+## Cost limits
+- 6 requests a minute per IP.
+- The three model miners share a daily count of neurons. From 8,000 only the node's addresses (`NODE_IPS`) are
+  answered, up to 10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
+- `miner.yaml` still states 30 requests a minute and the longer input limits it was validated with.

@@ -38,6 +38,11 @@ for (const name of miners) {
       });
       status = res.status;
       body = await res.json();
+      // The miners allow a few requests a minute; wait the minute out. A spent day's budget is a real failure.
+      if (status === 429 && body.error?.code === "rate_limited" && attempt < 5) {
+        status = 0;
+        await new Promise((done) => setTimeout(done, 58_000));
+      }
     } catch (error) {
       body = { error: { message: error.message } };
     }

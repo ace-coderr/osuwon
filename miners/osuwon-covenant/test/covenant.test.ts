@@ -1,10 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import miner from "../src/index.ts";
-import { asOfDate, citeClauses, groundObligations, groupClauses, missingClauses, splitClauses, verdictFor } from "../src/logic.ts";
+import { asOfDate, citeClauses, groundObligations, missingClauses, splitClauses, verdictFor } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // The exact contract two incumbents failed on (MCP_EVIDENCE.md W17, W18).
+// Each request comes from its own address, so the per-address limit stays out of the way.
+let caller = 0;
 const TRAP =
   "Contract: (1) Vendor delivers the design document by 1 November 2026, payment USD 5,000. (2) Vendor delivers the software by 15 February 2027, payment USD 20,000. Today is 20 December 2026 and nothing has been delivered. List each deliverable, due date and payment, and flag what is overdue.";
 
@@ -17,7 +19,7 @@ const reading = {
 const ai = (reply: unknown) => ({ run: async () => ({ response: JSON.stringify(reply) }) });
 const env = (reply: unknown = reading) => ({ AI: ai(reply), NOW: () => new Date("2026-12-20T12:00:00Z") });
 const post = (contract: unknown, e: any = env()) =>
-  miner.fetch(new Request("https://m.test/audit", { method: "POST", body: JSON.stringify({ contract }), headers: { "content-type": "application/json" } }), e);
+  miner.fetch(new Request("https://m.test/audit", { method: "POST", body: JSON.stringify({ contract }), headers: { "content-type": "application/json", "cf-connecting-ip": String(++caller) } }), e);
 
 test("clauses keep their position in the text", () => {
   const clauses = splitClauses(TRAP);
@@ -79,21 +81,10 @@ test("junk entries in the model's list are skipped", async () => {
   assert.equal(res.status, 200);
 });
 
-test("a long contract is read in several pieces and put back together", async () => {
-  const text = Array.from({ length: 25 }, (_, i) => `${i + 1}. The Vendor shall deliver report ${i + 1} by 1 November 2026 to the Buyer${", with every supporting schedule and annex as described in the statement of work".repeat(4)}.`).join(" ") + " Today is 20 December 2026 and nothing has been delivered.";
-  const seen: string[] = [];
-  const AI = { run: async (_m: string, input: any) => {
-    const data = input.messages[1].content as string;
-    seen.push(data);
-    const first = /\[(\d+)\]/.exec(data)![1];
-    return { response: JSON.stringify({ obligations: [{ clause: Number(first), party: "Vendor", action: `deliver report ${first}` }] }) };
-  } };
-  const body = (await (await post(text, { AI })).json()) as any;
-  assert.ok(seen.length >= 3 && seen.length <= 5);
-  assert.ok(seen.every((d) => d.includes("nothing has been delivered")));
-  assert.equal(body.result.obligations.length, seen.length);
-  assert.equal(body.result.verdict, "Non-compliant");
-  assert.equal(groupClauses(splitClauses(TRAP)).length, 1);
+test("a contract too long or too dense to read cheaply is refused before the model is called", async () => {
+  const never = { AI: { run: async () => { throw new Error("must not be called"); } } };
+  assert.equal((await post("The Vendor shall deliver the report. ".repeat(200), never)).status, 413);
+  assert.equal((await post(`The Vendor shall pay ${"1,234.56; ".repeat(400)}by 1 May 2027.`, never)).status, 413);
 });
 
 test("more duties than a reply can carry are read by rule, without the model", async () => {

@@ -1,20 +1,23 @@
-import { invalidInput, linkUnreadable, upstreamError } from "../../../packages/core/src/errors.ts";
+import { invalidInput, linkUnreadable, upstreamError, tooLarge } from "../../../packages/core/src/errors.ts";
+import { estimateTokens } from "../../../packages/core/src/budget.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import { askJson, looksLikeInjection, MODELS, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, isGrounded, soleUrl } from "../../../packages/core/src/text.ts";
-import { createMiner, type RateLimiter } from "../../../packages/core/src/worker.ts";
+import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities } from "./logic.ts";
 
-export interface Env {
+export interface Env extends CoreEnv {
   AI: Ai;
-  RATE_LIMITER?: RateLimiter;
   FETCHER?: Fetcher;
 }
 
-const MAX_CHARS = 12_000;
+// These three keep the dearest request near 150 neurons.
+const MAX_CHARS = 8_000;
+const MAX_TOKENS = 2_800;
+const REPLY_TOKENS = 700;
 
 const TASK =
   "You extract information from one document. The user message holds the document and the requested field names. " +
@@ -29,7 +32,7 @@ export const miner = createMiner<Env>({
   intent: "CONTENT_EXTRACTION_GENERAL",
   path: "/extract",
   maxBodyBytes: 64_000,
-  perMinute: 30,
+  perMinute: 6,
   deadlineMs: 45_000,
   health: () => ({ models: MODELS.map((m) => m.id), max_content_chars: MAX_CHARS }),
   async answer(params, env) {
@@ -61,13 +64,21 @@ export const miner = createMiner<Env>({
       pageCut = page.truncated;
       sources.push({ name: "caller's link", url, date: page.date, licence: "content belongs to its publisher" });
     }
-    const truncated = pageCut || doc.length > MAX_CHARS;
+    let truncated = pageCut || doc.length > MAX_CHARS;
     doc = doc.slice(0, MAX_CHARS);
+    const room = MAX_TOKENS - estimateTokens(JSON.stringify(requested));
+    let size = estimateTokens(doc);
+    // Text the caller sent is refused when too dense; a fetched page is read as far as it fits.
+    if (size > room && !link) throw tooLarge("content is too dense to read in one request; send less of it at a time");
+    for (; size > room; size = estimateTokens(doc)) {
+      doc = doc.slice(0, Math.floor((doc.length * room) / size) - 1);
+      truncated = true;
+    }
 
     const { value, model } = await askJson<{ fields: Record<string, unknown>; entities?: unknown; title?: unknown }>(env.AI, {
       task: TASK,
       data: { document: doc, requested_fields: JSON.stringify(requested) },
-      maxTokens: 900,
+      maxTokens: REPLY_TOKENS,
       timeoutMs: 20_000,
       check: (v) => (v.fields && typeof v.fields === "object" ? (v as { fields: Record<string, unknown>; entities?: unknown; title?: unknown }) : null),
       // A long entity list can run past the token limit; the fields come first and are still whole.
@@ -93,7 +104,7 @@ export const miner = createMiner<Env>({
     const missing = requested.filter((f) => values[f] === null);
     const limits = ["Every value is copied from the content sent. A field that is not there is null, never guessed."];
     if (missing.length) limits.push(`Not found: ${missing.join(", ")}.`);
-    if (truncated) limits.push(`Only the first ${MAX_CHARS} characters were read.`);
+    if (truncated) limits.push(`Only the first ${doc.length} characters were read.`);
     if (looksLikeInjection(doc)) limits.push("The content contains instruction-like wording. It was analysed as data and not followed.");
 
     return {

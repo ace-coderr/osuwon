@@ -5,13 +5,15 @@ import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEn
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // MCP_EVIDENCE.md W46: the #1 incumbent returned every field empty for this receipt.
+// Each request comes from its own address, so the per-address limit stays out of the way.
+let caller = 0;
 const RECEIPT = "BLUE BOTTLE COFFEE 12/03/2026 Latte 5.50 Croissant 4.25 Tax 0.85 Total 10.60";
 const ASK = "Extract the merchant name, date and total amount.";
 
 const env = (reply: unknown) => ({ AI: { run: async () => ({ response: JSON.stringify(reply) }) } });
 const good = { fields: { "merchant name": "BLUE BOTTLE COFFEE", date: "12/03/2026", "total amount": "10.60" }, entities: [{ type: "organization", value: "BLUE BOTTLE COFFEE" }], title: null };
 const post = (content: string, fields: string, e: any = env(good)) =>
-  miner.fetch(new Request("https://m.test/extract", { method: "POST", body: JSON.stringify({ content, fields }), headers: { "content-type": "application/json" } }), e);
+  miner.fetch(new Request("https://m.test/extract", { method: "POST", body: JSON.stringify({ content, fields }), headers: { "content-type": "application/json", "cf-connecting-ip": String(++caller) } }), e);
 
 test("field lists are split", () => {
   assert.deepEqual(parseFields("the merchant name, date and total amount."), ["merchant name", "date", "total amount"]);

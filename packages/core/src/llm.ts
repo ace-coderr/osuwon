@@ -1,3 +1,4 @@
+import { budgetReached } from "./budget.ts";
 import { MinerError } from "./errors.ts";
 
 export interface Ai {
@@ -110,6 +111,9 @@ export async function askJson<T>(ai: Ai, options: AskOptions<T>): Promise<{ valu
       console.warn("model gave unusable output", model.id);
     } catch (error) {
       console.warn("model call failed", model.id, (error as Error)?.message);
+      // Out of budget, ours or Cloudflare's: no second model, and a 4xx, which the node does not treat as an outage.
+      if (error instanceof MinerError && error.code === "daily_budget_reached") throw error;
+      if (/daily free allocation|\b4006\b/i.test((error as Error)?.message ?? "")) throw budgetReached();
       failure = error instanceof MinerError
         ? error
         : new MinerError("model_unavailable", "the model service failed or its free daily quota is used up", 503, true);

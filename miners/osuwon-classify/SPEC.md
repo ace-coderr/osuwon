@@ -28,6 +28,13 @@ node-check cases are too few to calibrate it.
 | `confidence` | `result.confidence` |
 
 ## Limits
-- Text at most 8000 characters; 2 to 30 categories of at most 80 characters; 30 requests a minute per IP.
+- Text at most 6000 characters, about 1,750 tokens with the categories; 2 to 30 categories of at most 80
+  characters. A third reading is made only for short texts. The dearest request is near 150 neurons.
 - Answers within 40 s or returns a labelled 504; each model attempt has 12 s.
 - One label only. If none fits, the closest is returned.
+
+## Cost limits
+- 6 requests a minute per IP.
+- The three model miners share a daily count of neurons. From 8,000 only the node's addresses (`NODE_IPS`) are
+  answered, up to 10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
+- `miner.yaml` still states 30 requests a minute and the longer input limits it was validated with.

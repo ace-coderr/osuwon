@@ -16,7 +16,7 @@ export function splitClauses(contract: string): Clause[] {
     starts.push({ at: m.index + m[0].indexOf(m[1]), label: m[1].replace(/[.:]$/, "") });
   }
   if (starts.length < 2) {
-    const breaks = /\n\s*\n/.test(contract) ? /(?:^|\n\s*\n)\s*(?=\S)/g : /(?:^|(?<=[.!?]\s)|\n)\s*(?=[\p{Lu}(])/gu;
+    const breaks = /\n\s*\n/.test(contract) ? /(?:^|\n\s*\n)\s*(?=\S)/g : /(?:^|(?<=[.!?]\s)(?<!(?:^|\n)[ \t]*\d{1,2}\.\s)|\n)\s*(?=[\p{Lu}(])/gu;
     starts = [];
     for (let m = breaks.exec(contract); m; m = breaks.exec(contract)) {
       starts.push({ at: m.index + m[0].length, label: "" });
@@ -36,14 +36,14 @@ export function splitClauses(contract: string): Clause[] {
 
 /** The date the text says it is, or else today. */
 export function asOfDate(contract: string, now: Date): { iso: string; stated: boolean; index: number; length: number } {
-  const m = /\b(?:today is|today's date is|as of|current date(?: is)?:?)\s+([^.;\n]{6,40})/i.exec(contract);
+  const m = /\b(?:today is|today's date is|it is now|as of|current date(?: is)?:?)\s+([^.;\n]{6,40})/i.exec(contract);
   const found = m && findDates(m[1])[0];
   return found
     ? { iso: found.iso, stated: true, index: m!.index, length: m![0].length }
     : { iso: now.toISOString().slice(0, 10), stated: false, index: -1, length: 0 };
 }
 
-export const NOTHING_DELIVERED = /\b(nothing has (?:yet )?been (?:delivered|performed|done|paid)|none of (?:the |these )?(?:deliverables|obligations|milestones) (?:has|have) been (?:delivered|met|completed|performed))\b/i;
+export const NOTHING_DELIVERED = /\b(nothing has (?:yet )?been (?:delivered|performed|done|paid)|none of (?:the |these )?(?:deliverables|obligations|milestones) (?:has|have) been (?:delivered|met|completed|performed)|neither (?:of (?:them|these) )?(?:has|have) been (?:delivered|performed|completed|paid))\b/i;
 
 export type Status = "met" | "overdue" | "not yet due" | "past due date, performance not stated" | "open";
 
@@ -90,11 +90,13 @@ const RELATIVE = /\b(?:within|no later than|not later than)\s+(?:\w+(?:\s*\(\d+\
 export function groundObligations(raw: RawObligation[], clauses: Clause[], contract: string, asOf: string): Obligation[] {
   const nothing = NOTHING_DELIVERED.test(contract);
   const out: Obligation[] = [];
+  const quoted = new Set<Obligation>();
   for (const item of raw.slice(0, 60)) {
     const clause = clauses.find((c) => c.id === Number(item.clause));
     let action = str(item.action);
     if (!clause || !action) continue;
-    if (overlap(action, clause.text) < 0.4) action = clause.text.slice(0, 300);
+    const unworded = overlap(action, clause.text) < 0.4;
+    if (unworded) action = clause.text.slice(0, 300);
     const date: FoundDate | undefined = findDates(clause.text)[0];
     const relative = RELATIVE.exec(clause.text)?.[0] ?? null;
     const party = str(item.party);
@@ -126,15 +128,31 @@ export function groundObligations(raw: RawObligation[], clauses: Clause[], contr
       penalty: penalty && overlap(penalty, contract) >= 0.6 ? penalty : null,
       status,
     });
+    if (unworded || overlap(action, clause.text) === 1 && action.length > clause.text.length * 0.8) quoted.add(out[out.length - 1]);
   }
-  return withoutRestatements(out);
+  return withoutRestatements(out, quoted);
 }
 
-/** A payment listed on its own, with no one named to make it, repeats the duty it is already attached to. */
-function withoutRestatements(all: Obligation[]): Obligation[] {
-  const substance = (o: Obligation) => [...words(o.action.replace(/payments?|amount|fee|usd|eur|gbp|ngn|[\d,.$€£₦]+/gi, " "))].length;
-  return all.filter((o, i) =>
-    !(o.party === null && substance(o) === 0 && all.some((p, j) => j !== i && p.clause === o.clause && p.payment === o.payment && (p.party !== null || j < i))));
+/**
+ * The model sometimes lists one duty twice: as a bare payment with no one named, or as the whole clause quoted
+ * back. Such an entry is dropped when the same clause, date and amount already carry that duty.
+ */
+function withoutRestatements(all: Obligation[], quoted: Set<Obligation>): Obligation[] {
+  const substance = (o: Obligation) => [...words(o.action.replace(/payments?|amount|fee|usd|eur|gbp|ngn|[\d,.$€£₦]+/gi, " "))];
+  const bare = (o: Obligation) => quoted.has(o) || (o.party === null && substance(o).length === 0);
+  const reworded = (a: Obligation, b: Obligation) => {
+    const [few, many] = [substance(a), substance(b)].sort((x, y) => x.length - y.length);
+    return few.length > 0 && few.every((w) => many.includes(w));
+  };
+  const same = (a: Obligation, b: Obligation) => a.clause === b.clause && a.deadline === b.deadline && a.payment === b.payment;
+  const kept: Obligation[] = [];
+  for (const o of all.filter((o) => !bare(o))) {
+    if (!kept.some((p) => same(p, o) && p.party === o.party && reworded(p, o))) kept.push(o);
+  }
+  for (const o of all.filter(bare).sort((a, b) => Number(a.party === null) - Number(b.party === null))) {
+    if (!kept.some((p) => same(p, o) && (o.party === null || o.party === p.party))) kept.push(o);
+  }
+  return all.filter((o) => kept.includes(o));
 }
 
 export type Verdict = "Compliant" | "Partially compliant" | "Non-compliant" | "Unclear";
@@ -167,6 +185,7 @@ const RISKS: [risk: string, re: RegExp][] = [
   ["automatic renewal", /auto(?:matic(?:ally)?)?[- ]renew|renews?(?:\s+\w+){0,2}\s+automatically/i],
   ["one party can change or end the terms alone", /(?:sole|absolute) discretion|at any time without (?:notice|cause)|may (?:amend|modify|change)[^.]{0,40}without/i],
   ["penalty or liquidated damages", /liquidated damages|penalt(?:y|ies)|late fee/i],
+  ["non-refundable payment", /non-?\s?refundable/i],
   ["perpetual or irrevocable grant", /perpetual|irrevocabl/i],
   ["broad waiver", /waives? (?:all|any)/i],
 ];

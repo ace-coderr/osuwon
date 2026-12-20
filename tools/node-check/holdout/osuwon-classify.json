@@ -1,0 +1,117 @@
+{
+ "path": "/classify",
+ "cases": [
+  {
+   "q": "billing",
+   "params": {
+    "text": "Please refund the annual fee, I cancelled last week.",
+    "categories": "billing, technical, account"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "billing"
+    ]
+   ]
+  },
+  {
+   "q": "account access",
+   "params": {
+    "text": "I never received the password reset email.",
+    "categories": "billing, technical issue, account access"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "account access"
+    ]
+   ]
+  },
+  {
+   "q": "sports",
+   "params": {
+    "text": "Manchester side scores twice in stoppage time to win the derby.",
+    "categories": "politics, sports, business, science"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "sports"
+    ]
+   ]
+  },
+  {
+   "q": "feature request",
+   "params": {
+    "text": "Can you add a dark mode?",
+    "categories": "bug report, feature request, praise, complaint"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "feature request"
+    ]
+   ]
+  },
+  {
+   "q": "damaged item",
+   "params": {
+    "text": "The package arrived crushed and the screen is cracked.",
+    "categories": "damaged item, late delivery, wrong item, other"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "damaged item"
+    ]
+   ]
+  },
+  {
+   "q": "medical",
+   "params": {
+    "text": "I have had a fever and a sore throat for three days.",
+    "categories": "medical, legal, financial, travel"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "medical"
+    ]
+   ]
+  },
+  {
+   "q": "positive",
+   "params": {
+    "text": "Great service, the agent solved it in two minutes!",
+    "categories": "positive, negative, neutral"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "positive"
+    ]
+   ]
+  },
+  {
+   "q": "not urgent",
+   "params": {
+    "text": "Kindly find attached the invoice for October.",
+    "categories": "urgent, not urgent"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "not urgent"
+    ]
+   ]
+  }
+ ]
+}

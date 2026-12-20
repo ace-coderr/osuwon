@@ -5,3 +5,4 @@ node_modules/
 
 # local node-check output
 tools/node-check/results/
+tools/node-check/holdout-results/

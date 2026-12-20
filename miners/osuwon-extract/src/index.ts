@@ -19,7 +19,8 @@ const TASK =
   "You extract information from one document. The user message holds the document and the requested field names. " +
   'Return {"fields":{<each requested name exactly as given>:<value copied exactly from the document, or null if it is not there>},' +
   '"entities":[{"type":"organization"|"person"|"location"|"product"|"other","value":<copied from the document>}],' +
-  '"title":<the document\'s own title or heading, copied, or null>}. Copy values character for character. Never guess.';
+  '"title":<the document\'s own title or heading, copied, or null>}. Copy values character for character. ' +
+  'Match a requested field by meaning, not only by its label: a buyer may be written as "Bill to", an author as "Prepared by". Never guess.';
 
 export const miner = createMiner<Env>({
   miner: "osuwon-extract",

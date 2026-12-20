@@ -60,6 +60,20 @@ test("a bare payment entry does not count as a second duty", () => {
   assert.equal(out.length, 1);
 });
 
+test("a clause quoted back as a second entry is not a second duty", () => {
+  const text = "1. Lumen Ltd shall deliver the prototype by 5 July 2026 for GBP 8,000. It is now 1 October 2026 and neither has been delivered.";
+  const clauses = splitClauses(text);
+  const whole = clauses[0].text;
+  const out = groundObligations([
+    { clause: 1, party: "Lumen Ltd", action: "deliver the prototype" },
+    { clause: 1, party: "Lumen Ltd", action: "transfer money" },
+    { clause: 1, party: "Lumen Ltd", action: "deliver the prototype for GBP 8,000" },
+    { clause: 1, party: null, action: whole },
+  ], clauses, text, asOfDate(text, new Date("2026-12-20")).iso);
+  assert.deepEqual(out.map((o) => [o.action, o.status]), [["deliver the prototype", "overdue"]]);
+  assert.equal(asOfDate(text, new Date("2026-12-20")).iso, "2026-10-01");
+});
+
 test("verdicts: met, partly met, unknown performance", () => {
   const o = (status: any) => ({ status }) as any;
   assert.equal(verdictFor([o("met"), o("met")]), "Compliant");

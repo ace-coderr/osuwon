@@ -24,6 +24,7 @@ const TASK =
   'Return {"obligations":[{"clause":<clause number>,"party":<who must act, as named in the text>,"action":<what they must do, in the text\'s words>,' +
   '"trigger":<event or timing that starts it, or null>,"condition":<condition that must hold, or null>,"penalty":<stated consequence of failure, or null>,' +
   '"performed":<"yes", "no" or "unknown" from what the text says has happened>,"evidence":<exact words from the text showing that, or null>}]}. ' +
+  "A later sentence reporting what happened (that something was done, delivered or paid, or was not) settles \"performed\" for the duty it is about. " +
   "One entry per duty. Include payment duties. Do not invent duties, parties or facts.";
 
 export const miner = createMiner<Env>({

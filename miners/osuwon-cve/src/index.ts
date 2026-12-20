@@ -39,14 +39,10 @@ export const miner = createMiner<Env>({
       return res.status === 200 ? JSON.parse(res.text) : null;
     };
 
-    const [nvdRes, kevRes, epssRes, ghsaRes] = await Promise.allSettled([
+    const [nvdRes, epssRes, ghsaRes] = await Promise.allSettled([
       get(`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${id}`, 2_000_000, 3600, env.NVD_API_KEY ? { apiKey: env.NVD_API_KEY } : {}).then((r) => {
         if (r.status !== 200) throw upstreamError(`NVD answered ${r.status}`);
         return JSON.parse(r.text);
-      }),
-      get(KEV_URL, 4_000_000, 3600).then((r) => {
-        if (r.status !== 200) throw upstreamError("the KEV file is missing");
-        return { entry: kevEntry(r.text, id), version: /"catalogVersion"\s*:\s*"([^"]+)"/.exec(r.text.slice(0, 600))?.[1] };
       }),
       get(`https://api.first.org/data/v1/epss?cve=${id}`, 20_000, 3600).then((r) => JSON.parse(r.text).data?.[0] ?? null),
       osv(id).then(async (record) => {
@@ -74,17 +70,26 @@ export const miner = createMiner<Env>({
     if (nvd) sources.push({ name: "NVD CVE API 2.0", url: `https://nvd.nist.gov/vuln/detail/${id}`, date: nvd.timestamp, licence: "US government work; NVD API terms", note: NVD_NOTICE });
     else limits.push("NVD was unavailable, so this answer comes from the GitHub Security Advisory only.");
 
-    const kevOk = kevRes.status === "fulfilled" ? kevRes.value : null;
-    let kev: Record<string, unknown>;
-    if (kevOk) {
-      sources.push({ name: "CISA Known Exploited Vulnerabilities", url: KEV_URL, version: kevOk.version, licence: "CC0-1.0" });
-      const e = kevOk.entry;
-      kev = e ? { listed: true, date_added: e.dateAdded, due_date: e.dueDate, ransomware_use: e.knownRansomwareCampaignUse, required_action: e.requiredAction } : { listed: false };
-    } else if (cve?.cisaExploitAdd) {
-      kev = { listed: true, date_added: cve.cisaExploitAdd, due_date: cve.cisaActionDue, required_action: cve.cisaRequiredAction, via: "NVD record" };
-    } else {
-      kev = { listed: null };
-      limits.push("The CISA KEV list could not be checked.");
+    // NVD copies CISA's KEV fields into each record. CISA's own 2 MB file is read only when NVD cannot answer,
+    // because searching it costs far more processing time than the rest of the request.
+    let kev: Record<string, unknown> = { listed: null };
+    if (cve) {
+      kev = cve.cisaExploitAdd
+        ? { listed: true, date_added: cve.cisaExploitAdd, due_date: cve.cisaActionDue, required_action: cve.cisaRequiredAction }
+        : { listed: false };
+      sources.push({ name: "CISA Known Exploited Vulnerabilities, as carried in the NVD record", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", licence: "CC0-1.0" });
+      limits.push("Exploitation status is as NVD records it from CISA; a very recent listing may not be there yet.");
+    } else if (!nvd) {
+      try {
+        const file = await get(KEV_URL, 4_000_000, 3600);
+        if (file.status !== 200) throw upstreamError("the KEV file is missing");
+        const found = kevEntry(file.text, id);
+        kev = found ? { listed: true, date_added: found.dateAdded, due_date: found.dueDate, required_action: found.requiredAction } : { listed: false };
+        const version = /"catalogVersion"\s*:\s*"([^"]+)"/.exec(file.text.slice(0, 600))?.[1];
+        sources.push({ name: "CISA Known Exploited Vulnerabilities", url: KEV_URL, version, licence: "CC0-1.0" });
+      } catch {
+        limits.push("The CISA KEV list could not be checked.");
+      }
     }
 
     const e = epssRes.status === "fulfilled" ? epssRes.value : null;

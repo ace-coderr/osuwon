@@ -18,10 +18,10 @@ const ops = {
   maxLen: (v, x) => typeof v === "string" && v.length <= x,
 };
 
-mkdirSync(here("results/"), { recursive: true });
+mkdirSync(here(`${process.env.CASES ? process.env.CASES + "-" : ""}results/`), { recursive: true });
 let failedMiners = 0;
 for (const name of miners) {
-  const { path, cases } = JSON.parse(readFileSync(here(`cases/${name}.json`), "utf8"));
+  const { path, cases } = JSON.parse(readFileSync(here(`${process.env.CASES ?? "cases"}/${name}.json`), "utf8"));
   const rows = [];
   for (const [i, c] of cases.entries()) {
     const started = Date.now();
@@ -49,6 +49,6 @@ for (const name of miners) {
   const passed = rows.filter((r) => r.pass).length;
   console.log(`== ${name}: ${passed}/${rows.length}`);
   if (passed < 9) failedMiners++;
-  writeFileSync(here(`results/${name}.json`), JSON.stringify({ ran_at: new Date().toISOString(), passed, total: rows.length, rows }, null, 1) + "\n");
+  writeFileSync(here(`${process.env.CASES ? process.env.CASES + "-" : ""}results/${name}.json`), JSON.stringify({ ran_at: new Date().toISOString(), passed, total: rows.length, rows }, null, 1) + "\n");
 }
 process.exitCode = failedMiners ? 1 : 0;

@@ -1,0 +1,114 @@
+{
+ "path": "/cve",
+ "cases": [
+  {
+   "q": "CVE-2019-0708",
+   "params": {
+    "cve_id": "CVE-2019-0708"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2020-1472: NVD's own score is 10.0 (Microsoft's is 5.5). The first draft of this case expected 5.5.",
+   "params": {
+    "cve_id": "CVE-2020-1472"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     10
+    ],
+    [
+     "result.note",
+     "has",
+     "5.5"
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2021-34527",
+   "params": {
+    "cve_id": "CVE-2021-34527"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     8.8
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2022-0847",
+   "params": {
+    "cve_id": "CVE-2022-0847"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     7.8
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2018-7600",
+   "params": {
+    "cve_id": "CVE-2018-7600"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2020-0601",
+   "params": {
+    "cve_id": "CVE-2020-0601"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     8.1
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2023-27997",
+   "params": {
+    "cve_id": "CVE-2023-27997"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ]
+   ]
+  },
+  {
+   "q": "CVE-2016-5195",
+   "params": {
+    "cve_id": "CVE-2016-5195"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     7.0
+    ]
+   ]
+  }
+ ]
+}

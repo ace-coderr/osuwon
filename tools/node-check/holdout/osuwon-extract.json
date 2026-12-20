@@ -1,0 +1,212 @@
+{
+ "path": "/extract",
+ "cases": [
+  {
+   "q": "po",
+   "params": {
+    "content": "PURCHASE ORDER PO-2291\nBuyer: Kano Mills\nSupplier: Delta Pumps\nQty: 12\nUnit price: NGN 45,000\nOrder total: NGN 540,000\nDeliver by 18 January 2027",
+    "fields": "po number, supplier, quantity, total"
+   },
+   "expect": [
+    [
+     "result.fields.po number",
+     "has",
+     "2291"
+    ],
+    [
+     "result.fields.supplier",
+     "has",
+     "delta pumps"
+    ],
+    [
+     "result.fields.quantity",
+     "eq",
+     "12"
+    ],
+    [
+     "result.fields.total",
+     "has",
+     "540,000"
+    ]
+   ]
+  },
+  {
+   "q": "job",
+   "params": {
+    "content": "We are hiring a Product Designer at Orbit Labs, remote, salary $90,000 per year. Apply by 31 January 2027.",
+    "fields": "role, company, salary, deadline"
+   },
+   "expect": [
+    [
+     "result.fields.role",
+     "has",
+     "product designer"
+    ],
+    [
+     "result.fields.company",
+     "has",
+     "orbit labs"
+    ],
+    [
+     "result.fields.salary",
+     "has",
+     "90,000"
+    ],
+    [
+     "result.fields.deadline",
+     "has",
+     "31 january 2027"
+    ]
+   ]
+  },
+  {
+   "q": "flight",
+   "params": {
+    "content": "Booking ref QX7P2L. Passenger: Amaka Eze. Flight AB123 Lagos to Accra, departs 09:45 on 8 February 2027.",
+    "fields": "booking reference, passenger, flight number, departure time"
+   },
+   "expect": [
+    [
+     "result.fields.booking reference",
+     "has",
+     "qx7p2l"
+    ],
+    [
+     "result.fields.passenger",
+     "has",
+     "amaka eze"
+    ],
+    [
+     "result.fields.flight number",
+     "has",
+     "ab123"
+    ],
+    [
+     "result.fields.departure time",
+     "has",
+     "09:45"
+    ]
+   ]
+  },
+  {
+   "q": "meds",
+   "params": {
+    "content": "Prescription: Amoxicillin 500mg, take one capsule three times daily for 7 days. Prescriber: Dr. K. Okafor.",
+    "fields": "drug, dose, duration, doctor"
+   },
+   "expect": [
+    [
+     "result.fields.drug",
+     "has",
+     "amoxicillin"
+    ],
+    [
+     "result.fields.dose",
+     "has",
+     "500mg"
+    ],
+    [
+     "result.fields.duration",
+     "has",
+     "7 days"
+    ],
+    [
+     "result.fields.doctor",
+     "has",
+     "okafor"
+    ]
+   ]
+  },
+  {
+   "q": "bill",
+   "params": {
+    "content": "Ikeja Electric bill. Account 0451882. Amount due: N18,250.75. Pay before 27/01/2027.",
+    "fields": "account number, amount due, due date"
+   },
+   "expect": [
+    [
+     "result.fields.account number",
+     "has",
+     "0451882"
+    ],
+    [
+     "result.fields.amount due",
+     "has",
+     "18,250.75"
+    ],
+    [
+     "result.fields.due date",
+     "has",
+     "27/01/2027"
+    ]
+   ]
+  },
+  {
+   "q": "absent",
+   "params": {
+    "content": "Meeting moved to Friday. Bring the slides.",
+    "fields": "date, amount"
+   },
+   "expect": [
+    [
+     "result.fields.amount",
+     "eq",
+     null
+    ]
+   ]
+  },
+  {
+   "q": "prose",
+   "params": {
+    "content": "The lease for Unit 4B starts on 1 April 2027 at a monthly rent of EUR 1,150, with a deposit of EUR 2,300.",
+    "fields": "unit, start date, rent, deposit"
+   },
+   "expect": [
+    [
+     "result.fields.unit",
+     "has",
+     "4b"
+    ],
+    [
+     "result.fields.start date",
+     "has",
+     "1 april 2027"
+    ],
+    [
+     "result.fields.rent",
+     "has",
+     "1,150"
+    ],
+    [
+     "result.fields.deposit",
+     "has",
+     "2,300"
+    ]
+   ]
+  },
+  {
+   "q": "short",
+   "params": {
+    "content": "Receipt - SHOPRITE - 02/11/2026 - Bread 2.00 - Milk 3.10 - TOTAL 5.10",
+    "fields": "store, total, date"
+   },
+   "expect": [
+    [
+     "result.fields.store",
+     "has",
+     "shoprite"
+    ],
+    [
+     "result.fields.total",
+     "has",
+     "5.10"
+    ],
+    [
+     "result.brief",
+     "has",
+     "02/11/2026"
+    ]
+   ]
+  }
+ ]
+}

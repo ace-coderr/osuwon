@@ -92,11 +92,19 @@ test("NVD down: the advisory answers and says so; with neither, a labelled error
 });
 
 test("optional sources failing are stated, not filled in", async () => {
-  const { body } = await ask("CVE-2024-3094", { kev: true, epss: true, osv: true });
+  const { body } = await ask("CVE-2024-3094", { epss: true, osv: true });
   assert.equal(body.result.cvss_score, 10);
   assert.equal(body.result.epss, null);
-  assert.deepEqual(body.result.kev, { listed: null });
-  assert.ok(body.limits.some((l: string) => /KEV list could not be checked/.test(l)));
+});
+
+test("CISA's file is read only when NVD cannot answer", async () => {
+  const up = upstream();
+  await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), up.env);
+  assert.ok(!up.seen.some((u) => u.includes("known_exploited")));
+  assert.equal((await ask("CVE-2021-44228", { nvd: 503 })).body.result.kev.date_added, "2021-12-10");
+  const blind = await ask("CVE-2021-44228", { nvd: 503, kev: true });
+  assert.deepEqual(blind.body.result.kev, { listed: null });
+  assert.ok(blind.body.limits.some((l: string) => /KEV list could not be checked/.test(l)));
 });
 
 test("an unknown CVE gets no score, and bad input no lookup", async () => {

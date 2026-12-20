@@ -181,3 +181,54 @@ test("an upstream that answers with something other than JSON is not a crash", a
   const res = await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), { FETCHER: fetcher });
   assert.deepEqual([res.status, ((await res.json()) as any).error.code], [503, "unavailable"]);
 });
+
+// NVD answers with `keyStatus` when the request carries an apiKey header, and normally when it does not.
+function keyedUpstream(keyStatus: number | "throw") {
+  const calls: Array<{ keyed: boolean }> = [];
+  const fetcher = async (raw: string, init?: { headers?: Record<string, string> }) => {
+    const url = new URL(raw);
+    if (url.hostname === "services.nvd.nist.gov") {
+      const keyed = Boolean(init?.headers && ("apiKey" in init.headers || "apikey" in init.headers));
+      calls.push({ keyed });
+      if (keyed && keyStatus === "throw") throw new TypeError("down");
+      if (keyed && keyStatus === 200) return new Response(fixture("nvd-CVE-2021-44228.json"));
+      if (keyed) return new Response("", { status: keyStatus as number });
+      return new Response(fixture("nvd-CVE-2021-44228.json"));
+    }
+    if (url.hostname === "api.first.org") return new Response('{"data":[]}');
+    return new Response('{"code":5}', { status: 404 });
+  };
+  return { fetcher, calls };
+}
+
+for (const status of [400, 401, 403] as const) {
+  test(`a key NVD refuses with ${status} is retried without it, and the lookup still uses NVD`, async () => {
+    const { fetcher, calls } = keyedUpstream(status);
+    const res = await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), { FETCHER: fetcher, NVD_API_KEY: "test-key-not-real" });
+    const body = (await res.json()) as any;
+    assert.equal(res.status, 200);
+    assert.deepEqual(calls, [{ keyed: true }, { keyed: false }]);
+    assert.ok(body.sources.some((s: any) => s.name === "NVD CVE API 2.0"));
+    assert.ok(!body.limits.some((l: string) => l.includes("NVD was unavailable")));
+  });
+}
+
+test("a key NVD accepts is used once and not retried", async () => {
+  const { fetcher, calls } = keyedUpstream(200);
+  const res = await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), { FETCHER: fetcher, NVD_API_KEY: "test-key-not-real" });
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, [{ keyed: true }]);
+});
+
+test("an NVD outage with a key is not mistaken for a bad key", async () => {
+  const { fetcher, calls } = keyedUpstream(503);
+  await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), { FETCHER: fetcher, NVD_API_KEY: "test-key-not-real" });
+  assert.deepEqual(calls, [{ keyed: true }]);
+});
+
+test("without a key NVD is asked once, keyless", async () => {
+  const { fetcher, calls } = keyedUpstream(400);
+  const res = await miner.fetch(new Request("https://m.test/cve?cve_id=CVE-2021-44228"), { FETCHER: fetcher });
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, [{ keyed: false }]);
+});

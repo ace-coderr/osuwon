@@ -47,10 +47,21 @@ export const miner = createMiner<Env>({
     const hit = await readAnswer(env.CACHE, id);
     if (hit && Date.now() - hit.at < hit.freshMs) return fromCache(hit, "Served from cache.");
 
+    const fetchRaw = (url: string, maxBytes: number, cacheTtl: number, headers: Record<string, string> = {}, truncate = false): Promise<SafeResponse> =>
+      safeFetch(url, { allow: HOSTS, timeoutMs: 5000, maxBytes, truncate, cacheTtl, fetcher: env.FETCHER, headers: { "user-agent": "osuwon-cve/1.0", ...headers } });
     const get = async (url: string, maxBytes: number, cacheTtl: number, headers: Record<string, string> = {}, truncate = false): Promise<SafeResponse> => {
-      const res = await safeFetch(url, { allow: HOSTS, timeoutMs: 5000, maxBytes, truncate, cacheTtl, fetcher: env.FETCHER, headers: { "user-agent": "osuwon-cve/1.0", ...headers } });
+      const res = await fetchRaw(url, maxBytes, cacheTtl, headers, truncate);
       if (res.status !== 200 && res.status !== 404) throw upstreamError(`${new URL(url).hostname} answered ${res.status}`);
       return res;
+    };
+    // A key that NVD refuses (400, 401 or 403) must never break a lookup: the same request is repeated at once without it.
+    const nvdGet = async (url: string): Promise<SafeResponse> => {
+      if (env.NVD_API_KEY) {
+        const keyed = await fetchRaw(url, 3_000_000, 3600, { apiKey: env.NVD_API_KEY }).catch(() => null);
+        if (keyed && (keyed.status === 200 || keyed.status === 404)) return keyed;
+        if (keyed && ![400, 401, 403].includes(keyed.status)) throw upstreamError(`services.nvd.nist.gov answered ${keyed.status}`);
+      }
+      return get(url, 3_000_000, 3600);
     };
     const osv = async (key: string, maxBytes: number, truncate = false) => {
       const res = await get(`https://api.osv.dev/v1/vulns/${encodeURIComponent(key)}`, maxBytes, 3600, {}, truncate);
@@ -58,7 +69,7 @@ export const miner = createMiner<Env>({
     };
 
     const [nvdRes, epssRes, osvRes] = await Promise.allSettled([
-      get(`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${id}`, 3_000_000, 3600, env.NVD_API_KEY ? { apiKey: env.NVD_API_KEY } : {}).then((r) => {
+      nvdGet(`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${id}`).then((r) => {
         if (r.status !== 200) throw upstreamError(`NVD answered ${r.status}`);
         return slimNvd(r.text);
       }),

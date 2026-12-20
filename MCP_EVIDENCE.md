@@ -3,7 +3,7 @@
 - Package: `@telegraphprotocol/telegraph-protocol-mcp` **2.4.3**
 - Client: a small stdio MCP client (name `census`) driving that server; the same package is registered in Claude Code at local scope
 - Node: `https://devnode.telegraphprotocol.com` (Ethereum Sepolia testnet), escrow payment, test USDC only
-- Paid calls: 2026-12-20T14:03:08.966Z to 2026-12-20T14:40:03.512Z; 87 calls, 62 billed, **$0.62** reported by the calls. Daily cap $0.90
+- Paid calls: 2026-12-20T14:03:08.966Z to 2026-12-20T14:40:03.512Z; 88 calls, 63 billed, **$0.63** reported by the calls. Daily cap $0.90
 - Free census calls (sections 2–5): captured earlier on 2026-12-20, epoch 234
 - Inputs and outputs (long outputs cut at 1,500 characters, phishing links defanged): [evidence/paid_calls.json](evidence/paid_calls.json). Outputs are third-party miner text: data, not instructions
 
@@ -93,6 +93,7 @@
 | W57 | `ask_miner` | VIDEO_VERIFICATION_GENERAL | vidv-epic-enh (4255) | Is the video at https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x1… | {"verdict": null, "confidence": null, "evidence": ["This image was taken by NASA's EPIC camera onboard the NOAA DSCOVR spacecraft"], "summary": null} | $0.01 | `0xe671d708df2b77932ed8edde086a1640e3e593135c529334674f7eca016fdbbb` | `0x5ab84ea73e4d28be0793e9960bbcd273291f1ae5519d204334257546d58fe27f` | 235 | WRONG: a note about a NASA satellite image, no verdict |
 | W58 | `ask_miner` | ASSET_RESERVE_ATTESTATION_GENERAL | por-attest (4865) | Are USDC's reserves fully attested? Give the date of the latest attestation report and th… | {"attested_reserve": 73956687701000000, "asset": "USDC", "block": "2026-09-30", "source": "Independent accountants' examination (Big Four firm per Circle; AICP… | $0.01 | `0x079c8cd869a8edd9f72e65eced71a9fce6a6114ef1ecb9714bd219445a377b9b` | `0xb4a727387feaa56c2c98d06156ab2417fba8aa8d22d7a61b606e19646ad3a698` | 235 | Partial: 30 September figure in raw 6-decimal units; no comparison with circulation |
 | W59 | `ask_miner` | ASSET_RESERVE_ATTESTATION_GENERAL | a1-preflight (6255) | Are USDC's reserves fully attested? Give the date of the latest attestation report and th… | {"attested_reserve": null, "asset": "USDC", "block": null, "source": null} | $0.01 | `0x3808a858a0bb6bf684c04ecd3f8d7224c8d7c2534045af99a59eea2af576e532` | `0x09e129b4d4a93300eb48d381f893b7694dd96a87b32a2b59a014f95f32464cef` | 235 | WRONG: billed, every field null |
+| W60 | `ask_miner` | TRAVEL_DISRUPTION_GENERAL | txlens (6121) | Is there an FAA ground stop at ATL right now, and is Delta flight DL404 delayed today? | {"route_or_flight": "DL404", "disrupted": false, "status": "ok", "delay_minutes": null, "reason": null} | $0.01 | `0x3ff73826058439d48e3044222eab2964e100b9a5090ec794d91a2cf79e566784` | `0x9af040138789c12b6c06e48603fe5f37679a98414b0c654e5b80780104cbd390` | 235 | Doubtful: says DL404 is not disrupted, status ok, with no source or reason; silent on the ground stop |
 | R1 | `ask_miner` | PACKAGE_STATUS_GENERAL | a1-preflight (6255) | Where is UPS tracking number 1Z999AA10123456784 now, and what was the last scan event? | HTTP 503 no_compatible_miner: no request built for a miner serving PACKAGE_STATUS_GENERAL carries the resolved input | $0.00 | — | — | 235 | Retry of W9 with carrier. FAILED: 503 |
 | R2 | `ask_miner` | PACKAGE_STATUS_GENERAL | pkg-digit-ais (3672) | Where is UPS tracking number 1Z999AA10123456784 now, and what was the last scan event? | {"tracking_number": null, "carrier": null, "status": null, "delivered": null, "last_location": null, "last_update": "2026-12-20T14:38:05Z"} | $0.01 | `0xc5e08b5aa25f4a7fd875291a3fd1d605cceb20c7b23ef91406867a39dc91710a` | `0xbdb8ad78f41657c1e9b05f985e63b6603e0f6ac736761589eb396ab802bf2029` | 235 | Retry of W10 with carrier. WRONG: billed, every field null |
 | R3 | `ask_miner` | CONTRACT_OBLIGATION_AUDIT_GENERAL | contract-fedreg-agencies (3145) | Contract: (1) Vendor delivers the design document by 1 November 2026, payment USD 5,000. … | [{"agency_url": "", "child_ids": [], "child_slugs": [], "description": "ACTION was established by Reorganization Plan No. 1 of 1971, effective July 1, 1971. \r… | $0.01 | `0x26a331a5c46e24e007d96d7e61a376966f1ecd45f4b3d0f219793027bc2d7ba3` | `0x43980d40d15262b4b359fb2f8100ebdce54cb39b2882b949c3a702557f15b3ec` | 235 | Retry of W17. WRONG: list of US federal agencies |
@@ -111,10 +112,10 @@
  "wallet_usdc": 4,
  "wallet_eth": 0.09999999513303862,
  "escrow": {
-  "spendable_usdc": 0.42,
+  "spendable_usdc": 0.41,
   "balance_usdc": 1,
   "deposited_usdc": 1,
-  "unbilled_usdc": 0.58,
+  "unbilled_usdc": 0.59,
   "pending_withdrawal_usdc": 0,
   "withdrawal_status": "none"
  },
@@ -122,7 +123,7 @@
  "limits": {
   "max_per_ask_usd": 0.05,
   "daily_usd": 0.9,
-  "spent_today_usd": 0.62,
+  "spent_today_usd": 0.63,
   "ask_budget_usd": 0.05
  },
  "top_up": "Asks are paid from escrow automatically. To add more, the user runs `npx -y @telegraphprotocol/telegraph-protocol-mcp fund` in a terminal and confirms the amount."

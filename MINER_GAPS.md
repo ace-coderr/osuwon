@@ -10,6 +10,19 @@
 - **GO**: build. **STRETCH**: build only after the named condition is cleared. **NO-GO**: skip.
 - Workers AI is free up to 10,000 Neurons a day, shared by all services on the account.
 
+## Correction (2026-12-20, 14:52 UTC)
+
+15 of the 33 "weak" scores came from the previous epoch's `GET /api/miners` data, which is **incomplete**: it can omit the real #1. Treat those rows as unproven.
+
+| Row below | Claimed | Current `telegraph_ranking`, epoch 235 |
+|---|---|---|
+| TRAVEL_DISRUPTION | 0.058, weak | **txlens 0.995**, trav-taf 0.828: **not weak** (W60: txlens's answer is unsourced) |
+| TEXT_CLASSIFICATION | 0.436 | Not ranked yet: unknown |
+| CVE_LOOKUP_CVSS | 0.525 | Not ranked yet: unknown |
+| EMAIL_SECURITY | 0.945 | a1-preflight 0.958: not below 0.95 |
+
+CONTRACT_OBLIGATION_AUDIT (0.054), TELEGRAPH_KNOWLEDGE (0.610) and CONTENT_EXTRACTION (0.915) are confirmed by the current ranking.
+
 ## Ranked list
 
 | Rank | Intent | #1 score | Proof | Source and licence | Fits 10 ms | Call |

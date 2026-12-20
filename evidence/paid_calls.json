@@ -2214,6 +2214,32 @@
   "verdict": "WRONG: billed, every field null"
  },
  {
+  "n": "W60",
+  "at": "2026-12-20T14:53:08.249Z",
+  "package": "2.4.3",
+  "tool": "telegraph_ask_miner",
+  "intent": "TRAVEL_DISRUPTION_GENERAL",
+  "miner": "txlens",
+  "miner_id": "6121",
+  "input": {
+   "miner": "txlens",
+   "intent": "TRAVEL_DISRUPTION_GENERAL",
+   "question": "Is there an FAA ground stop at ATL right now, and is Delta flight DL404 delayed today?"
+  },
+  "output": {
+   "truncated": true,
+   "chars": 3200,
+   "start": "{\"answer\": {\"route_or_flight\": \"DL404\", \"disrupted\": false, \"status\": \"ok\", \"delay_minutes\": null, \"reason\": null}, \"intent\": \"TRAVEL_DISRUPTION_GENERAL\", \"miner\": \"TxLens (id 6121)\", \"result_shape\": \"intent\", \"field_status\": {\"route_or_flight\": \"ok\", \"disrupted\": \"ok\", \"status\": \"ok\", \"delay_minutes\": \"missing\", \"reason\": \"missing\"}, \"cost_usd\": 0.01, \"payments\": [{\"miner\": \"txlens\", \"intent\": \"TRAVEL_DISRUPTION_GENERAL\", \"amount_uusdc\": 10000, \"receipt_hash\": \"0x3ff73826058439d48e3044222eab2964e100b9a5090ec794d91a2cf79e566784\", \"signal_hash\": \"0x9af040138789c12b6c06e48603fe5f37679a98414b0c654e5b80780104cbd390\", \"raw_result\": {\"airborne\": false, \"airline\": \"Delta Air Lines\", \"airport_status\": [{\"airport\": \"ATL\", \"disrupted\": false, \"events\": []}, {\"airport\": \"SFO\", \"disrupted\": false, \"events\": []}, {\"airport\": \"DTW\", \"disrupted\": false, \"events\": []}], \"airports\": [\"SFO\", \"DTW\"], \"answer\": \"Flight DL404 (Delta Air Lines) is listed in the route database as San Francisco (SFO) to Detroit (DTW). No live aircraft is transmitting DAL404 right now, so it is not airborne: not yet departed, already landed, or not operating today. Delays and gate changes are published only by the airline, so none is reported here. Normal operations. No ground stop, ground delay program, arrival or departure delay, or closure is reported for ATL or SFO or DTW in the FAA National Airspace System status. FAA status updated Sun Dec 20 14:52:55 2026 GMT.\", \"callsign\": \"DAL404\", \"canonical\": \"travel-disru"
+  },
+  "cost_usd": 0.01,
+  "receipt_hash": "0x3ff73826058439d48e3044222eab2964e100b9a5090ec794d91a2cf79e566784",
+  "signal_hash": "0x9af040138789c12b6c06e48603fe5f37679a98414b0c654e5b80780104cbd390",
+  "epoch": 235,
+  "ms": 16472,
+  "expected": "matches FAA airport status at call time; flight status sourced or marked unknown",
+  "verdict": "Doubtful: says DL404 is not disrupted, status ok, with no source or reason; silent on the ground stop"
+ },
+ {
   "n": "R1",
   "at": "2026-12-20T14:38:14.085Z",
   "package": "2.4.3",

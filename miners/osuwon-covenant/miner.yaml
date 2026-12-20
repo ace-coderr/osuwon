@@ -19,15 +19,15 @@ errors:
   code_path: error.code
 limitations:
   - code: MAX_CONTRACT_LENGTH
-    message: contract must be at most 12000 characters
+    message: contract must be at most 6000 characters; text that is mostly figures is limited to about 1800
     param: contract
     property: length
-    value_num: 12000
+    value_num: 6000
     operator: lte
   - code: RATE_PER_MINUTE
-    message: 30 requests per minute
+    message: 20 requests per minute per caller
     property: rate
-    value_num: 30
+    value_num: 20
     window_seconds: 60
 endpoints:
   - path: /audit
@@ -46,7 +46,7 @@ endpoints:
             intents: ["*"]
             description: >-
               The full contract or clause text, copied word for word with any facts about performance and dates.
-              A single https link to a document on an allowed public host is also accepted. At most 12000 characters.
+              A single https link to a document on an allowed public host is also accepted. At most 6000 characters.
 semantics:
   signal_mapping:
     label_field: result.verdict

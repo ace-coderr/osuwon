@@ -32,7 +32,7 @@ export const miner = createMiner<Env>({
   intent: "CONTENT_EXTRACTION_GENERAL",
   path: "/extract",
   maxBodyBytes: 64_000,
-  perMinute: 6,
+  perMinute: 20,
   deadlineMs: 45_000,
   health: () => ({ models: MODELS.map((m) => m.id), max_content_chars: MAX_CHARS }),
   async answer(params, env) {

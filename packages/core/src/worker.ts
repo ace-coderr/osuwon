@@ -1,4 +1,5 @@
 import { budgeted, PUBLIC_LIMIT, usedToday, type Db } from "./budget.ts";
+import { recordCall } from "./calls.ts";
 import { MinerError } from "./errors.ts";
 import { readParams } from "./input.ts";
 import type { Ai } from "./llm.ts";
@@ -58,66 +59,81 @@ export interface CoreEnv {
   AI?: Ai;
   /** Where the day's neuron count is kept. Without it there is no budget guard. */
   BUDGET?: Db;
-  /** Addresses of the Telegraph node, comma separated: its calls may use the reserved part of the budget. */
+  /** Addresses of the Telegraph node, comma separated: no per-address limit, and the reserved budget. */
   NODE_IPS?: string;
 }
 
 const addresses = (list?: string) => (list ?? "").split(",").map((a) => a.trim()).filter(Boolean);
 
 export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
-  const windows = new Map<string, { start: number; count: number }>();
+  const windows = new Map<string, { start: number; count: number; refused: number }>();
 
-  async function allowed(request: Request, env: Env): Promise<boolean> {
-    const key = request.headers.get("cf-connecting-ip") ?? "unknown";
-    // Cloudflare's limiter is approximate and can let a fast burst through, so each instance also counts.
-    if (env.RATE_LIMITER && !(await env.RATE_LIMITER.limit({ key })).success) return false;
+  /** `first` marks the first refusal of an address in a minute, the only one worth writing down. */
+  async function allowed(key: string, env: Env): Promise<{ ok: boolean; first: boolean }> {
     const now = Date.now();
     if (windows.size > 5000) windows.clear();
-    const w = windows.get(key);
-    if (!w || now - w.start >= 60_000) {
-      windows.set(key, { start: now, count: 1 });
-      return true;
-    }
-    return ++w.count <= config.perMinute;
+    let w = windows.get(key);
+    if (!w || now - w.start >= 60_000) windows.set(key, (w = { start: now, count: 0, refused: 0 }));
+    // Cloudflare's limiter is approximate and can let a fast burst through, so each instance also counts.
+    const ok = ++w.count <= config.perMinute && (!env.RATE_LIMITER || (await env.RATE_LIMITER.limit({ key })).success);
+    return { ok, first: !ok && ++w.refused === 1 };
   }
 
   return {
-    async fetch(request: Request, env: Env): Promise<Response> {
-      try {
-        const { pathname } = new URL(request.url);
-        if (pathname === "/health") {
-          const budget = env.BUDGET && {
-            neurons_counted_today: await usedToday(env.BUDGET).catch(() => null),
-            others_refused_from: PUBLIC_LIMIT,
-            node_addresses: addresses(env.NODE_IPS).length,
-          };
-          return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...config.health(env), ...(budget && { budget }) });
+    async fetch(request: Request, env: Env, ctx?: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
+      const { pathname } = new URL(request.url);
+      const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+      const fromNode = addresses(env.NODE_IPS).includes(ip);
+      let repeatRefusal = false;
+
+      const respond = async (): Promise<Response> => {
+        try {
+          if (pathname === "/health") {
+            const budget = env.BUDGET && {
+              neurons_counted_today: await usedToday(env.BUDGET).catch(() => null),
+              others_refused_from: PUBLIC_LIMIT,
+              node_addresses: addresses(env.NODE_IPS).length,
+            };
+            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...config.health(env), ...(budget && { budget }) });
+          }
+          if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
+          if (request.method !== "GET" && request.method !== "POST") {
+            return errorResponse(new MinerError("method_not_allowed", "use GET or POST", 405), { allow: "GET, POST" });
+          }
+          // The node is never held to the per-address limit.
+          const limit = fromNode ? null : await allowed(ip, env);
+          if (limit && !limit.ok) {
+            repeatRefusal = !limit.first;
+            return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
+          }
+          const scoped = env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode) } : env;
+          const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, scoped)), config.deadlineMs);
+          return json(await buildEnvelope({
+            miner: config.miner,
+            version: config.version,
+            intent: config.intent,
+            inputs: await describeInputs(answer.inputs),
+            sources: answer.sources,
+            method: answer.method,
+            result: answer.result,
+            limits: answer.limits,
+          }));
+        } catch (error) {
+          if (error instanceof MinerError) return errorResponse(error);
+          console.error("unhandled", (error as Error)?.name, (error as Error)?.message);
+          return errorResponse(new MinerError("internal_error", "the miner failed to process this request", 500, true));
         }
-        if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
-        if (request.method !== "GET" && request.method !== "POST") {
-          return errorResponse(new MinerError("method_not_allowed", "use GET or POST", 405), { allow: "GET, POST" });
-        }
-        if (!(await allowed(request, env))) {
-          return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
-        }
-        const fromNode = addresses(env.NODE_IPS).includes(request.headers.get("cf-connecting-ip") ?? "");
-        const scoped = env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode) } : env;
-        const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, scoped)), config.deadlineMs);
-        return json(await buildEnvelope({
-          miner: config.miner,
-          version: config.version,
-          intent: config.intent,
-          inputs: await describeInputs(answer.inputs),
-          sources: answer.sources,
-          method: answer.method,
-          result: answer.result,
-          limits: answer.limits,
-        }));
-      } catch (error) {
-        if (error instanceof MinerError) return errorResponse(error);
-        console.error("unhandled", (error as Error)?.name, (error as Error)?.message);
-        return errorResponse(new MinerError("internal_error", "the miner failed to process this request", 500, true));
+      };
+
+      const response = await respond();
+      // Every caller is written down; a flood from one address only up to its first refusal, to spare the database.
+      if (env.BUDGET && !repeatRefusal) {
+        const path = pathname === config.path || pathname === "/health" ? pathname : "other";
+        const written = recordCall(env.BUDGET, { miner: config.miner, ip, method: request.method, path, status: response.status, agent: request.headers.get("user-agent") ?? "" });
+        if (ctx) ctx.waitUntil(written);
+        else await written;
       }
+      return response;
     },
   };
 }

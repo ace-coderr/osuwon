@@ -1,5 +1,6 @@
 // Checks each miner.yaml against the documented closed field sets, against the intent's request and response
 // fields, and against a live answer. Usage: node tools/yaml-check/check.mjs   (prints the sha256 to register)
+// OFFLINE=1 leaves out the live answer, so no request reaches a miner.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as yaml from "js-yaml";
@@ -59,6 +60,7 @@ for (const name of ["osuwon-covenant", "osuwon-extract", "osuwon-classify", "osu
     for (const f of Object.keys(map.output)) if (!fields.includes(f)) problems.push(`${intent}: ${f} is not a response field`);
 
     // Every mapped path must exist in what the live miner answers.
+    if (process.env.OFFLINE) continue;
     const sample = JSON.parse(readFileSync(new URL(`tools/node-check/cases/${name}.json`, root), "utf8")).cases[0].params;
     const url = new URL(y.base_url + endpoint.external_path);
     if (endpoint.method === "GET") url.search = new URLSearchParams(sample);

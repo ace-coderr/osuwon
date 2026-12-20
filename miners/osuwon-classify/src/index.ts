@@ -25,7 +25,7 @@ export const miner = createMiner<Env>({
   intent: "TEXT_CLASSIFICATION_GENERAL",
   path: "/classify",
   maxBodyBytes: 40_000,
-  perMinute: 6,
+  perMinute: 20,
   deadlineMs: 40_000,
   health: () => ({ models: MODELS.map((m) => m.id), max_text_chars: MAX_CHARS }),
   async answer(params, env) {

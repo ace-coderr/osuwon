@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { budgeted, estimateTokens, neurons, PUBLIC_LIMIT, usedToday, type Db } from "../src/budget.ts";
 import { askJson, MODELS } from "../src/llm.ts";
 import { createMiner } from "../src/worker.ts";
 
 // The real statements run against SQLite, which is what D1 is.
-const database = (used?: number): Db => {
-  const sql = new DatabaseSync(":memory:");
-  sql.exec("CREATE TABLE neurons (day TEXT PRIMARY KEY, used REAL NOT NULL)");
+const database = (used?: number, sql = new DatabaseSync(":memory:")): Db => {
+  sql.exec(readFileSync(new URL("../schema.sql", import.meta.url), "utf8"));
   if (used !== undefined) sql.prepare("INSERT INTO neurons VALUES (?, ?)").run(new Date().toISOString().slice(0, 10), used);
   return {
     prepare: (text) => ({
@@ -69,4 +69,32 @@ test("the estimate errs high on the prompts measured live", () => {
   // Digits and symbols count singly; words count a token per four letters.
   assert.equal(estimateTokens("USD 1,000.00"), 9);
   assert.ok(estimateTokens("The Supplier shall deliver 50 chairs by 1 March 2027.") >= 12);
+});
+
+const echo = (perMinute: number) =>
+  createMiner({
+    miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute, deadlineMs: 1000, health: () => ({}),
+    answer: async () => ({ inputs: {}, sources: [], method: "m", result: {}, limits: [] }),
+  });
+const from = (ip: string, path = "/do?text=private") => new Request(`https://m.test${path}`, { headers: { "cf-connecting-ip": ip, "user-agent": "probe/1.0" } });
+
+test("the node is not held to the per-address limit", async () => {
+  const app = echo(2);
+  const env = { NODE_IPS: "203.0.113.7", RATE_LIMITER: { limit: async () => ({ success: false }) } };
+  for (let i = 0; i < 25; i++) assert.equal((await app.fetch(from("203.0.113.7"), env)).status, 200);
+  assert.equal((await app.fetch(from("198.51.100.1"), env)).status, 429);
+});
+
+test("callers are written down without what they sent, and a flood only once over the limit", async () => {
+  const sql = new DatabaseSync(":memory:");
+  const env = { BUDGET: database(0, sql) };
+  const app = echo(2);
+  for (let i = 0; i < 6; i++) await app.fetch(from("198.51.100.1"), env);
+  const waited: Promise<unknown>[] = [];
+  await app.fetch(from("198.51.100.2", "/secret-in-path"), env, { waitUntil: (work) => void waited.push(work) });
+  await Promise.all(waited);
+  const rows = sql.prepare("SELECT ip, method, path, status, agent FROM calls ORDER BY rowid").all() as any[];
+  assert.deepEqual(rows.map((r) => [r.ip, r.path, r.status]), [["198.51.100.1", "/do", 200], ["198.51.100.1", "/do", 200], ["198.51.100.1", "/do", 429], ["198.51.100.2", "other", 404]]);
+  assert.equal(rows[0].agent, "probe/1.0");
+  assert.doesNotMatch(JSON.stringify(rows), /private|secret/);
 });

@@ -18,10 +18,10 @@ errors:
   code_path: error.code
 limitations:
   - code: MAX_TEXT_LENGTH
-    message: text must be at most 8000 characters
+    message: text must be at most 6000 characters; text that is mostly figures is limited to about 1700
     param: text
     property: length
-    value_num: 8000
+    value_num: 6000
     operator: lte
   - code: MAX_CATEGORIES_LENGTH
     message: categories must be at most 1000 characters
@@ -30,9 +30,9 @@ limitations:
     value_num: 1000
     operator: lte
   - code: RATE_PER_MINUTE
-    message: 30 requests per minute
+    message: 20 requests per minute per caller
     property: rate
-    value_num: 30
+    value_num: 20
     window_seconds: 60
 endpoints:
   - path: /classify
@@ -48,7 +48,7 @@ endpoints:
           - name: text
             type: string
             intents: ["*"]
-            description: "The text to classify, without the instruction around it. At most 8000 characters."
+            description: "The text to classify, without the instruction around it. At most 6000 characters."
           - name: categories
             type: string
             intents: ["*"]

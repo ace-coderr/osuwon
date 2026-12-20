@@ -45,7 +45,8 @@ Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
 - Workers AI free allocation is 10,000 neurons a day, shared by the three model miners.
 
 ## Cost limits
-- 6 requests a minute per IP.
-- The three model miners share a daily count of neurons. From 8,000 only the node's addresses (`NODE_IPS`) are
-  answered, up to 10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
-- `miner.yaml` still states 30 requests a minute and the longer input limits it was validated with.
+- 20 requests a minute per IP. The node's addresses (`NODE_IPS`) are exempt.
+- The three model miners share a daily count of neurons. From 8,000 only the node's addresses are answered, up to
+  10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
+- Each request's time, source address, method, route, status and client name are kept for a week in the same
+  database, never its content, and no route serves them.

@@ -39,7 +39,7 @@ export const miner = createMiner<Env>({
   intent: "CONTRACT_OBLIGATION_AUDIT_GENERAL",
   path: "/audit",
   maxBodyBytes: 64_000,
-  perMinute: 6,
+  perMinute: 20,
   deadlineMs: 55_000,
   health: () => ({ models: MODELS.map((m) => m.id), max_contract_chars: MAX_CHARS }),
   async answer(params, env) {

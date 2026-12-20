@@ -19,15 +19,15 @@ errors:
   code_path: error.code
 limitations:
   - code: MAX_CONTENT_LENGTH
-    message: content must be at most 12000 characters
+    message: content must be at most 8000 characters; text that is mostly figures is limited to about 2700
     param: content
     property: length
-    value_num: 12000
+    value_num: 8000
     operator: lte
   - code: RATE_PER_MINUTE
-    message: 30 requests per minute
+    message: 20 requests per minute per caller
     property: rate
-    value_num: 30
+    value_num: 20
     window_seconds: 60
 endpoints:
   - path: /extract
@@ -43,7 +43,7 @@ endpoints:
           - name: content
             type: string
             intents: ["*"]
-            description: "The document text copied word for word, or one https link to it. At most 12000 characters."
+            description: "The document text copied word for word, or one https link to it. At most 8000 characters."
           - name: fields
             type: string
             intents: ["*"]

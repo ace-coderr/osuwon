@@ -1,0 +1,230 @@
+{
+ "path": "/cve",
+ "cases": [
+  {
+   "q": "What is the CVSS v3 base score of CVE-2021-44228?",
+   "params": {
+    "cve_id": "CVE-2021-44228"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2021-44228"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     10
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2024-3094?",
+   "params": {
+    "cve_id": "CVE-2024-3094"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2024-3094"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     10
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2014-0160?",
+   "params": {
+    "cve_id": "CVE-2014-0160"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2014-0160"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.5
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2017-0144?",
+   "params": {
+    "cve_id": "CVE-2017-0144"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2017-0144"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     8.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2023-4863?",
+   "params": {
+    "cve_id": "CVE-2023-4863"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2023-4863"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     8.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2023-44487?",
+   "params": {
+    "cve_id": "CVE-2023-44487"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2023-44487"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     7.5
+    ],
+    [
+     "result.severity",
+     "eq",
+     "HIGH"
+    ]
+   ]
+  },
+  {
+   "q": "What is the CVSS v3 base score of CVE-2014-6271?",
+   "params": {
+    "cve_id": "CVE-2014-6271"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2014-6271"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ],
+    [
+     "result.severity",
+     "eq",
+     "CRITICAL"
+    ]
+   ]
+  },
+  {
+   "q": "Is CVE-2023-34362 actively exploited?",
+   "params": {
+    "cve_id": "CVE-2023-34362"
+   },
+   "expect": [
+    [
+     "result.kev.listed",
+     "eq",
+     true
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ],
+    [
+     "result.published",
+     "has",
+     "2023-06"
+    ]
+   ]
+  },
+  {
+   "q": "Whole question as the identifier.",
+   "params": {
+    "cve_id": "How severe is cve-2022-22965 (Spring4Shell)?"
+   },
+   "expect": [
+    [
+     "result.cve_id",
+     "eq",
+     "CVE-2022-22965"
+    ],
+    [
+     "result.cvss_score",
+     "eq",
+     9.8
+    ],
+    [
+     "result.references.0",
+     "has",
+     "nvd.nist.gov"
+    ]
+   ]
+  },
+  {
+   "q": "An identifier that does not exist.",
+   "params": {
+    "cve_id": "CVE-2099-12345"
+   },
+   "expect": [
+    [
+     "result.cvss_score",
+     "eq",
+     null
+    ],
+    [
+     "result.description",
+     "has",
+     "no record"
+    ]
+   ]
+  }
+ ]
+}

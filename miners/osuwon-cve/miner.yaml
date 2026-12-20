@@ -1,0 +1,58 @@
+version: "1"
+kind: miner
+slug: osuwon-cve
+protocol: generic
+name: Osuwon CVE (CVSS score with sources)
+description: >-
+  Looks up one CVE identifier. Returns the published CVSS base score and severity, description, publish date and
+  references from the NVD record and the GitHub Security Advisory, with CISA known-exploited status, FIRST EPSS
+  and a note where sources disagree. This product uses the NVD API but is not endorsed or certified by the NVD.
+base_url: https://osuwon-cve.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 60 requests per minute
+    property: rate
+    value_num: 60
+    window_seconds: 60
+endpoints:
+  - path: /cve
+    external_path: /cve
+    method: GET
+    description: >-
+      CVSS base score, severity, description, publish date, references, exploitation status and EPSS for a CVE
+      identifier such as CVE-2021-44228.
+    intents: [CVE_LOOKUP_CVSS]
+    params:
+      query:
+        required:
+          - name: cve_id
+            type: string
+            intents: ["*"]
+            description: "One CVE identifier in the form CVE-YYYY-NNNN, for example CVE-2024-3094."
+semantics:
+  signal_mapping:
+    label_field: result.severity
+    reason_field: result.note
+  supported_intents:
+    - CVE_LOOKUP_CVSS
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /cve
+    input:
+      cve_id: { from: cve_id, how: "The CVE identifier only, upper case." }
+    output:
+      cve_id: { path: result.cve_id }
+      cvss_score: { path: result.cvss_score }
+      severity: { path: result.severity }
+      description: { path: result.description }
+      published: { path: result.published }
+      references: { path: result.references }

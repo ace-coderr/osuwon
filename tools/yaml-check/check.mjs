@@ -1,0 +1,75 @@
+// Checks each miner.yaml against the documented closed field sets, against the intent's request and response
+// fields, and against a live answer. Usage: node tools/yaml-check/check.mjs   (prints the sha256 to register)
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import * as yaml from "js-yaml";
+
+const root = new URL("../../", import.meta.url);
+const NODE = "https://devnode.telegraphprotocol.com";
+const only = (where, obj, keys, problems) => {
+  for (const k of Object.keys(obj ?? {})) if (!keys.includes(k)) problems.push(`${where}: field ${k} is not allowed`);
+};
+const at = (obj, path) => path.split(".").reduce((o, k) => o?.[k], obj);
+const get = async (url, init) => {
+  for (let i = 0; ; i++) {
+    try {
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
+    } catch (error) {
+      if (i === 5) throw error;
+      await new Promise((done) => setTimeout(done, 3000));
+    }
+  }
+};
+
+let bad = 0;
+for (const name of ["osuwon-covenant", "osuwon-extract", "osuwon-classify", "osuwon-cve"]) {
+  const bytes = readFileSync(new URL(`miners/${name}/miner.yaml`, root));
+  const y = yaml.load(bytes.toString("utf8"));
+  const problems = [];
+  if (bytes.includes(13)) problems.push("file has CR line endings");
+  only("root", y, ["version", "kind", "id", "slug", "protocol", "name", "description", "base_url", "docs", "auth", "endpoints", "semantics", "intent_mapping", "errors", "limitations", "input_schema", "output_schema", "polling", "cache_ttl_sec", "rate_limit_per_sec", "circuit_threshold", "circuit_cooldown_seconds", "on_chain"], problems);
+  for (const k of ["version", "kind", "slug", "name", "base_url"]) if (!y[k]) problems.push(`missing ${k}`);
+  if (y.version !== "1") problems.push("version must be the string 1");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(y.slug) || y.slug !== name) problems.push("slug");
+  only("semantics", y.semantics, ["signal_mapping", "supported_intents"], problems);
+  only("signal_mapping", y.semantics.signal_mapping, ["confidence_field", "label_field", "reason_field"], problems);
+  for (const [i, l] of y.limitations.entries()) only(`limitations.${i}`, l, ["code", "message", "param", "property", "value_bytes", "value_num", "operator", "window_seconds"], problems);
+  const params = {};
+  for (const [i, e] of y.endpoints.entries()) {
+    only(`endpoints.${i}`, e, ["path", "external_path", "method", "description", "intents", "params", "endpoint_base_url", "content_type", "multipart_fields", "param_map"], problems);
+    for (const k of ["path", "external_path", "method", "description", "intents"]) if (!e[k]) problems.push(`endpoint missing ${k}`);
+    for (const group of Object.values(e.params ?? {}))
+      for (const p of [...(group.required ?? []), ...(group.optional ?? [])]) {
+        only(`param ${p.name}`, p, ["name", "type", "intents", "description", "accepted_fields"], problems);
+        params[p.name] = p;
+      }
+  }
+  for (const intent of y.semantics.supported_intents) {
+    const schema = await (await get(`${NODE}/engine/v1/intents/${intent}`)).json();
+    const map = y.intent_mapping[intent];
+    const endpoint = y.endpoints.find((e) => e.path === map?.endpoint);
+    if (!endpoint?.intents.includes(intent)) problems.push(`${intent}: mapping has no endpoint serving it`);
+    const inputs = schema.request.params.map((p) => p.name);
+    for (const [param, spec] of Object.entries(map.input)) {
+      if (!params[param]) problems.push(`${intent}: input ${param} is not a declared param`);
+      if (!inputs.includes(spec.from)) problems.push(`${intent}: ${spec.from} is not an intent input`);
+    }
+    const fields = schema.response.fields.map((f) => f.name);
+    for (const f of fields) if (!map.output[f]) problems.push(`${intent}: response field ${f} is not mapped`);
+    for (const f of Object.keys(map.output)) if (!fields.includes(f)) problems.push(`${intent}: ${f} is not a response field`);
+
+    // Every mapped path must exist in what the live miner answers.
+    const sample = JSON.parse(readFileSync(new URL(`tools/node-check/cases/${name}.json`, root), "utf8")).cases[0].params;
+    const url = new URL(y.base_url + endpoint.external_path);
+    if (endpoint.method === "GET") url.search = new URLSearchParams(sample);
+    const res = await get(url, endpoint.method === "GET" ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(sample) });
+    const answer = await res.json();
+    if (res.status !== 200) problems.push(`live call answered ${res.status}`);
+    const paths = [...Object.values(map.output).map((o) => o.path), ...Object.values(y.semantics.signal_mapping)];
+    for (const p of paths) if (at(answer, p) === undefined) problems.push(`path ${p} is absent from the live answer`);
+  }
+  console.log(`${name}: ${problems.length ? "PROBLEMS" : "ok"}  sha256=${createHash("sha256").update(bytes).digest("hex")}  ${bytes.length} bytes`);
+  for (const p of problems) console.log(`  - ${p}`);
+  bad += problems.length;
+}
+process.exitCode = bad ? 1 : 0;

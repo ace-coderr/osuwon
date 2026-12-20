@@ -1,0 +1,39 @@
+# osuwon-covenant
+
+**Intent:** `CONTRACT_OBLIGATION_AUDIT_GENERAL`
+
+## Weakness it fixes
+Incumbent leader score 0.054 (MINER_GAPS.md row 1). In MCP_EVIDENCE.md the same contract question could not be
+routed (W17, W18: HTTP 503), and on retry R3 `contract-fedreg-agencies` answered with a list of US federal
+agencies.
+
+## Sources and models
+| Used | Licence | Paid use |
+|---|---|---|
+| `@cf/mistralai/mistral-small-3.1-24b-instruct` (Workers AI), primary | Apache-2.0 | allowed |
+| `@cf/ibm-granite/granite-4.0-h-micro` (Workers AI), fallback | Apache-2.0 | allowed |
+
+No outside data. Only the contract sent is read. A link is fetched only from the allow-list in
+`packages/core/src/text.ts`.
+
+## Method
+The text is split into numbered clauses with character positions. The model lists candidate obligations; code then
+keeps only those tied to a real clause, with a party, penalty and trigger that appear in the text. Dates and amounts
+are read from the clause by rule. The verdict, overdue flags, risk flags and missing-clause checklist are rules.
+
+## Answer fields
+| Intent field | Path | Content |
+|---|---|---|
+| `verdict` | `result.verdict` | Compliant, Partially compliant, Non-compliant or Unclear |
+| `obligations` | `result.obligations` | one line each: party, action, due date, payment, status, clause |
+| `clauses` | `result.clauses` | quoted wording, character range, risk flags |
+| `summary` | `result.summary` | counts, overdue items, missing clauses |
+
+Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
+
+## Limits
+- At most 12000 characters; 30 requests a minute per IP.
+- Without statements about what was delivered, the verdict is `Unclear`: the miner does not assume performance.
+- The missing-clause and risk checks are a fixed wording checklist, not legal review or legal advice.
+- English. Dates written as "1 November 2026" or ISO form.
+- Workers AI free allocation is 10,000 neurons a day, shared by the three model miners.

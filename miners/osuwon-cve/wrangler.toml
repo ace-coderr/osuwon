@@ -1,0 +1,16 @@
+name = "osuwon-cve"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "2004"
+
+[ratelimits.simple]
+limit = 60
+period = 60
+
+[observability]
+enabled = true

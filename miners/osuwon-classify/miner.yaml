@@ -1,0 +1,72 @@
+version: "1"
+kind: miner
+slug: osuwon-classify
+protocol: generic
+name: Osuwon Classify (one label from your list)
+description: >-
+  Puts a text into one of the categories you list, with a short reason and a confidence based on whether
+  independent readings agree. It never returns a label that is not in your list.
+base_url: https://osuwon-classify.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: MAX_TEXT_LENGTH
+    message: text must be at most 8000 characters
+    param: text
+    property: length
+    value_num: 8000
+    operator: lte
+  - code: MAX_CATEGORIES_LENGTH
+    message: categories must be at most 1000 characters
+    param: categories
+    property: length
+    value_num: 1000
+    operator: lte
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /classify
+    external_path: /classify
+    method: POST
+    description: >-
+      Classify a text such as a support ticket, email, review or news line into one of the given categories. Send
+      the text alone as text and the allowed labels, comma separated, as categories.
+    intents: [TEXT_CLASSIFICATION_GENERAL]
+    params:
+      body:
+        required:
+          - name: text
+            type: string
+            intents: ["*"]
+            description: "The text to classify, without the instruction around it. At most 8000 characters."
+          - name: categories
+            type: string
+            intents: ["*"]
+            description: "The allowed labels, comma separated, for example: billing, technical, account issue. At least two."
+semantics:
+  signal_mapping:
+    label_field: result.category
+    confidence_field: result.confidence
+    reason_field: result.reason
+  supported_intents:
+    - TEXT_CLASSIFICATION_GENERAL
+intent_mapping:
+  TEXT_CLASSIFICATION_GENERAL:
+    endpoint: /classify
+    input:
+      text: { from: text, how: "The text to be classified, exactly as given." }
+      categories: { from: categories, how: "The labels to choose from, comma separated, as given." }
+    output:
+      category: { path: result.category }
+      reason: { path: result.reason }
+      confidence: { path: result.confidence }

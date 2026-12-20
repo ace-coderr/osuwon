@@ -1,0 +1,65 @@
+version: "1"
+kind: miner
+slug: osuwon-covenant
+protocol: generic
+name: Osuwon Covenant (contract obligation audit)
+description: >-
+  Audits contract text. Returns who owes what by when, the clause wording with its character position, clauses
+  that are risky or missing, a compliance verdict and a summary. A date, payment or name is reported only if it
+  is in the contract.
+base_url: https://osuwon-covenant.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: MAX_CONTRACT_LENGTH
+    message: contract must be at most 12000 characters
+    param: contract
+    property: length
+    value_num: 12000
+    operator: lte
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /audit
+    external_path: /audit
+    method: POST
+    description: >-
+      Audit a contract or a list of clauses for obligations, deadlines, payments, overdue items, risky or missing
+      clauses and compliance. Send the whole contract wording, including any statement of what has been delivered
+      and today's date, as contract.
+    intents: [CONTRACT_OBLIGATION_AUDIT_GENERAL]
+    params:
+      body:
+        required:
+          - name: contract
+            type: string
+            intents: ["*"]
+            description: >-
+              The full contract or clause text, copied word for word with any facts about performance and dates.
+              A single https link to a document on an allowed public host is also accepted. At most 12000 characters.
+semantics:
+  signal_mapping:
+    label_field: result.verdict
+    reason_field: result.summary
+  supported_intents:
+    - CONTRACT_OBLIGATION_AUDIT_GENERAL
+intent_mapping:
+  CONTRACT_OBLIGATION_AUDIT_GENERAL:
+    endpoint: /audit
+    input:
+      contract: { from: contract, how: "The whole contract text exactly as given, never shortened or summarised." }
+    output:
+      verdict: { path: result.verdict }
+      obligations: { path: result.obligations }
+      clauses: { path: result.clauses }
+      summary: { path: result.summary }

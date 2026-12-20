@@ -38,3 +38,14 @@ This is an engineering reading of the published terms, not legal advice.
 - Nigeria NBS terms (needed if CPI comes from NBS).
 - CBP MPF/HMF publications (US federal; the MPF figures used here came from a freight forwarder's summary).
 - Any translation model for Yoruba. Pick one and check its licence first; some popular ones are non-commercial.
+
+## Used by the four miners (2026-12-20)
+| Item | Used by | Licence | Condition met |
+|---|---|---|---|
+| `mistral-small-3.1-24b-instruct` (Workers AI) | covenant, extract, classify | Apache-2.0 (model card on Hugging Face) | named in each answer's `sources` |
+| `granite-4.0-h-micro` (Workers AI, fallback) | covenant, extract, classify | Apache-2.0 (model card on Hugging Face) | named in each answer's `sources` |
+| NVD CVE API 2.0 | cve | NVD API terms | notice in every answer and in the YAML |
+| CISA KEV | cve | CC0-1.0 | no logo, no implied endorsement |
+| FIRST EPSS | cve | free use with attribution | attributed in `sources` |
+| OSV: GitHub Advisory records only | cve | CC-BY-4.0 | attributed and linked in `sources` |
+| `wrangler`, `typescript`, `js-yaml`, `@types/node` | build and tests only | MIT, Apache-2.0, MIT, MIT | not shipped in the Workers |

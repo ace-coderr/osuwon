@@ -1,0 +1,37 @@
+# osuwon-extract
+
+**Intent:** `CONTENT_EXTRACTION_GENERAL`
+
+## Weakness it fixes
+The ranked leader scores 0.915, so this is not an empty field. In MCP_EVIDENCE.md W46, `livecert` returned every
+field empty on a receipt (W47, `praman`, was right). This miner aims to be right on general documents, not one
+domain.
+
+## Sources and models
+| Used | Licence | Paid use |
+|---|---|---|
+| `@cf/mistralai/mistral-small-3.1-24b-instruct` (Workers AI), primary | Apache-2.0 | allowed |
+| `@cf/ibm-granite/granite-4.0-h-micro` (Workers AI), fallback | Apache-2.0 | allowed |
+
+Links are fetched only from the allow-list in `packages/core/src/text.ts`.
+
+## Method
+The model finds the requested fields; a value is kept only if it appears in the document. Totals, tax, dates,
+emails, phone and invoice numbers are also read by rule, and the rule wins.
+
+## Answer fields
+| Intent field | Path | Content |
+|---|---|---|
+| `title` | `result.title` | the document's title if it has one |
+| `content` | `result.content` | the text read, up to 4000 characters |
+| `url` | `result.url` | the link fetched, if any |
+| `entities` | `result.entities` | "type: value" |
+| `brief` | `result.brief` | "name: value" pairs, at most 80 characters, values never cut |
+
+Extra: `fields`, a map of every requested field to its value or null.
+
+## Limits
+- At most 12000 characters; 30 requests a minute per IP.
+- Values are copied, never computed or converted.
+- `brief` drops later fields when they do not fit; `fields` holds them all.
+- No images or PDFs; send their text.

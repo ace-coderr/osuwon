@@ -1,0 +1,67 @@
+version: "1"
+kind: miner
+slug: osuwon-extract
+protocol: generic
+name: Osuwon Extract (fields from any document)
+description: >-
+  Extracts the fields you name from any document: receipts, invoices, emails, CVs, notices or news. Returns title,
+  content, url, named entities and the requested values as "name: value" pairs. A value is returned only if it
+  appears in the document; a missing field stays empty.
+base_url: https://osuwon-extract.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: MAX_CONTENT_LENGTH
+    message: content must be at most 12000 characters
+    param: content
+    property: length
+    value_num: 12000
+    operator: lte
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /extract
+    external_path: /extract
+    method: POST
+    description: >-
+      Extract named fields from a document's text, or from a page at a link on an allowed public host. Send the
+      document itself as content and the wanted field names, comma separated, as fields.
+    intents: [CONTENT_EXTRACTION_GENERAL]
+    params:
+      body:
+        required:
+          - name: content
+            type: string
+            intents: ["*"]
+            description: "The document text copied word for word, or one https link to it. At most 12000 characters."
+          - name: fields
+            type: string
+            intents: ["*"]
+            description: "Names of the values to extract, comma separated, for example: merchant, date, total."
+semantics:
+  signal_mapping:
+    reason_field: result.brief
+  supported_intents:
+    - CONTENT_EXTRACTION_GENERAL
+intent_mapping:
+  CONTENT_EXTRACTION_GENERAL:
+    endpoint: /extract
+    input:
+      content: { from: content, how: "The whole document text exactly as given, or the link to it." }
+      fields: { from: fields, how: "The field names asked for, comma separated." }
+    output:
+      title: { path: result.title }
+      content: { path: result.content }
+      url: { path: result.url }
+      entities: { path: result.entities }
+      brief: { path: result.brief }

@@ -1,0 +1,86 @@
+import { MinerError } from "./errors.ts";
+import { readParams } from "./input.ts";
+import { buildEnvelope, describeInputs, type Source } from "./receipt.ts";
+
+export interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
+export interface Answer {
+  /** The parameters actually used. */
+  inputs: Record<string, string>;
+  sources: Source[];
+  method: string;
+  result: Record<string, unknown>;
+  limits: string[];
+}
+
+export interface MinerConfig<Env> {
+  miner: string;
+  version: string;
+  intent: string;
+  path: string;
+  maxBodyBytes: number;
+  /** Requests per minute per client address, used when no rate-limit binding is configured. */
+  perMinute: number;
+  health: (env: Env) => Record<string, unknown>;
+  answer: (params: Record<string, string>, env: Env) => Promise<Answer>;
+}
+
+const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "x-content-type-options": "nosniff", "cache-control": "no-store", ...headers },
+  });
+
+export const errorResponse = (error: MinerError, headers: Record<string, string> = {}) =>
+  json({ error: { code: error.code, message: error.message, retryable: error.retryable } }, error.status, headers);
+
+export function createMiner<Env extends { RATE_LIMITER?: RateLimiter }>(config: MinerConfig<Env>) {
+  const windows = new Map<string, { start: number; count: number }>();
+
+  async function allowed(request: Request, env: Env): Promise<boolean> {
+    const key = request.headers.get("cf-connecting-ip") ?? "unknown";
+    if (env.RATE_LIMITER) return (await env.RATE_LIMITER.limit({ key })).success;
+    const now = Date.now();
+    if (windows.size > 5000) windows.clear();
+    const w = windows.get(key);
+    if (!w || now - w.start >= 60_000) {
+      windows.set(key, { start: now, count: 1 });
+      return true;
+    }
+    return ++w.count <= config.perMinute;
+  }
+
+  return {
+    async fetch(request: Request, env: Env): Promise<Response> {
+      try {
+        const { pathname } = new URL(request.url);
+        if (pathname === "/health") return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...config.health(env) });
+        if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
+        if (request.method !== "GET" && request.method !== "POST") {
+          return errorResponse(new MinerError("method_not_allowed", "use GET or POST", 405), { allow: "GET, POST" });
+        }
+        if (!(await allowed(request, env))) {
+          return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
+        }
+        const params = await readParams(request, config.maxBodyBytes);
+        const answer = await config.answer(params, env);
+        return json(await buildEnvelope({
+          miner: config.miner,
+          version: config.version,
+          intent: config.intent,
+          inputs: await describeInputs(answer.inputs),
+          sources: answer.sources,
+          method: answer.method,
+          result: answer.result,
+          limits: answer.limits,
+        }));
+      } catch (error) {
+        if (error instanceof MinerError) return errorResponse(error);
+        console.error("unhandled", (error as Error)?.name, (error as Error)?.message);
+        return errorResponse(new MinerError("internal_error", "the miner failed to process this request", 500, true));
+      }
+    },
+  };
+}

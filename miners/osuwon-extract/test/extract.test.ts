@@ -1,0 +1,105 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import miner from "../src/index.ts";
+import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities, ruleValue } from "../src/logic.ts";
+import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
+
+// MCP_EVIDENCE.md W46: the #1 incumbent returned every field empty for this receipt.
+const RECEIPT = "BLUE BOTTLE COFFEE 12/03/2026 Latte 5.50 Croissant 4.25 Tax 0.85 Total 10.60";
+const ASK = "Extract the merchant name, date and total amount.";
+
+const env = (reply: unknown) => ({ AI: { run: async () => ({ response: JSON.stringify(reply) }) } });
+const good = { fields: { "merchant name": "BLUE BOTTLE COFFEE", date: "12/03/2026", "total amount": "10.60" }, entities: [{ type: "organization", value: "BLUE BOTTLE COFFEE" }], title: null };
+const post = (content: string, fields: string, e: any = env(good)) =>
+  miner.fetch(new Request("https://m.test/extract", { method: "POST", body: JSON.stringify({ content, fields }), headers: { "content-type": "application/json" } }), e);
+
+test("field lists are split", () => {
+  assert.deepEqual(parseFields("the merchant name, date and total amount."), ["merchant name", "date", "total amount"]);
+});
+
+test("golden: the receipt trap returns merchant, date and total", async () => {
+  const res = await post(RECEIPT, "merchant name, date, total amount");
+  const body = (await res.json()) as any;
+  assert.equal(await verifyEnvelope(body), true);
+  assert.equal(body.result.brief, "merchant name: BLUE BOTTLE COFFEE, date: 12/03/2026, total amount: 10.60");
+  assert.ok(body.result.brief.length <= 80);
+  assert.ok(body.result.entities.includes("organization: BLUE BOTTLE COFFEE"));
+  assert.equal(body.result.url, null);
+});
+
+test("golden: a whole request sent as content still works", async () => {
+  const whole = `Receipt text: '${RECEIPT}'. ${ASK}`;
+  assert.equal(documentIn(whole), RECEIPT);
+  const body = (await (await post(whole, "merchant name, date, total amount")).json()) as any;
+  assert.equal(body.result.fields["total amount"], "10.60");
+});
+
+test("rules fill what the model misses, and invented values are refused", async () => {
+  const lying = { fields: { "merchant name": "Starbucks", date: null, "total amount": "99.99" }, entities: [{ type: "person", value: "Nobody" }] };
+  const body = (await (await post(RECEIPT, "merchant name, date, total amount", env(lying))).json()) as any;
+  assert.equal(body.result.fields["merchant name"], null);
+  assert.equal(body.result.fields["total amount"], "10.60");
+  assert.equal(body.result.fields.date, "12/03/2026");
+  assert.ok(!body.result.entities.some((e: string) => /Nobody|Starbucks/.test(e)));
+  assert.ok(body.limits.some((l: string) => l === "Not found: merchant name."));
+});
+
+test("labelled amounts: total is not the subtotal, and due date is not the invoice date", () => {
+  const inv = "Invoice #: INV-2041\nDate: 3 May 2026\nSubtotal $1,000.00\nTax $75.00\nTotal $1,075.00\nDue: 2 June 2026\nbilling@acme.example";
+  assert.equal(ruleValue("total", inv), "$1,075.00");
+  assert.equal(ruleValue("subtotal", inv), "$1,000.00");
+  assert.equal(ruleValue("tax", inv), "$75.00");
+  assert.equal(ruleValue("due date", inv), "2 June 2026");
+  assert.equal(ruleValue("invoice date", inv), "3 May 2026");
+  assert.equal(ruleValue("invoice number", inv), "INV-2041");
+  assert.equal(ruleValue("email", inv), "billing@acme.example");
+  assert.equal(ruleValue("colour", inv), null);
+  assert.ok(ruleEntities(inv).includes("amount: $75.00"));
+  assert.ok(!ruleEntities(inv).some((e) => e.startsWith("phone")));
+});
+
+test("\"no\" inside a word is not an invoice number label", () => {
+  const inv = "INVOICE\nNorthwind Traders Ltd\nInvoice No: NW-4471";
+  assert.equal(ruleValue("invoice number", inv), "NW-4471");
+  assert.equal(ruleValue("invoice number", "INVOICE\nNorthwind Traders"), null);
+});
+
+test("a list in one string, or an empty entity field, is filled only from the document", () => {
+  const doc = "Dangote Refinery met the Nigerian National Petroleum Company.";
+  assert.deepEqual(resolveFields(["organisations"], { organisations: "Dangote Refinery and Nigerian National Petroleum Company" }, doc),
+    { organisations: "Dangote Refinery; Nigerian National Petroleum Company" });
+  assert.deepEqual(fillFromEntities({ organisations: null }, ["organization: Dangote Refinery", "person: X"]), { organisations: "Dangote Refinery" });
+});
+
+test("general documents: a plain list field is grounded value by value", () => {
+  const doc = "The meeting between Ada Obi and Tunde Bello in Lagos agreed a launch.";
+  assert.deepEqual(resolveFields(["people"], { people: ["Ada Obi", "Tunde Bello"] }, doc), { people: "Ada Obi; Tunde Bello" });
+  assert.deepEqual(resolveFields(["people"], { people: ["Ada Obi", "Grace Hopper"] }, doc), { people: null });
+});
+
+test("brief never exceeds 80 characters and never cuts a value in the middle", () => {
+  const line = brief({ "supplier name": "A".repeat(40), "buyer name": "B".repeat(40), total: "5" })!;
+  assert.ok(line.length <= 80);
+  assert.equal(line, `supplier: ${"A".repeat(40)}, total: 5`);
+  assert.equal(brief({ a: null }), null);
+});
+
+test("an HTML page from an allowed host gives title, text and url", async () => {
+  const fetcher = async () => new Response("<html><head><title>Release notes</title></head><body><p>Version 2.1 shipped on 4 May 2026.</p></body></html>", { headers: { "content-type": "text/html" } });
+  const e = { ...env({ fields: { version: "2.1" }, entities: [] }), FETCHER: fetcher };
+  const body = (await (await post("https://en.wikipedia.org/wiki/X", "version", e)).json()) as any;
+  assert.equal(body.result.title, "Release notes");
+  assert.equal(body.result.url, "https://en.wikipedia.org/wiki/X");
+  assert.equal(body.result.brief, "version: 2.1");
+});
+
+test("failures are labelled", async () => {
+  const code = async (r: Response) => [r.status, ((await r.json()) as any).error.code];
+  assert.deepEqual(await code(await post("", "a")), [400, "invalid_input"]);
+  assert.deepEqual(await code(await post("text here", "")), [400, "invalid_input"]);
+  assert.deepEqual(await code(await post("x".repeat(13_000), "a")), [413, "input_too_large"]);
+  assert.deepEqual(await code(await post("http://en.wikipedia.org/x", "a")), [422, "link_not_allowed"]);
+  assert.deepEqual(await code(await post(RECEIPT, "date", env("junk"))), [502, "model_bad_output"]);
+  const down = { ...env(good), FETCHER: async () => { throw new TypeError("x"); } };
+  assert.deepEqual(await code(await post("https://en.wikipedia.org/wiki/X", "a", down)), [502, "upstream_error"]);
+});

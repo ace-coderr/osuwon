@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-21T09:19:09.894Z",
+ "ran_at": "2026-12-21T12:17:43.823Z",
  "passed": 3,
  "total": 3,
  "rows": [
@@ -8,7 +8,7 @@
    "q": "fixed: google.com",
    "pass": true,
    "status": 200,
-   "ms": 1326,
+   "ms": 652,
    "failed": [],
    "result": {
     "safe": true,
@@ -54,7 +54,7 @@
    "q": "fixed: example.com",
    "pass": true,
    "status": 200,
-   "ms": 232,
+   "ms": 728,
    "failed": [],
    "result": {
     "safe": true,
@@ -100,7 +100,7 @@
    "q": "fixed: WICAR EICAR file",
    "pass": true,
    "status": 200,
-   "ms": 224,
+   "ms": 471,
    "failed": [],
    "result": {
     "safe": false,

@@ -39,6 +39,9 @@ Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
 - A linked page too large to read whole is refused (422), never audited in part.
 - Answers within 55 s or returns a labelled 504; each model attempt has 25 s.
 - The model sometimes lists only one of two instalments written under one verb.
+- A sentence with two "shall" duties ("shall collect ... and shall pay ... by ...") is read by rule as well, so a duty the
+  model left out still gets its own amount and date. A duty reported done after its deadline is `MET LATE` and counts
+  against the contract like an overdue one. A completion is only found if the contract says so in a sentence about it.
 - Without statements about what was delivered, the verdict is `Unclear`: the miner does not assume performance.
 - The missing-clause and risk checks are a fixed wording checklist, not legal review or legal advice.
 - English. Dates written as "1 November 2026" or ISO form.

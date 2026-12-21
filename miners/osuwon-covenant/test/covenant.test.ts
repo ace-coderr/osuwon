@@ -191,3 +191,46 @@ test("an allow-listed link is read, and a failing one is an error", async () => 
   const down = await post("https://raw.githubusercontent.com/a/b/main/c.txt", { ...env(), FETCHER: async () => new Response("", { status: 503 }) });
   assert.deepEqual([down.status, ((await down.json()) as any).error.code], [502, "upstream_error"]);
 });
+
+test("a completion report is read as such even when its date is in May", () => {
+  const text = "The Contractor shall complete the roof repair by 14 May 2026. The roof repair was completed on 11 May 2026. As of 1 June 2026.";
+  const clauses = splitClauses(text);
+  const [duty] = groundObligations([{ clause: 1, party: "The Contractor", action: "complete the roof repair" }], clauses, text, "2026-06-01");
+  assert.equal(duty.status, "met");
+  assert.equal(verdictFor([duty]), "Compliant");
+});
+
+test("a duty done after its deadline is not compliant", () => {
+  const text = "The Contractor shall complete the roof repair by 14 May 2026. The roof repair was completed on 20 May 2026. As of 1 June 2026.";
+  const [duty] = groundObligations([{ clause: 1, party: "The Contractor", action: "complete the roof repair" }], splitClauses(text), text, "2026-06-01");
+  assert.equal(duty.status, "met late");
+  assert.equal(verdictFor([duty]), "Non-compliant");
+});
+
+test("the as-of date is not taken as the date a duty was done", () => {
+  const text = "(a) The Studio shall deliver the logo by 1 September 2026. As of 1 November 2026, the logo was delivered on 28 August 2026.";
+  const [duty] = groundObligations([{ clause: 2, party: "The Studio", action: "deliver the logo" }], splitClauses(text), text, "2026-11-01");
+  assert.equal(duty.status, "met");
+});
+
+test("two duties in one sentence become two obligations, each with its own amount and date", () => {
+  const text = "Okoro Mills shall collect the maize by 10 January 2027 and shall pay USD 18,000 by 28 February 2027.";
+  // The model listed only the first duty.
+  const out = groundObligations([{ clause: 1, party: "Okoro Mills", action: "collect the maize" }], splitClauses(text), text, "2026-12-21");
+  assert.equal(out.length, 2);
+  assert.equal(out[0].deadline, "2027-01-10");
+  assert.equal(out[0].payment, null);
+  assert.equal(out[1].party, "Okoro Mills");
+  assert.match(out[1].action, /^pay USD 18,000/);
+  assert.equal(out[1].deadline, "2027-02-28");
+  assert.equal(out[1].payment, "USD 18,000");
+});
+
+test("a duty the model did list is not added twice", () => {
+  const text = "Okoro Mills shall collect the maize and shall pay USD 18,000 by 28 February 2027.";
+  const out = groundObligations([
+    { clause: 1, party: "Okoro Mills", action: "collect the maize" },
+    { clause: 1, party: "Okoro Mills", action: "pay USD 18,000 by 28 February 2027" },
+  ], splitClauses(text), text, "2026-12-21");
+  assert.equal(out.length, 2);
+});

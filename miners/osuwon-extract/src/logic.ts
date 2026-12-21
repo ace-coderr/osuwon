@@ -37,11 +37,29 @@ const firstDate = (doc: string) => {
 const labelled = (doc: string, label: string) =>
   new RegExp(`(?<![\\w-])(?:${label})\\b\\s{0,20}(?:no\\b\\.?|number\\b|#)?\\s{0,20}[:=#-]?\\s{1,20}${AMOUNT}`, "i").exec(doc)?.[1]?.trim() ?? null;
 
+// A tax is often written with its rate and its amount: "VAT 7.5% = 13,500", "VAT (7.5%): N13,500". The amount is the value;
+// the rate is kept apart (taxRate).
+const TAX_LABEL = "tax|vat|sales tax";
+const RATE = "\\(?\\s?(\\d{1,3}(?:\\.\\d{1,4})?\\s?%)\\s?\\)?";
+const TAX_AMOUNT = "((?:USD|EUR|GBP|NGN|KES|GHS|ZAR|N)?\\s?[$€£₦]?\\s?\\d[\\d,]{0,30}(?:\\.\\d{1,2})?)";
+const taxWithRate = (doc: string) =>
+  new RegExp(`(?<![\\w-])(?:${TAX_LABEL})\\b\\s{0,20}(?:@\\s?)?${RATE}\\s{0,20}(?:=|:|-|is|of)?\\s{0,20}${TAX_AMOUNT}`, "i").exec(doc);
+
+/** The rate behind a tax amount ("7.5%"), when the text gives both, so it can be reported next to the amount. */
+export function taxRate(field: string, doc: string): string | null {
+  if (!/\btax|\bvat\b/i.test(field) || /id|number/i.test(field)) return null;
+  const m = taxWithRate(doc);
+  return m && /\d/.test(m[2] ?? "") ? m[1].replace(/\s/g, "") : null;
+}
+
 /** Values that rules can find more reliably than a model: labelled amounts, dates, addresses. */
 export function ruleValue(field: string, doc: string): string | null {
   const f = field.toLowerCase();
   if (/\b(sub ?total)\b/.test(f)) return labelled(doc, "sub ?total");
-  if (/\btax|\bvat\b/.test(f) && !/id|number/.test(f)) return labelled(doc, "tax|vat|sales tax");
+  if (/\btax|\bvat\b/.test(f) && !/id|number/.test(f)) {
+    const withRate = taxWithRate(doc);
+    return (withRate && /\d/.test(withRate[2] ?? "") ? withRate[2].trim() : null) ?? labelled(doc, TAX_LABEL);
+  }
   if (/\btotal\b|amount due|grand total/.test(f)) {
     return labelled(doc, "grand total|total due|amount due|balance due") ?? labelled(doc, "total(?: amount)?");
   }

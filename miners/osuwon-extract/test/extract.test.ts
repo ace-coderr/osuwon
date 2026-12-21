@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import miner from "../src/index.ts";
-import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities, ruleValue } from "../src/logic.ts";
+import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities, ruleValue, taxRate } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // MCP_EVIDENCE.md W46: the #1 incumbent returned every field empty for this receipt.
@@ -127,4 +127,18 @@ test("a Wikipedia link is read as plain text from Wikipedia's API, even when cut
   assert.match(asked[0], /api\.php\?action=query&prop=extracts.*titles=Lagos$/);
   const missing = { ...env(good), FETCHER: async () => new Response(JSON.stringify({ query: { pages: [{ title: "Nope", missing: true }] } }), { headers: { "content-type": "application/json" } }) };
   assert.equal((await post("https://en.wikipedia.org/wiki/Nope", "title", missing)).status, 422);
+});
+
+test("a tax written with its rate and amount returns the amount, and the rate is reported apart", async () => {
+  const doc = "INVOICE INV-3302 Issued 1 December 2026 to Kestrel Labs. Consulting: 12 hours at 15,000 = 180,000. VAT 7.5% = 13,500. Total due 193,500.";
+  assert.equal(ruleValue("vat", doc), "13,500");
+  assert.equal(ruleValue("tax", "Tax (7.5%): N13,500"), "N13,500");
+  assert.equal(ruleValue("vat", "VAT @ 7.5% 13,500.00"), "13,500.00");
+  assert.equal(ruleValue("tax", "Subtotal 10.00 Tax 0.85 Total 10.85"), "0.85");
+  assert.equal(taxRate("vat", doc), "7.5%");
+  assert.equal(taxRate("tax", "Tax 0.85"), null);
+  const reply = { fields: { "invoice number": "INV-3302", vat: "7.5" }, entities: [] };
+  const body = (await (await post(doc, "invoice number, vat", env(reply))).json()) as any;
+  assert.equal(body.result.fields.vat, "13,500");
+  assert.deepEqual(body.result.rates, { vat: "7.5%" });
 });

@@ -58,8 +58,12 @@ export const miner = createMiner<Env>({
     const nvdGet = async (url: string): Promise<SafeResponse> => {
       if (env.NVD_API_KEY) {
         const keyed = await fetchRaw(url, 3_000_000, 3600, { apiKey: env.NVD_API_KEY }).catch(() => null);
-        if (keyed && (keyed.status === 200 || keyed.status === 404)) return keyed;
+        if (keyed && (keyed.status === 200 || keyed.status === 404)) {
+          console.log(`nvd answered ${keyed.status} to the request with the key`);
+          return keyed;
+        }
         if (keyed && ![400, 401, 403].includes(keyed.status)) throw upstreamError(`services.nvd.nist.gov answered ${keyed.status}`);
+        if (keyed) console.warn(`nvd refused the key with ${keyed.status}; retrying without it`);
       }
       return get(url, 3_000_000, 3600);
     };

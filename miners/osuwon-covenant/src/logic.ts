@@ -48,6 +48,11 @@ export const NOTHING_DELIVERED = /\b(nothing has (?:yet )?been (?:delivered|perf
 /** "The servers were installed", "the fee has not been paid": a report of what happened, not a duty. */
 const REPORTED = /\b(?:was|were|has been|have been|has not been|have not been|has never been)\s+(?:not\s+|never\s+)?(?:\w+ly\s+)?(?:\w{3,}ed|paid|made|sent|built|done|given|held|met)\b/i;
 const NOT_A_REPORT = /\b(?:shall|must|will|should|may)\b|^\s*(?:if|where|unless|once|when|in the event)\b/i;
+/** "11 May 2026", "May 2026" and "May 11" are dates, not the word "may". */
+const MAY_DATE = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}\b/g;
+const isDutyWording = (s: string) => NOT_A_REPORT.test(s.replace(MAY_DATE, " "));
+/** When a reported event happened: the first date in the sentence that is not the "as of" date of the whole text. */
+const reportDate = (s: string) => findDates(s.replace(/\b(?:as of|as at|today is|dated)\b[^,.;]{3,40}/gi, " "))[0]?.iso ?? null;
 const NEGATED = /\b(?:not|never|neither|nor)\b|\bno\s+[a-z]|n't\b/i;
 /** "No payment has been made": says nothing about other duties, but every amount owed is unpaid. */
 const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?(?:been )?(?:made|received)\b/i;
@@ -64,10 +69,12 @@ const MODAL = /\b(?:shall|must|will|agrees to|undertakes to|is required to)\s+/i
  * Duties read straight from "who shall do what" sentences. Used where there are more duties than one model reply
  * can carry, so it is never a stand-in for a model that failed.
  */
-export function readByRule(clauses: Clause[]): RawObligation[] {
+export function readByRule(clauses: Clause[], multiOnly = false): RawObligation[] {
   const out: RawObligation[] = [];
   for (const clause of clauses) {
     for (const sentence of clause.text.split(/(?<=[.;])\s+(?=[A-Z(])/)) {
+      // Only sentences that set two or more duties ("shall collect ... and shall pay ...").
+      if (multiOnly && sentence.split(DUTY_BREAK).filter((d) => MODAL.test(d)).length < 2) continue;
       let party: string | null = null;
       for (const duty of sentence.split(DUTY_BREAK)) {
         const modal = MODAL.exec(duty);
@@ -87,7 +94,7 @@ export function readByRule(clauses: Clause[]): RawObligation[] {
   return out;
 }
 
-export type Status = "met" | "overdue" | "not yet due" | "past due date, performance not stated" | "open";
+export type Status = "met" | "met late" | "overdue" | "not yet due" | "past due date, performance not stated" | "open";
 
 export interface Obligation {
   clause: number;
@@ -125,19 +132,40 @@ function overlap(a: string, target: Set<string>): number {
 const RELATIVE = /\b(?:within|no later than|not later than)\s+(?:\w+(?:\s*\(\d+\))?)\s+(?:business |calendar |working )?(?:day|week|month|year)s?(?:\s+(?:of|after|from|following)\s+[^.,;]{3,60})?|\bnet\s+\d{1,3}\b|\b(?:upon|on|after)\s+(?:signature|signing|execution|delivery|acceptance|receipt of [^.,;]{3,40})/i;
 
 /**
+ * A sentence that sets two duties ("shall collect the maize and shall pay USD 18,000 by ...") sometimes comes back from the
+ * model with only the first. Each duty the rule reading finds in such a sentence that no model entry for the clause
+ * already carries is added, so it gets its own date and amount.
+ */
+function missingDuties(given: RawObligation[], clauses: Clause[]): RawObligation[] {
+  const entries = given.filter((x) => x && typeof x === "object");
+  const added: RawObligation[] = [];
+  for (const clause of clauses) {
+    const mine = entries.filter((g) => Number(g.clause) === clause.id).map((g) => new Set(stems(typeof g.action === "string" ? g.action : "")));
+    for (const duty of readByRule([clause], true)) {
+      const need = stems(String(duty.action));
+      if (!need.length || mine.some((have) => need.filter((w) => have.has(w)).length / need.length >= 0.5)) continue;
+      added.push(duty);
+      mine.push(new Set(need));
+    }
+  }
+  return added;
+}
+
+/**
  * Turn the model's reading into obligations that are anchored in the text: every one points at a real clause,
  * dates and money come from that clause by rule, and anything not found in the contract is dropped.
  */
-export function groundObligations(raw: RawObligation[], clauses: Clause[], contract: string, asOf: string): Obligation[] {
+export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], contract: string, asOf: string): Obligation[] {
+  const raw = [...modelRaw, ...missingDuties(modelRaw, clauses)];
   const nothing = NOTHING_DELIVERED.test(contract);
   const out: Obligation[] = [];
   const quoted = new Set<Obligation>();
   const sentences = contract.split(/(?<=[.!?;])\s+|\n+/);
-  const unpaid = sentences.some((s) => UNPAID.test(s) && !NOT_A_REPORT.test(s));
+  const unpaid = sentences.some((s) => UNPAID.test(s) && !isDutyWording(s));
   const reports = sentences
-    .filter((s) => REPORTED.test(s) && !NOT_A_REPORT.test(s))
+    .filter((s) => REPORTED.test(s) && !isDutyWording(s))
     .slice(0, 40)
-    .map((s) => ({ stems: new Set(stems(s)), done: !NEGATED.test(s) }));
+    .map((s) => ({ stems: new Set(stems(s)), done: !NEGATED.test(s), on: reportDate(s) }));
   // Each clause, and the whole contract, is read once however many obligations point at it.
   const contractStems = new Set(stems(contract));
   type Facts = { stems: Set<string>; dates: FoundDate[]; relative: string | null; payment: string | null };
@@ -175,18 +203,24 @@ export function groundObligations(raw: RawObligation[], clauses: Clause[], contr
     const penalty = str(item.penalty);
     const evidence = str(item.evidence);
     let performed: "yes" | "no" | "unknown" = "unknown";
+    let doneOn: string | null = null;
     if (nothing || (unpaid && payment)) performed = "no";
-    else if (evidence && isGrounded(evidence, contract) && (item.performed === "yes" || item.performed === "no")) performed = item.performed;
-    else {
+    else if (evidence && isGrounded(evidence, contract) && (item.performed === "yes" || item.performed === "no")) {
+      performed = item.performed;
+      doneOn = reportDate(evidence);
+    } else {
       const report = reports.find((r) => overlap(action, r.stems) >= 0.6);
-      if (report) performed = report.done ? "yes" : "no";
+      if (report) {
+        performed = report.done ? "yes" : "no";
+        doneOn = report.on;
+      }
     }
 
     // With several dates in the clause, the model may point at one; it counts only if the clause really holds it.
     const pointed = clauseDates.length > 1 && trigger ? findDates(trigger)[0]?.iso : undefined;
     const due = (clauseDates.find((d) => d.iso === pointed) ?? part.dates[0])?.iso ?? null;
     const status: Status =
-      performed === "yes" ? "met"
+      performed === "yes" ? (doneOn && due && doneOn > due ? "met late" : "met")
       : performed === "no" && due && due < asOf ? "overdue"
       : due && due >= asOf ? "not yet due"
       : due ? "past due date, performance not stated"
@@ -237,7 +271,8 @@ export type Verdict = "Compliant" | "Partially compliant" | "Non-compliant" | "U
 export function verdictFor(obligations: Obligation[]): Verdict {
   if (!obligations.length) return "Unclear";
   const count = (s: Status) => obligations.filter((o) => o.status === s).length;
-  if (count("overdue")) return count("met") ? "Partially compliant" : "Non-compliant";
+  // Done after the deadline is not compliance, so a late duty counts against the contract like an overdue one.
+  if (count("overdue") || count("met late")) return count("met") ? "Partially compliant" : "Non-compliant";
   if (count("met") === obligations.length) return "Compliant";
   if (count("met") && !count("past due date, performance not stated") && !count("open")) return "Compliant";
   return "Unclear";
@@ -301,7 +336,7 @@ export function obligationLine(o: Obligation, clauses: Clause[]): string {
 export function summarise(verdict: Verdict, obligations: Obligation[], clauses: Clause[], missing: string[], asOf: string): string {
   if (!obligations.length) return `Unclear: no obligations were identified in the text. Not found: ${missing.slice(0, 4).join(", ") || "nothing on the checklist"}.`;
   const overdue = obligations.filter((o) => o.status === "overdue");
-  const counts = ["overdue", "met", "not yet due", "open", "past due date, performance not stated"]
+  const counts = ["overdue", "met late", "met", "not yet due", "open", "past due date, performance not stated"]
     .map((s) => [s, obligations.filter((o) => o.status === s).length] as const)
     .filter(([, n]) => n)
     .map(([s, n]) => `${n} ${s}`)

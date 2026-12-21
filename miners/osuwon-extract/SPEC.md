@@ -29,7 +29,8 @@ emails, phone and invoice numbers are also read by rule, and the rule wins.
 | `entities` | `result.entities` | "type: value" |
 | `brief` | `result.brief` | "name: value" pairs, at most 80 characters, values never cut |
 
-Extra: `fields`, a map of every requested field to its value or null.
+Extra: `fields`, a map of every requested field to its value or null; `rates`, present when a tax is written with its rate
+("VAT 7.5% = 13,500": `fields.vat` is the amount, `rates.vat` is `7.5%`).
 
 ## Limits
 - At most 8000 characters, and about 2,800 tokens; the dearest request is near 150 neurons.

@@ -7,7 +7,7 @@ import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts
 import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, isGrounded, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities } from "./logic.ts";
+import { brief, documentIn, fillFromEntities, parseFields, resolveFields, ruleEntities, taxRate } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   AI: Ai;
@@ -101,6 +101,13 @@ export const miner = createMiner<Env>({
     // A page's own title answers a request for "title".
     for (const field of requested) if (title && values[field] === null && /^(?:page )?title$/i.test(field)) values[field] = title;
 
+    // "VAT 7.5% = 13,500": the field holds the amount and the rate is reported beside it.
+    const rates: Record<string, string> = {};
+    for (const field of requested) {
+      const rate = taxRate(field, doc);
+      if (rate) rates[field] = rate;
+    }
+
     const missing = requested.filter((f) => values[f] === null);
     const limits = ["Every value is copied from the content sent. A field that is not there is null, never guessed."];
     if (missing.length) limits.push(`Not found: ${missing.join(", ")}.`);
@@ -118,6 +125,7 @@ export const miner = createMiner<Env>({
         entities: [...new Set([...named, ...ruleEntities(doc)])].slice(0, 40),
         brief: brief(values) ?? "none of the requested fields found",
         fields: values,
+        ...(Object.keys(rates).length ? { rates } : {}),
       },
       limits,
     };

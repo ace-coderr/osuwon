@@ -34,6 +34,36 @@ export function splitClauses(contract: string): Clause[] {
   return clauses;
 }
 
+/**
+ * Callers often put their question in front of the contract ("Which obligations does this clause create, for whom, and by when?
+ * Flag the risks." / "Obligation audit please. Wording:"). That sentence is not a clause. Returns how many characters at the start
+ * are such a lead-in, 0 when there is none. Only a first line (or the first sentences of it, up to a question or a colon) that
+ * reads as an instruction counts, and only when something follows it.
+ */
+const INSTRUCTION = /\?|\b(?:please|summari[sz]e|audit|identify|extract|list|flag|review|tell me|parse|here is|here's|pretend|break the|compliance check|red flags|what (?:are|would|does|do)|which|who is)\b/i;
+const STARTS_AS_CLAUSE = /^\s*(?:\(\w{1,4}\)|\d{1,3}(?:\.\d{1,3}){0,3}[.)]\s|(?:section|clause|article)\s+\d)/i;
+export function leadInLength(contract: string): number {
+  const lines = [...contract.matchAll(/[^\n]*\n+/g)];
+  const first = lines[0];
+  if (first && contract.slice(first[0].length).trim()) {
+    const line = first[0].trim();
+    if (line.length <= 400 && !STARTS_AS_CLAUSE.test(line) && INSTRUCTION.test(line)) return first[0].length;
+  }
+  // "Please list the duties and flag risk. 3.2 The Licensee shall ...": a first sentence that starts with an instruction word and sets no duty itself.
+  const sentence = /^(?:please\b|summari[sz]e\b|audit\b|identify\b|extract\b|list\b|flag\b|review\b|tell me\b|parse\b|break\b|here is\b|here's\b|obligation audit\b|compliance check\b)[^\n.?!:]{0,160}[.?!:]\s+(?=\S)/i.exec(contract);
+  if (sentence && !MODAL.test(sentence[0]) && !STARTS_AS_CLAUSE.test(sentence[0]) && contract.slice(sentence[0].length).trim().split(/\s+/).length >= 4) return sentence[0].length;
+  // "Audit the clause below: The Contractor shall ...": the instruction ends at a question mark or colon, in the first 200 characters.
+  const head = /^[^\n]{3,200}?[?:]\s+(?=[A-Z0-9(])/.exec(contract);
+  if (head && INSTRUCTION.test(head[0]) && !STARTS_AS_CLAUSE.test(head[0]) && contract.slice(head[0].length).trim().split(/\s+/).length >= 4) return head[0].length;
+  return 0;
+}
+
+/** "Today is 21 December 2026", "As of 21 December 2026": says when the text is read, not when anything is due. */
+const STATED_TODAY = /\b(?:today is|today's date is|it is now|as of|as at|current date(?: is)?:?)\s+[^.;\n]{6,40}/gi;
+/** A clause that is only such a statement, or only a label such as "Contract:", is not a duty. */
+const isLabel = (text: string) => !MODAL.test(text) && text.replace(/[\s\W]+/g, " ").trim().split(" ").filter(Boolean).length <= 1;
+const isFiller = (text: string) => !MODAL.test(text) && (text.replace(STATED_TODAY, " ").replace(/[\s\W]+/g, " ").trim().split(" ").filter(Boolean).length <= (new RegExp(STATED_TODAY.source, "i").test(text) ? 4 : 1));
+
 /** The date the text says it is, or else today. */
 export function asOfDate(contract: string, now: Date): { iso: string; stated: boolean; index: number; length: number } {
   const m = /\b(?:today is|today's date is|it is now|as of|current date(?: is)?:?)\s+([^.;\n]{6,40})/i.exec(contract);
@@ -47,6 +77,7 @@ export const NOTHING_DELIVERED = /\b(nothing has (?:yet )?been (?:delivered|perf
 
 /** "The servers were installed", "the fee has not been paid": a report of what happened, not a duty. */
 const REPORTED = /\b(?:was|were|has been|have been|has not been|have not been|has never been)\s+(?:not\s+|never\s+)?(?:\w+ly\s+)?(?:\w{3,}ed|paid|made|sent|built|done|given|held|met)\b/i;
+const REPORTED_PAST = /\b(?:paid|delivered|completed|received)\s+(?:the |a |an |its |their |all |in full|\d|[A-Z]{3}\s?\d)/;
 const NOT_A_REPORT = /\b(?:shall|must|will|should|may)\b|^\s*(?:if|where|unless|once|when|in the event)\b/i;
 /** "11 May 2026", "May 2026" and "May 11" are dates, not the word "may". */
 const MAY_DATE = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}\b/g;
@@ -62,8 +93,13 @@ const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?
 const DUTY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:[Tt]he\s{1,4})?[A-Z][\w&'-]{0,30}(?:\s{1,4}[A-Z][\w&'-]{0,30}){0,3}\s{1,4})?(?:shall|must|will)\b)/;
 /** Where an instalment starts under the same verb: "... on signature and the balance ... after delivery". */
 const INSTALMENT_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:the|a|an)\s{1,4})?(?:balance|remainder|remaining|rest|further|final)\b)/;
-const PART_BREAK = new RegExp(`${DUTY_BREAK.source}|${INSTALMENT_BREAK.source}`);
+/** Where a second amount with its own timing begins: "... USD 7,000 within 10 days of signature and USD 5,000 within 10 days of delivery". */
+const MONEY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:[A-Z]{3}\s{0,2}|[$€£₦])\d[\d,.]{0,15}\s{1,4}(?:within|by|no later|on|upon|after)\b)/;
+const PART_BREAK = new RegExp(`${DUTY_BREAK.source}|${INSTALMENT_BREAK.source}|${MONEY_BREAK.source}`);
 const MODAL = /\b(?:shall|must|will|agrees to|undertakes to|is required to)\s+/i;
+
+/** "4.1 ", "4. ", "4) ", "(a) ", "Clause 4: " in front of a sentence; a bare "5 employees" is not a number. */
+const CLAUSE_NUMBER = /^\s*(?:\(\w{1,4}\)|\d{1,3}(?:\.\d{1,3}){1,3}[.)]?|\d{1,3}[.)]|(?:section|clause|article)\s+[\d.]{1,8}[.:]?)\s*/i;
 
 /**
  * Duties read straight from "who shall do what" sentences. Used where there are more duties than one model reply
@@ -81,7 +117,7 @@ export function readByRule(clauses: Clause[], multiOnly = false): RawObligation[
         if (!modal) continue;
         const subject = duty
           .slice(0, modal.index)
-          .replace(/^\s*(?:\(\w{1,4}\)|\d{1,3}(?:\.\d{1,3}){0,3}[.)]|(?:section|clause|article)\s+[\d.]{1,8}[.:]?)\s*/i, "")
+          .replace(CLAUSE_NUMBER, "")
           .split(",")
           .pop()!
           .trim();
@@ -129,7 +165,7 @@ function overlap(a: string, target: Set<string>): number {
   return mine.length ? mine.filter((w) => target.has(w)).length / mine.length : 0;
 }
 
-const RELATIVE = /\b(?:within|no later than|not later than)\s+(?:\w+(?:\s*\(\d+\))?)\s+(?:business |calendar |working )?(?:day|week|month|year)s?(?:\s+(?:of|after|from|following)\s+[^.,;]{3,60})?|\bnet\s+\d{1,3}\b|\b(?:upon|on|after)\s+(?:signature|signing|execution|delivery|acceptance|receipt of [^.,;]{3,40})/i;
+const RELATIVE = /\b(?:within|no later than|not later than)\s+(?:\w+(?:\s*\(\d+\))?)\s+(?:business |calendar |working )?(?:day|week|month|year)s?(?:\s+(?:of|after|from|following)\s+(?:[^.,;]|(?<=\d),(?=\d{3}))(?:[^.,;]|(?<=\d),(?=\d{3})){2,59})?|\bnet\s+\d{1,3}\b|\b(?:upon|on|after)\s+(?:signature|signing|execution|delivery|acceptance|receipt of [^.,;]{3,40})/i;
 
 /**
  * A sentence that sets two duties ("shall collect the maize and shall pay USD 18,000 by ...") sometimes comes back from the
@@ -163,7 +199,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   const sentences = contract.split(/(?<=[.!?;])\s+|\n+/);
   const unpaid = sentences.some((s) => UNPAID.test(s) && !isDutyWording(s));
   const reports = sentences
-    .filter((s) => REPORTED.test(s) && !isDutyWording(s))
+    .filter((s) => (REPORTED.test(s) || REPORTED_PAST.test(s)) && !isDutyWording(s))
     .slice(0, 40)
     .map((s) => ({ stems: new Set(stems(s)), done: !NEGATED.test(s), on: reportDate(s) }));
   // Each clause, and the whole contract, is read once however many obligations point at it.
@@ -172,7 +208,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   const facts = new Map<string, Facts>();
   const factsOf = (text: string) => {
     let f = facts.get(text);
-    if (!f) facts.set(text, (f = { stems: new Set(stems(text)), dates: findDates(text), relative: RELATIVE.exec(text)?.[0] ?? null, payment: findMoney(text)[0] ?? null }));
+    if (!f) facts.set(text, (f = { stems: new Set(stems(text)), dates: findDates(text.replace(STATED_TODAY, " ")), relative: RELATIVE.exec(text)?.[0] ?? null, payment: findMoney(text)[0] ?? null }));
     return f;
   };
   const partsOf = new Map<Clause, string[]>();
@@ -191,7 +227,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   for (const item of raw.slice(0, 150).filter((x) => x && typeof x === "object")) {
     const clause = clauses.find((c) => c.id === Number(item.clause));
     let action = str(item.action);
-    if (!clause || !action) continue;
+    if (!clause || !action || isLabel(clause.text)) continue;
     const { stems: clauseStems, dates: clauseDates } = factsOf(clause.text);
     const unworded = overlap(action, clauseStems) < 0.4;
     if (unworded) action = clause.text.slice(0, 300);
@@ -292,15 +328,51 @@ const EXPECTED: [name: string, present: RegExp][] = [
 
 export const missingClauses = (contract: string) => EXPECTED.filter(([, re]) => !re.test(contract)).map(([name]) => name);
 
-const RISKS: [risk: string, re: RegExp][] = [
-  ["unlimited liability", /unlimited liability|liability (?:is |shall be )?unlimited|without limit(?:ation)? of liability|\b(?:indemnif\w*|liable)\b[^.]{0,80}\bwithout (?:any )?(?:limit|cap)\b/i],
-  ["automatic renewal", /auto(?:matic(?:ally)?)?[- ]renew|renews?(?:\s+\w+){0,2}\s+automatically/i],
-  ["one party can change or end the terms alone", /(?:sole|absolute) discretion|at any time without (?:notice|cause)|may (?:amend|modify|change)[^.]{0,40}without/i],
-  ["penalty or liquidated damages", /liquidated damages|penalt(?:y|ies)|late fee/i],
-  ["non-refundable payment", /non-?\s?refundable/i],
-  ["perpetual or irrevocable grant", /perpetual|irrevocabl/i],
-  ["broad waiver", /waives? (?:all|any)/i],
+export type RiskLevel = "low" | "high" | "unlimited";
+
+/** Each pattern names a term that exposes someone; `level` is "unlimited" when the exposure has no cap. */
+const RISKS: [risk: string, re: RegExp, level: Exclude<RiskLevel, "low">][] = [
+  ["unlimited liability", /unlimited liability|liability (?:is |shall be )?unlimited|without limit(?:ation)?\b|\bwithout (?:any )?(?:limit|cap)\b|no (?:limit|cap) (?:on|to|of) (?:its |the )?(?:liability|indemnity)|(?:nothing|no provision) in this (?:agreement|contract|clause)[^.]{0,40}\blimits?\b|(?:is|are|shall be) not (?:limited|capped|subject to (?:any )?(?:limit|cap))/i, "unlimited"],
+  ["liability is unlimited outside the cap, because the cap does not apply to its carve-outs", /\b(?:cap|limit(?:ation)?)(?: of liability)? (?:does|shall) not apply (?:to|in)\b/i, "unlimited"],
+  ["automatic renewal", /auto(?:matic(?:ally)?)?[- ]renew|renews?(?:\s+\w+){0,2}\s+automatically|renews? for (?:another|a further|successive)/i, "high"],
+  ["one party can change or end the terms alone", /(?:sole|absolute) discretion|at any time without (?:notice|cause)|may (?:amend|modify|change)[^.]{0,40}without|\bmay terminate\b[^.]{0,60}\bat any time\b/i, "high"],
+  ["penalty or liquidated damages", /liquidated damages|penalt(?:y|ies)|late fee/i, "high"],
+  ["interest on late payment", /bears? interest|accrues? interest|interest (?:at|of) \d/i, "high"],
+  ["non-refundable payment", /non-?\s?refundable/i, "high"],
+  ["perpetual or irrevocable grant", /perpetual|irrevocabl/i, "high"],
+  ["broad waiver", /waives? (?:all|any)/i, "high"],
+  ["a restriction on competing or soliciting", /(?:shall|must|will) not [^.]{0,80}\bcompetitors?\b|(?:shall|must|may|will) not (?:\w+ ){0,3}(?:serve|compete|solicit)|non-?compet/i, "high"],
+  ["a termination right for one side only", /\bmay not terminate\b|no (?:equivalent|corresponding) (?:right|termination)|only the \w+ may terminate/i, "high"],
+  ["money held back as retention, a cash-flow risk", /\bretention\b/i, "high"],
+  ["responsibility for another party's conduct", /(?:procure|ensure)[^.]{0,60}(?:sub-?\w+|affiliates?|third part\w+)[^.]{0,60}compl|remain(?:s)? (?:fully )?responsible for (?:any |the )?(?:approved )?(?:sub|third)/i, "high"],
+  ["exclusions that narrow the warranty", /does not cover|except for damage|excluded from the warranty/i, "high"],
 ];
+
+export interface Risk {
+  level: RiskLevel;
+  reasons: string[];
+}
+
+/** One judgement for the whole text: unlimited if any term has no cap, high if any other exposing term is found, else low. */
+export function assessRisk(clauses: Clause[]): Risk {
+  const reasons: string[] = [];
+  let level: RiskLevel = "low";
+  for (const [risk, re, lvl] of RISKS) {
+    if (!clauses.some((c) => re.test(c.text))) continue;
+    reasons.push(risk);
+    if (lvl === "unlimited") level = "unlimited";
+    else if (level === "low") level = "high";
+  }
+  // The same fact is not reported twice: a plain "unlimited liability" makes the carve-out wording redundant.
+  return { level, reasons: reasons.length > 1 && reasons.includes("unlimited liability") ? reasons.filter((r) => !r.startsWith("liability is unlimited outside")) : reasons };
+}
+
+export const riskSentence = (risk: Risk): string =>
+  risk.level === "low"
+    ? "Risk: low; no unusual or one-sided terms found."
+    : risk.level === "unlimited"
+      ? `Risk: unlimited; ${risk.reasons.join("; ")}, so the exposure is open-ended.`
+      : `Risk: high; ${risk.reasons.join("; ")}.`;
 
 export interface CitedClause {
   location: string;
@@ -319,31 +391,70 @@ export function citeClauses(clauses: Clause[], obligations: Obligation[]): Cited
     .map(({ used, ...c }) => c);
 }
 
-export function obligationLine(o: Obligation, clauses: Clause[]): string {
-  const label = clauses.find((c) => c.id === o.clause)?.label ?? o.clause;
-  return [
-    `${o.party ?? "Party not stated"}: ${o.action.replace(/\s+/g, " ").replace(/[.;]+$/, "")}`,
-    o.deadline ? `due ${o.deadline}` : o.trigger ? `timing: ${o.trigger}` : "no date stated",
-    o.payment ? `payment ${o.payment}` : null,
-    o.condition ? `condition: ${o.condition}` : null,
-    o.penalty ? `penalty: ${o.penalty}` : null,
-    o.status.toUpperCase(),
-    `clause ${label}`,
-  ].filter(Boolean).join("; ");
+const tidy = (t: string) => t.replace(/\s+/g, " ").replace(/[.;\s]+$/, "");
+const numbering = CLAUSE_NUMBER;
+
+/** "delivers" -> "deliver", "supplies" -> "supply": a reading may give the verb as the clause did, but "must" takes the plain form. */
+const NOT_THIRD_PERSON = /^(?:is|has|was|does|this|his|its|as|us|always|perhaps|business|process|access|address|pass|discuss|miss|bonus|status|gas)$/i;
+export function plainVerb(action: string): string {
+  const m = /^([A-Za-z]{3,})(\s.*)?$/s.exec(action);
+  if (!m || NOT_THIRD_PERSON.test(m[1]) || !/s$/i.test(m[1]) || /(?:ss|us|is)$/i.test(m[1])) return action;
+  const w = m[1];
+  const base = /[^aeiou]ies$/i.test(w) ? w.slice(0, -3) + "y" : /(?:sh|ch|x|z|o)es$/i.test(w) ? w.slice(0, -2) : w.slice(0, -1);
+  return base + (m[2] ?? "");
 }
 
-/** Built from the structured findings only, so it cannot say more than they do. */
-export function summarise(verdict: Verdict, obligations: Obligation[], clauses: Clause[], missing: string[], asOf: string): string {
-  if (!obligations.length) return `Unclear: no obligations were identified in the text. Not found: ${missing.slice(0, 4).join(", ") || "nothing on the checklist"}.`;
-  const overdue = obligations.filter((o) => o.status === "overdue");
-  const counts = ["overdue", "met late", "met", "not yet due", "open", "past due date, performance not stated"]
-    .map((s) => [s, obligations.filter((o) => o.status === s).length] as const)
-    .filter(([, n]) => n)
-    .map(([s, n]) => `${n} ${s}`)
-    .join(", ");
-  const first = overdue[0];
-  const label = first && (clauses.find((c) => c.id === first.clause)?.label ?? first.clause);
-  return `${verdict} as of ${asOf}: ${obligations.length} obligation${obligations.length > 1 ? "s" : ""} (${counts}).` +
-    (first ? ` Overdue: clause ${label}, ${first.action.replace(/\s+/g, " ").replace(/[.;]+$/, "").slice(0, 120)}${first.deadline ? `, due ${first.deadline}` : ""}.` : "") +
-    (missing.length ? ` Not found: ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? ` and ${missing.length - 3} more` : ""}.` : "");
+/** "The Client must pay USD 7,000 within 10 days of signature, due 2026-11-03 (overdue)": one plain sentence, no codes or clause numbers. */
+export function obligationSentence(o: Obligation): string {
+  let act = tidy(o.action).replace(numbering, "");
+  // A reading that is the clause quoted back already names the party and the duty.
+  let text =
+    MODAL.test(act) && /^[A-Z]/.test(act) ? act.replace(/\b(?:shall|will|agrees to|undertakes to|is required to)\b/i, "must")
+    : o.party && !act.toLowerCase().startsWith(o.party.toLowerCase()) ? `${o.party} must ${plainVerb(act)}`
+    : act.charAt(0).toUpperCase() + act.slice(1);
+  const has = (needle: string) => text.toLowerCase().includes(needle.toLowerCase());
+  if (o.deadline && o.status !== "met" && !has(o.deadline)) text += `, due ${o.deadline}`;
+  else if (!o.deadline && o.trigger && !has(o.trigger)) text += ` (${tidy(o.trigger)})`;
+  if (o.payment && !has(o.payment)) text += `, payment ${o.payment}`;
+  if (o.condition) text += `, if ${tidy(o.condition)}`;
+  if (o.penalty) text += `; on failure: ${tidy(o.penalty)}`;
+  text = text.charAt(0).toUpperCase() + text.slice(1);
+  return o.status === "open" ? text : `${text} (${o.status})`;
+}
+
+/** A clause that no obligation covers, restated in its own words: its first two sentences, without the clause number. */
+function restate(c: Clause): string {
+  const sentences = c.text.replace(numbering, "").replace(/\s+/g, " ").split(/(?<=[.;])\s+(?=[A-Z(])/).slice(0, 2).map(tidy);
+  return sentences.join("; ").slice(0, 260);
+}
+
+/** Amounts, periods and rates in a clause: "USD 7,000", "30 days", "1.5% per month", "12 months". */
+const TERM = /(?:\b[A-Z]{3}\s?|[$€£₦])\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%(?:\s+per\s+\w+)?|(?:business |calendar |working )?(?:hours?|days?|weeks?|months?|years?|units?|instalments?))\b/g;
+const plainFigure = (t: string) => t.replace(/[\s,]/g, "").toLowerCase();
+
+/**
+ * One or two plain sentences built only from the findings: who owes what, the amount, the deadline and the status, then a
+ * risk sentence. Clauses that carry an amount, a time or a risky term but no obligation are restated, so a term such as an
+ * interest rate or a cap is not lost.
+ */
+export function proseSummary(verdict: Verdict, obligations: Obligation[], clauses: Clause[], risk: Risk, asOf: string): string {
+  const items: { text: string; urgent: boolean; clause: number }[] = [];
+  for (const c of clauses) {
+    const mine = obligations.filter((o) => o.clause === c.id);
+    const sentences = mine.map(obligationSentence);
+    mine.forEach((o, k) => items.push({ text: sentences[k], urgent: o.status === "overdue" || o.status === "met late", clause: c.id }));
+    // An amount or period in the clause that the duty sentences do not carry (a term of the clause, not of one duty) is added once.
+    if (mine.length) {
+      const have = plainFigure(sentences.join(" "));
+      const lost = [...new Set(c.text.match(TERM) ?? [])].filter((t) => !have.includes(plainFigure(t)));
+      if (lost.length) items[items.length - 1].text += ` (clause terms: ${lost.slice(0, 4).join(", ")})`;
+    }
+    if (isFiller(c.text)) continue;
+    if (!mine.length && (/\d/.test(c.text) || RISKS.some(([, re]) => re.test(c.text)) || clauses.length === 1)) items.push({ text: restate(c), urgent: false, clause: c.id });
+  }
+  const shown = [...items.filter((i) => i.urgent), ...items.filter((i) => !i.urgent)].slice(0, 3).sort((a, b) => a.clause - b.clause);
+  const more = items.length - shown.length;
+  const lead = verdict === "Unclear" ? "" : `${verdict} as of ${asOf}: `;
+  const body = shown.length ? shown.map((i) => i.text).join("; ") : "No obligations were identified in the text";
+  return `${lead}${body}${more > 0 ? `; and ${more} more` : ""}. ${riskSentence(risk)}`;
 }

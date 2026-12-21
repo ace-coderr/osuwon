@@ -8,7 +8,7 @@ import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import {
-  asOfDate, citeClauses, groundObligations, missingClauses, obligationLine, readByRule, splitClauses, summarise, verdictFor,
+  asOfDate, assessRisk, citeClauses, groundObligations, leadInLength, missingClauses, obligationSentence, proseSummary, readByRule, splitClauses, verdictFor,
   type Clause, type RawObligation,
 } from "./logic.ts";
 
@@ -58,7 +58,10 @@ export const miner = createMiner<Env>({
     }
     if (contract.split(/\s+/).length < 4) throw invalidInput("contract must be contract text or an allowed link");
 
-    const clauses = splitClauses(contract);
+    // A question or instruction in front of the clause is not part of the contract: it is left out of the clauses, but positions still count from the start of the text sent.
+    const lead = leadInLength(contract);
+    const body = contract.slice(lead);
+    const clauses = splitClauses(body).map((c) => ({ ...c, start: c.start + lead, end: c.end + lead }));
     const now = env.NOW?.() ?? new Date();
     const asOf = asOfDate(contract, now);
     // A contract with more duties than one reply holds is read by rule, which also costs nothing.
@@ -84,9 +87,10 @@ export const miner = createMiner<Env>({
         },
       }));
     }
-    const obligations = groundObligations(value, clauses, contract, asOf.iso);
+    const obligations = groundObligations(value, clauses, body, asOf.iso);
     const verdict = verdictFor(obligations);
-    const missing = missingClauses(contract);
+    const missing = missingClauses(body);
+    const risk = assessRisk(clauses);
     const cited = citeClauses(clauses, obligations);
     if (model) sources.push({ name: model, licence: MODELS.find((m) => m.id === model)!.licence, note: "Cloudflare Workers AI; reads obligations only" });
 
@@ -104,9 +108,12 @@ export const miner = createMiner<Env>({
       method: "Clauses split by rule; obligations read by a language model (by rule where there are too many for one reply); dates, amounts, status, verdict and summary computed by rule and checked against the text.",
       result: {
         verdict,
-        obligations: obligations.map((o) => obligationLine(o, clauses)),
-        clauses: cited.map((c) => `${c.location}: "${c.text}"${c.flags.length ? ` [risk: ${c.flags.join("; ")}]` : ""}`),
-        summary: summarise(verdict, obligations, clauses, missing, asOf.iso),
+        obligations: obligations.map(obligationSentence),
+        // Verbatim wording only. Where each quotation sits and what it exposes are in clause_locations and risks.
+        clauses: cited.map((c) => c.text),
+        summary: proseSummary(verdict, obligations, clauses, risk, asOf.iso),
+        risk: { level: risk.level, reasons: risk.reasons },
+        clause_locations: cited.map((c) => ({ location: c.location, flags: c.flags })),
         obligation_details: obligations,
         missing_clauses: missing,
         risks: cited.filter((c) => c.flags.length).map((c) => ({ location: c.location, flags: c.flags })),

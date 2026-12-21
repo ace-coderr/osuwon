@@ -34,11 +34,14 @@ test("golden: the trap gets two milestones, only the first overdue", async () =>
   assert.equal(await verifyEnvelope(body), true);
   assert.equal(body.result.verdict, "Non-compliant");
   assert.deepEqual(body.result.obligations, [
-    "Vendor: delivers the design document; due 2026-11-01; payment USD 5,000; OVERDUE; clause (1)",
-    "Vendor: delivers the software; due 2027-02-15; payment USD 20,000; NOT YET DUE; clause (2)",
+    "Vendor must deliver the design document, due 2026-11-01, payment USD 5,000 (overdue)",
+    "Vendor must deliver the software, due 2027-02-15, payment USD 20,000 (not yet due)",
   ]);
-  assert.match(body.result.summary, /Non-compliant as of 2026-12-20: 2 obligations \(1 overdue, 1 not yet due\)\. Overdue: clause \(1\)/);
-  assert.match(body.result.clauses[0], /^clause \(1\) \(characters \d+-\d+\): "\(1\) Vendor delivers/);
+  assert.match(body.result.summary, /^Non-compliant as of 2026-12-20: Vendor must deliver the design document, due 2026-11-01, payment USD 5,000 \(overdue\); Vendor must deliver the software.*\. Risk: low;/);
+  // Clauses are the contract's own wording, nothing added; where they sit is in clause_locations.
+  assert.match(body.result.clauses[0], /^\(1\) Vendor delivers the design document/);
+  assert.ok(body.result.clauses.every((c: string) => TRAP.includes(c)), "every cited clause is a verbatim quotation");
+  assert.match(body.result.clause_locations[0].location, /^clause \(1\) \(characters \d+-\d+\)$/);
   assert.ok(body.result.missing_clauses.includes("governing law"));
 });
 
@@ -93,8 +96,8 @@ test("more duties than a reply can carry are read by rule, without the model", a
   assert.equal(res.status, 200);
   const body = (await res.json()) as any;
   assert.equal(body.result.obligations.length, 80);
-  assert.match(body.result.obligations[0], /^The Contractor: finish work package 1 by .*due 2027-03-01/);
-  assert.match(body.result.obligations[1], /^the Client: pay USD 1000 within 30 days; timing: within 30 days; payment USD 1000/i);
+  assert.match(body.result.obligations[0], /^The Contractor must finish work package 1 by 1 March 2027, due 2027-03-01 \(not yet due\)$/);
+  assert.match(body.result.obligations[1], /^the Client must pay USD 1000 within 30 days$/i);
   assert.ok(body.limits.some((l: string) => /read by rule/.test(l)));
 });
 

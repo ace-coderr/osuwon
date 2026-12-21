@@ -232,3 +232,34 @@ test("without a key NVD is asked once, keyless", async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(calls, [{ keyed: false }]);
 });
+
+test("the call log keeps time, address, path, CVE id, our score and status, and nothing else", async () => {
+  const rows: unknown[][] = [];
+  const sql: string[] = [];
+  const CVE_LOG = { prepare: (q: string) => ({ bind: (...values: unknown[]) => ({ first: async () => null, run: async () => { sql.push(q); if (/^INSERT/.test(q)) rows.push(values); } }) }) };
+  const withLog = (e: any) => ({ ...e, CVE_LOG });
+  const call = async (req: Request, e: any) => (await (await import("../src/index.ts")).default.fetch(req, withLog(e))).status;
+  const headers = { "cf-connecting-ip": "198.51.100.7", "user-agent": "secret-agent", authorization: "Bearer must-not-be-kept" };
+
+  assert.equal(await call(new Request("https://m.test/cve?cve_id=cve-2014-0160&secret=1", { headers }), upstream().env), 200);
+  assert.equal(await call(new Request("https://m.test/cve", { method: "POST", headers, body: JSON.stringify({ cve_id: "CVE-2017-0144", note: "private" }) }), upstream().env), 200);
+  assert.equal(await call(new Request("https://m.test/cve?cve_id=not-a-cve%20with%20free%20text", { headers }), upstream().env), 400);
+  assert.equal(await call(new Request("https://m.test/health", { headers }), upstream().env), 200);
+  assert.equal(await call(new Request("https://m.test/anything/else?x=1", { headers }), upstream().env), 404);
+
+  // [at, ip, path, cve_id, score, status]
+  assert.deepEqual(rows.map((r) => r.slice(1)), [
+    ["198.51.100.7", "/cve", "CVE-2014-0160", 7.5, 200],
+    ["198.51.100.7", "/cve", "CVE-2017-0144", 8.8, 200],
+    ["198.51.100.7", "/cve", null, null, 400],
+    ["198.51.100.7", "/health", null, null, 200],
+    ["198.51.100.7", "other", null, null, 404],
+  ]);
+  assert.ok(rows.every((r) => !JSON.stringify(r).match(/secret|private|Bearer/)));
+  assert.ok(rows.every((r) => !Number.isNaN(Date.parse(r[0] as string))));
+  // A log that cannot be written never fails the request, and with no log bound nothing is attempted.
+  const broken = { prepare: () => ({ bind: () => ({ first: async () => null, run: async () => { throw new Error("d1 down"); } }) }) };
+  const mod = (await import("../src/index.ts")).default;
+  assert.equal((await mod.fetch(new Request("https://m.test/cve?cve_id=CVE-2014-0160"), { ...upstream().env, CVE_LOG: broken } as any)).status, 200);
+  assert.equal((await mod.fetch(new Request("https://m.test/cve?cve_id=CVE-2014-0160"), upstream().env as any)).status, 200);
+});

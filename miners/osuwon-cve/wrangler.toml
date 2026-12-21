@@ -18,3 +18,8 @@ enabled = true
 [[kv_namespaces]]
 binding = "CACHE"
 id = "e66e475713af4c29994cdafa026b5020"
+
+[[d1_databases]]
+binding = "CVE_LOG"
+database_name = "osuwon-cve-log"
+database_id = "543045f0-24ce-47c0-8df7-d6219c894249"

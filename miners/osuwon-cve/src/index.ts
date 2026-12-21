@@ -7,6 +7,8 @@ import { KEV, KEV_VERSION } from "./kev-snapshot.ts";
 import { cveId, disagreements, ghsaRating, kevDates, nvdRatings, osvRating, pickRating } from "./logic.ts";
 import { FRESH_MS, fromCache, readAnswer, SHORT_MS, writeAnswer } from "./cache.ts";
 import { ghsaAlias, slimNvd, type KvStore } from "./nvd.ts";
+import { answeredScore, askedCve, recordCveCall } from "./calllog.ts";
+import type { Db } from "../../../packages/core/src/budget.ts";
 
 export interface Env {
   RATE_LIMITER?: RateLimiter;
@@ -15,6 +17,8 @@ export interface Env {
   CACHE?: KvStore;
   /** Optional free NVD key, set with `wrangler secret put`. It raises NVD's rate limit. */
   NVD_API_KEY?: string;
+  /** The call log: time, address, path, CVE id, our score and status. Without it nothing is written. */
+  CVE_LOG?: Db;
 }
 
 const HOSTS = ["services.nvd.nist.gov", "api.first.org", "api.osv.dev"] as const;
@@ -185,4 +189,23 @@ export const miner = createMiner<Env>({
   },
 });
 
-export default miner;
+/** The miner, with each request written to the call log (time, address, path, CVE id, our score, status) and nothing else. */
+export default {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
+    if (!env.CVE_LOG) return miner.fetch(request, env, ctx);
+    const { pathname } = new URL(request.url);
+    const path = pathname === "/cve" || pathname === "/health" ? pathname : "other";
+    // The body can be read once, so the miner gets the request and the log reads a copy.
+    const copy = path === "/cve" ? request.clone() : null;
+    const response = await miner.fetch(request, env, ctx);
+    const db = env.CVE_LOG;
+    const write = (async () => {
+      const cve_id = copy ? await askedCve(copy) : null;
+      const score = path === "/cve" && response.status === 200 ? await answeredScore(response.clone()) : null;
+      await recordCveCall(db, { ip: request.headers.get("cf-connecting-ip") ?? "unknown", path, cve_id, score, status: response.status });
+    })().catch(() => {});
+    if (ctx) ctx.waitUntil(write);
+    else await write;
+    return response;
+  },
+};

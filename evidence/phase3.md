@@ -59,3 +59,7 @@ downloads and indexes the lists and writes them to the same KV keys through the 
 
 ## Lists in KV (namespaces osuwon-threat-lists, osuwon-url-lists)
 Seeded 2026-12-21 from the live sources: IPsum 42,782 addresses (levels 2 and 3), Tor 1,345, KEV 1,861 rows.
+
+## First run of the GitHub Actions refresh (2026-12-21 09:18 UTC, workflow_dispatch, 9 s)
+IPsum 42,782 entries, Tor 1,346, KEV 1,861 all `ok`; 2 KV writes changed, 2 unchanged. `/health` afterwards: threat lists `age_hours` 0 (ipsum, tor, kev), url `ipsum` 0
+(they read 0.3 to 1.0 before the run). The fixed questions passed again live: threat 4/4, url 3/3.

@@ -30,7 +30,10 @@ const numbered = (one) => {
 };
 const manyDuties = numbered((i) => `${i}. The Contractor shall complete work package ${i} by ${1 + (i % 28)} March 2027 and the Client shall pay USD ${1000 + i} within 30 days of acceptance. `);
 const longProse = numbered((i) => `${i}. The Supplier shall deliver report ${i} by 1 November 2026${", with every supporting schedule and annex described in the statement of work and any later change to it".repeat(9)}. `);
-const PATHS = { "osuwon-covenant": "/audit", "osuwon-extract": "/extract", "osuwon-classify": "/classify", "osuwon-cve": "/cve" };
+const PATHS = { "osuwon-covenant": "/audit", "osuwon-extract": "/extract", "osuwon-classify": "/classify", "osuwon-cve": "/cve", "osuwon-threat": "/threat", "osuwon-url": "/url-scan" };
+// The two no-AI miners: a mix of every kind of question they answer, then the two longest inputs they accept.
+const threatMix = ["8.8.8.8", "185.220.101.4", "malware.wicar.org", "wikipedia.org", "CVE-2021-44228", "CVE-2024-3094", "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "66.132.195.96", "https://github.com/a/b", "9.9.9.9", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "CVE-2023-4863", "192.168.1.1", "python.org"].map((indicator) => ({ indicator }));
+const urlMix = ["https://www.google.com/", "http://malware.wicar.org/data/eicar.com", "https://example.com/", "https://secure.eicar.org/eicar.com", "http://211.253.9.49/x.bin", "https://www.wikipedia.org/", "http://paypal.com@example.net/login", "https://github.com/", "http://8.8.8.8/", "https://www.python.org/downloads/"].map((url) => ({ url }));
 
 async function measure(name) {
   const bin = fileURLToPath(new URL("node_modules/wrangler/bin/wrangler.js", root));
@@ -39,12 +42,13 @@ async function measure(name) {
   tail.stdout.on("data", (d) => (out += d));
   await sleep(12_000);
   const pages = ["Contract", "Nigeria", "Python_(programming_language)", "Invoice", "Lagos"].map((p) => ({ content: `https://en.wikipedia.org/wiki/${p}`, fields: "title, date" }));
-  const requests = process.env.LINK ? pages : name === "osuwon-cve" ? cycle(CVES, N).map((cve_id) => ({ cve_id })) : name === "osuwon-covenant" ? [...cycle(short[name], 26), largest[name], largest[name], manyDuties, longProse] : [...cycle(short[name], 28), largest[name], largest[name]];
+  const noAi = { "osuwon-threat": [...cycle(threatMix, 28), { indicator: "a".repeat(1990) + ".com" }, { indicator: "http://" + "a".repeat(60) + ".com/" + "x".repeat(1900) }], "osuwon-url": [...cycle(urlMix, 28), { url: "https://example.com/" + "x".repeat(3900) }, { url: "http://" + "a".repeat(60) + ".example.com/" + "y".repeat(3800) }] };
+  const requests = noAi[name] ?? (process.env.LINK ? pages : name === "osuwon-cve" ? cycle(CVES, N).map((cve_id) => ({ cve_id })) : name === "osuwon-covenant" ? [...cycle(short[name], 26), largest[name], largest[name], manyDuties, longProse] : [...cycle(short[name], 28), largest[name], largest[name]]);
   const statuses = {};
   const errors = [];
   for (const [i, params] of requests.entries()) {
     const url = `https://${name}.ace-won.workers.dev${PATHS[name]}`;
-    const big = name !== "osuwon-cve" && i >= (name === "osuwon-covenant" ? 26 : 28);
+    const big = name !== "osuwon-cve" && i >= (name === "osuwon-covenant" ? 26 : 28) && !(name in noAi && i < 28);
     try {
       const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", "x-measure": big ? "largest" : "normal" }, body: JSON.stringify(params), signal: AbortSignal.timeout(90_000) });
       const body = await res.json();
@@ -53,7 +57,7 @@ async function measure(name) {
     } catch (error) {
       statuses.lost = (statuses.lost ?? 0) + 1;
     }
-    await sleep(name === "osuwon-cve" ? (i < 15 ? 6500 : 500) : 1500);
+    await sleep(name === "osuwon-cve" ? (i < 15 ? 6500 : 500) : name in noAi ? 700 : 1500);
   }
   await sleep(10_000);
   try {

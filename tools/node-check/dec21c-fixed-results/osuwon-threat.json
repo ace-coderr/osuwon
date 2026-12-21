@@ -1,0 +1,132 @@
+{
+ "ran_at": "2026-12-21T08:21:45.365Z",
+ "passed": 4,
+ "total": 4,
+ "rows": [
+  {
+   "n": 1,
+   "q": "fixed: 8.8.8.8",
+   "pass": true,
+   "status": 200,
+   "ms": 14634,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "8.8.8.8",
+    "indicator_type": "ipv4",
+    "reason": "8.8.8.8 is on fewer than 2 of IPsum's blocklists.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": false,
+      "detail": "not on IPsum's level-2 list (fewer than 2 source blocklists)"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": false,
+      "detail": "not a current Tor exit relay"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "fixed: 1.1.1.1",
+   "pass": true,
+   "status": 200,
+   "ms": 225,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "1.1.1.1",
+    "indicator_type": "ipv4",
+    "reason": "1.1.1.1 is on fewer than 2 of IPsum's blocklists.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": false,
+      "detail": "not on IPsum's level-2 list (fewer than 2 source blocklists)"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": false,
+      "detail": "not a current Tor exit relay"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "fixed: 185.220.101.4",
+   "pass": true,
+   "status": 200,
+   "ms": 193,
+   "failed": [],
+   "result": {
+    "malicious": true,
+    "verdict": "malicious",
+    "indicator": "185.220.101.4",
+    "indicator_type": "ipv4",
+    "reason": "185.220.101.4 is reported by at least 2 independent blocklists aggregated by IPsum and is a current Tor exit relay.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": true,
+      "detail": "on at least 2 of IPsum's source blocklists"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": true,
+      "detail": "a current Tor exit relay (context only: using Tor is not itself a threat report)"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "fixed: malware.wicar.org",
+   "pass": true,
+   "status": 200,
+   "ms": 625,
+   "failed": [],
+   "result": {
+    "malicious": true,
+    "verdict": "malicious",
+    "indicator": "malware.wicar.org",
+    "indicator_type": "domain",
+    "reason": "malware.wicar.org is classed as malware or phishing by Cloudflare's security resolver, which refuses to resolve it.",
+    "evidence": [
+     {
+      "source": "Cloudflare 1.1.1.2 security DNS over HTTPS",
+      "checked": true,
+      "listed": true,
+      "detail": "the security resolver answered 0.0.0.0 while the ordinary resolver resolved the name (EDE(16): Censored)"
+     }
+    ]
+   },
+   "models": [
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  }
+ ]
+}

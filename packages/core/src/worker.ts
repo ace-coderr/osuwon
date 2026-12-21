@@ -28,7 +28,7 @@ export interface MinerConfig<Env> {
   perMinute: number;
   /** Longest a request may take. Past it the caller gets a labelled 504 instead of waiting. */
   deadlineMs: number;
-  health: (env: Env) => Record<string, unknown>;
+  health: (env: Env) => Record<string, unknown> | Promise<Record<string, unknown>>;
   answer: (params: Record<string, string>, env: Env) => Promise<Answer>;
 }
 
@@ -94,7 +94,7 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
               others_refused_from: PUBLIC_LIMIT,
               node_addresses: addresses(env.NODE_IPS).length,
             };
-            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...config.health(env), ...(budget && { budget }) });
+            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...(await config.health(env)), ...(budget && { budget }) });
           }
           if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
           if (request.method !== "GET" && request.method !== "POST") {

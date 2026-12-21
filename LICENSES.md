@@ -30,6 +30,39 @@ This is an engineering reading of the published terms, not legal advice.
 | Fintraffic Digitraffic | **OK** | "even commercially, as long as you credit the source" (CC BY 4.0) | Credit, link the licence, note changes. Finnish coverage only | https://www.digitraffic.fi/en/terms-of-service/ |
 | Cloudflare 1.1.1.1 resolver | **Probably OK; terms not read in detail** | Use is under Cloudflare's website and online services terms | Read those terms before charging | https://developers.cloudflare.com/1.1.1.1/terms-of-use/ |
 
+## Sources for the two keyless threat miners (osuwon-threat, osuwon-url), read 2026-12-21
+
+| Source | Verdict | What the terms say | Conditions | Link |
+|---|---|---|---|---|
+| IPsum (stamparm/ipsum), `levels/2.txt` and `levels/3.txt` | **OK for the file; the lists behind it keep their own terms** | The repository is under The Unlicense (public domain). Its README says the feed aggregates more than 30 third-party blocklists | The Unlicense covers the compilation, not the source lists' own terms, which this file does not restate. The Worker publishes a yes/no and a count, never the list; each answer names IPsum and says "at least N source blocklists". If a source list's owner objects, drop IPsum | https://github.com/stamparm/ipsum |
+| Tor Project bulk exit list (`check.torproject.org/torbulkexitlist`) | **Probably OK** | metrics.torproject.org says its data is "freely available under a CC0 no copyright declaration" | The list endpoint itself states no licence. Used as context only: a Tor exit alone never makes an address "malicious" | https://metrics.torproject.org/ , https://check.torproject.org/torbulkexitlist |
+| CISA Known Exploited Vulnerabilities (CSV) | **OK** | Distributed under CC0 1.0 | No CISA logo or implied endorsement | https://github.com/cisagov/kev-data |
+| CIRCL hashlookup | **OK, with credit** | CC-BY; it may be "freely used for commercial and non-commercial purposes" | Credit CIRCL hashlookup in `sources`; the Worker reads one hash at a time, does not mirror the service, and sends no more than one request per question | https://www.circl.lu/services/hashlookup/ |
+| Cloudflare security resolver (`security.cloudflare-dns.com/dns-query`) | **Probably OK; no separate data licence exists** | Use of the resolver is under the "Cloudflare Website and Online Services Terms of Use". The 1.1.1.1 terms page sets no data licence and no commercial ban was found in it | Read honestly: this is a public resolver, not a licensed dataset. The Worker sends one lookup per question and never stores or republishes results. If Cloudflare says a paid service may not use it, osuwon-url and osuwon-threat lose their DNS check and return to list-only answers | https://developers.cloudflare.com/1.1.1.1/terms-of-use/ , https://www.cloudflare.com/website-terms/ |
+| Cloudflare plain resolver (`cloudflare-dns.com/dns-query`) | **Same as above** | Same terms | Used to tell a name that does not exist from one that is blocked, and to read the address a name resolves to | same |
+
+Checked and **not used**: abuse.ch (URLhaus, MalwareBazaar, Feodo) needs an Auth-Key since 21 Oct 2026, so it is not keyless, and URLhaus
+was already **NOT OK for paid use** above. Team Cymru Malware Hash Registry needs a Data Services Agreement and does not allow
+redistribution of raw data. VirusTotal, MalShare, AlienVault OTX and Hybrid Analysis need keys. For that reason **no `osuwon-hash` miner was built**: CIRCL hashlookup is the
+only keyless, commercially usable hash source found, and the incumbent `guardwire-malware-detection` already answers from it.
+
+### Shodan CVEDB: a pool truth source only
+
+Shodan's free CVEDB API (`cvedb.shodan.io`) is free for non-commercial use only. It is **not used by any miner**. It is one of
+three truth-source descriptors uploaded to the evaluation pool for `CVE_LOOKUP_CVSS` (`pool/CVE_LOOKUP_CVSS/truth-sources/shodan-cvedb.yaml`,
+record in `evidence/pool.md`) on the Telegraph testnet, where the node, not a paid miner, reads it to check answers. That use is an
+evaluation of other miners on a test network, not a sold service, but it sits close to the line and was uploaded before this rule was
+written. The descriptor cannot be withdrawn by the uploader. If the Shodan terms are read as forbidding it, say so to the Telegraph team and ask for its removal.
+
+## Used by the two keyless threat miners (2026-12-21)
+| Item | Used by | Licence | Condition met |
+|---|---|---|---|
+| IPsum levels 2 and 3 | threat, url | The Unlicense (compilation); source lists keep their own terms | named in each answer's `sources`; answers say "at least N source blocklists" |
+| Tor bulk exit list | threat | CC0 declaration on Tor Metrics; endpoint states none | context only, never decisive |
+| CISA KEV | threat | CC0-1.0 | no logo, no implied endorsement |
+| CIRCL hashlookup | threat | CC-BY | credited in `sources` |
+| Cloudflare security and plain resolvers | threat, url | Cloudflare website and online services terms | one lookup per question; nothing stored or republished |
+
 ## Not checked
 
 - Model licences for Workers AI (BGE, Whisper, MeloTTS, Llama): check each model card before use.

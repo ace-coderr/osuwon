@@ -1,0 +1,57 @@
+{
+ "path": "/threat",
+ "cases": [
+  {
+   "q": "fixed: 8.8.8.8",
+   "params": {
+    "indicator": "8.8.8.8"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "fixed: 1.1.1.1",
+   "params": {
+    "indicator": "1.1.1.1"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "fixed: 185.220.101.4",
+   "params": {
+    "indicator": "185.220.101.4"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "fixed: malware.wicar.org",
+   "params": {
+    "indicator": "malware.wicar.org"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     true
+    ]
+   ]
+  }
+ ]
+}

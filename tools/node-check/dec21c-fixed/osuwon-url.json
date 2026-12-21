@@ -1,0 +1,44 @@
+{
+ "path": "/url-scan",
+ "cases": [
+  {
+   "q": "fixed: google.com",
+   "params": {
+    "url": "https://www.google.com/"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "fixed: example.com",
+   "params": {
+    "url": "https://example.com/"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "fixed: WICAR EICAR file",
+   "params": {
+    "url": "http://malware.wicar.org/data/eicar.com"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     false
+    ]
+   ]
+  }
+ ]
+}

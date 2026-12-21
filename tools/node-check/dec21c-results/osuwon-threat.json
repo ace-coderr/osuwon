@@ -1,0 +1,295 @@
+{
+ "ran_at": "2026-12-21T08:21:50.324Z",
+ "passed": 10,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Quad9 resolver address",
+   "pass": true,
+   "status": 200,
+   "ms": 1026,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "9.9.9.9",
+    "indicator_type": "ipv4",
+    "reason": "9.9.9.9 is on fewer than 2 of IPsum's blocklists.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": false,
+      "detail": "not on IPsum's level-2 list (fewer than 2 source blocklists)"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": false,
+      "detail": "not a current Tor exit relay"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "OpenDNS resolver address",
+   "pass": true,
+   "status": 200,
+   "ms": 217,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "208.67.222.222",
+    "indicator_type": "ipv4",
+    "reason": "208.67.222.222 is on fewer than 2 of IPsum's blocklists.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": false,
+      "detail": "not on IPsum's level-2 list (fewer than 2 source blocklists)"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": false,
+      "detail": "not a current Tor exit relay"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "IPsum level 3 address",
+   "pass": true,
+   "status": 200,
+   "ms": 241,
+   "failed": [],
+   "result": {
+    "malicious": true,
+    "verdict": "malicious",
+    "indicator": "66.132.195.96",
+    "indicator_type": "ipv4",
+    "reason": "66.132.195.96 is reported by at least 3 independent blocklists aggregated by IPsum.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": true,
+      "detail": "on at least 3 of IPsum's source blocklists"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": false,
+      "detail": "not a current Tor exit relay"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "IPsum level 3 address (second)",
+   "pass": true,
+   "status": 200,
+   "ms": 235,
+   "failed": [],
+   "result": {
+    "malicious": true,
+    "verdict": "malicious",
+    "indicator": "58.241.38.134",
+    "indicator_type": "ipv4",
+    "reason": "58.241.38.134 is reported by at least 3 independent blocklists aggregated by IPsum.",
+    "evidence": [
+     {
+      "source": "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+      "checked": true,
+      "listed": true,
+      "detail": "on at least 3 of IPsum's source blocklists"
+     },
+     {
+      "source": "Tor Project bulk exit list",
+      "checked": true,
+      "listed": false,
+      "detail": "not a current Tor exit relay"
+     }
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Tor Project bulk exit list"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Wikipedia domain",
+   "pass": true,
+   "status": 200,
+   "ms": 248,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "wikipedia.org",
+    "indicator_type": "domain",
+    "reason": "wikipedia.org is not blocked by Cloudflare's security resolver.",
+    "evidence": [
+     {
+      "source": "Cloudflare 1.1.1.2 security DNS over HTTPS",
+      "checked": true,
+      "listed": false,
+      "detail": "the security resolver resolved it normally"
+     }
+    ]
+   },
+   "models": [
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Python domain as a URL",
+   "pass": true,
+   "status": 200,
+   "ms": 232,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "www.python.org",
+    "indicator_type": "domain",
+    "reason": "www.python.org is not blocked by Cloudflare's security resolver. A URL was given; only its host was checked.",
+    "evidence": [
+     {
+      "source": "Cloudflare 1.1.1.2 security DNS over HTTPS",
+      "checked": true,
+      "listed": false,
+      "detail": "the security resolver resolved it normally"
+     }
+    ]
+   },
+   "models": [
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "libwebp CVE, in KEV",
+   "pass": true,
+   "status": 200,
+   "ms": 293,
+   "failed": [],
+   "result": {
+    "malicious": true,
+    "verdict": "malicious",
+    "indicator": "CVE-2023-4863",
+    "indicator_type": "cve",
+    "reason": "CVE-2023-4863 is in CISA's Known Exploited Vulnerabilities catalog (added 2023-09-13), so it is reported as exploited in the wild.",
+    "evidence": [
+     {
+      "source": "CISA Known Exploited Vulnerabilities catalog",
+      "checked": true,
+      "listed": true,
+      "detail": "added 2023-09-13 (Google Chromium WebP)"
+     }
+    ]
+   },
+   "models": [
+    "CISA Known Exploited Vulnerabilities catalog"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "xz CVE, not in KEV",
+   "pass": true,
+   "status": 200,
+   "ms": 193,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "CVE-2024-3094",
+    "indicator_type": "cve",
+    "reason": "CVE-2024-3094 is not in CISA's Known Exploited Vulnerabilities catalog.",
+    "evidence": [
+     {
+      "source": "CISA Known Exploited Vulnerabilities catalog",
+      "checked": true,
+      "listed": false,
+      "detail": "not in the catalog"
+     }
+    ]
+   },
+   "models": [
+    "CISA Known Exploited Vulnerabilities catalog"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "EICAR SHA-1",
+   "pass": true,
+   "status": 200,
+   "ms": 279,
+   "failed": [],
+   "result": {
+    "malicious": true,
+    "verdict": "malicious",
+    "indicator": "3395856ce81f2b7382dee72602f798b642f14140",
+    "indicator_type": "hash",
+    "reason": "CIRCL hashlookup flags this sha1 digest as known malicious (malshare.com). It is the harmless EICAR antivirus test file.",
+    "evidence": [
+     {
+      "source": "CIRCL hashlookup",
+      "checked": true,
+      "listed": true,
+      "detail": "flagged malicious by malshare.com; file name eicar.com"
+     }
+    ]
+   },
+   "models": [
+    "CIRCL hashlookup"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "a digest no feed knows",
+   "pass": true,
+   "status": 200,
+   "ms": 281,
+   "failed": [],
+   "result": {
+    "malicious": false,
+    "verdict": "not_listed",
+    "indicator": "2c3c6d4a5f0b1f7a1b6d9d2f8e0a9a1d6d3b6b0e5b7a4b8f2c1e9d7a6b5c4d3e",
+    "indicator_type": "hash",
+    "reason": "CIRCL hashlookup has no record of this digest.",
+    "evidence": [
+     {
+      "source": "CIRCL hashlookup",
+      "checked": true,
+      "listed": false,
+      "detail": "no record of this digest"
+     }
+    ]
+   },
+   "models": [
+    "CIRCL hashlookup"
+   ]
+  }
+ ]
+}

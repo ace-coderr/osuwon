@@ -1,7 +1,7 @@
 // Checks each miner.yaml against the documented closed field sets, against the intent's request and response
 // fields, and against a live answer. Usage: node tools/yaml-check/check.mjs   (prints the sha256 to register)
 // OFFLINE=1 leaves out the live answer, so no request reaches a miner.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as yaml from "js-yaml";
 
@@ -23,7 +23,7 @@ const get = async (url, init) => {
 };
 
 let bad = 0;
-for (const name of ["osuwon-covenant", "osuwon-extract", "osuwon-classify", "osuwon-cve"]) {
+for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuwon-covenant", "osuwon-extract", "osuwon-classify", "osuwon-cve", "osuwon-threat", "osuwon-url"]) {
   const bytes = readFileSync(new URL(`miners/${name}/miner.yaml`, root));
   const y = yaml.load(bytes.toString("utf8"));
   const problems = [];
@@ -61,7 +61,8 @@ for (const name of ["osuwon-covenant", "osuwon-extract", "osuwon-classify", "osu
 
     // Every mapped path must exist in what the live miner answers.
     if (process.env.OFFLINE) continue;
-    const sample = JSON.parse(readFileSync(new URL(`tools/node-check/cases/${name}.json`, root), "utf8")).cases[0].params;
+    const sampleFile = ["cases", "dec21c-fixed"].map((d) => new URL(`tools/node-check/${d}/${name}.json`, root)).find((f) => existsSync(f));
+    const sample = JSON.parse(readFileSync(sampleFile, "utf8")).cases[0].params;
     const url = new URL(y.base_url + endpoint.external_path);
     if (endpoint.method === "GET") url.search = new URLSearchParams(sample);
     const res = await get(url, endpoint.method === "GET" ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(sample) });

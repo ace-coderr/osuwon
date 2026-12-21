@@ -1,0 +1,474 @@
+{
+ "ran_at": "2026-12-21T08:21:52.972Z",
+ "passed": 10,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Wikipedia",
+   "pass": true,
+   "status": 200,
+   "ms": 668,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "https://www.wikipedia.org/",
+    "host": "www.wikipedia.org",
+    "reason": "No check flagged www.wikipedia.org: 4 checks ran and none found a listing or a deceptive link.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 1 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "GitHub",
+   "pass": true,
+   "status": 200,
+   "ms": 213,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "https://github.com/",
+    "host": "github.com",
+    "reason": "No check flagged github.com: 4 checks ran and none found a listing or a deceptive link.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 1 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "Python downloads page",
+   "pass": true,
+   "status": 200,
+   "ms": 223,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "https://www.python.org/downloads/",
+    "host": "www.python.org",
+    "reason": "No check flagged www.python.org: 4 checks ran and none found a listing or a deceptive link.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 4 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "IANA reserved domains page",
+   "pass": true,
+   "status": 200,
+   "ms": 213,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "https://www.iana.org/domains/reserved",
+    "host": "www.iana.org",
+    "reason": "No check flagged www.iana.org: 4 checks ran and none found a listing or a deceptive link.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 2 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "example.org without a scheme",
+   "pass": true,
+   "status": 200,
+   "ms": 224,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "http://example.org/",
+    "host": "example.org",
+    "reason": "No check flagged example.org: 4 checks ran and none found a listing or a deceptive link. The link is plain http, not https.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 2 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": [
+     "The link is plain http, not https."
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "WICAR text EICAR file",
+   "pass": true,
+   "status": 200,
+   "ms": 201,
+   "failed": [],
+   "result": {
+    "safe": false,
+    "verdict": "unsafe",
+    "url": "http://malware.wicar.org/data/eicar.com.txt",
+    "host": "malware.wicar.org",
+    "reason": "Unsafe: the link points at the EICAR antivirus test file (eicar.com.txt); Cloudflare's security resolver blocks malware.wicar.org as malware or phishing.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": true,
+      "detail": "the path names eicar.com.txt, a harmless file that every antivirus product flags on purpose"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": true,
+      "detail": "the security resolver answered 0.0.0.0 while the ordinary resolver resolved the name (EDE(16): Censored)"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 1 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": [
+     "The link is plain http, not https."
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "EICAR organisation's own test file",
+   "pass": true,
+   "status": 200,
+   "ms": 239,
+   "failed": [],
+   "result": {
+    "safe": false,
+    "verdict": "unsafe",
+    "url": "https://secure.eicar.org/eicar.com",
+    "host": "secure.eicar.org",
+    "reason": "Unsafe: the link points at the EICAR antivirus test file (eicar.com).",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": true,
+      "detail": "the path names eicar.com, a harmless file that every antivirus product flags on purpose"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 1 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "EICAR zip",
+   "pass": true,
+   "status": 200,
+   "ms": 221,
+   "failed": [],
+   "result": {
+    "safe": false,
+    "verdict": "unsafe",
+    "url": "https://secure.eicar.org/eicar_com.zip",
+    "host": "secure.eicar.org",
+    "reason": "Unsafe: the link points at the EICAR antivirus test file (eicar_com.zip).",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": true,
+      "detail": "the path names eicar_com.zip, a harmless file that every antivirus product flags on purpose"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 1 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "address on 3 or more blocklists",
+   "pass": true,
+   "status": 200,
+   "ms": 227,
+   "failed": [],
+   "result": {
+    "safe": false,
+    "verdict": "unsafe",
+    "url": "http://211.253.9.49/payload.bin",
+    "host": "211.253.9.49",
+    "reason": "Unsafe: the host 211.253.9.49 is on at least 3 blocklists aggregated by IPsum.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": true,
+      "detail": "the address is on at least 3 of IPsum's source blocklists"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": false,
+      "flagged": null,
+      "detail": "not asked: the host is an address, not a name"
+     }
+    ],
+    "notes": [
+     "The link is plain http, not https."
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "a site name before the @",
+   "pass": true,
+   "status": 200,
+   "ms": 211,
+   "failed": [],
+   "result": {
+    "safe": false,
+    "verdict": "unsafe",
+    "url": "http://paypal.com@example.net/login",
+    "host": "example.net",
+    "reason": "Unsafe: the part before the @ (paypal.com) imitates another site and the real host is example.net.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": true,
+      "detail": "\"paypal.com\" before the @ imitates another site; the real host is example.net"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 2 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": [
+     "The link is plain http, not https."
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  }
+ ]
+}

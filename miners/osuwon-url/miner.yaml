@@ -1,0 +1,54 @@
+version: "1"
+kind: miner
+slug: osuwon-url
+protocol: generic
+name: Osuwon URL (link verdict with per-check evidence)
+description: >-
+  Judges one link without opening it. Safe is false when the path names an EICAR antivirus test file, when a deceptive
+  name sits before the @ of the link, when Cloudflare's security resolver blocks the host as malware or phishing, or when
+  the host is an address that the IPsum aggregate of more than 30 blocklists lists. Each check is returned with what it
+  found. A name that does not exist is reported as such. No language model is used.
+base_url: https://osuwon-url.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 120 requests per minute
+    property: rate
+    value_num: 120
+    window_seconds: 60
+endpoints:
+  - path: /url-scan
+    external_path: /url-scan
+    method: GET
+    description: >-
+      Whether a link is safe to visit, from DNS-level blocking, the host's address on public blocklists and rules on the link
+      itself, with each check's result and a one-line reason. The page is never fetched.
+    intents: [URL_SCAN_VERDICT]
+    params:
+      query:
+        required:
+          - name: url
+            type: string
+            intents: ["*"]
+            description: "The link to judge, for example https://example.com/ (the scheme may be left out)."
+semantics:
+  signal_mapping:
+    label_field: result.verdict
+    reason_field: result.reason
+  supported_intents:
+    - URL_SCAN_VERDICT
+intent_mapping:
+  URL_SCAN_VERDICT:
+    endpoint: /url-scan
+    input:
+      url: { from: url, how: "The link exactly as given." }
+    output:
+      safe: { path: result.safe }

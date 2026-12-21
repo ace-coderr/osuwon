@@ -1,0 +1,135 @@
+{
+ "path": "/url-scan",
+ "cases": [
+  {
+   "q": "Wikipedia",
+   "params": {
+    "url": "https://www.wikipedia.org/"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "GitHub",
+   "params": {
+    "url": "https://github.com/"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "Python downloads page",
+   "params": {
+    "url": "https://www.python.org/downloads/"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "IANA reserved domains page",
+   "params": {
+    "url": "https://www.iana.org/domains/reserved"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "example.org without a scheme",
+   "params": {
+    "url": "example.org"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "WICAR text EICAR file",
+   "params": {
+    "url": "http://malware.wicar.org/data/eicar.com.txt"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "EICAR organisation's own test file",
+   "params": {
+    "url": "https://secure.eicar.org/eicar.com"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "EICAR zip",
+   "params": {
+    "url": "https://secure.eicar.org/eicar_com.zip"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "address on 3 or more blocklists",
+   "params": {
+    "url": "http://211.253.9.49/payload.bin"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "a site name before the @",
+   "params": {
+    "url": "http://paypal.com@example.net/login"
+   },
+   "expect": [
+    [
+     "result.safe",
+     "eq",
+     false
+    ]
+   ]
+  }
+ ]
+}

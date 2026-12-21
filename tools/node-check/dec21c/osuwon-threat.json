@@ -1,0 +1,135 @@
+{
+ "path": "/threat",
+ "cases": [
+  {
+   "q": "Quad9 resolver address",
+   "params": {
+    "indicator": "9.9.9.9"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "OpenDNS resolver address",
+   "params": {
+    "indicator": "208.67.222.222"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "IPsum level 3 address",
+   "params": {
+    "indicator": "66.132.195.96"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "IPsum level 3 address (second)",
+   "params": {
+    "indicator": "58.241.38.134"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "Wikipedia domain",
+   "params": {
+    "indicator": "wikipedia.org"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "Python domain as a URL",
+   "params": {
+    "indicator": "https://www.python.org/downloads/"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "libwebp CVE, in KEV",
+   "params": {
+    "indicator": "CVE-2023-4863"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "xz CVE, not in KEV",
+   "params": {
+    "indicator": "CVE-2024-3094"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  },
+  {
+   "q": "EICAR SHA-1",
+   "params": {
+    "indicator": "3395856ce81f2b7382dee72602f798b642f14140"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     true
+    ]
+   ]
+  },
+  {
+   "q": "a digest no feed knows",
+   "params": {
+    "indicator": "2c3c6d4a5f0b1f7a1b6d9d2f8e0a9a1d6d3b6b0e5b7a4b8f2c1e9d7a6b5c4d3e"
+   },
+   "expect": [
+    [
+     "result.malicious",
+     "eq",
+     false
+    ]
+   ]
+  }
+ ]
+}

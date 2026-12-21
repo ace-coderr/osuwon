@@ -1,0 +1,147 @@
+{
+ "ran_at": "2026-12-21T08:21:46.591Z",
+ "passed": 3,
+ "total": 3,
+ "rows": [
+  {
+   "n": 1,
+   "q": "fixed: google.com",
+   "pass": true,
+   "status": 200,
+   "ms": 772,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "https://www.google.com/",
+    "host": "www.google.com",
+    "reason": "No check flagged www.google.com: 4 checks ran and none found a listing or a deceptive link.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 8 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "fixed: example.com",
+   "pass": true,
+   "status": 200,
+   "ms": 206,
+   "failed": [],
+   "result": {
+    "safe": true,
+    "verdict": "safe",
+    "url": "https://example.com/",
+    "host": "example.com",
+    "reason": "No check flagged example.com: 4 checks ran and none found a listing or a deceptive link.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": false,
+      "detail": "the path does not name an EICAR test file"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": false,
+      "detail": "the security resolver resolved it normally"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 2 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": []
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "fixed: WICAR EICAR file",
+   "pass": true,
+   "status": 200,
+   "ms": 237,
+   "failed": [],
+   "result": {
+    "safe": false,
+    "verdict": "unsafe",
+    "url": "http://malware.wicar.org/data/eicar.com",
+    "host": "malware.wicar.org",
+    "reason": "Unsafe: the link points at the EICAR antivirus test file (eicar.com); Cloudflare's security resolver blocks malware.wicar.org as malware or phishing.",
+    "checks": [
+     {
+      "check": "link rules: EICAR antivirus test file",
+      "ran": true,
+      "flagged": true,
+      "detail": "the path names eicar.com, a harmless file that every antivirus product flags on purpose"
+     },
+     {
+      "check": "link rules: web address hidden in the user-name part",
+      "ran": true,
+      "flagged": false,
+      "detail": "no address is hidden before an @"
+     },
+     {
+      "check": "Cloudflare security DNS",
+      "ran": true,
+      "flagged": true,
+      "detail": "the security resolver answered 0.0.0.0 while the ordinary resolver resolved the name (EDE(16): Censored)"
+     },
+     {
+      "check": "IPsum host check",
+      "ran": true,
+      "flagged": false,
+      "detail": "none of the 1 resolved address(es) is on 3 or more of IPsum's source blocklists"
+     }
+    ],
+    "notes": [
+     "The link is plain http, not https."
+    ]
+   },
+   "models": [
+    "IPsum (addresses on at least 2 of its 30+ source blocklists)",
+    "Cloudflare 1.1.1.2 security DNS over HTTPS"
+   ]
+  }
+ ]
+}

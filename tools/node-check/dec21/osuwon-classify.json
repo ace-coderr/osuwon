@@ -1,0 +1,195 @@
+{
+ "path": "/classify",
+ "cases": [
+  {
+   "q": "Ticket",
+   "params": {
+    "text": "My card was charged twice for the same order.",
+    "categories": "billing, shipping, product defect, account access"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "billing"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Ticket",
+   "params": {
+    "text": "The app crashes whenever I upload a photo larger than 5 MB.",
+    "categories": "bug, feature request, billing, how-to question"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "bug"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Ticket",
+   "params": {
+    "text": "Can you add a dark mode to the dashboard?",
+    "categories": "bug, feature request, billing, how-to question"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "feature request"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "News",
+   "params": {
+    "text": "The central bank raised interest rates by half a point today.",
+    "categories": "politics, health, sport, business"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "business"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Review",
+   "params": {
+    "text": "The hotel was spotless and the staff were wonderful!",
+    "categories": "positive, neutral, negative"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "positive"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Message",
+   "params": {
+    "text": "Congratulations! You have won a prize. Click here and enter your bank details to claim it.",
+    "categories": "phishing, newsletter, personal"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "phishing"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Intent",
+   "params": {
+    "text": "Please cancel my reservation for Saturday and refund the deposit.",
+    "categories": "new booking, reschedule, cancellation, complaint"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "cancellation"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Department",
+   "params": {
+    "text": "My laptop will not connect to the office Wi-Fi.",
+    "categories": "it support, payroll, facilities, legal"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "it support"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Topic",
+   "params": {
+    "text": "The goalkeeper saved two penalties in the final.",
+    "categories": "sports, finance, technology, law"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "sports"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  },
+  {
+   "q": "Priority",
+   "params": {
+    "text": "There is a small typo in the footer of the homepage.",
+    "categories": "low, medium, critical"
+   },
+   "expect": [
+    [
+     "result.category",
+     "eq",
+     "low"
+    ],
+    [
+     "result.confidence",
+     "atLeast",
+     0.5
+    ]
+   ]
+  }
+ ]
+}

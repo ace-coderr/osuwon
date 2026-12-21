@@ -1,0 +1,38 @@
+{
+ "ran_at": "2026-12-21T06:14:39.782Z",
+ "passed": 1,
+ "total": 1,
+ "rows": [
+  {
+   "n": 1,
+   "q": "VAT with its rate (the case that failed on 2026-12-21).",
+   "pass": true,
+   "status": 200,
+   "ms": 2524,
+   "failed": [],
+   "result": {
+    "title": null,
+    "content": "INVOICE INV-3302 Issued 1 December 2026 to Kestrel Labs. Consulting: 12 hours at 15,000 = 180,000. VAT 7.5% = 13,500. Total due 193,500.",
+    "url": null,
+    "entities": [
+     "organization: Kestrel Labs",
+     "date: 1 December 2026",
+     "percent: 7.5%"
+    ],
+    "brief": "invoice number: INV-3302, client: Kestrel Labs, vat: 13,500, total due: 193,500",
+    "fields": {
+     "invoice number": "INV-3302",
+     "client": "Kestrel Labs",
+     "vat": "13,500",
+     "total due": "193,500"
+    },
+    "rates": {
+     "vat": "7.5%"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "ran_at": "2026-12-21T06:05:23.550Z",
+ "passed": 10,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Ticket",
+   "pass": true,
+   "status": 200,
+   "ms": 4412,
+   "failed": [],
+   "result": {
+    "category": "billing",
+    "reason": "The text mentions a charge to a card",
+    "confidence": 0.95
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "Ticket",
+   "pass": true,
+   "status": 200,
+   "ms": 949,
+   "failed": [],
+   "result": {
+    "category": "bug",
+    "reason": "The text describes a problem with the app crashing",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "Ticket",
+   "pass": true,
+   "status": 200,
+   "ms": 1073,
+   "failed": [],
+   "result": {
+    "category": "feature request",
+    "reason": "The text asks for a new feature to be added",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "News",
+   "pass": true,
+   "status": 200,
+   "ms": 923,
+   "failed": [],
+   "result": {
+    "category": "business",
+    "reason": "The text discusses the central bank and interest rates",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Review",
+   "pass": true,
+   "status": 200,
+   "ms": 1222,
+   "failed": [],
+   "result": {
+    "category": "positive",
+    "reason": "The words 'spotless' and 'wonderful' indicate a positive sentiment",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Message",
+   "pass": true,
+   "status": 200,
+   "ms": 1157,
+   "failed": [],
+   "result": {
+    "category": "phishing",
+    "reason": "The text asks for bank details, which is a common phishing tactic",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "Intent",
+   "pass": true,
+   "status": 200,
+   "ms": 1398,
+   "failed": [],
+   "result": {
+    "category": "cancellation",
+    "reason": "The text requests to cancel a reservation",
+    "confidence": 0.95
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "Department",
+   "pass": true,
+   "status": 200,
+   "ms": 9396,
+   "failed": [],
+   "result": {
+    "category": "it support",
+    "reason": "The text mentions a technical issue with Wi-Fi connection.",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "Topic",
+   "pass": true,
+   "status": 200,
+   "ms": 1106,
+   "failed": [],
+   "result": {
+    "category": "sports",
+    "reason": "The text mentions a goalkeeper and penalties, which are specific to sports",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "Priority",
+   "pass": true,
+   "status": 200,
+   "ms": 954,
+   "failed": [],
+   "result": {
+    "category": "low",
+    "reason": "The issue is a small typo",
+    "confidence": 0.85
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  }
+ ]
+}

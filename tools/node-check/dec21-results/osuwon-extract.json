@@ -1,0 +1,289 @@
+{
+ "ran_at": "2026-12-21T06:05:00.957Z",
+ "passed": 9,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Flight confirmation.",
+   "pass": true,
+   "status": 200,
+   "ms": 3379,
+   "failed": [],
+   "result": {
+    "title": null,
+    "content": "Flight confirmation: Air Savanna AS204, Abuja to Accra. Passenger Tunde Alabi. Departs 12 April 2027 at 07:45. Fare USD 412.",
+    "url": null,
+    "entities": [
+     "organization: Air Savanna",
+     "person: Tunde Alabi",
+     "location: Abuja",
+     "location: Accra",
+     "date: 12 April 2027",
+     "amount: USD 412"
+    ],
+    "brief": "airline: Air Savanna, passenger: Tunde Alabi, departure date: 12 April 2027",
+    "fields": {
+     "airline": "Air Savanna",
+     "passenger": "Tunde Alabi",
+     "departure date": "12 April 2027",
+     "fare": "USD 412"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "Electricity bill.",
+   "pass": true,
+   "status": 200,
+   "ms": 2399,
+   "failed": [],
+   "result": {
+    "title": "ELECTRICITY BILL",
+    "content": "ELECTRICITY BILL. Account 55-20931. Customer: Halima Yusuf. Period: October 2026. Units used: 318 kWh. Amount due: N24,780. Due date 5 December 2026.",
+    "url": null,
+    "entities": [
+     "person: Halima Yusuf",
+     "date: 5 December 2026"
+    ],
+    "brief": "account: 55-20931, customer: Halima Yusuf, units used: 318 kWh",
+    "fields": {
+     "account number": "55-20931",
+     "customer": "Halima Yusuf",
+     "units used": "318 kWh",
+     "amount due": "N24,780"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "Job advert.",
+   "pass": true,
+   "status": 200,
+   "ms": 2469,
+   "failed": [],
+   "result": {
+    "title": "Vacancy: Data Analyst at Greenfield Bank, Port Harcourt",
+    "content": "Vacancy: Data Analyst at Greenfield Bank, Port Harcourt. Salary range N350,000 - N420,000 monthly. Apply by 30 November 2026 to careers@greenfield.example.",
+    "url": null,
+    "entities": [
+     "organization: Greenfield Bank",
+     "location: Port Harcourt",
+     "date: 30 November 2026",
+     "email: careers@greenfield.example"
+    ],
+    "brief": "job title: Data Analyst, employer: Greenfield Bank, location: Port Harcourt",
+    "fields": {
+     "job title": "Data Analyst",
+     "employer": "Greenfield Bank",
+     "location": "Port Harcourt",
+     "deadline": "30 November 2026",
+     "email": "careers@greenfield.example"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "Rent receipt.",
+   "pass": true,
+   "status": 200,
+   "ms": 1900,
+   "failed": [],
+   "result": {
+    "title": null,
+    "content": "RECEIPT No. 20931 Date: 3 Dec 2026 Received from Bola Ige the sum of 75,000 for rent, July to September.",
+    "url": null,
+    "entities": [
+     "person: Bola Ige",
+     "date: 3 Dec 2026"
+    ],
+    "brief": "receipt: 20931, payer: Bola Ige, amount: 75,000",
+    "fields": {
+     "receipt number": "20931",
+     "payer": "Bola Ige",
+     "amount": "75,000",
+     "purpose": "rent, July to September"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Fields not in the text.",
+   "pass": true,
+   "status": 200,
+   "ms": 979,
+   "failed": [],
+   "result": {
+    "title": null,
+    "content": "Reminder: team lunch on Thursday at noon.",
+    "url": null,
+    "entities": [],
+    "brief": "none of the requested fields found",
+    "fields": {
+     "phone number": null,
+     "invoice total": null
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Medicine label.",
+   "pass": true,
+   "status": 200,
+   "ms": 2005,
+   "failed": [],
+   "result": {
+    "title": null,
+    "content": "PARACETAMOL TABLETS 500 mg. Batch B4471. Manufactured 03/2026. Expires 03/2028. Pack of 24.",
+    "url": null,
+    "entities": [
+     "product: PARACETAMOL TABLETS"
+    ],
+    "brief": "product: PARACETAMOL TABLETS, strength: 500 mg, batch: B4471",
+    "fields": {
+     "product": "PARACETAMOL TABLETS",
+     "strength": "500 mg",
+     "batch number": "B4471",
+     "expiry date": "03/2028"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "Email header.",
+   "pass": true,
+   "status": 200,
+   "ms": 2195,
+   "failed": [],
+   "result": {
+    "title": "From: Amaka Eze <amaka@harbor.example>",
+    "content": "From: Amaka Eze <amaka@harbor.example>\nTo: Dele Bass\nSubject: Contract renewal\nDate: 9 December 2026",
+    "url": null,
+    "entities": [
+     "person: Amaka Eze",
+     "person: Dele Bass",
+     "date: 9 December 2026",
+     "email: amaka@harbor.example"
+    ],
+    "brief": "sender: Amaka Eze <amaka@harbor.example>, recipient: Dele Bass",
+    "fields": {
+     "sender": "Amaka Eze <amaka@harbor.example>",
+     "recipient": "Dele Bass",
+     "subject": "Contract renewal",
+     "date": "9 December 2026"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "Invoice.",
+   "pass": false,
+   "status": 200,
+   "ms": 16008,
+   "failed": [
+    [
+     "result.fields.vat",
+     "has",
+     "13,500"
+    ]
+   ],
+   "result": {
+    "title": null,
+    "content": "INVOICE INV-3302 Issued 1 December 2026 to Kestrel Labs. Consulting: 12 hours at 15,000 = 180,000. VAT 7.5% = 13,500. Total due 193,500.",
+    "url": null,
+    "entities": [
+     "organization: Kestrel Labs",
+     "date: 1 December 2026",
+     "percent: 7.5%"
+    ],
+    "brief": "invoice number: INV-3302, client: Kestrel Labs, vat: 7.5, total due: 193,500",
+    "fields": {
+     "invoice number": "INV-3302",
+     "client": "Kestrel Labs",
+     "vat": "7.5",
+     "total due": "193,500"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "Car rental.",
+   "pass": true,
+   "status": 200,
+   "ms": 2349,
+   "failed": [],
+   "result": {
+    "title": "Rental agreement",
+    "content": "Rental agreement: Toyota Corolla, plate KJA 482 AB, rented by Ifeanyi Okeke from 8 January 2027 to 11 January 2027. Daily rate N45,000.",
+    "url": null,
+    "entities": [
+     "product: Toyota Corolla",
+     "person: Ifeanyi Okeke",
+     "date: 8 January 2027",
+     "date: 11 January 2027"
+    ],
+    "brief": "vehicle: Toyota Corolla, plate: KJA 482 AB, renter: Ifeanyi Okeke",
+    "fields": {
+     "vehicle": "Toyota Corolla",
+     "plate number": "KJA 482 AB",
+     "renter": "Ifeanyi Okeke",
+     "daily rate": "N45,000"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "Weather bulletin.",
+   "pass": true,
+   "status": 200,
+   "ms": 1931,
+   "failed": [],
+   "result": {
+    "title": "Weather bulletin 14 December 2026",
+    "content": "Weather bulletin 14 December 2026: Lagos will see thunderstorms with a high of 31 C and a low of 24 C. Wind 18 km/h from the southwest.",
+    "url": null,
+    "entities": [
+     "location: Lagos",
+     "date: 14 December 2026"
+    ],
+    "brief": "city: Lagos, high temperature: 31 C, low temperature: 24 C, wind speed: 18 km/h",
+    "fields": {
+     "city": "Lagos",
+     "high temperature": "31 C",
+     "low temperature": "24 C",
+     "wind speed": "18 km/h"
+    }
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  }
+ ]
+}

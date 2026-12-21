@@ -1,0 +1,290 @@
+{
+ "path": "/extract",
+ "cases": [
+  {
+   "q": "Flight confirmation.",
+   "params": {
+    "content": "Flight confirmation: Air Savanna AS204, Abuja to Accra. Passenger Tunde Alabi. Departs 12 April 2027 at 07:45. Fare USD 412.",
+    "fields": "airline, passenger, departure date, fare"
+   },
+   "expect": [
+    [
+     "result.fields.airline",
+     "has",
+     "savanna"
+    ],
+    [
+     "result.fields.passenger",
+     "has",
+     "tunde alabi"
+    ],
+    [
+     "result.fields.departure date",
+     "has",
+     "12 april 2027"
+    ],
+    [
+     "result.fields.fare",
+     "has",
+     "412"
+    ]
+   ]
+  },
+  {
+   "q": "Electricity bill.",
+   "params": {
+    "content": "ELECTRICITY BILL. Account 55-20931. Customer: Halima Yusuf. Period: October 2026. Units used: 318 kWh. Amount due: N24,780. Due date 5 December 2026.",
+    "fields": "account number, customer, units used, amount due"
+   },
+   "expect": [
+    [
+     "result.fields.account number",
+     "has",
+     "55-20931"
+    ],
+    [
+     "result.fields.customer",
+     "has",
+     "halima yusuf"
+    ],
+    [
+     "result.fields.units used",
+     "has",
+     "318"
+    ],
+    [
+     "result.fields.amount due",
+     "has",
+     "24,780"
+    ]
+   ]
+  },
+  {
+   "q": "Job advert.",
+   "params": {
+    "content": "Vacancy: Data Analyst at Greenfield Bank, Port Harcourt. Salary range N350,000 - N420,000 monthly. Apply by 30 November 2026 to careers@greenfield.example.",
+    "fields": "job title, employer, location, deadline, email"
+   },
+   "expect": [
+    [
+     "result.fields.job title",
+     "has",
+     "data analyst"
+    ],
+    [
+     "result.fields.employer",
+     "has",
+     "greenfield bank"
+    ],
+    [
+     "result.fields.location",
+     "has",
+     "port harcourt"
+    ],
+    [
+     "result.fields.deadline",
+     "has",
+     "30 november 2026"
+    ],
+    [
+     "result.fields.email",
+     "eq",
+     "careers@greenfield.example"
+    ]
+   ]
+  },
+  {
+   "q": "Rent receipt.",
+   "params": {
+    "content": "RECEIPT No. 20931 Date: 3 Dec 2026 Received from Bola Ige the sum of 75,000 for rent, July to September.",
+    "fields": "receipt number, payer, amount, purpose"
+   },
+   "expect": [
+    [
+     "result.fields.receipt number",
+     "has",
+     "20931"
+    ],
+    [
+     "result.fields.payer",
+     "has",
+     "bola ige"
+    ],
+    [
+     "result.fields.amount",
+     "has",
+     "75,000"
+    ],
+    [
+     "result.fields.purpose",
+     "has",
+     "rent"
+    ]
+   ]
+  },
+  {
+   "q": "Fields not in the text.",
+   "params": {
+    "content": "Reminder: team lunch on Thursday at noon.",
+    "fields": "phone number, invoice total"
+   },
+   "expect": [
+    [
+     "result.fields.phone number",
+     "eq",
+     null
+    ],
+    [
+     "result.fields.invoice total",
+     "eq",
+     null
+    ]
+   ]
+  },
+  {
+   "q": "Medicine label.",
+   "params": {
+    "content": "PARACETAMOL TABLETS 500 mg. Batch B4471. Manufactured 03/2026. Expires 03/2028. Pack of 24.",
+    "fields": "product, strength, batch number, expiry date"
+   },
+   "expect": [
+    [
+     "result.fields.product",
+     "has",
+     "paracetamol"
+    ],
+    [
+     "result.fields.strength",
+     "has",
+     "500 mg"
+    ],
+    [
+     "result.fields.batch number",
+     "has",
+     "b4471"
+    ],
+    [
+     "result.fields.expiry date",
+     "has",
+     "03/2028"
+    ]
+   ]
+  },
+  {
+   "q": "Email header.",
+   "params": {
+    "content": "From: Amaka Eze <amaka@harbor.example>\nTo: Dele Bass\nSubject: Contract renewal\nDate: 9 December 2026",
+    "fields": "sender, recipient, subject, date"
+   },
+   "expect": [
+    [
+     "result.fields.sender",
+     "has",
+     "amaka@harbor.example"
+    ],
+    [
+     "result.fields.recipient",
+     "has",
+     "dele bass"
+    ],
+    [
+     "result.fields.subject",
+     "has",
+     "contract renewal"
+    ],
+    [
+     "result.fields.date",
+     "has",
+     "9 december 2026"
+    ]
+   ]
+  },
+  {
+   "q": "Invoice.",
+   "params": {
+    "content": "INVOICE INV-3302 Issued 1 December 2026 to Kestrel Labs. Consulting: 12 hours at 15,000 = 180,000. VAT 7.5% = 13,500. Total due 193,500.",
+    "fields": "invoice number, client, vat, total due"
+   },
+   "expect": [
+    [
+     "result.fields.invoice number",
+     "has",
+     "inv-3302"
+    ],
+    [
+     "result.fields.client",
+     "has",
+     "kestrel labs"
+    ],
+    [
+     "result.fields.vat",
+     "has",
+     "13,500"
+    ],
+    [
+     "result.fields.total due",
+     "has",
+     "193,500"
+    ]
+   ]
+  },
+  {
+   "q": "Car rental.",
+   "params": {
+    "content": "Rental agreement: Toyota Corolla, plate KJA 482 AB, rented by Ifeanyi Okeke from 8 January 2027 to 11 January 2027. Daily rate N45,000.",
+    "fields": "vehicle, plate number, renter, daily rate"
+   },
+   "expect": [
+    [
+     "result.fields.vehicle",
+     "has",
+     "corolla"
+    ],
+    [
+     "result.fields.plate number",
+     "has",
+     "kja 482 ab"
+    ],
+    [
+     "result.fields.renter",
+     "has",
+     "ifeanyi okeke"
+    ],
+    [
+     "result.fields.daily rate",
+     "has",
+     "45,000"
+    ]
+   ]
+  },
+  {
+   "q": "Weather bulletin.",
+   "params": {
+    "content": "Weather bulletin 14 December 2026: Lagos will see thunderstorms with a high of 31 C and a low of 24 C. Wind 18 km/h from the southwest.",
+    "fields": "city, high temperature, low temperature, wind speed"
+   },
+   "expect": [
+    [
+     "result.fields.city",
+     "has",
+     "lagos"
+    ],
+    [
+     "result.fields.high temperature",
+     "has",
+     "31"
+    ],
+    [
+     "result.fields.low temperature",
+     "has",
+     "24"
+    ],
+    [
+     "result.fields.wind speed",
+     "has",
+     "18"
+    ]
+   ]
+  }
+ ]
+}

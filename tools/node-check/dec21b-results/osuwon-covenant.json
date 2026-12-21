@@ -1,0 +1,551 @@
+{
+ "ran_at": "2026-12-21T06:14:37.255Z",
+ "passed": 10,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Was the portal deployed on time?",
+   "pass": true,
+   "status": 200,
+   "ms": 7102,
+   "failed": [],
+   "result": {
+    "verdict": "Compliant",
+    "obligations": [
+     "The Vendor: deploy the portal; due 2026-05-20; MET; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-50): \"The Vendor shall deploy the portal by 20 May 2026.\""
+    ],
+    "summary": "Compliant as of 2026-06-02: 1 obligation (1 met). Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Vendor",
+      "action": "deploy the portal",
+      "deadline": "2026-05-20",
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "met"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-06-02"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "Was the audit report on time?",
+   "pass": true,
+   "status": 200,
+   "ms": 2033,
+   "failed": [],
+   "result": {
+    "verdict": "Non-compliant",
+    "obligations": [
+     "The Consultant: deliver the audit report; due 2026-06-30; MET LATE; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-62): \"The Consultant shall deliver the audit report by 30 June 2026.\""
+    ],
+    "summary": "Non-compliant as of 2026-07-15: 1 obligation (1 met late). Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Consultant",
+      "action": "deliver the audit report",
+      "deadline": "2026-06-30",
+      "trigger": "30 June 2026",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "met late"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-07-15"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "What must Lagos Cement do, and when?",
+   "pass": true,
+   "status": 200,
+   "ms": 3108,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "Lagos Cement: deliver 200 bags; due 2027-03-05; NOT YET DUE; clause 1",
+     "Lagos Cement: invoice Harbour Builders USD 3,200; due 2027-03-12; payment USD 3,200; NOT YET DUE; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-114): \"Lagos Cement shall deliver 200 bags by 5 March 2027 and shall invoice Harbour Builders USD 3,200 by 12 March 2027.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 not yet due). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "Lagos Cement",
+      "action": "deliver 200 bags",
+      "deadline": "2027-03-05",
+      "trigger": "5 March 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     },
+     {
+      "clause": 1,
+      "party": "Lagos Cement",
+      "action": "invoice Harbour Builders USD 3,200",
+      "deadline": "2027-03-12",
+      "trigger": "12 March 2027",
+      "condition": null,
+      "payment": "USD 3,200",
+      "penalty": null,
+      "status": "not yet due"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "List the tenant's duties.",
+   "pass": true,
+   "status": 200,
+   "ms": 2972,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Tenant: pay the deposit of NGN 500,000; timing: on signature; payment NGN 500,000; OPEN; clause 1",
+     "The Tenant: vacate the flat; due 2027-08-31; NOT YET DUE; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-105): \"The Tenant shall pay the deposit of NGN 500,000 on signature and shall vacate the flat by 31 August 2027.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (1 not yet due, 1 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Tenant",
+      "action": "pay the deposit of NGN 500,000",
+      "deadline": null,
+      "trigger": "on signature",
+      "condition": null,
+      "payment": "NGN 500,000",
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 1,
+      "party": "The Tenant",
+      "action": "vacate the flat",
+      "deadline": "2027-08-31",
+      "trigger": "by 31 August 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "How far has Atlas Media complied?",
+   "pass": true,
+   "status": 200,
+   "ms": 3024,
+   "failed": [],
+   "result": {
+    "verdict": "Partially compliant",
+    "obligations": [
+     "Atlas Media: publish the report; due 2026-09-01; MET; clause 1",
+     "Atlas Media: pay the editor GBP 800; due 2026-10-10; payment GBP 800; OVERDUE; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-60): \"1. Atlas Media shall publish the report by 1 September 2026.\"",
+     "clause 2 (characters 61-223): \"2. Atlas Media shall pay the editor GBP 800 by 10 October 2026. The report was published on 28 August 2026. The payment has not been made. As of 15 November 2026.\""
+    ],
+    "summary": "Partially compliant as of 2026-11-15: 2 obligations (1 overdue, 1 met). Overdue: clause 2, pay the editor GBP 800, due 2026-10-10. Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "Atlas Media",
+      "action": "publish the report",
+      "deadline": "2026-09-01",
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "met"
+     },
+     {
+      "clause": 2,
+      "party": "Atlas Media",
+      "action": "pay the editor GBP 800",
+      "deadline": "2026-10-10",
+      "trigger": null,
+      "condition": null,
+      "payment": "GBP 800",
+      "penalty": null,
+      "status": "overdue"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-11-15"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "What are the red flags?",
+   "pass": true,
+   "status": 200,
+   "ms": 1666,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "Licensee: waives all claims; no date stated; OPEN; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-52): \"The Licensee waives all claims against the Licensor.\" [risk: broad waiver]",
+     "clause 2 (characters 53-94): \"The licence is perpetual and irrevocable.\" [risk: perpetual or irrevocable grant]",
+     "clause 3 (characters 95-119): \"Fees are non-refundable.\" [risk: non-refundable payment]"
+    ],
+    "summary": "Unclear as of 2026-12-21: 1 obligation (1 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "Licensee",
+      "action": "waives all claims",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [
+     {
+      "location": "clause 1 (characters 0-52)",
+      "flags": [
+       "broad waiver"
+      ]
+     },
+     {
+      "location": "clause 2 (characters 53-94)",
+      "flags": [
+       "perpetual or irrevocable grant"
+      ]
+     },
+     {
+      "location": "clause 3 (characters 95-119)",
+      "flags": [
+       "non-refundable payment"
+      ]
+     }
+    ],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "What is missing from this contract?",
+   "pass": true,
+   "status": 200,
+   "ms": 1700,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Agency: provide monthly reports; no date stated; OPEN; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-41): \"The Agency shall provide monthly reports.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 1 obligation (1 open). Not found: limitation of liability, confidentiality, payment terms and 3 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Agency",
+      "action": "provide monthly reports",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "limitation of liability",
+     "confidentiality",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "What are the time limits?",
+   "pass": true,
+   "status": 200,
+   "ms": 2776,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Seller: ship the goods; timing: within 10 days of receiving payment; OPEN; clause 1",
+     "The Buyer: The Buyer shall pay within 30 days of the invoice; timing: within 30 days of the invoice; OPEN; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-68): \"The Seller shall ship the goods within 10 days of receiving payment.\"",
+     "clause 2 (characters 69-119): \"The Buyer shall pay within 30 days of the invoice.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Seller",
+      "action": "ship the goods",
+      "deadline": null,
+      "trigger": "within 10 days of receiving payment",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": "The Buyer",
+      "action": "The Buyer shall pay within 30 days of the invoice.",
+      "deadline": null,
+      "trigger": "within 30 days of the invoice",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "Is the franchisee behind?",
+   "pass": true,
+   "status": 200,
+   "ms": 1868,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Franchisee: submit the annual accounts; due 2027-03-31; NOT YET DUE; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-65): \"The Franchisee shall submit the annual accounts by 31 March 2027.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 1 obligation (1 not yet due). Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Franchisee",
+      "action": "submit the annual accounts",
+      "deadline": "2027-03-31",
+      "trigger": "31 March 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "What does the publisher commit to?",
+   "pass": true,
+   "status": 200,
+   "ms": 2963,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Publisher: print 5,000 copies of the book; no date stated; OPEN; clause 1",
+     "The Publisher: pay the Author a royalty of 12 percent of net sales; no date stated; OPEN; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-113): \"The Publisher shall print 5,000 copies of the book and shall pay the Author a royalty of 12 percent of net sales.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Publisher",
+      "action": "print 5,000 copies of the book",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 1,
+      "party": "The Publisher",
+      "action": "pay the Author a royalty of 12 percent of net sales",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  }
+ ]
+}

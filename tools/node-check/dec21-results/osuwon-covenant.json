@@ -1,0 +1,630 @@
+{
+ "ran_at": "2026-12-21T06:04:25.340Z",
+ "passed": 8,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "What does the vendor owe, and by when?",
+   "pass": true,
+   "status": 200,
+   "ms": 9882,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Vendor: deliver the training materials; due 2027-02-12; NOT YET DUE; clause 1",
+     "The Vendor: provide two on-site sessions; due 2027-03-26; NOT YET DUE; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-124): \"The Vendor shall deliver the training materials by 12 February 2027 and shall provide two on-site sessions by 26 March 2027.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 not yet due). Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Vendor",
+      "action": "deliver the training materials",
+      "deadline": "2027-02-12",
+      "trigger": "12 February 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     },
+     {
+      "clause": 1,
+      "party": "The Vendor",
+      "action": "provide two on-site sessions",
+      "deadline": "2027-03-26",
+      "trigger": "26 March 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "Is anything late?",
+   "pass": true,
+   "status": 200,
+   "ms": 3754,
+   "failed": [],
+   "result": {
+    "verdict": "Non-compliant",
+    "obligations": [
+     "Kano Print: supply 500 banners; due 2026-11-03; OVERDUE; clause 1",
+     "Zenith Events: 2. Zenith Events shall pay NGN 1,200,000 by 15 January 2027. As at 20 December 2026 no banners have been supplied; due 2027-01-15; payment NGN 1,200,000; NOT YET DUE; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-58): \"1. Kano Print shall supply 500 banners by 3 November 2026.\"",
+     "clause 2 (characters 59-173): \"2. Zenith Events shall pay NGN 1,200,000 by 15 January 2027. As at 20 December 2026 no banners have been supplied.\""
+    ],
+    "summary": "Non-compliant as of 2026-12-21: 2 obligations (1 overdue, 1 not yet due). Overdue: clause 1, supply 500 banners, due 2026-11-03. Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "Kano Print",
+      "action": "supply 500 banners",
+      "deadline": "2026-11-03",
+      "trigger": "3 November 2026",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "overdue"
+     },
+     {
+      "clause": 2,
+      "party": "Zenith Events",
+      "action": "2. Zenith Events shall pay NGN 1,200,000 by 15 January 2027. As at 20 December 2026 no banners have been supplied.",
+      "deadline": "2027-01-15",
+      "trigger": "15 January 2027",
+      "condition": null,
+      "payment": "NGN 1,200,000",
+      "penalty": null,
+      "status": "not yet due"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "Did the contractor comply?",
+   "pass": false,
+   "status": 200,
+   "ms": 1950,
+   "failed": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ]
+   ],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Contractor: complete the roof repair; due 2026-05-14; PAST DUE DATE, PERFORMANCE NOT STATED; clause 1"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-61): \"The Contractor shall complete the roof repair by 14 May 2026.\""
+    ],
+    "summary": "Unclear as of 2026-06-01: 1 obligation (1 past due date, performance not stated). Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Contractor",
+      "action": "complete the roof repair",
+      "deadline": "2026-05-14",
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "past due date, performance not stated"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-06-01"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "Which payments does the buyer make?",
+   "pass": true,
+   "status": 200,
+   "ms": 3007,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Buyer: pay a down payment of EUR 4,000; timing: on signing; payment EUR 4,000; OPEN; clause Clause 1",
+     "The Buyer: pay the remaining EUR 6,000; timing: within 30 days of delivery; payment EUR 6,000; OPEN; clause Clause 2"
+    ],
+    "clauses": [
+     "clause Clause 1 (characters 0-69): \"Clause 1. The Buyer shall pay a down payment of EUR 4,000 on signing.\"",
+     "clause Clause 2 (characters 70-151): \"Clause 2. The Buyer shall pay the remaining EUR 6,000 within 30 days of delivery.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Buyer",
+      "action": "pay a down payment of EUR 4,000",
+      "deadline": null,
+      "trigger": "on signing",
+      "condition": null,
+      "payment": "EUR 4,000",
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": "The Buyer",
+      "action": "pay the remaining EUR 6,000",
+      "deadline": null,
+      "trigger": "within 30 days of delivery",
+      "condition": null,
+      "payment": "EUR 6,000",
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Which terms are risky?",
+   "pass": true,
+   "status": 200,
+   "ms": 2732,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Provider: end this agreement; timing: at any time; OPEN; clause 1",
+     "Party not stated: renew automatically; timing: each year; OPEN; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-63): \"The Provider may end this agreement at any time without notice.\" [risk: one party can change or end the terms alone]",
+     "clause 2 (characters 64-110): \"This plan shall renew automatically each year.\" [risk: automatic renewal]"
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 open). Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Provider",
+      "action": "end this agreement",
+      "deadline": null,
+      "trigger": "at any time",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": null,
+      "action": "renew automatically",
+      "deadline": null,
+      "trigger": "each year",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [
+     {
+      "location": "clause 1 (characters 0-63)",
+      "flags": [
+       "one party can change or end the terms alone"
+      ]
+     },
+     {
+      "location": "clause 2 (characters 64-110)",
+      "flags": [
+       "automatic renewal"
+      ]
+     }
+    ],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Who maintains what?",
+   "pass": true,
+   "status": 200,
+   "ms": 3820,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Lessor: replace broken windows; timing: within 10 days of notice; OPEN; clause 1",
+     "The Lessee: pay the water bill; no date stated; OPEN; clause 2",
+     "The Lessee: shall not sublet the unit; no date stated; OPEN; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-65): \"The Lessor shall replace broken windows within 10 days of notice.\"",
+     "clause 2 (characters 66-132): \"The Lessee shall pay the water bill and shall not sublet the unit.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 3 obligations (3 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Lessor",
+      "action": "replace broken windows",
+      "deadline": null,
+      "trigger": "within 10 days of notice",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": "The Lessee",
+      "action": "pay the water bill",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": "The Lessee",
+      "action": "shall not sublet the unit",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "Are termination and governing law covered?",
+   "pass": true,
+   "status": 200,
+   "ms": 2835,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Developer: deliver the app; due 2027-08-05; NOT YET DUE; clause 1",
+     "Either party: terminate; timing: 14 days notice; OPEN; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-53): \"The Developer shall deliver the app by 5 August 2027.\"",
+     "clause 2 (characters 54-99): \"Either party may terminate on 14 days notice.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (1 not yet due, 1 open). Not found: limitation of liability, confidentiality, dispute resolution and 4 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Developer",
+      "action": "deliver the app",
+      "deadline": "2027-08-05",
+      "trigger": "5 August 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     },
+     {
+      "clause": 2,
+      "party": "Either party",
+      "action": "terminate",
+      "deadline": null,
+      "trigger": "14 days notice",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "Is the printer fully compliant?",
+   "pass": true,
+   "status": 200,
+   "ms": 3421,
+   "failed": [],
+   "result": {
+    "verdict": "Partially compliant",
+    "obligations": [
+     "The Printer: deliver the posters; due 2026-07-10; MET; clause (a)",
+     "The Printer: deliver the flyers; due 2026-07-20; OVERDUE; clause (b)"
+    ],
+    "clauses": [
+     "clause (a) (characters 0-58): \"(a) The Printer shall deliver the posters by 10 July 2026.\"",
+     "clause (b) (characters 59-216): \"(b) The Printer shall deliver the flyers by 20 July 2026. As of 1 August 2026, the posters were delivered on 9 July 2026. The flyers have not been delivered.\""
+    ],
+    "summary": "Partially compliant as of 2026-08-01: 2 obligations (1 overdue, 1 met). Overdue: clause (b), deliver the flyers, due 2026-07-20. Not found: governing law, termination, limitation of liability and 6 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Printer",
+      "action": "deliver the posters",
+      "deadline": "2026-07-10",
+      "trigger": "10 July 2026",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "met"
+     },
+     {
+      "clause": 2,
+      "party": "The Printer",
+      "action": "deliver the flyers",
+      "deadline": "2026-07-20",
+      "trigger": "20 July 2026",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "overdue"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "payment terms",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-08-01"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "Who owes what to whom?",
+   "pass": false,
+   "status": 200,
+   "ms": 3990,
+   "failed": [
+    [
+     "result.obligations",
+     "has",
+     "2027-02-28"
+    ]
+   ],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "Sahel Farms: sell 40 tonnes of maize to Okoro Mills; no date stated; OPEN; clause 1",
+     "Okoro Mills: collect the maize; no date stated; OPEN; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-57): \"Sahel Farms shall sell 40 tonnes of maize to Okoro Mills.\"",
+     "clause 2 (characters 58-139): \"Okoro Mills shall collect the maize and shall pay USD 18,000 by 28 February 2027.\""
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (2 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "Sahel Farms",
+      "action": "sell 40 tonnes of maize to Okoro Mills",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": "Okoro Mills",
+      "action": "collect the maize",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "Check the late-delivery penalty.",
+   "pass": true,
+   "status": 200,
+   "ms": 3461,
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Supplier: ship the goods; due 2027-09-15; NOT YET DUE; clause 1",
+     "The Supplier: pay the Buyer a penalty of GBP 100; timing: each day of delay; payment GBP 100; condition: The Supplier shall ship the goods by 15 September 2027; OPEN; clause 2"
+    ],
+    "clauses": [
+     "clause 1 (characters 0-55): \"The Supplier shall ship the goods by 15 September 2027.\"",
+     "clause 2 (characters 56-132): \"For each day of delay the Supplier shall pay the Buyer a penalty of GBP 100.\" [risk: penalty or liquidated damages]"
+    ],
+    "summary": "Unclear as of 2026-12-21: 2 obligations (1 not yet due, 1 open). Not found: governing law, termination, limitation of liability and 5 more.",
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Supplier",
+      "action": "ship the goods",
+      "deadline": "2027-09-15",
+      "trigger": "15 September 2027",
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "not yet due"
+     },
+     {
+      "clause": 2,
+      "party": "The Supplier",
+      "action": "pay the Buyer a penalty of GBP 100",
+      "deadline": null,
+      "trigger": "each day of delay",
+      "condition": "The Supplier shall ship the goods by 15 September 2027",
+      "payment": "GBP 100",
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [
+     {
+      "location": "clause 2 (characters 56-132)",
+      "flags": [
+       "penalty or liquidated damages"
+      ]
+     }
+    ],
+    "as_of": "2026-12-21"
+   },
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ]
+  }
+ ]
+}

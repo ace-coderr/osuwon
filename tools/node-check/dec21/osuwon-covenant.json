@@ -1,0 +1,225 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "What does the vendor owe, and by when?",
+   "params": {
+    "contract": "The Vendor shall deliver the training materials by 12 February 2027 and shall provide two on-site sessions by 26 March 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "vendor"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-02-12"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-03-26"
+    ]
+   ]
+  },
+  {
+   "q": "Is anything late?",
+   "params": {
+    "contract": "1. Kano Print shall supply 500 banners by 3 November 2026. 2. Zenith Events shall pay NGN 1,200,000 by 15 January 2027. As at 20 December 2026 no banners have been supplied."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ]
+   ]
+  },
+  {
+   "q": "Did the contractor comply?",
+   "params": {
+    "contract": "The Contractor shall complete the roof repair by 14 May 2026. The roof repair was completed on 11 May 2026. As of 1 June 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "contractor"
+    ]
+   ]
+  },
+  {
+   "q": "Which payments does the buyer make?",
+   "params": {
+    "contract": "Clause 1. The Buyer shall pay a down payment of EUR 4,000 on signing. Clause 2. The Buyer shall pay the remaining EUR 6,000 within 30 days of delivery."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "4,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "6,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "30 days"
+    ]
+   ]
+  },
+  {
+   "q": "Which terms are risky?",
+   "params": {
+    "contract": "The Provider may end this agreement at any time without notice. This plan shall renew automatically each year."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "automatic renewal"
+    ],
+    [
+     "result.risks",
+     "has",
+     "alone"
+    ]
+   ]
+  },
+  {
+   "q": "Who maintains what?",
+   "params": {
+    "contract": "The Lessor shall replace broken windows within 10 days of notice. The Lessee shall pay the water bill and shall not sublet the unit."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "lessor"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "10 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "sublet"
+    ]
+   ]
+  },
+  {
+   "q": "Are termination and governing law covered?",
+   "params": {
+    "contract": "The Developer shall deliver the app by 5 August 2027. Either party may terminate on 14 days notice. This contract is governed by the laws of Kenya."
+   },
+   "expect": [
+    [
+     "result.missing_clauses",
+     "lacks",
+     "termination"
+    ],
+    [
+     "result.missing_clauses",
+     "lacks",
+     "governing law"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "app"
+    ]
+   ]
+  },
+  {
+   "q": "Is the printer fully compliant?",
+   "params": {
+    "contract": "(a) The Printer shall deliver the posters by 10 July 2026. (b) The Printer shall deliver the flyers by 20 July 2026. As of 1 August 2026, the posters were delivered on 9 July 2026. The flyers have not been delivered."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Partially compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ]
+   ]
+  },
+  {
+   "q": "Who owes what to whom?",
+   "params": {
+    "contract": "Sahel Farms shall sell 40 tonnes of maize to Okoro Mills. Okoro Mills shall collect the maize and shall pay USD 18,000 by 28 February 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "sahel farms"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "okoro mills"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-02-28"
+    ]
+   ]
+  },
+  {
+   "q": "Check the late-delivery penalty.",
+   "params": {
+    "contract": "The Supplier shall ship the goods by 15 September 2027. For each day of delay the Supplier shall pay the Buyer a penalty of GBP 100."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "supplier"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-09-15"
+    ],
+    [
+     "result.risks",
+     "has",
+     "penalty"
+    ]
+   ]
+  }
+ ]
+}

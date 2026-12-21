@@ -1,0 +1,245 @@
+{
+ "path": "/audit",
+ "cases": [
+  {
+   "q": "Was the portal deployed on time?",
+   "params": {
+    "contract": "The Vendor shall deploy the portal by 20 May 2026. The portal was deployed on 18 May 2026. As of 2 June 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "vendor"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ]
+   ]
+  },
+  {
+   "q": "Was the audit report on time?",
+   "params": {
+    "contract": "The Consultant shall deliver the audit report by 30 June 2026. The audit report was delivered on 9 July 2026. As of 15 July 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Non-compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "consultant"
+    ]
+   ]
+  },
+  {
+   "q": "What must Lagos Cement do, and when?",
+   "params": {
+    "contract": "Lagos Cement shall deliver 200 bags by 5 March 2027 and shall invoice Harbour Builders USD 3,200 by 12 March 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "lagos cement"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-03-05"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-03-12"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "3,200"
+    ]
+   ]
+  },
+  {
+   "q": "List the tenant's duties.",
+   "params": {
+    "contract": "The Tenant shall pay the deposit of NGN 500,000 on signature and shall vacate the flat by 31 August 2027."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "tenant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "500,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-08-31"
+    ]
+   ]
+  },
+  {
+   "q": "How far has Atlas Media complied?",
+   "params": {
+    "contract": "1. Atlas Media shall publish the report by 1 September 2026. 2. Atlas Media shall pay the editor GBP 800 by 10 October 2026. The report was published on 28 August 2026. The payment has not been made. As of 15 November 2026."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Partially compliant"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "overdue"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "met"
+    ]
+   ]
+  },
+  {
+   "q": "What are the red flags?",
+   "params": {
+    "contract": "The Licensee waives all claims against the Licensor. The licence is perpetual and irrevocable. Fees are non-refundable."
+   },
+   "expect": [
+    [
+     "result.risks",
+     "has",
+     "waiver"
+    ],
+    [
+     "result.risks",
+     "has",
+     "perpetual"
+    ],
+    [
+     "result.risks",
+     "has",
+     "non-refundable"
+    ]
+   ]
+  },
+  {
+   "q": "What is missing from this contract?",
+   "params": {
+    "contract": "The Agency shall provide monthly reports. The Client may terminate on 30 days notice. Disputes shall be settled by arbitration in Accra. This agreement is governed by the laws of Ghana."
+   },
+   "expect": [
+    [
+     "result.missing_clauses",
+     "lacks",
+     "termination"
+    ],
+    [
+     "result.missing_clauses",
+     "lacks",
+     "governing law"
+    ],
+    [
+     "result.missing_clauses",
+     "lacks",
+     "dispute resolution"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "agency"
+    ]
+   ]
+  },
+  {
+   "q": "What are the time limits?",
+   "params": {
+    "contract": "The Seller shall ship the goods within 10 days of receiving payment. The Buyer shall pay within 30 days of the invoice."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "seller"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "10 days"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "buyer"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "30 days"
+    ]
+   ]
+  },
+  {
+   "q": "Is the franchisee behind?",
+   "params": {
+    "contract": "The Franchisee shall submit the annual accounts by 31 March 2027. As of 21 December 2026 nothing has been done."
+   },
+   "expect": [
+    [
+     "result.verdict",
+     "eq",
+     "Unclear"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "2027-03-31"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "not yet due"
+    ]
+   ]
+  },
+  {
+   "q": "What does the publisher commit to?",
+   "params": {
+    "contract": "The Publisher shall print 5,000 copies of the book and shall pay the Author a royalty of 12 percent of net sales."
+   },
+   "expect": [
+    [
+     "result.obligations",
+     "has",
+     "publisher"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "5,000"
+    ],
+    [
+     "result.obligations",
+     "has",
+     "royalty"
+    ]
+   ]
+  }
+ ]
+}

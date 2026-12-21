@@ -227,7 +227,9 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   const quoted = new Set<Obligation>();
   const sentences = contract.split(/(?<=[.!?;])\s+|\n+/);
   const unpaid = sentences.some((s) => UNPAID.test(s) && !isDutyWording(s));
+  // "The audit report was delivered on 20 May but the remediation plan has not been delivered": two reports, one of each kind.
   const reports = sentences
+    .flatMap((s) => s.split(/,?\s+(?:but|whereas|while)\s+/i))
     .filter((s) => (REPORTED.test(s) || REPORTED_PAST.test(s)) && !isDutyWording(s))
     .slice(0, 40)
     .map((s) => ({ stems: new Set(stems(s)), done: !NEGATED.test(s), on: reportDate(s) }));

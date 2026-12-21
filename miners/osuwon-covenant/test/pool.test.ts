@@ -126,3 +126,15 @@ test("a model that gives a whole sentence as the action does not get a stray \"m
   assert.ok(body.result.obligations.every((o: string) => !/must (?:The|A|An) /.test(o)), JSON.stringify(body.result.obligations));
   assert.ok(body.result.obligations.some((o: string) => /^The Studio must deliver the logo/.test(o)));
 });
+
+test("one sentence that reports one duty done and another not done is read as two reports", async () => {
+  const text = "1. Acme shall deliver the audit report by 1 June 2026. 2. Acme shall deliver the remediation plan by 1 August 2026. As of 1 September 2026, the audit report was delivered on 20 May 2026 but the remediation plan has not been delivered.";
+  const res = await miner.fetch(
+    new Request("https://m.test/audit", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.251" }, body: JSON.stringify({ contract: text }) }),
+    { AI: { run: async () => { throw new Error("must not be called"); } }, NOW: () => new Date("2026-12-21T12:00:00Z") } as any,
+  );
+  const body = (await res.json()) as any;
+  assert.equal(body.result.verdict, "Partially compliant");
+  assert.match(body.result.obligations[0], /audit report.*\(met\)$/);
+  assert.match(body.result.obligations[1], /remediation plan.*\(overdue\)$/);
+});

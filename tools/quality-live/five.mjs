@@ -1,5 +1,5 @@
 // Five live calls, chosen for needing the model: classify 9 and 10, extract 8 and 4, covenant 6 (1-based, in tools/node-check/cases).
-// Each is graded with the node-check expectations. Usage: node five.mjs      writes evidence/quality-live-five.json
+// Each is graded with the node-check expectations. Usage: node five.mjs      writes evidence/quality-live-${process.env.LABEL ?? "five"}.json
 import { readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("../../", import.meta.url);
@@ -9,7 +9,8 @@ const ops = {
   eq: (v, x) => JSON.stringify(v) === JSON.stringify(x), ieq: (v, x) => text(v) === String(x).toLowerCase(), has: (v, x) => text(v).includes(String(x).toLowerCase()),
   lacks: (v, x) => !text(v).includes(String(x).toLowerCase()), count: (v, x) => Array.isArray(v) && v.length === x, atLeast: (v, x) => typeof v === "number" && v >= x, maxLen: (v, x) => typeof v === "string" && v.length <= x,
 };
-const PICK = [["osuwon-classify", 8], ["osuwon-classify", 9], ["osuwon-extract", 7], ["osuwon-extract", 3], ["osuwon-covenant", 5]];
+// PICK="osuwon-covenant:5,osuwon-classify:8" (0-based case numbers) chooses other calls.
+const PICK = (process.env.PICK ?? "osuwon-classify:8,osuwon-classify:9,osuwon-extract:7,osuwon-extract:3,osuwon-covenant:5").split(",").map((p) => [p.split(":")[0], +p.split(":")[1]]);
 const rows = [];
 for (const [name, i] of PICK) {
   const { path, cases } = JSON.parse(readFileSync(new URL(`tools/node-check/cases/${name}.json`, root), "utf8"));
@@ -26,5 +27,5 @@ for (const [name, i] of PICK) {
   console.log(`${name} #${i + 1} ${row.pass ? "pass" : "FAIL"} http ${status} ${row.ms}ms models ${row.models.map((m) => m.split("/").pop()).join(",") || "none (rules only)"}`);
   for (const f of row.failed) console.log(`    ${f.path} ${f.op} ${JSON.stringify(f.want)} got ${f.got}`);
 }
-writeFileSync(new URL("evidence/quality-live-five.json", root), JSON.stringify({ ran_at: new Date().toISOString(), passed: rows.filter((r) => r.pass).length, total: rows.length, rows }, null, 1));
+writeFileSync(new URL(`evidence/quality-live-${process.env.LABEL ?? "five"}.json`, root), JSON.stringify({ ran_at: new Date().toISOString(), passed: rows.filter((r) => r.pass).length, total: rows.length, rows }, null, 1));
 console.log(`${rows.filter((r) => r.pass).length}/${rows.length} passed`);

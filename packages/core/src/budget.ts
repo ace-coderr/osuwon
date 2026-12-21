@@ -3,10 +3,12 @@ import type { Ai } from "./llm.ts";
 
 /**
  * A daily neuron budget shared by the model miners, counted in one D1 table. Cloudflare's free allowance is 10,000
- * neurons a UTC day. Other callers are refused from PUBLIC_LIMIT, which keeps the rest for the Telegraph node.
+ * neurons a UTC day, and it bills usage hours late, so our own counter is the source of truth (it matched Cloudflare's
+ * figure to within 1 neuron on 20 December). Every caller but the Telegraph node (our own tests and tools, the public) is
+ * refused once the day's total reaches PUBLIC_LIMIT, which keeps the rest for the node.
  */
 export const DAY_LIMIT = 10_000;
-export const PUBLIC_LIMIT = 8_000;
+export const PUBLIC_LIMIT = 2_000;
 
 /** Neurons per million tokens, input and output (Workers AI pricing page). */
 const PRICES: Record<string, [number, number]> = {
@@ -65,7 +67,7 @@ export async function usedToday(db: Db): Promise<number> {
 
 /**
  * Takes the dearest the call could cost out of today's budget before making it, then corrects to what it did cost.
- * A call that fails or never returns stays counted. If the database cannot be reached the call goes ahead.
+ * A call that fails or never returns stays counted, except one Cloudflare refuses with error 4006, which spent nothing. If the database cannot be reached the call goes ahead.
  */
 export function budgeted(ai: Ai, db: Db, isNode: boolean): Ai {
   return {
@@ -85,7 +87,17 @@ export function budgeted(ai: Ai, db: Db, isNode: boolean): Ai {
         if (error instanceof MinerError) throw error;
         console.warn("budget database unavailable", (error as Error)?.message);
       }
-      const reply = await ai.run(model, inputs);
+      let reply: unknown;
+      try {
+        reply = await ai.run(model, inputs);
+      } catch (error) {
+        // Cloudflare refused the call because its free allowance is used up: nothing ran and nothing was spent, so the reserve goes back.
+        // Any other failure (a timeout, an outage) may have used neurons and stays counted.
+        if (counted && /daily free allocation|\b4006\b/i.test((error as Error)?.message ?? "")) {
+          await db.prepare("UPDATE neurons SET used = MAX(used - ?2, 0) WHERE day = ?1").bind(day, reserve).run().catch(() => {});
+        }
+        throw error;
+      }
       const usage = (reply as { usage?: { prompt_tokens?: number; completion_tokens?: number } })?.usage;
       if (counted && typeof usage?.prompt_tokens === "number" && typeof usage.completion_tokens === "number") {
         const spent = neurons(model, usage.prompt_tokens, usage.completion_tokens);

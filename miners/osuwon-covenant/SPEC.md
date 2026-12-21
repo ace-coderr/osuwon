@@ -49,7 +49,21 @@ Extra: `obligation_details`, `missing_clauses`, `risks`, `as_of`.
 
 ## Cost limits
 - 20 requests a minute per IP. The node's addresses (`NODE_IPS`) are exempt.
-- The three model miners share a daily count of neurons. From 8,000 only the node's addresses are answered, up to
-  10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
+- The three model miners share a daily count of neurons, kept in our own database (it matched Cloudflare's own
+  figure to within one neuron). From 2,000 only the node's addresses are answered, up to 10,000, which is Cloudflare's
+  whole free allowance; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC. Cloudflare bills usage
+  hours late, so the 8,000 left for the node is a reserve, not a target. A call Cloudflare itself refuses with error
+  4006 spent nothing and is not counted.
+- Where a model is needed it is the small Granite model first (Apache-2.0, about 20 times cheaper per input token); the
+  larger Mistral model reads only what the small one could not. Rules go before both: see "Model use" below.
+- If the optional Worker secret `BACKUP_AI_KEY` (a free Groq key) is set, a call that Cloudflare refuses with 4006 is
+  sent to Groq's `openai/gpt-oss-20b` (Apache-2.0) instead, and the answer's `sources` says so. Without the secret nothing
+  is ever sent outside Cloudflare.
 - Each request's time, source address, method, route, status and client name are kept for a week in the same
   database, never its content, and no route serves them.
+
+## Model use
+"Shall", "must" and "will" duties are read by rule. A model is asked only about clauses that word a duty some other way
+("is due", "pays", "renews"), shown only those clauses, and may answer in at most 450 tokens. If it cannot answer
+(allowance used up, outage) those clauses are restated from the text and the answer still comes, saying so in `limits`.
+Measured offline on 40 recorded contracts: 74.2 -> 0.7 neurons reserved per request, 23.5 -> 0.4 typical; 27 of 40 need no model call.

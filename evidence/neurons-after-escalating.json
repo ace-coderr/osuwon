@@ -1,0 +1,978 @@
+{
+ "osuwon-covenant": {
+  "requests": 40,
+  "answered": 40,
+  "model_calls": 13,
+  "reserve_total": 28,
+  "typical_total": 14,
+  "reserve_per_request": 0.7,
+  "typical_per_request": 0.4,
+  "worst_reserve": 2.7,
+  "requests_without_model": 27,
+  "rows": [
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 2.661894,
+    "typical": 1.737516,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 277,
+      "maxOut": 220,
+      "tokensOut": 129,
+      "reserve": 2.661894,
+      "typical": 1.737516
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.921344,
+    "typical": 0.936018,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 192,
+      "maxOut": 160,
+      "tokensOut": 63,
+      "reserve": 1.921344,
+      "typical": 0.936018
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.921344,
+    "typical": 0.712542,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 192,
+      "maxOut": 160,
+      "tokensOut": 41,
+      "reserve": 1.921344,
+      "typical": 0.712542
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.981482,
+    "typical": 1.097736,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 231,
+      "maxOut": 160,
+      "tokensOut": 73,
+      "reserve": 1.981482,
+      "typical": 1.097736
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.935222,
+    "typical": 1.021002,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 201,
+      "maxOut": 160,
+      "tokensOut": 70,
+      "reserve": 1.935222,
+      "typical": 1.021002
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 2.555496,
+    "typical": 1.326378,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 208,
+      "maxOut": 220,
+      "tokensOut": 99,
+      "reserve": 2.555496,
+      "typical": 1.326378
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.916718,
+    "typical": 0.870444,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 189,
+      "maxOut": 160,
+      "tokensOut": 57,
+      "reserve": 1.916718,
+      "typical": 0.870444
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 2.553954,
+    "typical": 1.345152,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 207,
+      "maxOut": 220,
+      "tokensOut": 101,
+      "reserve": 2.553954,
+      "typical": 1.345152
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.922886,
+    "typical": 0.856296,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 193,
+      "maxOut": 160,
+      "tokensOut": 55,
+      "reserve": 1.922886,
+      "typical": 0.856296
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.962978,
+    "typical": 1.079232,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 219,
+      "maxOut": 160,
+      "tokensOut": 73,
+      "reserve": 1.962978,
+      "typical": 1.079232
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.922886,
+    "typical": 0.88677,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 193,
+      "maxOut": 160,
+      "tokensOut": 58,
+      "reserve": 1.922886,
+      "typical": 0.88677
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 1.936764,
+    "typical": 0.961596,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 202,
+      "maxOut": 160,
+      "tokensOut": 64,
+      "reserve": 1.936764,
+      "typical": 0.961596
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 2.577084,
+    "typical": 1.520652,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 222,
+      "maxOut": 220,
+      "tokensOut": 116,
+      "reserve": 2.577084,
+      "typical": 1.520652
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 0,
+    "reserve": 0,
+    "typical": 0,
+    "detail": []
+   }
+  ]
+ },
+ "osuwon-extract": {
+  "requests": 10,
+  "answered": 10,
+  "model_calls": 20,
+  "reserve_total": 209,
+  "typical_total": 145,
+  "reserve_per_request": 20.9,
+  "typical_per_request": 14.5,
+  "worst_reserve": 48.7,
+  "requests_without_model": 0,
+  "rows": [
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 13.563184,
+    "typical": 9.257318000000001,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 243,
+      "maxOut": 95,
+      "tokensOut": 24,
+      "reserve": 1.339716,
+      "typical": 0.618498
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 233,
+      "maxOut": 95,
+      "tokensOut": 24,
+      "reserve": 12.223468,
+      "typical": 8.63882
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 13.681436000000001,
+    "typical": 9.314924,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 237,
+      "maxOut": 95,
+      "tokensOut": 23,
+      "reserve": 1.330464,
+      "typical": 0.599088
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 237,
+      "maxOut": 95,
+      "tokensOut": 23,
+      "reserve": 12.350972,
+      "typical": 8.715836
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 21.05469,
+    "typical": 13.049418,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 280,
+      "maxOut": 185,
+      "tokensOut": 53,
+      "reserve": 2.31099,
+      "typical": 0.970134
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 295,
+      "maxOut": 185,
+      "tokensOut": 53,
+      "reserve": 18.7437,
+      "typical": 12.079284
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 20.877312,
+    "typical": 12.811394,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 289,
+      "maxOut": 185,
+      "tokensOut": 52,
+      "reserve": 2.324868,
+      "typical": 0.973854
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 289,
+      "maxOut": 185,
+      "tokensOut": 52,
+      "reserve": 18.552444,
+      "typical": 11.83754
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 22.30618,
+    "typical": 12.736274,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 327,
+      "maxOut": 345,
+      "tokensOut": 54,
+      "reserve": 4.008744,
+      "typical": 1.052766
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 281,
+      "maxOut": 185,
+      "tokensOut": 54,
+      "reserve": 18.297436,
+      "typical": 11.683508
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 20.476295999999998,
+    "typical": 12.471024,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 277,
+      "maxOut": 185,
+      "tokensOut": 53,
+      "reserve": 2.306364,
+      "typical": 0.965508
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 277,
+      "maxOut": 185,
+      "tokensOut": 53,
+      "reserve": 18.169932,
+      "typical": 11.505516
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 16.652142,
+    "typical": 10.587542000000001,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 249,
+      "maxOut": 140,
+      "tokensOut": 40,
+      "reserve": 1.806078,
+      "typical": 0.790278
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 244,
+      "maxOut": 140,
+      "tokensOut": 40,
+      "reserve": 14.846064,
+      "typical": 9.797264
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 18.214682,
+    "typical": 10.524802,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 291,
+      "maxOut": 300,
+      "tokensOut": 40,
+      "reserve": 3.496122,
+      "typical": 0.855042
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 240,
+      "maxOut": 140,
+      "tokensOut": 40,
+      "reserve": 14.71856,
+      "typical": 9.66976
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 48.670082,
+    "typical": 44.30357,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 1284,
+      "maxOut": 95,
+      "tokensOut": 23,
+      "reserve": 2.944938,
+      "typical": 2.213562
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 1284,
+      "maxOut": 95,
+      "tokensOut": 23,
+      "reserve": 45.725144,
+      "typical": 42.090008
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 13.815108,
+    "typical": 9.448596,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 241,
+      "maxOut": 95,
+      "tokensOut": 23,
+      "reserve": 1.336632,
+      "typical": 0.605256
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 241,
+      "maxOut": 95,
+      "tokensOut": 23,
+      "reserve": 12.478476,
+      "typical": 8.84334
+     }
+    ]
+   }
+  ]
+ },
+ "osuwon-classify": {
+  "requests": 10,
+  "answered": 10,
+  "model_calls": 20,
+  "reserve_total": 25,
+  "typical_total": 17,
+  "reserve_per_request": 2.5,
+  "typical_per_request": 1.7,
+  "worst_reserve": 2.5,
+  "requests_without_model": 0,
+  "rows": [
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.462202,
+    "typical": 1.60893,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 208,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.234956,
+      "typical": 0.80832
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 203,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.227246,
+      "typical": 0.80061
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.462202,
+    "typical": 1.649562,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 208,
+      "maxOut": 90,
+      "tokensOut": 50,
+      "reserve": 1.234956,
+      "typical": 0.828636
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 203,
+      "maxOut": 90,
+      "tokensOut": 50,
+      "reserve": 1.227246,
+      "typical": 0.820926
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.485332,
+    "typical": 1.652376,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 213,
+      "maxOut": 90,
+      "tokensOut": 49,
+      "reserve": 1.242666,
+      "typical": 0.826188
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 213,
+      "maxOut": 90,
+      "tokensOut": 49,
+      "reserve": 1.242666,
+      "typical": 0.826188
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.513088,
+    "typical": 1.659816,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 222,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.256544,
+      "typical": 0.829908
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 222,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.256544,
+      "typical": 0.829908
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.4668279999999996,
+    "typical": 1.613556,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 202,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.225704,
+      "typical": 0.799068
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 212,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.241124,
+      "typical": 0.814488
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.4961260000000003,
+    "typical": 1.622538,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 219,
+      "maxOut": 90,
+      "tokensOut": 47,
+      "reserve": 1.251918,
+      "typical": 0.815124
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 214,
+      "maxOut": 90,
+      "tokensOut": 47,
+      "reserve": 1.244208,
+      "typical": 0.807414
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.494584,
+    "typical": 1.641312,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 216,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.247292,
+      "typical": 0.820656
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 216,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.247292,
+      "typical": 0.820656
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.510004,
+    "typical": 1.656732,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 221,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.255002,
+      "typical": 0.828366
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 221,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.255002,
+      "typical": 0.828366
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.548554,
+    "typical": 1.8171780000000002,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 231,
+      "maxOut": 90,
+      "tokensOut": 54,
+      "reserve": 1.270422,
+      "typical": 0.904734
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 236,
+      "maxOut": 90,
+      "tokensOut": 54,
+      "reserve": 1.278132,
+      "typical": 0.912444
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 2.520798,
+    "typical": 1.667526,
+    "detail": [
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 222,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.256544,
+      "typical": 0.829908
+     },
+     {
+      "model": "granite-4.0-h-micro",
+      "tokensIn": 227,
+      "maxOut": 90,
+      "tokensOut": 48,
+      "reserve": 1.264254,
+      "typical": 0.837618
+     }
+    ]
+   }
+  ]
+ }
+}

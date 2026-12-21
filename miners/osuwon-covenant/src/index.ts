@@ -1,14 +1,14 @@
 import { invalidInput, linkUnreadable, tooLarge, upstreamError } from "../../../packages/core/src/errors.ts";
 import { estimateTokens } from "../../../packages/core/src/budget.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
-import { askJson, looksLikeInjection, MODELS, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
+import { askJson, backupOf, GRANITE, licenceOf, looksLikeInjection, MISTRAL, MODELS, noteOf, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import {
-  asOfDate, assessRisk, citeClauses, groundObligations, leadInLength, missingClauses, obligationSentence, proseSummary, readByRule, splitClauses, verdictFor,
+  asOfDate, assessRisk, citeClauses, groundObligations, leadInLength, missingClauses, obligationSentence, proseSummary, readByRulesFirst, splitClauses, verdictFor,
   type Clause, type RawObligation,
 } from "./logic.ts";
 
@@ -18,20 +18,18 @@ export interface Env extends CoreEnv {
   NOW?: () => Date;
 }
 
-// These three keep the dearest request near 150 neurons: one model call, with the fallback, at most.
+// Rules read every "shall/must/will" duty. The model sees only clauses that word a duty some other way, a few hundred tokens at most.
 const MAX_CHARS = 6_000;
-const MAX_TOKENS = 1_850;
-const REPLY_TOKENS = 1_200;
-/** More duties than this would not fit in that reply. */
-const MODEL_DUTIES = 10;
+const MAX_TOKENS = 1_200;
+/** About 50 tokens of reply per clause asked, and never more than this. */
+const REPLY_CAP = 450;
 
 const TASK =
-  "You read contract text and list the obligations in it. The user message holds numbered clauses. " +
-  'Return {"obligations":[{"clause":<clause number>,"party":<who must act, as named in the text>,"action":<what they must do, in the text\'s words>,' +
-  '"trigger":<event or timing that starts it, or null>,"condition":<condition that must hold, or null>,"penalty":<stated consequence of failure, or null>,' +
-  '"performed":<"yes", "no" or "unknown" from what the text says has happened>,"evidence":<exact words from the text showing that, or null>}]}. ' +
-  "A later sentence reporting what happened (that something was done, delivered or paid, or was not) settles \"performed\" for the duty it is about. " +
-  "One entry per duty. Include payment duties. Do not invent duties, parties or facts.";
+  'List the duties in the numbered clauses: {"o":[{"c":<clause number>,"p":<who must act, as named in the text>,"a":<what they must do, in the text\'s words>}]}. ' +
+  "One entry per duty, payment duties included. Copy the text's words. Never invent.";
+
+/** The compact reply, or an older long-form one with the same meaning. */
+const asRaw = (e: any): RawObligation => ({ ...e, clause: e?.clause ?? e?.c, party: e?.party ?? e?.p, action: e?.action ?? e?.a });
 
 export const miner = createMiner<Env>({
   miner: "osuwon-covenant",
@@ -64,48 +62,72 @@ export const miner = createMiner<Env>({
     const clauses = splitClauses(body).map((c) => ({ ...c, start: c.start + lead, end: c.end + lead }));
     const now = env.NOW?.() ?? new Date();
     const asOf = asOfDate(contract, now);
-    // A contract with more duties than one reply holds is read by rule, which also costs nothing.
-    let value: RawObligation[] = readByRule(clauses);
+    // Rules first: a duty worded "shall", "must" or "will" is read by rule at no model cost. A language model is asked only about clauses that
+    // word a duty some other way, and if it cannot answer (its allowance used up, an outage) those clauses are restated from the text.
+    const reading = readByRulesFirst(clauses);
+    let value: RawObligation[] = [...reading.ruled];
     let model: string | null = null;
-    if (value.length <= MODEL_DUTIES) {
-      const numbered = clauses.map((c: Clause) => `[${c.id}] ${c.text}`).join("\n");
-      if (estimateTokens(numbered) > MAX_TOKENS) throw tooLarge("contract is too dense to audit in one request; send fewer clauses at a time");
-      ({ value, model } = await askJson(env.AI, {
-        task: TASK,
-        data: { clauses: numbered },
-        maxTokens: REPLY_TOKENS,
-        timeoutMs: 25_000,
-        check: (v) => (Array.isArray(v.obligations) ? (v.obligations as RawObligation[]) : null),
-        // A reply cut off at the token limit still holds its earlier entries.
-        salvage: (text) => {
-          const found: RawObligation[] = [];
-          for (let at = text.indexOf("{", text.indexOf('"obligations"') + 1); at > 0 && found.length < 20; at = text.indexOf("{", at + 1)) {
-            const entry = parseJsonObject(text.slice(at));
-            if (entry) found.push(entry as unknown as RawObligation);
-          }
-          return found.length ? found : null;
-        },
-      }));
+    let modelFailed = false;
+    const sent: Clause[] = [];
+    let used = 0;
+    for (const c of reading.askable) {
+      used += estimateTokens(c.text) + 6;
+      if (used > MAX_TOKENS) break;
+      sent.push(c);
     }
+    if (sent.length) {
+      try {
+        const asked = await askJson(env.AI, {
+          task: TASK,
+          data: { clauses: sent.map((c) => `[${c.id}] ${c.text}`).join("\n") },
+          maxTokens: Math.min(REPLY_CAP, 100 + 60 * sent.length),
+          timeoutMs: 25_000,
+          models: [GRANITE, MISTRAL],
+          backup: backupOf(env),
+          check: (v) => {
+            const list = v.o ?? v.obligations;
+            return Array.isArray(list) ? (list as unknown[]).map(asRaw) : null;
+          },
+          // A reply cut off at the token limit still holds its earlier entries.
+          salvage: (text) => {
+            const found: RawObligation[] = [];
+            for (let at = text.indexOf("{", text.search(/"(?:o|obligations)"/) + 1); at > 0 && found.length < 20; at = text.indexOf("{", at + 1)) {
+              const entry = parseJsonObject(text.slice(at));
+              if (entry) found.push(asRaw(entry));
+            }
+            return found.length ? found : null;
+          },
+        });
+        value.push(...asked.value);
+        model = asked.model;
+      } catch (error) {
+        // The answer does not depend on the model: what it would have read is restated from the text instead.
+        console.warn("covenant: model unavailable, reading by rule", (error as Error)?.message);
+        modelFailed = true;
+      }
+    }
+    // Clauses with substance that no duty was read from, by rule or by the model, stand for themselves.
+    const named = new Set(value.map((o) => Number(o.clause)));
+    value.push(...reading.restated(clauses).filter((o) => !named.has(Number(o.clause))));
     const obligations = groundObligations(value, clauses, body, asOf.iso);
     const verdict = verdictFor(obligations);
     const missing = missingClauses(body);
     const risk = assessRisk(clauses);
     const cited = citeClauses(clauses, obligations);
-    if (model) sources.push({ name: model, licence: MODELS.find((m) => m.id === model)!.licence, note: "Cloudflare Workers AI; reads obligations only" });
+    if (model) sources.push({ name: model, licence: licenceOf(model), note: `${noteOf(model)}; reads obligations only` });
 
     const limits = [
       "Reads only the text sent. It is not legal advice.",
       "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
       asOf.stated ? `Dates are judged against ${asOf.iso}, the date stated in the text.` : `Dates are judged against ${asOf.iso} (UTC today).`,
     ];
-    if (!model) limits.push('There are too many duties here for the language model, so they were read by rule from "shall", "must" and "will" sentences.');
+    if (!model) limits.push(modelFailed ? "The language model was unavailable, so clauses worded without shall, must or will are restated from the text." : 'Duties were read by rule from "shall", "must" and "will" sentences and the other clauses restated; no language model was needed.');
     if (looksLikeInjection(contract)) limits.push("The text contains instruction-like wording. It was analysed as data and not followed.");
 
     return {
       inputs: { contract: params.contract.trim() },
       sources,
-      method: "Clauses split by rule; obligations read by a language model (by rule where there are too many for one reply); dates, amounts, status, verdict and summary computed by rule and checked against the text.",
+      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; dates, amounts, status, verdict and summary computed by rule and checked against the text.",
       result: {
         verdict,
         obligations: obligations.map(obligationSentence),

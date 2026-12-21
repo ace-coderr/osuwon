@@ -78,3 +78,15 @@ test("labels that are also object property names are ordinary labels", async () 
   assert.equal(res.status, 200);
   assert.equal(((await res.json()) as any).result.category, "constructor");
 });
+
+test("the small model reads twice; the larger one is called only to settle a disagreement", async () => {
+  const seen: string[] = [];
+  const spy = (pick: (call: number) => string) => {
+    let n = 0;
+    return { AI: { run: async (model: string, _i: any) => { seen.push(model.split("/").pop()!); return { response: JSON.stringify({ category: pick(++n), reason: "r", confidence: 0.9 }) }; } } };
+  };
+  await post({ text: TICKET, categories: LABELS }, spy(() => "billing"));
+  assert.deepEqual(seen.splice(0), ["granite-4.0-h-micro", "granite-4.0-h-micro"]);
+  await post({ text: "Something is off.", categories: LABELS }, spy((n) => (n === 2 ? "technical" : "account issue")));
+  assert.deepEqual(seen.splice(0), ["granite-4.0-h-micro", "granite-4.0-h-micro", "mistral-small-3.1-24b-instruct"]);
+});

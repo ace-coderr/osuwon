@@ -101,7 +101,13 @@ test("failures are labelled", async () => {
   assert.deepEqual(await code(await post("text here", "")), [400, "invalid_input"]);
   assert.deepEqual(await code(await post("x".repeat(13_000), "a")), [413, "input_too_large"]);
   assert.deepEqual(await code(await post("http://en.wikipedia.org/x", "a")), [422, "link_not_allowed"]);
-  assert.deepEqual(await code(await post(RECEIPT, "date", env("junk"))), [502, "model_bad_output"]);
+  // A model that cannot answer no longer fails the request: what rules can read is answered, the rest is null and said so.
+  const junk = await post(RECEIPT, "merchant name, date", env("junk"));
+  assert.equal(junk.status, 200);
+  const body = (await junk.json()) as any;
+  assert.equal(body.result.fields["merchant name"], null);
+  assert.equal(body.result.fields.date, "12/03/2026");
+  assert.ok(body.limits.some((l: string) => /language model was unavailable/.test(l)));
   const down = { ...env(good), FETCHER: async () => { throw new TypeError("x"); } };
   assert.deepEqual(await code(await post("https://en.wikipedia.org/wiki/X", "a", down)), [502, "upstream_error"]);
 });
@@ -112,7 +118,24 @@ test("a reply cut off in its entity list still yields the fields", async () => {
   assert.equal(res.status, 200);
   assert.equal(((await res.json()) as any).result.fields["merchant name"], "BLUE BOTTLE COFFEE");
   const none = await post(RECEIPT, "merchant name", { AI: { run: async () => ({ response: '{"fields":{"merchant name":"BLU' }) } });
-  assert.equal(none.status, 502);
+  assert.equal(none.status, 200);
+  assert.equal(((await none.json()) as any).result.fields["merchant name"], null);
+});
+
+test("fields that rules and labelled lines find cost no model call, and the model is asked only for the rest", async () => {
+  const sent: any[] = [];
+  const spy = { AI: { run: async (_m: string, body: any) => { sent.push(body); return { response: JSON.stringify({ fields: { buyer: "Lagos Fresh Ltd" } }) }; } } };
+  const doc = "Vendor: NORTHGATE PRINT LTD\nInvoice No: INV-20418\nBill to Lagos Fresh Ltd\nTotal due: 1,488.00 GBP";
+  const none = { AI: { run: async () => { throw new Error("must not be called"); } } };
+  const done = await post(doc, "vendor, invoice number, total due", none);
+  assert.equal(done.status, 200);
+  assert.deepEqual(((await done.json()) as any).result.fields, { vendor: "NORTHGATE PRINT LTD", "invoice number": "INV-20418", "total due": "1,488.00" });
+  const some = (await (await post(doc, "vendor, buyer, total due", spy)).json()) as any;
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].messages[1].content, /requested_fields">\n\["buyer"\]/);
+  assert.ok(sent[0].max_tokens <= 100, `reply cap ${sent[0].max_tokens}`);
+  assert.equal(some.result.fields.buyer, "Lagos Fresh Ltd");
+  assert.equal(some.result.fields.vendor, "NORTHGATE PRINT LTD");
 });
 
 test("a Wikipedia link is read as plain text from Wikipedia's API, even when cut off", async () => {

@@ -33,7 +33,7 @@ Extra: `fields`, a map of every requested field to its value or null; `rates`, p
 ("VAT 7.5% = 13,500": `fields.vat` is the amount, `rates.vat` is `7.5%`).
 
 ## Limits
-- At most 8000 characters, and about 2,800 tokens; the dearest request is near 150 neurons.
+- At most 8000 characters and about 2,000 tokens to the model; the dearest request is under 50 neurons.
 - Answers within 45 s or returns a labelled 504; each model attempt has 20 s.
 - If the model's reply is cut off, the fields are kept and the entity list is left to the rules.
 - Values are copied, never computed or converted.
@@ -42,7 +42,21 @@ Extra: `fields`, a map of every requested field to its value or null; `rates`, p
 
 ## Cost limits
 - 20 requests a minute per IP. The node's addresses (`NODE_IPS`) are exempt.
-- The three model miners share a daily count of neurons. From 8,000 only the node's addresses are answered, up to
-  10,000; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC.
+- The three model miners share a daily count of neurons, kept in our own database (it matched Cloudflare's own
+  figure to within one neuron). From 2,000 only the node's addresses are answered, up to 10,000, which is Cloudflare's
+  whole free allowance; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC. Cloudflare bills usage
+  hours late, so the 8,000 left for the node is a reserve, not a target. A call Cloudflare itself refuses with error
+  4006 spent nothing and is not counted.
+- Where a model is needed it is the small Granite model first (Apache-2.0, about 20 times cheaper per input token); the
+  larger Mistral model reads only what the small one could not. Rules go before both: see "Model use" below.
+- If the optional Worker secret `BACKUP_AI_KEY` (a free Groq key) is set, a call that Cloudflare refuses with 4006 is
+  sent to Groq's `openai/gpt-oss-20b` (Apache-2.0) instead, and the answer's `sources` says so. Without the secret nothing
+  is ever sent outside Cloudflare.
 - Each request's time, source address, method, route, status and client name are kept for a week in the same
   database, never its content, and no route serves them.
+
+## Model use
+A requested field is read by rule or from a "Label: value" line where possible; the model is asked only for the others,
+Granite first and Mistral only for fields Granite left empty, with a reply cap of about 50 + 45 tokens a field. The
+document cap is now 2,000 tokens. If the model cannot answer, fields rules can read are still returned and the rest are null.
+Measured offline on 10 recorded inputs: 51.8 -> 12.4 neurons reserved per request (20.9 if every field needs the larger model), 22.5 -> 8.8 typical.

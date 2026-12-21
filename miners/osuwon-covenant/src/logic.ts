@@ -62,7 +62,7 @@ export function leadInLength(contract: string): number {
 const STATED_TODAY = /\b(?:today is|today's date is|it is now|as of|as at|current date(?: is)?:?)\s+[^.;\n]{6,40}/gi;
 /** A clause that is only such a statement, or only a label such as "Contract:", is not a duty. */
 const isLabel = (text: string) => !MODAL.test(text) && text.replace(/[\s\W]+/g, " ").trim().split(" ").filter(Boolean).length <= 1;
-const isFiller = (text: string) => !MODAL.test(text) && (text.replace(STATED_TODAY, " ").replace(/[\s\W]+/g, " ").trim().split(" ").filter(Boolean).length <= (new RegExp(STATED_TODAY.source, "i").test(text) ? 4 : 1));
+export const isFiller = (text: string) => !MODAL.test(text) && (text.replace(STATED_TODAY, " ").replace(/[\s\W]+/g, " ").trim().split(" ").filter(Boolean).length <= (new RegExp(STATED_TODAY.source, "i").test(text) ? 4 : 1));
 
 /** The date the text says it is, or else today. */
 export function asOfDate(contract: string, now: Date): { iso: string; stated: boolean; index: number; length: number } {
@@ -128,6 +128,35 @@ export function readByRule(clauses: Clause[], multiOnly = false): RawObligation[
     }
   }
   return out;
+}
+
+/** Wording that sets or states a duty without "shall/must/will": "is due", "pays", "renews", "warrants", "bears interest". */
+const DUTY_CUE = /\b(?:is|are|shall be|must be) (?:due|payable|required|obliged|obligated|responsible|liable|entitled)\b|\b(?:agrees?|undertakes?|warrants?|guarantees?|promises?|covenants?|indemnif(?:y|ies)|pays?|delivers?|provides?|supplies|keeps?|renews?|terminates?|bears?|owes?|notif(?:y|ies)|may not|must not)\b/i;
+
+export interface Reading {
+  /** Duties read by rule from "shall/must/will" sentences. */
+  ruled: RawObligation[];
+  /** Clauses with duty wording but no "shall/must/will": the only ones a language model is asked about. */
+  askable: Clause[];
+  /** One entry per clause that has substance but no rule duty, restating its first sentences. Used for what the model does not cover. */
+  restated: (clauses: Clause[]) => RawObligation[];
+}
+
+/** First sentences of a clause, without its number: what a clause no duty was read from stands for. */
+export function restateClause(c: Clause): string {
+  return c.text.replace(CLAUSE_NUMBER, "").replace(/\s+/g, " ").split(/(?<=[.;])\s+(?=[A-Z(])/)[0].slice(0, 260);
+}
+
+/** Rules first. A clause the rules read costs no model call; a model is asked only about the others, and only if they word a duty. */
+export function readByRulesFirst(clauses: Clause[]): Reading {
+  const ruled = readByRule(clauses);
+  const covered = new Set(ruled.map((o) => o.clause));
+  const open = clauses.filter((c) => !covered.has(c.id) && !isFiller(c.text));
+  return {
+    ruled,
+    askable: open.filter((c) => DUTY_CUE.test(c.text)),
+    restated: (left) => left.filter((c) => !covered.has(c.id) && !isFiller(c.text)).map((c) => ({ clause: c.id, party: null, action: restateClause(c) })),
+  };
 }
 
 export type Status = "met" | "met late" | "overdue" | "not yet due" | "past due date, performance not stated" | "open";

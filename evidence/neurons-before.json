@@ -1,0 +1,1141 @@
+{
+ "osuwon-covenant": {
+  "requests": 40,
+  "answered": 40,
+  "model_calls": 40,
+  "reserve_total": 2967,
+  "typical_total": 941,
+  "reserve_per_request": 74.2,
+  "typical_per_request": 23.5,
+  "worst_reserve": 75.8,
+  "requests_without_model": 0,
+  "rows": [
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 75.758576,
+    "typical": 29.864984,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 476,
+      "maxOut": 1200,
+      "tokensOut": 291,
+      "reserve": 75.758576,
+      "typical": 29.864984
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.846016,
+    "typical": 23.408504,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 416,
+      "maxOut": 1200,
+      "tokensOut": 201,
+      "reserve": 73.846016,
+      "typical": 23.408504
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.897924,
+    "typical": 22.339916,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 449,
+      "maxOut": 1200,
+      "tokensOut": 159,
+      "reserve": 74.897924,
+      "typical": 22.339916
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 75.184808,
+    "typical": 22.828752,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 458,
+      "maxOut": 1200,
+      "tokensOut": 163,
+      "reserve": 75.184808,
+      "typical": 22.828752
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.419784,
+    "typical": 24.79008,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 434,
+      "maxOut": 1200,
+      "tokensOut": 217,
+      "reserve": 74.419784,
+      "typical": 24.79008
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.674792,
+    "typical": 29.689984,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 442,
+      "maxOut": 1200,
+      "tokensOut": 309,
+      "reserve": 74.674792,
+      "typical": 29.689984
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.61104,
+    "typical": 32.352584,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 440,
+      "maxOut": 1200,
+      "tokensOut": 363,
+      "reserve": 74.61104,
+      "typical": 32.352584
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.324156,
+    "typical": 28.2791,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 431,
+      "maxOut": 1200,
+      "tokensOut": 288,
+      "reserve": 74.324156,
+      "typical": 28.2791
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.037272,
+    "typical": 23.549272,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 422,
+      "maxOut": 1200,
+      "tokensOut": 200,
+      "reserve": 74.037272,
+      "typical": 23.549272
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.547288,
+    "typical": 24.210752,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 438,
+      "maxOut": 1200,
+      "tokensOut": 203,
+      "reserve": 74.547288,
+      "typical": 24.210752
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.941644,
+    "typical": 19.616556,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 419,
+      "maxOut": 1200,
+      "tokensOut": 124,
+      "reserve": 73.941644,
+      "typical": 19.616556
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.718512,
+    "typical": 23.230512,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 412,
+      "maxOut": 1200,
+      "tokensOut": 200,
+      "reserve": 73.718512,
+      "typical": 23.230512
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.005396,
+    "typical": 23.820324,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 421,
+      "maxOut": 1200,
+      "tokensOut": 206,
+      "reserve": 74.005396,
+      "typical": 23.820324
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.97352,
+    "typical": 19.244528,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 420,
+      "maxOut": 1200,
+      "tokensOut": 116,
+      "reserve": 73.97352,
+      "typical": 19.244528
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.037272,
+    "typical": 23.801712,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 422,
+      "maxOut": 1200,
+      "tokensOut": 205,
+      "reserve": 74.037272,
+      "typical": 23.801712
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.1329,
+    "typical": 24.14978,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 425,
+      "maxOut": 1200,
+      "tokensOut": 210,
+      "reserve": 74.1329,
+      "typical": 24.14978
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.65476,
+    "typical": 18.824792,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 410,
+      "maxOut": 1200,
+      "tokensOut": 114,
+      "reserve": 73.65476,
+      "typical": 18.824792
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.750388,
+    "typical": 18.92042,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 413,
+      "maxOut": 1200,
+      "tokensOut": 114,
+      "reserve": 73.750388,
+      "typical": 18.92042
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.144744,
+    "typical": 21.899424,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 394,
+      "maxOut": 1200,
+      "tokensOut": 185,
+      "reserve": 73.144744,
+      "typical": 21.899424
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.208496,
+    "typical": 18.277552,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 396,
+      "maxOut": 1200,
+      "tokensOut": 112,
+      "reserve": 73.208496,
+      "typical": 18.277552
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.228528,
+    "typical": 24.396872,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 428,
+      "maxOut": 1200,
+      "tokensOut": 213,
+      "reserve": 74.228528,
+      "typical": 24.396872
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.559132,
+    "typical": 18.729164,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 407,
+      "maxOut": 1200,
+      "tokensOut": 114,
+      "reserve": 73.559132,
+      "typical": 18.729164
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.037272,
+    "typical": 19.257792,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 422,
+      "maxOut": 1200,
+      "tokensOut": 115,
+      "reserve": 74.037272,
+      "typical": 19.257792
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.49538,
+    "typical": 18.7159,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 405,
+      "maxOut": 1200,
+      "tokensOut": 115,
+      "reserve": 73.49538,
+      "typical": 18.7159
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.336,
+    "typical": 18.657496,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 400,
+      "maxOut": 1200,
+      "tokensOut": 117,
+      "reserve": 73.336,
+      "typical": 18.657496
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.65476,
+    "typical": 22.91432,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 410,
+      "maxOut": 1200,
+      "tokensOut": 195,
+      "reserve": 73.65476,
+      "typical": 22.91432
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.399752,
+    "typical": 22.255408,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 402,
+      "maxOut": 1200,
+      "tokensOut": 187,
+      "reserve": 73.399752,
+      "typical": 22.255408
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.877892,
+    "typical": 23.490868,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 417,
+      "maxOut": 1200,
+      "tokensOut": 202,
+      "reserve": 73.877892,
+      "typical": 23.490868
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.037272,
+    "typical": 22.690976,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 422,
+      "maxOut": 1200,
+      "tokensOut": 183,
+      "reserve": 74.037272,
+      "typical": 22.690976
+     }
+    ]
+   },
+   {
+    "from": "pool",
+    "status": 200,
+    "calls": 1,
+    "reserve": 73.367876,
+    "typical": 18.537908,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 401,
+      "maxOut": 1200,
+      "tokensOut": 114,
+      "reserve": 73.367876,
+      "typical": 18.537908
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.674792,
+    "typical": 20.299216,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 442,
+      "maxOut": 1200,
+      "tokensOut": 123,
+      "reserve": 74.674792,
+      "typical": 20.299216
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 75.057304,
+    "typical": 29.315176,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 454,
+      "maxOut": 1200,
+      "tokensOut": 294,
+      "reserve": 75.057304,
+      "typical": 29.315176
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.196652,
+    "typical": 23.860116,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 427,
+      "maxOut": 1200,
+      "tokensOut": 203,
+      "reserve": 74.196652,
+      "typical": 23.860116
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.674792,
+    "typical": 24.843136,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 442,
+      "maxOut": 1200,
+      "tokensOut": 213,
+      "reserve": 74.674792,
+      "typical": 24.843136
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.164776,
+    "typical": 28.170208,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 426,
+      "maxOut": 1200,
+      "tokensOut": 289,
+      "reserve": 74.164776,
+      "typical": 28.170208
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.228528,
+    "typical": 24.548336,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 428,
+      "maxOut": 1200,
+      "tokensOut": 216,
+      "reserve": 74.228528,
+      "typical": 24.548336
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.069148,
+    "typical": 19.23918,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 423,
+      "maxOut": 1200,
+      "tokensOut": 114,
+      "reserve": 74.069148,
+      "typical": 19.23918
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.483536,
+    "typical": 28.539456,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 436,
+      "maxOut": 1200,
+      "tokensOut": 290,
+      "reserve": 74.483536,
+      "typical": 28.539456
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 74.706668,
+    "typical": 29.267468,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 443,
+      "maxOut": 1200,
+      "tokensOut": 300,
+      "reserve": 74.706668,
+      "typical": 29.267468
+     }
+    ]
+   },
+   {
+    "from": "fresh",
+    "status": 200,
+    "calls": 1,
+    "reserve": 75.439816,
+    "typical": 30.606472,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 466,
+      "maxOut": 1200,
+      "tokensOut": 312,
+      "reserve": 75.439816,
+      "typical": 30.606472
+     }
+    ]
+   }
+  ]
+ },
+ "osuwon-extract": {
+  "requests": 10,
+  "answered": 10,
+  "model_calls": 10,
+  "reserve_total": 518,
+  "typical_total": 225,
+  "reserve_per_request": 51.8,
+  "typical_per_request": 22.5,
+  "worst_reserve": 81.1,
+  "requests_without_model": 0,
+  "rows": [
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 48.092,
+    "typical": 18.960424,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 400,
+      "maxOut": 700,
+      "tokensOut": 123,
+      "reserve": 48.092,
+      "typical": 18.960424
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 48.155752,
+    "typical": 18.872712,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 402,
+      "maxOut": 700,
+      "tokensOut": 120,
+      "reserve": 48.155752,
+      "typical": 18.872712
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 49.781428,
+    "typical": 21.45766,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 453,
+      "maxOut": 700,
+      "tokensOut": 139,
+      "reserve": 49.781428,
+      "typical": 21.45766
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 49.36704,
+    "typical": 20.084,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 440,
+      "maxOut": 700,
+      "tokensOut": 120,
+      "reserve": 49.36704,
+      "typical": 20.084
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 48.474512,
+    "typical": 20.100256,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 412,
+      "maxOut": 700,
+      "tokensOut": 138,
+      "reserve": 48.474512,
+      "typical": 20.100256
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 48.984528,
+    "typical": 20.559784,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 428,
+      "maxOut": 700,
+      "tokensOut": 137,
+      "reserve": 48.984528,
+      "typical": 20.559784
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 48.092,
+    "typical": 18.152616,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 400,
+      "maxOut": 700,
+      "tokensOut": 107,
+      "reserve": 48.092,
+      "typical": 18.152616
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 48.25138,
+    "typical": 19.069316,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 405,
+      "maxOut": 700,
+      "tokensOut": 122,
+      "reserve": 48.25138,
+      "typical": 19.069316
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 81.08366,
+    "typical": 50.235492,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 1435,
+      "maxOut": 700,
+      "tokensOut": 89,
+      "reserve": 81.08366,
+      "typical": 50.235492
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 1,
+    "reserve": 47.996372,
+    "typical": 17.956012,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 397,
+      "maxOut": 700,
+      "tokensOut": 105,
+      "reserve": 47.996372,
+      "typical": 17.956012
+     }
+    ]
+   }
+  ]
+ },
+ "osuwon-classify": {
+  "requests": 10,
+  "answered": 10,
+  "model_calls": 20,
+  "reserve_total": 289,
+  "typical_total": 217,
+  "reserve_per_request": 28.9,
+  "typical_per_request": 21.7,
+  "worst_reserve": 30,
+  "requests_without_model": 0,
+  "rows": [
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 28.182624,
+    "typical": 20.912352,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 247,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 13.931932,
+      "typical": 10.296796
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 257,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.250692,
+      "typical": 10.615556
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 27.863864,
+    "typical": 20.795544,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 257,
+      "maxOut": 120,
+      "tokensOut": 50,
+      "reserve": 14.250692,
+      "typical": 10.716532
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 237,
+      "maxOut": 120,
+      "tokensOut": 50,
+      "reserve": 13.613172,
+      "typical": 10.079012
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 28.660764,
+    "typical": 21.491467999999998,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 257,
+      "maxOut": 120,
+      "tokensOut": 49,
+      "reserve": 14.250692,
+      "typical": 10.666044
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 262,
+      "maxOut": 120,
+      "tokensOut": 49,
+      "reserve": 14.410072,
+      "typical": 10.825424
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 29.234532,
+    "typical": 21.964260000000003,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 271,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.696956,
+      "typical": 11.06182
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 266,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.537576,
+      "typical": 10.90244
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 28.437632,
+    "typical": 21.16736,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 256,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.218816,
+      "typical": 10.58368
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 256,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.218816,
+      "typical": 10.58368
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 29.043276,
+    "typical": 21.672027999999997,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 268,
+      "maxOut": 120,
+      "tokensOut": 47,
+      "reserve": 14.601328,
+      "typical": 10.915704
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 263,
+      "maxOut": 120,
+      "tokensOut": 47,
+      "reserve": 14.441948,
+      "typical": 10.756324
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 29.64892,
+    "typical": 22.378648,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 275,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.82446,
+      "typical": 11.189324
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 275,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.82446,
+      "typical": 11.189324
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 29.17078,
+    "typical": 21.900508000000002,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 265,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.5057,
+      "typical": 10.870564
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 270,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.66508,
+      "typical": 11.029944
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 29.96768,
+    "typical": 23.303264,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 280,
+      "maxOut": 120,
+      "tokensOut": 54,
+      "reserve": 14.98384,
+      "typical": 11.651632
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 280,
+      "maxOut": 120,
+      "tokensOut": 54,
+      "reserve": 14.98384,
+      "typical": 11.651632
+     }
+    ]
+   },
+   {
+    "from": "node-check",
+    "status": 200,
+    "calls": 2,
+    "reserve": 28.915772,
+    "typical": 21.6455,
+    "detail": [
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 266,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.537576,
+      "typical": 10.90244
+     },
+     {
+      "model": "mistral-small-3.1-24b-instruct",
+      "tokensIn": 261,
+      "maxOut": 120,
+      "tokensOut": 48,
+      "reserve": 14.378196,
+      "typical": 10.74306
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -31,7 +31,7 @@ test("a call is counted at what it cost, not at what was set aside", async () =>
   assert.equal(await usedToday(db), Math.round(neurons(MODELS[0].id, 1000, 100)));
 });
 
-test("others are refused from 8,000 neurons while the node may use up to 10,000", async () => {
+test("others are refused from the public limit while the node may use up to 10,000", async () => {
   const db = database(PUBLIC_LIMIT - 1);
   const model = ai();
   await assert.rejects(ask(budgeted(model, db, false)), { code: "daily_budget_reached", status: 429 });
@@ -97,4 +97,20 @@ test("callers are written down without what they sent, and a flood only once ove
   assert.deepEqual(rows.map((r) => [r.ip, r.path, r.status]), [["198.51.100.1", "/do", 200], ["198.51.100.1", "/do", 200], ["198.51.100.1", "/do", 429], ["198.51.100.2", "other", 404]]);
   assert.equal(rows[0].agent, "probe/1.0");
   assert.doesNotMatch(JSON.stringify(rows), /private|secret/);
+});
+
+test("callers other than the node are held to 2,000 neurons a day, and the node keeps the rest", async () => {
+  const { PUBLIC_LIMIT, DAY_LIMIT } = await import("../src/budget.ts");
+  assert.equal(PUBLIC_LIMIT, 2_000);
+  assert.equal(DAY_LIMIT, 10_000);
+});
+
+test("a call Cloudflare refuses with 4006 is given back to the counter; a call that fails in another way stays counted", async () => {
+  const db = database(500);
+  const refused = { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); } };
+  await assert.rejects(ask(budgeted(refused, db, false)), { code: "daily_budget_reached" });
+  assert.equal(await usedToday(db), 500, "nothing was spent, so nothing stays counted");
+  const slow = { run: async () => { throw new Error("overloaded"); } };
+  await assert.rejects(ask(budgeted(slow, db, false)));
+  assert.ok((await usedToday(db)) > 500, "an ordinary failure may have used neurons");
 });

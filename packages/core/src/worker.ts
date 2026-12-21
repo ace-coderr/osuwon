@@ -61,6 +61,8 @@ export interface CoreEnv {
   BUDGET?: Db;
   /** Addresses of the Telegraph node, comma separated: no per-address limit, and the reserved budget. */
   NODE_IPS?: string;
+  /** A Groq API key, set as a Worker secret. Without it nothing is sent to any provider but Cloudflare. */
+  BACKUP_AI_KEY?: string;
 }
 
 const addresses = (list?: string) => (list ?? "").split(",").map((a) => a.trim()).filter(Boolean);

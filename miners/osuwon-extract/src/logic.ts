@@ -73,8 +73,25 @@ export function ruleValue(field: string, doc: string): string | null {
   if (/invoice (?:no|number|id|#)|order (?:no|number|id|#)/.test(f)) {
     return /\b(?:invoice|order)\b\s{0,20}(?:no\b\.?|number\b|id\b|#)\s{0,20}[:=#]?\s{0,20}((?=[A-Z\/-]{0,30}\d)[A-Z0-9][A-Z0-9\/-]{2,40})/i.exec(doc)?.[1] ?? null;
   }
-  return null;
+  return labelledLine(doc, field);
 }
+
+const escapeRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * "Vendor: NORTHGATE PRINT LTD" on a line of its own: the field name, or the name with "name", "no", "number" or "id" after it,
+ * then a colon and the rest of the line. The value is the text itself, so it is grounded by construction.
+ */
+export function labelledLine(doc: string, field: string): string | null {
+  const name = field.trim().replace(/\s+/g, "\\s+");
+  if (!/\w/.test(name) || field.length > 60) return null;
+  const m = new RegExp(`(?:^|\\n)[ \\t]*${escapeRe(field.trim()).replace(/\\ /g, "\\s+")}(?:\\s+(?:name|no\\.?|number|id))?[ \\t]*[:=][ \\t]*([^\\n]{1,160}?)[ \\t]*(?=\\n|$)`, "i").exec(doc);
+  const value = m?.[1]?.trim().replace(/[.,;]+$/, "");
+  return value && !/^(?:n\/a|none|null|-+)$/i.test(value) ? value : null;
+}
+
+/** A field that asks for a kind of name (organizations, people, places): the only fields entities from the model help with. */
+export const wantsEntities = (field: string) => ENTITY_FIELDS.some(([re]) => re.test(field));
 
 export function ruleEntities(doc: string): string[] {
   const out: string[] = [];

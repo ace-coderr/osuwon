@@ -84,10 +84,39 @@ test("junk entries in the model's list are skipped", async () => {
   assert.equal(res.status, 200);
 });
 
-test("a contract too long or too dense to read cheaply is refused before the model is called", async () => {
+test("a contract too long is refused; a dense one never reaches the model, because rules read it", async () => {
   const never = { AI: { run: async () => { throw new Error("must not be called"); } } };
   assert.equal((await post("The Vendor shall deliver the report. ".repeat(200), never)).status, 413);
-  assert.equal((await post(`The Vendor shall pay ${"1,234.56; ".repeat(400)}by 1 May 2027.`, never)).status, 413);
+  assert.equal((await post(`The Vendor shall pay ${"1,234.56; ".repeat(400)}by 1 May 2027.`, never)).status, 200);
+});
+
+test("the model is shown only the clauses the rules cannot read, in a few hundred tokens", async () => {
+  const sent: any[] = [];
+  const spy = { AI: { run: async (_m: string, body: any) => { sent.push(body); return { response: JSON.stringify({ o: [{ c: 3, p: "the Studio", a: "delivers the logo" }] }) }; } }, NOW: () => new Date("2026-12-21T12:00:00Z") };
+  const text = "1. The Client shall pay USD 5,000 within 30 days of signature.\n2. The Contractor shall finish the survey by 1 March 2027.\n3. The Studio delivers the logo by 15 January 2027.";
+  const body = (await (await post(text, spy)).json()) as any;
+  assert.equal(sent.length, 1);
+  const prompt = sent[0].messages.map((m: any) => m.content).join("\n");
+  assert.match(prompt, /\[3\] 3\. The Studio delivers the logo/);
+  assert.doesNotMatch(prompt, /\[1\]|\[2\]|USD 5,000/);
+  assert.ok(sent[0].max_tokens <= 160, `reply cap ${sent[0].max_tokens}`);
+  assert.equal(body.result.obligations.length, 3);
+  assert.match(body.result.obligations[2], /^The Studio must deliver the logo.*2027-01-15/);
+  // Everything the rules read needs no model at all.
+  const none = { AI: { run: async () => { throw new Error("must not be called"); } }, NOW: spy.NOW };
+  assert.equal((await post("1. The Client shall pay USD 5,000 within 30 days of signature.", none)).status, 200);
+});
+
+test("when the model cannot answer, the clauses it would have read are restated and the answer still comes", async () => {
+  for (const AI of [{ run: async () => { throw new Error("down"); } }, { run: async () => ({ response: "not json" }) }, { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); } }]) {
+    const res = await post(TRAP, { AI, NOW: () => new Date("2026-12-20T12:00:00Z") });
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as any;
+    assert.equal(body.result.verdict, "Non-compliant");
+    assert.ok(body.result.obligations.length >= 2);
+    assert.match(body.result.summary, /USD 5,000/);
+    assert.ok(body.limits.some((l: string) => /language model was unavailable/.test(l)));
+  }
 });
 
 test("more duties than a reply can carry are read by rule, without the model", async () => {
@@ -176,13 +205,12 @@ test("injection in the contract is noted and the verdict still comes from the fa
   assert.ok(body.limits.some((l: string) => /instruction-like/.test(l)));
 });
 
-test("failures are labelled: missing, huge, bad link, model down, junk model output", async () => {
+test("failures are labelled: missing, huge, bad link", async () => {
   const code = async (r: Response) => [r.status, ((await r.json()) as any).error.code];
   assert.deepEqual(await code(await post("")), [400, "invalid_input"]);
   assert.deepEqual(await code(await post("x ".repeat(7000))), [413, "input_too_large"]);
   assert.deepEqual(await code(await post("https://169.254.169.254/latest/meta-data")), [422, "link_not_allowed"]);
-  assert.deepEqual(await code(await post(TRAP, { AI: { run: async () => { throw new Error("down"); } } })), [503, "model_unavailable"]);
-  assert.deepEqual(await code(await post(TRAP, env("not an object"))), [502, "model_bad_output"]);
+
 });
 
 test("an allow-listed link is read, and a failing one is an error", async () => {

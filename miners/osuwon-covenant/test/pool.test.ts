@@ -115,3 +115,14 @@ test("a verb read as the clause had it takes its plain form after must", () => {
   assert.equal(plainVerb("process the order"), "process the order");
   assert.equal(plainVerb("not subcontract any part"), "not subcontract any part");
 });
+
+test("a model that gives a whole sentence as the action does not get a stray \"must\" in front of it", async () => {
+  const text = "The Studio delivers the logo by 15 January 2027. The fee of GBP 2,000 is due on delivery.";
+  const res = await miner.fetch(
+    new Request("https://m.test/audit", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.250" }, body: JSON.stringify({ contract: text }) }),
+    { AI: { run: async () => ({ response: JSON.stringify({ o: [{ c: 1, p: "The Studio", a: "delivers the logo by 15 January 2027" }, { c: 1, p: "The Studio", a: "The fee of GBP 2,000 is due on delivery" }] }) }) }, NOW: () => new Date("2026-12-21T12:00:00Z") } as any,
+  );
+  const body = (await res.json()) as any;
+  assert.ok(body.result.obligations.every((o: string) => !/must (?:The|A|An) /.test(o)), JSON.stringify(body.result.obligations));
+  assert.ok(body.result.obligations.some((o: string) => /^The Studio must deliver the logo/.test(o)));
+});

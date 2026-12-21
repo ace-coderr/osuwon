@@ -183,3 +183,19 @@ test("a burst is refused even when the platform limiter lets it through", async 
   const status = async () => (await app.fetch(new Request("https://m.test/do"), env)).status;
   assert.deepEqual([await status(), await status(), await status()], [200, 200, 429]);
 });
+
+test("the 4006 test switch works only when the variable is set and the request carries the header, and /health reports the backup key", async () => {
+  const app = createMiner({
+    miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 60, deadlineMs: 1000, health: () => ({}),
+    answer: async (_p, env: any) => { await env.AI.run("m", {}); return { inputs: {}, sources: [], method: "m", result: { ok: 1 }, limits: [] }; },
+  });
+  const run = (headers: Record<string, string>, env: any) => app.fetch(new Request("https://m.test/do", { method: "POST", body: "{}", headers: { "content-type": "application/json", ...headers } }), env);
+  const ai = { run: async () => ({}) };
+  assert.equal((await run({ "x-test-4006": "1" }, { AI: ai })).status, 200, "header alone does nothing");
+  assert.equal((await run({}, { AI: ai, TEST_4006: "1" })).status, 200, "variable alone does nothing");
+  assert.equal((await run({ "x-test-4006": "1" }, { AI: ai, TEST_4006: "1" })).status, 500, "both: the model throws 4006");
+  const health = async (env: any) => (await (await app.fetch(new Request("https://m.test/health"), env)).json()) as any;
+  assert.equal((await health({ AI: ai, BACKUP_AI_KEY: "k" })).backup_ai, true);
+  assert.equal((await health({ AI: ai })).backup_ai, false);
+  assert.ok(!JSON.stringify(await health({ AI: ai, BACKUP_AI_KEY: "super-secret-value" })).includes("super-secret"));
+});

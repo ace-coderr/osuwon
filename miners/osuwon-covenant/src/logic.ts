@@ -439,7 +439,8 @@ export function obligationSentence(o: Obligation): string {
   // A reading that is the clause quoted back already names the party and the duty.
   let text =
     MODAL.test(act) && /^[A-Z]/.test(act) ? act.replace(/\b(?:shall|will|agrees to|undertakes to|is required to)\b/i, "must")
-    : o.party && !act.toLowerCase().startsWith(o.party.toLowerCase()) ? `${o.party} must ${plainVerb(act)}`
+    // A verb phrase ("delivers the logo") follows the party; a whole sentence a model gave as the action ("The fee ... is due") stands as it is.
+    : o.party && !act.toLowerCase().startsWith(o.party.toLowerCase()) && !/^[A-Z]/.test(act) ? `${o.party} must ${plainVerb(act)}`
     : act.charAt(0).toUpperCase() + act.slice(1);
   const has = (needle: string) => text.toLowerCase().includes(needle.toLowerCase());
   if (o.deadline && o.status !== "met" && !has(o.deadline)) text += `, due ${o.deadline}`;

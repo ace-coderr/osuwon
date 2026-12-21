@@ -64,3 +64,17 @@ To switch it on, after creating the key, from each miner's folder (covenant, ext
     node ../../node_modules/wrangler/bin/wrangler.js secret put BACKUP_AI_KEY
 
 No code change or redeploy is needed beyond the secret.
+
+## Backup key and NVD key checks (21 December 2026, later)
+
+**Backup.** `/health` of covenant, extract and classify now reports `backup_ai: true` (a boolean; the key is never returned). One request per miner was sent with the
+test switch on (`TEST_4006=1` set for that deploy only, plus the header `x-test-4006: 1`, so the node's traffic was untouched), which makes the model answer Cloudflare's 4006
+without calling Cloudflare. Each was then answered by Groq `openai/gpt-oss-20b` with HTTP 200 in about 1 second: covenant (obligation read from the clause), extract (merchant
+name and date both correct) and classify (billing, confidence 0.95, two readings). `sources` named `groq:openai/gpt-oss-20b`, Apache-2.0, with the note that the text was sent to Groq.
+The Workers were then redeployed without the variable; the same header now does nothing (`sources` empty), so the switch is inert in production.
+The test found one fault: when the model gave a whole sentence as an action, the covenant sentence read "The Studio must The fee ... is due"; fixed, with a test.
+A refusal by our own counter (`daily_budget_reached`, as classify just returned to this machine) does not use Groq, by design: only Cloudflare's 4006 does.
+
+**NVD.** With the key set, two uncached CVEs (CVE-2020-1472, CVE-2019-0708) logged `nvd answered 200 to the request with the key` and no `refused the key ... retrying without it` line;
+both answers were correct (10 CRITICAL, 9.8 CRITICAL). A third (CVE-2021-3156) was served from our answer cache and made no NVD call. The `miner.yaml` hash of osuwon-cve is still
+`0x7958070b8fe96a876598e74ccbac52b035c5eeffa778df7c33d62c2ca8551afc`; all six hashes are unchanged.

@@ -63,6 +63,11 @@ export interface CoreEnv {
   NODE_IPS?: string;
   /** A Groq API key, set as a Worker secret. Without it nothing is sent to any provider but Cloudflare. */
   BACKUP_AI_KEY?: string;
+  /**
+   * Test switch, never set in production. When it is "1", a request that also carries the header `x-test-4006: 1` gets a model that answers
+   * Cloudflare's error 4006, so the backup path can be exercised without using up the real allowance. Requests without the header are unaffected.
+   */
+  TEST_4006?: string;
 }
 
 const addresses = (list?: string) => (list ?? "").split(",").map((a) => a.trim()).filter(Boolean);
@@ -96,7 +101,7 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
               others_refused_from: PUBLIC_LIMIT,
               node_addresses: addresses(env.NODE_IPS).length,
             };
-            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...(await config.health(env)), ...(budget && { budget }) });
+            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...(await config.health(env)), ...(env.AI && { backup_ai: Boolean(env.BACKUP_AI_KEY) }), ...(budget && { budget }) });
           }
           if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
           if (request.method !== "GET" && request.method !== "POST") {
@@ -108,7 +113,10 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
             repeatRefusal = !limit.first;
             return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
           }
-          const scoped = env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode) } : env;
+          const mocked = env.TEST_4006 === "1" && request.headers.get("x-test-4006") === "1";
+          const scoped = mocked
+            ? { ...env, AI: { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons (mocked by the test switch)"); } } }
+            : env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode) } : env;
           const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, scoped)), config.deadlineMs);
           return json(await buildEnvelope({
             miner: config.miner,

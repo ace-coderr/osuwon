@@ -1,0 +1,34 @@
+version: "1"
+kind: miner
+slug: truth-shodan-cvedb
+protocol: generic
+name: Shodan CVEDB (CVSS v3 base score)
+description: Free, public, no-key Shodan CVE database API. Returns the CVSS v3 base score of one CVE in the field cvss_v3. The fields cvss and cvss_v2 are not used.
+base_url: https://cvedb.shodan.io
+auth:
+  type: none
+endpoints:
+  - path: /cve
+    external_path: /cve/{cve_id}
+    method: GET
+    description: One CVE with its scores. USE THIS for CVE_LOOKUP_CVSS. Read the CVSS v3 base score from cvss_v3, never from cvss_v2.
+    intents:
+      - CVE_LOOKUP_CVSS
+    params:
+      path:
+        required:
+          - name: cve_id
+            type: string
+            intents:
+              - "*"
+            description: "The CVE identifier only, upper case, for example CVE-2024-3094."
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /cve
+    input:
+      cve_id: { from: cve_id, how: "The CVE identifier only, upper case." }
+    output:
+      cvss_score: { path: cvss_v3 }
+semantics:
+  supported_intents:
+    - CVE_LOOKUP_CVSS

@@ -1,0 +1,34 @@
+version: "1"
+kind: miner
+slug: truth-nvd-cve-2-0
+protocol: generic
+name: NVD CVE API 2.0 (CVSS v3.1 base score)
+description: Free, public, no-key NIST National Vulnerability Database API. Returns the CVSS v3.1 base score of one CVE. Only the v3.1 metrics are read; the legacy v2 metrics are ignored.
+base_url: https://services.nvd.nist.gov
+auth:
+  type: none
+endpoints:
+  - path: /cve
+    external_path: /rest/json/cves/2.0
+    method: GET
+    description: CVE record with its CVSS metrics. USE THIS for CVE_LOOKUP_CVSS. Read the CVSS v3.1 base score from the cvssMetricV31 entries, never from cvssMetricV2.
+    intents:
+      - CVE_LOOKUP_CVSS
+    params:
+      query:
+        required:
+          - name: cveId
+            type: string
+            intents:
+              - "*"
+            description: "The CVE identifier only, upper case, for example CVE-2024-3094."
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /cve
+    input:
+      cveId: { from: cve_id, how: "The CVE identifier only, upper case." }
+    output:
+      cvss_score: { path: "vulnerabilities.0.cve.metrics.cvssMetricV31[].cvssData.baseScore", reduce: first }
+semantics:
+  supported_intents:
+    - CVE_LOOKUP_CVSS

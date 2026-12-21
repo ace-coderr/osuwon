@@ -1,5 +1,5 @@
 // Signs and uploads pool rows in small batches, checking the status after each one, and stops at the first problem.
-//   node tools/pool/submit.mjs <INTENT> [--batch 20] [--from 0] [--count 20] [--send]
+//   node tools/pool/submit.mjs <INTENT> [--batch 20] [--from 0] [--count 20] [--file upload.jsonl] [--send]
 // Without --send nothing leaves the machine: it prints each batch's size and body hash.
 // The signing key is read from the wallet file at run time and is never printed or written anywhere.
 import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
@@ -15,9 +15,10 @@ const args = process.argv.slice(2);
 const intent = args[0];
 const opt = (name, fallback) => (args.includes(name) ? Number(args[args.indexOf(name) + 1]) : fallback);
 const send = args.includes("--send");
+const file = args.includes("--file") ? args[args.indexOf("--file") + 1] : "upload.jsonl";
 const batchSize = opt("--batch", 20);
 const from = opt("--from", 0);
-const lines = readFileSync(join(root, "pool", intent, "upload.jsonl"), "utf8").split("\n").filter(Boolean);
+const lines = readFileSync(join(root, "pool", intent, file), "utf8").split("\n").filter(Boolean);
 const to = Math.min(lines.length, from + opt("--count", lines.length));
 const wallet = loadWallet();
 if (addressOf(wallet.privateKey).toLowerCase() !== wallet.address.toLowerCase()) throw new Error("wallet file: key does not match its address");

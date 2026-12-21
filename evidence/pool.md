@@ -45,3 +45,40 @@ Sample drawn with a fixed seed (`pool/audit-sample.json`). Result: **29 of 29 co
 - Text (11 rows: ext-address-missing-zip, ext-medication, ext-quoted-price, ext-percent-vs-amount, con-two-instalments, con-no-subcontract, con-retention, con-escalation-arbitration, cls-language-none-offered, cls-injection, cls-none-nonsense): read against the source text; each truth is stated by the text and each rejected answer is wrong for the reason the case gives.
 
 Caveat: NVD can re-score a CVE later, so the CVE truths are right as of 2026-12-20.
+
+## Truth sources for `CVE_LOOKUP_CVSS` (uploaded 2026-12-21)
+
+Why: validation of `osuwon-cve` (registration 6665) was rejected with 1 of 2 graded answers matching a reference. The reference is the median of up to 3 truth sources drawn from the intent's pool (34 sources from 15 contributors were active at epoch 238), so more correct sources make that median more reliable. Rows never show their content back, so what the other 34 read is not visible.
+
+Rules used (docs, "Contribute Evaluation Data → Truth sources" and "YAML Configuration → Intent mapping"): a truth source is one row `{"label_kind":"truth_source","source":<miner YAML>}`; the API must need no key; at most 32 KB and 32 endpoints; an endpoint must list the intent; an `intent_mapping` locates the number with a dot path (`n` indexes an array, `*` matches every key, `x[]` is every element) and `reduce` picks one of several numbers; a second upload with the same endpoints and parameters is marked `duplicate_case`.
+
+Draft descriptors are in `pool/CVE_LOOKUP_CVSS/truth-sources/`. Each was fetched live, keyless, for the four fixed questions of the intent and read with `tools/pool/truth-test.mjs` (the documented path grammar; the node's own parser is not available offline, so this is a reading of the rules, not the node's code). Expected values are the CVSS v3.x base scores that NVD (primary), CVE.org and the OSV vector agree on. Legacy v2 scores (9.3, none, 5.0, 9.3) are never read.
+
+| Descriptor | Source and path | Log4Shell 10.0 | xz 10.0 | Heartbleed 7.5 | EternalBlue 8.8 |
+|---|---|---|---|---|---|
+| `nvd-2-0.yaml` | NVD API 2.0, `vulnerabilities.0.cve.metrics.cvssMetricV31[].cvssData.baseScore`, reduce `first` | 10 | 10 | 7.5 | 8.8 |
+| `shodan-cvedb.yaml` | Shodan CVEDB `/cve/{id}`, field `cvss_v3` (not `cvss`, not `cvss_v2`) | 10 | 10 | 7.5 | 8.8 |
+| `cve-org-record.yaml` | CVE.org `cveawg.mitre.org/api/cve/{id}`, `containers.adp[].metrics[].cvssV3_1.baseScore` | 10 | **unreadable** | 7.5 | 8.8 |
+
+Findings that change the plan requested:
+
+- **CVE.org cannot cover all four with one path.** The v3.1 metric sits in the CISA-ADP container for Log4Shell, Heartbleed and EternalBlue (`containers.adp[1].metrics[0]`) but only in the CNA container for xz (`containers.cna.metrics[1]`, Red Hat). The index positions also differ, and the documented grammar has no way to read both an object and an array in one path. Two descriptors of the same URL would be `duplicate_case`. The draft above reads the ADP score and leaves xz unreadable; a source that cannot be read for a question is left out of that question's median, it does not count against the contributor.
+- **OSV cannot be a numeric truth source.** Its record carries only the vector string (`CVSS:3.1/AV:N/...`), never a score, and a descriptor cannot compute a base score from a vector (formulas work on numbers found in the answer; "arithmetic is never left to the model"). OSV also has no record at all for CVE-2017-0144 (HTTP 404).
+- **NVD "Primary" cannot be selected by a path.** `cvssMetricV31` holds the NVD entry and often a second one (CISA-ADP, or the CNA); their order is not fixed (xz lists Red Hat first, EternalBlue lists NVD first). For these four CVEs every v3.1 entry has the same score, so `first` is right; for a CVE where the entries differ it could read a secondary score.
+
+### Checks before the upload (2026-12-21)
+
+- **Shodan CVEDB terms.** The CVEDB home page (`cvedb.shodan.io`) says: free for non-commercial use, no Shodan account or key needed, and an enterprise licence is needed for anyone using the API to make money. Our use is a hackathon evaluation contribution on Sepolia with test tokens; we earn nothing from the API and the node calls it only a few times per epoch. That is non-commercial on our side. The page names no other restriction. Caveat: Telegraph is the one making the calls, and Shodan's page does not say how it treats an evaluation network.
+- **Duplicates.** The pool never shows other contributors' content, so a descriptor cannot be compared by hand. The node does it: a row with the same endpoints and parameters as one already uploaded for the intent is marked `duplicate_case` (the status already shows one such row from another contributor). The three rows were sent one at a time so each result was visible.
+
+### Upload and result
+
+Signed with the MCP wallet `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (key read at run time, never printed), `tools/pool/submit.mjs CVE_LOOKUP_CVSS --file truth-upload.jsonl --batch 1`, at 06:47 UTC.
+
+| Row hash (first 12) | Descriptor | Reply | State after 45 s |
+|---|---|---|---|
+| `4dcb7f3fea19` | `cve-org-record.yaml` | HTTP 200, accepted 1, duplicate 0, rejected 0 | `admitted` |
+| `aa92a9363af1` | `nvd-2-0.yaml` | HTTP 200, accepted 1, duplicate 0, rejected 0 | `admitted` |
+| `3afba0cf38eb` | `shodan-cvedb.yaml` | HTTP 200, accepted 1, duplicate 0, rejected 0 | `admitted` |
+
+The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`, 16 submitters (15 eligible, 1 pending: ours), and no new `duplicate_case`. Truth sources are frozen at epoch rollover, so these count from the next epoch after the upload (the active snapshot is still the one from epoch 238); re-read the status after the rollover to see them become `eligible`. The per-row record is in `evidence/pool-submissions.jsonl`.

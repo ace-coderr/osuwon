@@ -14,9 +14,9 @@ period = 60
 [observability]
 enabled = true
 
-# Hourly; the IPsum table is refreshed at the hours listed in REFRESH_HOURS (src/index.ts).
+# No schedule: the lists are written to KV by a GitHub Actions job (.github/workflows/refresh-feeds.yml); this Worker only reads them.
 [triggers]
-crons = ["17 * * * *"]
+crons = []
 
 # The indexed IPsum table and a small metadata record.
 # Created with: wrangler kv namespace create osuwon-url-lists   (put the id below)

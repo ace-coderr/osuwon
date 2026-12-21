@@ -1,0 +1,1 @@
+{"registration_id":6665,"slug":"osuwon-cve","activation_status":"rejected","mode":"enforce","intents":[{"intent_id":"CVE_LOOKUP_CVSS","state":"rejected","basis":"graded","asked":2,"answered":2,"graded":2,"passed":1,"reason":"answered 2 of 2; 1 of 2 graded answers matched the reference within tolerance; needs 2","decided_at":"2026-12-21T07:12:19Z","attempts":1,"routable":false}]}

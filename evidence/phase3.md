@@ -46,16 +46,16 @@ A cold start reads the list from KV and is the slowest request. The first build 
 on load: cold requests cost 10 to 15 ms. It is now a sorted table of 214 KB read as it is: cold 6 to 9 ms. An earlier run of osuwon-url showed 24 ms
 for its first request; that was the old table.
 
-### The scheduled list refresh costs more than a request
-Measured live by running the refresh every 3 minutes for a while (then put back to hourly), each on a cold isolate:
-| Feed | CPU | Notes |
-|---|---|---|
-| Tor exit list | 3 to 10 ms | 1,345 addresses |
-| CISA KEV | 17 to 22 ms | 1,861 rows, 1.2 MB CSV |
-| IPsum (levels 2 and 3) | 33 to 68 ms | 42,782 addresses, 887 KB |
-All ended `ok`. On the Workers Free plan the limit is 10 ms of CPU, and whether it is enforced on a scheduled run was not established. Workers Free versus Paid is
-still unanswered. If a refresh were stopped, the stored copy stays, the answer's `limits` say how old it is after 72 hours, and `node tools/feeds/seed.mjs threat|url`
-reloads the lists from a laptop. I tried a cheaper IPsum builder (native sort of packed numbers) and a cheaper KEV reader; neither was faster live, so the measured versions stay.
+### The list refresh no longer runs in the Workers
+Measured live while it still ran as a Worker cron (every 3 minutes for a while), each on a cold isolate:
+| Feed | CPU |
+|---|---|
+| Tor exit list | 3 to 10 ms |
+| CISA KEV | 17 to 22 ms |
+| IPsum (levels 2 and 3) | 33 to 68 ms |
+That is over the Free plan's 10 ms, so the refresh was moved out: an hourly GitHub Actions workflow (`.github/workflows/refresh-feeds.yml`, `tools/feeds/refresh.mjs`)
+downloads and indexes the lists and writes them to the same KV keys through the Cloudflare API. Both Workers have `crons = []` and no `scheduled` handler; they only read KV.
+`node tools/feeds/seed.mjs threat|url` still reloads the lists by hand with wrangler.
 
 ## Lists in KV (namespaces osuwon-threat-lists, osuwon-url-lists)
 Seeded 2026-12-21 from the live sources: IPsum 42,782 addresses (levels 2 and 3), Tor 1,345, KEV 1,861 rows.

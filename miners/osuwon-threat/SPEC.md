@@ -36,10 +36,10 @@ Empty input is a 400, an input longer than 2,000 characters a 413.
 
 ## Lists
 Kept in KV as indexed tables: IPsum and Tor as sorted address tables (5 bytes an address, binary search), KEV as one row per CVE,
-plus a metadata record with each list's fetch time, size and SHA-256. An hourly cron refreshes only the feed whose turn it is
-(Tor at 00/06/12/18 UTC, KEV at 01/07/13/19, IPsum at 03/15). A refresh that fails or returns too little keeps the old copy. `/health`
-shows each list's age; an answer from a list more than 72 hours old says so in `limits`. If a list is missing the answer is a labelled
-503, never a guess.
+plus a metadata record with each list's fetch time, size and SHA-256. **The Worker only reads them.** A GitHub Actions workflow
+(`.github/workflows/refresh-feeds.yml`, hourly, `tools/feeds/refresh.mjs`) downloads the three public lists, builds the indexed forms with
+the same code and writes them to KV through the Cloudflare API; a list whose download fails or comes back too small keeps its old copy.
+`/health` shows each list's age; an answer from a list more than 72 hours old says so in `limits`. If a list is missing the answer is a labelled 503, never a guess.
 
 ## Limits
 - IPsum is a *consensus* of public blocklists. A new threat is not on it yet, and a benign address that once hosted abuse can be.
@@ -47,4 +47,4 @@ shows each list's age; an answer from a list more than 72 hours old says so in `
 - The answer for 185.220.101.4 follows the feed: if IPsum stops listing it on at least 2 lists, the answer changes with it.
 - Cloudflare's resolver blocks by its own policy and its terms are a website's terms, not a data licence (LICENSES.md).
 - 120 requests a minute per IP; each upstream call has a timeout and the whole answer has a 12 s deadline (504 if exceeded).
-- Request CPU is measured live: see evidence/phase3.md. The list refresh is more expensive than a request (see there).
+- Request CPU is measured live: see evidence/phase3.md. The list refresh runs outside the Worker.

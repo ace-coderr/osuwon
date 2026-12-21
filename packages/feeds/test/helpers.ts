@@ -20,7 +20,7 @@ export function memoryKv(): KvStore & { data: Map<string, string | ArrayBuffer> 
 }
 
 
-/** A world of lists as the Workers see them after a scheduled refresh: IPsum, Tor and KEV loaded into an in-memory KV. */
+/** A world of lists as the Workers see them after a refresh: IPsum, Tor and KEV loaded into an in-memory KV. */
 export const KEV_ROWS = [
   "CVE-2021-44228,Apache,Log4j2,\"Apache Log4j2 Remote Code Execution Vulnerability\",2021-12-10,\"d\",\"a\",2021-12-24,Known,,,CWE-20",
   "CVE-2014-0160,OpenSSL,OpenSSL,\"OpenSSL Information Disclosure\",2022-05-04,\"d\",\"a\",2022-05-25,Unknown,,,CWE-119",

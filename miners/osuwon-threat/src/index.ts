@@ -6,12 +6,12 @@ import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts"
 import { checkDomain } from "../../../packages/feeds/src/doh.ts";
 import { isReserved } from "../../../packages/feeds/src/ipv4.ts";
 import type { KvStore } from "../../../packages/feeds/src/kv.ts";
-import { ageHours, FEEDS, loadIpTable, loadKev, readMeta, refreshFeed, type FeedId, type Meta } from "../../../packages/feeds/src/lists.ts";
+import { ageHours, FEEDS, loadIpTable, loadKev, readMeta, type FeedId, type Meta } from "../../../packages/feeds/src/lists.ts";
 import { parseIndicator, type Indicator } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
-  /** The indexed lists, refreshed on a schedule. */
+  /** The indexed lists. A GitHub Actions job writes them (tools/feeds/refresh.mjs); this Worker only reads them. */
   LISTS?: KvStore;
 }
 
@@ -190,15 +190,4 @@ async function circl(indicator: Indicator, fetcher?: Fetcher): Promise<{ found: 
   };
 }
 
-/** The schedule runs every hour and refreshes the feed whose turn it is, so no single run has much to do. */
-export const SCHEDULE: Record<number, FeedId> = { 0: "tor", 1: "kev", 3: "ipsum", 6: "tor", 7: "kev", 12: "tor", 13: "kev", 15: "ipsum", 18: "tor", 19: "kev" };
-
-export default {
-  fetch: miner.fetch,
-  async scheduled(event: { scheduledTime: number }, env: Env) {
-    const feed = SCHEDULE[new Date(event.scheduledTime).getUTCHours()];
-    if (!feed || !env.LISTS) return;
-    const result = await refreshFeed(env.LISTS, feed, env.FETCHER);
-    console.log(`refresh ${feed}: ${result.ok ? `ok, ${result.entries} entries, ${result.bytes} bytes` : `failed: ${result.error}`}`);
-  },
-};
+export default { fetch: miner.fetch };

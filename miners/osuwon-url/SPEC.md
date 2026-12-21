@@ -31,8 +31,9 @@ Empty or unparseable input is 400, input over 4,000 characters is 413.
 `result`: `safe`, `verdict` (`safe` or `unsafe`), `url`, `host`, `reason`, `checks` (each `check`, `ran`, `flagged`, `detail`), `notes`.
 
 ## Lists
-The IPsum table is kept in KV as in osuwon-threat (sorted address table, binary search) and refreshed by an hourly cron that acts at 03 and 15 UTC.
-A failed or short refresh keeps the old copy; `/health` shows its age; an answer from a list over 72 hours old says so; a missing list is a labelled 503.
+The IPsum table is kept in KV as in osuwon-threat (sorted address table, binary search). **The Worker only reads it.** The hourly GitHub Actions
+workflow (`.github/workflows/refresh-feeds.yml`) writes it. A failed or short download keeps the old copy; `/health` shows its age; an answer from a list
+over 72 hours old says so; a missing list is a labelled 503.
 
 ## Limits
 - "Safe" means no check found a problem. It is not a guarantee: a page that is not on a blocklist, not blocked by Cloudflare and not an EICAR link passes, however bad its content.

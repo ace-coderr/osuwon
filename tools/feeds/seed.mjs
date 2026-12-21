@@ -1,5 +1,5 @@
-// Loads a Worker's lists into its KV namespace from the live sources, with the same code the scheduled refresh runs.
-// The scheduled refresh keeps them current afterwards; this only fills them the first time (and after a namespace is recreated).
+// Loads a Worker's lists into its KV namespace by hand, from the live sources, with the same code the hourly GitHub Actions job runs
+// (tools/feeds/refresh.mjs). The job keeps them current; this is for the first fill, a recreated namespace, or when the job cannot run.
 //   node tools/feeds/seed.mjs threat|url        (needs a wrangler login)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

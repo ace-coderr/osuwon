@@ -1,0 +1,30 @@
+# Hourly: download the public lists, index them and write them to the KV namespaces the osuwon-threat and osuwon-url Workers read.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Account > Workers KV Storage > Edit, limited to the one account) and CLOUDFLARE_ACCOUNT_ID.
+name: refresh-feeds
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-feeds
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Download, index and write the lists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node tools/feeds/refresh.mjs

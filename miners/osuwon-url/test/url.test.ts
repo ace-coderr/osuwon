@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import miner, { REFRESH_HOURS } from "../src/index.ts";
+import miner from "../src/index.ts";
 import { deceptiveUserinfo, eicarFile, parseTarget } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 import { loadedLists, memoryKv } from "../../../packages/feeds/test/helpers.ts";
@@ -146,8 +146,10 @@ test("link parsing", () => {
   assert.equal(parseTarget("example.com:8080/x").host, "example.com");
 });
 
-test("the schedule refreshes the one list twice a day", () => {
-  assert.deepEqual([...REFRESH_HOURS].sort((a, b) => a - b), [3, 15]);
+test("the Worker only reads the list: it has no scheduled handler and no cron", async () => {
+  assert.equal((miner as any).scheduled, undefined);
+  const { readFileSync } = await import("node:fs");
+  assert.match(readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8"), /crons = \[\]/);
 });
 
 test("a host with characters DNS does not carry is refused before any lookup", async () => {

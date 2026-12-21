@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import miner, { SCHEDULE } from "../src/index.ts";
+import miner from "../src/index.ts";
 import { cleanHost, parseIndicator } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 import { loadedLists } from "../../../packages/feeds/test/helpers.ts";
@@ -196,8 +196,8 @@ test("indicator parsing", () => {
   assert.equal(cleanHost("example"), null);
 });
 
-test("the schedule gives each feed a turn and never two in one hour", () => {
-  const feeds = new Set(Object.values(SCHEDULE));
-  assert.deepEqual([...feeds].sort(), ["ipsum", "kev", "tor"]);
-  for (const hour of Object.keys(SCHEDULE)) assert.ok(Number(hour) >= 0 && Number(hour) < 24);
+test("the Worker only reads the lists: it has no scheduled handler and no cron", async () => {
+  assert.equal((miner as any).scheduled, undefined);
+  const { readFileSync } = await import("node:fs");
+  assert.match(readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8"), /crons = \[\]/);
 });

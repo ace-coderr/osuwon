@@ -14,11 +14,11 @@ period = 60
 [observability]
 enabled = true
 
-# Hourly; each run refreshes only the feed whose turn it is (see SCHEDULE in src/index.ts).
+# No schedule: the lists are written to KV by a GitHub Actions job (.github/workflows/refresh-feeds.yml); this Worker only reads them.
 [triggers]
-crons = ["17 * * * *"]
+crons = []
 
-# The indexed lists: the IPsum and Tor tables, the CISA KEV rows and a small metadata record.
+# The indexed lists, written by the GitHub Actions job: the IPsum and Tor tables, the CISA KEV rows and a small metadata record.
 # Created with: wrangler kv namespace create osuwon-threat-lists   (put the id below)
 [[kv_namespaces]]
 binding = "LISTS"

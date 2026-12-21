@@ -6,12 +6,12 @@ import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts"
 import { checkDomain } from "../../../packages/feeds/src/doh.ts";
 import { isReserved, parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
 import type { KvStore } from "../../../packages/feeds/src/kv.ts";
-import { ageHours, FEEDS, loadIpTable, readMeta, refreshFeed } from "../../../packages/feeds/src/lists.ts";
+import { ageHours, FEEDS, loadIpTable, readMeta } from "../../../packages/feeds/src/lists.ts";
 import { deceptiveUserinfo, eicarFile, hasPunycode, parseTarget } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
-  /** The indexed IPsum table, refreshed on a schedule. */
+  /** The indexed IPsum table. A GitHub Actions job writes it (tools/feeds/refresh.mjs); this Worker only reads it. */
   LISTS?: KvStore;
 }
 
@@ -123,14 +123,4 @@ export const miner = createMiner<Env>({
   },
 });
 
-/** Hourly; the one list is refreshed twice a day, at the hours below. */
-export const REFRESH_HOURS = new Set([3, 15]);
-
-export default {
-  fetch: miner.fetch,
-  async scheduled(event: { scheduledTime: number }, env: Env) {
-    if (!env.LISTS || !REFRESH_HOURS.has(new Date(event.scheduledTime).getUTCHours())) return;
-    const result = await refreshFeed(env.LISTS, "ipsum", env.FETCHER);
-    console.log(`refresh ipsum: ${result.ok ? `ok, ${result.entries} entries, ${result.bytes} bytes` : `failed: ${result.error}`}`);
-  },
-};
+export default { fetch: miner.fetch };

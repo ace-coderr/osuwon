@@ -49,7 +49,8 @@ code,pre{font-family:var(--mono);font-size:.8em}
 
 main>section,main>.two,main>.detail{margin-top:clamp(3rem,6vw,4.75rem)}
 section>h2{margin-bottom:1.1rem}section>p{max-width:44rem}section>p+*,section>*+p{margin-top:1.1rem}section>h3{margin:2rem 0 .8rem}
-.hero~section{content-visibility:auto;contain-intrinsic-size:auto 40rem}
+/* below the first screen, lay out only what is about to be seen; the clip margin keeps focus rings whole */
+.hero~section,.pagehead~section~section,.card:nth-child(n+2),.receipts tr:nth-child(n+2){content-visibility:auto;contain-intrinsic-size:auto 40rem;overflow-clip-margin:8px}.card:nth-child(n+2){contain-intrinsic-size:auto 66rem}
 .tray{list-style:none;padding:0;border-top:2px solid var(--ink)}
 .tray li{display:grid;grid-template-columns:9.5rem 1fr 16rem;gap:.5rem 1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .weight{font-size:1.32rem;font-weight:700;font-stretch:108%}

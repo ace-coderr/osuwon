@@ -135,6 +135,32 @@ test("the reviewer key gives its holder a separate share and a higher rate", asy
   assert.doesNotMatch(JSON.stringify(health), /right-key/);
 });
 
+test("a miner that asks for it has each refusal's code and reason written down, and nothing the caller sent", async () => {
+  const sql = new DatabaseSync(":memory:");
+  const env = { BUDGET: database(0, sql) };
+  const app = createMiner({
+    miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 50, deadlineMs: 1000, logRefusals: ["text"], health: () => ({}),
+    answer: async () => ({ inputs: {}, sources: [], method: "m", result: {}, limits: [] }),
+  });
+  const send = (body: string, path = "/do") => app.fetch(new Request(`https://m.test${path}`, { method: "POST", body, headers: { "cf-connecting-ip": "198.51.100.5", "content-type": "application/json" } }), env);
+  await send("secret, not json");
+  await send(JSON.stringify({ text: { a: "secret" } }));
+  await send(JSON.stringify({ 'secret" must be "': { a: 1 } }));
+  await send("x".repeat(300));
+  await send("{}", "/secret");
+  await send("{}");
+  const rows = sql.prepare("SELECT status, code, reason FROM calls ORDER BY rowid").all() as any[];
+  assert.deepEqual(rows.map((r) => [r.status, r.code, r.reason]), [
+    [400, "invalid_input", "body is not valid JSON"],
+    [400, "invalid_input", 'parameter "text" must be a string'],
+    [400, "invalid_input", "a parameter must be a string"],
+    [413, "input_too_large", "body is over 200 bytes"],
+    [404, "not_found", "use /do or /health"],
+    [200, null, null],
+  ]);
+  assert.doesNotMatch(JSON.stringify(rows), /secret/);
+});
+
 test("callers are written down without what they sent, and a flood only once over the limit", async () => {
   const sql = new DatabaseSync(":memory:");
   const env = { BUDGET: database(0, sql) };

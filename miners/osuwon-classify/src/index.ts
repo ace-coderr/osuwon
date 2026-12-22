@@ -26,6 +26,7 @@ export const miner = createMiner<Env>({
   maxBodyBytes: 40_000,
   perMinute: 20,
   deadlineMs: 40_000,
+  logRefusals: ["text", "categories"],
   health: () => ({ models: MODELS.map((m) => m.id), max_text_chars: MAX_CHARS }),
   async answer(params, env) {
     const text = requireText(params, "text", MAX_CHARS);

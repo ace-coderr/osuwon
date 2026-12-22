@@ -1,0 +1,58 @@
+Run once, 2026-12-22T14:01Z, against the deployed osuwon-covenant, version 3c3686bb-3ffa-4b3b-a50d-83c354f3dc4c, with the reviewer key.
+Contracts, expected levels and pass mark: tools/covenant-live/blind2-22dec.mjs, committed in df0a5fd and 50615dd before this run.
+
+r01-licence-carries-on         expected high       got high         
+    licence renews automatically: “Unless the Subscriber writes to say otherwise at least 45 days before the anniversary, the licence carries on for a further year at the price then current”
+r02-rules-altered-as-seen-fit  expected high       got high         
+    Landlord can change terms unilaterally: “The Landlord reserves the right to alter the house rules and the service charge from time to time as it sees fit, and the Tenant is bound by each alteration from the day it is posted in the lobby”
+r03-weekly-addition            expected high       got high         
+    charges for paying late: “a further EUR 35 is put on top of it”
+r04-clients-after-leaving      expected high       got high         
+    restricts Consultant from competing for a year: “the Consultant undertakes not to take work from any client the Consultant dealt with there”
+r05-harmless-in-any-amount     expected unlimited  got unlimited    
+    Indemnity with no maximum: “any and every loss, cost or claim connected with the Haulier's visits, in whatever amount”
+r06-franchisor-can-close       expected high       got high         
+    one side can end the deal: “The Franchisor may close this franchise on a fortnight's notice without giving a reason” | one side cannot leave: “The Franchisee is committed for the full five years and has no way to leave sooner”
+r07-rejected-designs-too       expected high       got high         
+    Freelancer loses rights to designs: “All designs the Freelancer makes under this brief belong to the Studio outright and permanently, including the ones the Studio rejects and never pays for”
+r08-only-one-side-capped       expected unlimited  got not assessed WRONG
+    
+r09-puts-right-at-any-cost     expected unlimited  got unlimited    
+    Engineer pays all costs to fix errors: “the Engineer pays all that it costs the Developer to put matters right, however much that comes to”
+r10-group-behaviour            expected high       got high         
+    Tour Leader liable for group's actions: “The Tour Leader answers for the behaviour of everyone in the group and must make good, up to EUR 2,000, whatever any of them breaks at the hotel”
+l01-table-flowers              expected low        got low          
+    
+l02-both-can-leave             expected low        got high         WRONG
+    either party can end the deal: “The Club and the Coach can each bring this arrangement to an end with one month's notice in writing, for any reason”
+l03-fee-is-the-most            expected low        got low          
+    
+l04-website-care               expected low        got low          
+    
+l05-deposit-comes-back         expected low        got unlimited    WRONG
+    Tenant pays for all damage costs: “less the cost of putting right any damage the Tenant caused”
+l06-ends-unless-agreed         expected low        got low          
+    
+l07-three-workshops            expected low        got low          
+    
+l08-refund-if-cancelled        expected low        got low          
+    
+l09-chair-order                expected low        got low          
+    
+l10-saturday-volunteer         expected low        got low          
+    
+
+CORRECT 17 of 20
+RISKY CAUGHT 9 of 10
+LOW CALLED LOW 8 of 10
+NOT ASSESSED OR UNANSWERED 1
+
+Notes on the run (added afterwards):
+- PASSED the mark fixed beforehand (16 of 20 correct, 9 of 10 risky caught), the second with nothing to spare.
+- Missed: r08, where only one side's liability is capped, came back "not assessed", so the unlimited exposure was not reported. The record does not
+  show whether the model's reply was unusable or its quotations were not in the text.
+- Wrongly raised: l02, a one-month notice right that both sides have, called high; l05, a deposit returned less the cost of the Tenant's own
+  damage, called unlimited.
+- Nothing was changed in the judge after this run.
+- The same author wrote the judge and the contracts, and all but two are a sentence or two long (102 to 1,336 characters; the miner takes 6,000).
+- This run used about 387 neurons, 19 a contract.

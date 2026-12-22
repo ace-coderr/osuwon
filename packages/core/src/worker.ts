@@ -30,6 +30,8 @@ export interface MinerConfig<Env> {
   deadlineMs: number;
   /** Lets a web page on another site read the answers (the public status page's console). Only for miners that spend no model allowance. */
   browser?: boolean;
+  /** Set to the miner's parameter names to have the code and reason of every 4xx written to the call log. */
+  logRefusals?: readonly string[];
   health: (env: Env) => Record<string, unknown> | Promise<Record<string, unknown>>;
   answer: (params: Record<string, string>, env: Env) => Promise<Answer>;
 }
@@ -84,6 +86,16 @@ async function sameKey(sent: string | null, key: string | undefined): Promise<bo
   const digest = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
   const [a, b] = await Promise.all([digest(sent.trim()), digest(key.trim())]);
   return a.every((byte, i) => byte === b[i]);
+}
+
+/**
+ * Why a request was refused, fit to be kept: our own wording only. The one message that repeats something the caller sent is the one naming a
+ * parameter that is not a string, and that name is left out unless it is one of the miner's own.
+ */
+async function refusalOf(response: Response, params: readonly string[]): Promise<{ code?: string; reason?: string }> {
+  const body = (await response.clone().json().catch(() => null)) as { error?: { code?: string; message?: string } } | null;
+  const reason = body?.error?.message?.replace(/^parameter "([\s\S]*)" /, (all, name) => (params.includes(name) ? all : "a parameter "));
+  return { code: body?.error?.code, reason };
 }
 
 export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
@@ -160,7 +172,8 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
       // Every caller is written down; a flood from one address only up to its first refusal, to spare the database.
       if (env.BUDGET && !repeatRefusal) {
         const path = pathname === config.path || pathname === "/health" ? pathname : "other";
-        const written = recordCall(env.BUDGET, { miner: config.miner, ip, method: request.method, path, status: response.status, agent: request.headers.get("user-agent") ?? "" });
+        const why = config.logRefusals && response.status >= 400 && response.status < 500 ? await refusalOf(response, config.logRefusals) : {};
+        const written = recordCall(env.BUDGET, { miner: config.miner, ip, method: request.method, path, status: response.status, agent: request.headers.get("user-agent") ?? "", ...why });
         if (ctx) ctx.waitUntil(written);
         else await written;
       }

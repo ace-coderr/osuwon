@@ -1,0 +1,101 @@
+import { askJson, MISTRAL, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
+import type { Clause } from "./logic.ts";
+
+/*
+ * The risk level is a language model's judgement against a short, general checklist. Every risk it names must quote the words
+ * behind it; a quotation that is not in the text is dropped. "low" is only ever said when the model was asked and named nothing.
+ */
+export const RISK_TASK =
+  "Judge whether the contract has terms that expose a party. Checklist: " +
+  "liability (no maximum, or a maximum with exceptions); " +
+  "indemnity; " +
+  "termination (one side alone can end or change the deal, or one side cannot leave); " +
+  "renewal (it continues or renews by itself); " +
+  "payment (charges or interest for paying late, money not returned or held back); " +
+  "restrictions (bans on competing, soliciting or dealing with others, rights given for ever, rights or claims given up); " +
+  "one-sided duties (answering for other people, or bearing loss whoever caused it). " +
+  "Not risks: an ordinary delivery, price, deadline or notice duty, a liability with a fixed maximum and no exception, or a right both sides share equally. " +
+  'Return {"risks":[{"quote":<words copied exactly from the contract>,"level":<"unlimited" if a party can have to pay with no maximum, else "high">,"why":<the exposure in at most 12 words>}]}; ' +
+  'return {"risks":[]} if there is none.';
+
+export type Level = "low" | "high" | "unlimited" | "not assessed";
+
+export interface Finding {
+  quote: string;
+  why: string;
+  level: "high" | "unlimited";
+  /** The clause the quotation is in, when it lies within one. */
+  clause?: number;
+}
+
+export interface Risk {
+  level: Level;
+  reasons: string[];
+  findings: Finding[];
+}
+
+export const notAssessed = (): Risk => ({ level: "not assessed", reasons: [], findings: [] });
+
+/** Text as compared for a quotation: case, spacing and the shape of quotation marks do not matter. */
+const flat = (s: string) => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ").trim();
+
+/** Turn the model's list into a judgement. `reply` is null when the model gave no usable list. */
+export function judge(reply: unknown[] | null, clauses: Clause[], contract: string): Risk {
+  if (!reply) return notAssessed();
+  const whole = flat(contract);
+  const findings: Finding[] = [];
+  for (const item of reply.slice(0, 20)) {
+    const e = item as { quote?: unknown; why?: unknown; level?: unknown };
+    if (typeof e?.quote !== "string") continue;
+    const quote = e.quote.replace(/^[\s"'“”‘’.…]+|[\s"'“”‘’.…;:,]+$/g, "").slice(0, 300);
+    const wanted = flat(quote);
+    // A word or two is in almost any contract, so it shows nothing.
+    if (wanted.split(" ").length < 3 || !whole.includes(wanted) || findings.some((f) => flat(f.quote) === wanted)) continue;
+    const why = typeof e.why === "string" ? e.why.replace(/\s+/g, " ").replace(/[.;\s]+$/, "").trim().slice(0, 120) : "";
+    findings.push({ quote, why: why || "a term that exposes one side", level: e.level === "unlimited" ? "unlimited" : "high", clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
+  }
+  // The model named risks but none of them could be found in the text: that is no ground for saying "low" either.
+  if (!findings.length) return reply.length ? notAssessed() : { level: "low", reasons: [], findings: [] };
+  return {
+    level: findings.some((f) => f.level === "unlimited") ? "unlimited" : "high",
+    reasons: findings.map((f) => `${f.why}: “${f.quote}”`),
+    findings,
+  };
+}
+
+export const riskSentence = (risk: Risk): string => {
+  const whys = [...new Set(risk.findings.map((f) => f.why.charAt(0).toLowerCase() + f.why.slice(1)))].slice(0, 3);
+  // A reason added by rule (orders aimed at an AI reader) has no quotation and is said as it stands.
+  const all = [...whys, ...risk.reasons.filter((r) => !r.includes(": “"))].join("; ");
+  if (risk.level === "not assessed") return "Risk: not assessed.";
+  if (risk.level === "low") return "Risk: low; an AI model checked the text and found no one-sided or uncapped term.";
+  return risk.level === "unlimited" ? `Risk: unlimited; ${all}, so the exposure is open-ended.` : `Risk: high; ${all}.`;
+};
+
+/** Ask the model. Any failure, an unusable reply included, gives "not assessed". */
+export async function assessRisk(ai: Ai, contract: string, clauses: Clause[]): Promise<{ risk: Risk; model: string | null }> {
+  try {
+    const { value, model } = await askJson<unknown[]>(ai, {
+      task: RISK_TASK,
+      data: { contract },
+      maxTokens: 350,
+      timeoutMs: 25_000,
+      // Only the model this was measured with: no smaller model and no backup provider.
+      models: [MISTRAL],
+      check: (v) => (Array.isArray(v.risks) ? v.risks : null),
+      // A reply cut off at the token limit still holds its earlier entries; with none, it is unusable.
+      salvage: (text) => {
+        const found: unknown[] = [];
+        for (let at = text.indexOf("{", text.search(/"risks"/) + 1); at > 0 && found.length < 20; at = text.indexOf("{", at + 1)) {
+          const entry = parseJsonObject(text.slice(at));
+          if (entry) found.push(entry);
+        }
+        return found.length ? found : null;
+      },
+    });
+    return { risk: judge(value, clauses, contract), model };
+  } catch (error) {
+    console.warn("covenant: risk not assessed", (error as Error)?.message);
+    return { risk: notAssessed(), model: null };
+  }
+}

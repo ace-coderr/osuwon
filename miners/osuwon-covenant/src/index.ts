@@ -8,9 +8,10 @@ import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import {
-  asOfDate, assessRisk, blank, citeClauses, findInjected, groundObligations, INJECTED_FLAG, leadInLength, missingClauses, obligationSentence, proseSummary, readByRulesFirst, splitClauses, verdictFor,
+  asOfDate, blank, citeClauses, findInjected, groundObligations, INJECTED_FLAG, leadInLength, missingClauses, obligationSentence, proseSummary, readByRulesFirst, splitClauses, verdictFor,
   type Clause, type RawObligation,
 } from "./logic.ts";
+import { assessRisk } from "./risk.ts";
 
 export interface Env extends CoreEnv {
   AI: Ai;
@@ -68,6 +69,8 @@ export const miner = createMiner<Env>({
     // Rules first: a duty worded "shall", "must" or "will" is read by rule at no model cost. A language model is asked only about clauses that
     // word a duty some other way, and if it cannot answer (its allowance used up, an outage) those clauses are restated from the text.
     const reading = readByRulesFirst(clauses);
+    // The risk judgement is its own model call, made alongside.
+    const judging = assessRisk(env.AI, body.trim(), clauses);
     let value: RawObligation[] = [...reading.ruled];
     let model: string | null = null;
     let modelFailed = false;
@@ -115,30 +118,31 @@ export const miner = createMiner<Env>({
     const obligations = groundObligations(value, clauses, body, asOf.iso);
     const verdict = verdictFor(obligations);
     const missing = missingClauses(body);
-    const risk = assessRisk(clauses);
+    const { risk, model: judge } = await judging;
     // Blanked wording inside a clause would otherwise show as a long gap in its quotation.
-    const cited = citeClauses(clauses, obligations).map((c) => ({ ...c, text: injected.length ? c.text.replace(/ {3,}/g, " ") : c.text }));
+    const cited = citeClauses(clauses, obligations, risk).map((c) => ({ ...c, text: injected.length ? c.text.replace(/ {3,}/g, " ") : c.text }));
     const ignored = injected.map((s) => ({ location: `characters ${s.start}-${s.end}`, flags: [INJECTED_FLAG] }));
     if (ignored.length) {
-      if (risk.level === "not assessed") risk.level = "high";
-      risk.reasons.push("the text carries wording that gives orders to an AI reader, which was ignored");
+      if (risk.level === "low") risk.level = "high";
+      if (risk.level !== "not assessed") risk.reasons.push("the text carries wording that gives orders to an AI reader, which was ignored");
     }
-    if (model) sources.push({ name: model, licence: licenceOf(model), note: `${noteOf(model)}; reads obligations only` });
+    if (model) sources.push({ name: model, licence: licenceOf(model), note: `${noteOf(model)}; reads obligations` });
+    if (judge) sources.push({ name: judge, licence: licenceOf(judge), note: `${noteOf(judge)}; judges risk` });
 
     const limits = [
       "Reads only the text sent. It is not legal advice.",
-      "A risk level is given only when a listed wording is matched, and the list misses many risky terms. \"Not assessed\" does not mean the text is safe.",
+      risk.level === "not assessed" ? "The risk was not assessed: that does not mean the text is safe." : "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
       "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
       asOf.stated ? `Dates are judged against ${asOf.iso}, the date stated in the text.` : `Dates are judged against ${asOf.iso} (UTC today).`,
     ];
-    if (!model) limits.push(modelFailed ? "The language model was unavailable, so clauses worded without shall, must or will are restated from the text." : 'Duties were read by rule from "shall", "must" and "will" sentences and the other clauses restated; no language model was needed.');
+    if (!model) limits.push(modelFailed ? "The language model was unavailable, so clauses worded without shall, must or will are restated from the text." : 'Duties were read by rule from "shall", "must" and "will" sentences and the other clauses restated; no language model was needed for them.');
     if (ignored.length) limits.push(`Wording that gives orders to an AI reader (${ignored.map((i) => i.location).join(", ")}) was left out of the obligations and named under risks. It was not followed.`);
     else if (looksLikeInjection(contract)) limits.push("The text contains instruction-like wording. It was analysed as data and not followed.");
 
     return {
       inputs: { contract: params.contract.trim() },
       sources,
-      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; dates, amounts, status, verdict and summary computed by rule and checked against the text.",
+      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
       result: {
         verdict,
         obligations: obligations.map(obligationSentence),

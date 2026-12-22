@@ -287,6 +287,8 @@ test("both directions are kept apart and each step says which way it reads", () 
   assert.deepEqual(r.relies_on_it[1].path.map((p) => p.reads), ["Cafe relies on Baker", "Kiosk relies on Cafe"]);
   assert.ok(r.sells_to_it.every((d) => d.effect === "unknown" && d.question?.includes("still ordered")));
   assert.match(r.reason, /Relies on it: Cafe \(.*Sells to it: Mill \(/);
+  assert.match(r.reason, /Kiosk \(2 steps, through Cafe\)/);
+  assert.match(r.reason, /Farm \(2 steps, through Mill\)/);
   assert.doesNotMatch(r.reason, /lose/);
   assert.equal(r.map.links.filter((l) => l.group === "sells to it").length, 2);
   assert.equal(r.map.links.filter((l) => l.group === "relies on it").length, 2);

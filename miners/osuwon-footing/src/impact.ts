@@ -143,7 +143,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   const words = (side: string, list: Exposed[]) => {
     const direct = list.filter((d) => d.order === 1);
     const further = list.filter((d) => d.order > 1);
-    return !list.length ? `${side}: none recorded.` : `${side}: ${listed(direct)}.${further.length ? ` Further along the same direction: ${further.slice(0, 8).map((d) => `${d.organisation} (${d.order} steps)`).join(", ")}${further.length > 8 ? ` and ${further.length - 8} more` : ""}.` : ""}`;
+    return !list.length ? `${side}: none recorded.` : `${side}: ${listed(direct)}.${further.length ? ` Further along the same direction: ${further.slice(0, 8).map((d) => `${d.organisation} (${d.order} steps, through ${d.path.slice(0, -1).map((p) => (side === "Relies on it" ? p.customer : p.supplier)).join(", then ")})`).join(", ")}${further.length > 8 ? ` and ${further.length - 8} more` : ""}.` : ""}`;
   };
   const reason = !name
     ? `"${asked.trim()}" is not in the dataset, so nothing can be said about who depends on it.${providers.length > 1 ? ` The words appear in links from several suppliers (${providers.slice(0, 5).join(", ")}): name the supplier.` : ""}${close.length ? ` Names held that look similar, not assumed to be the same: ${close.join(", ")}.` : ""}`

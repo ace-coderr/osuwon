@@ -11,7 +11,7 @@ Node figures were read about 12:50 UTC (queue positions a little later) and will
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
 2. **Only 4 of our 8 miners are live**, so only 4 can be counted today.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and no contact name, email or Discord name is on file.
-4. **Classify scored 0** in the node's epoch 249 ranking. A counted capability needs 24 of 35 on quality.
+4. **Classify scored 0** in the node's epoch 249 ranking. A counted capability needs 24 of 35 on quality. The cause is [not established](evidence/classify-score.md).
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
 

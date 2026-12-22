@@ -9,6 +9,8 @@
 
 Still public: the counts, the row ids ([pool/row-ids.json](../pool/row-ids.json)), how the rows were made and checked, and the case names listed under the hand re-check. The questions and answers are now kept in a private folder and can be shown to reviewers on request.
 
+Checked against the node on 2026-12-22 at 13:36 UTC: all 145 ids in that file match a row the node holds as ours, and every one is `eligible`. The node lists 148 under our address; the other 3 are CVE entries that are not in the file.
+
 Submitter: `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (the MCP wallet, signed locally on Sepolia, chain id 11155111; the key is read at run time and never stored in the repository). No fee or bond for uploads.
 
 Uploaded 21:00–21:01 UTC in epoch 237 with `tools/pool/submit.mjs`, batches of 20, one batch per call and a status check after each. Every batch returned `received = accepted`, with 0 duplicates, 0 rejected and no errors. The upload log is `evidence/pool-submissions.jsonl` (body hash, HTTP status and node reply per batch).

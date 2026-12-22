@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test \"packages/*/test/*.test.ts\" \"miners/*/test/*.test.ts\" \"tools/uptime/*.test.ts\" \"tools/links/*.test.mjs\"",
+    "test": "node --test \"packages/*/test/*.test.ts\" \"miners/*/test/*.test.ts\" \"tools/uptime/*.test.ts\" \"tools/links/*.test.mjs\" \"tools/rewind/*.test.mjs\"",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

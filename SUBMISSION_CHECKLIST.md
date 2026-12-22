@@ -34,7 +34,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 | Requirement | State | What we have | What is missing |
 |---|---|---|---|
 | Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
-| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | No direct-call example for Extract, Classify or Covenant; no list of failure cases per miner for a reviewer |
+| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | No direct-call example for Extract, Classify or Covenant; no list of failure cases per miner for a reviewer; direct callers of those three share a small daily allowance ([limits](evidence/reviewer-limits.md)) |
 | Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded evidence at all |
 | Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | Only `/health` since 22 December; no availability figure for real answers |
 | Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |

@@ -37,3 +37,4 @@ New sha256: `0xc886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa`
 - `miners/osuwon-cve/miner.yaml` now has both schemas. Six live answers, including an unknown and a rejected CVE, fit them. It is ready to be submitted again.
 - Extract, threat, URL and classify keep their `miner.yaml` unchanged, because the node checks that file against the hash registered with it. Each has a `miner.v2.yaml` with both schemas, to be submitted **only at that miner's next edit**.
 - Classify is registered (6717). An earlier version of this note said it was not.
+- Covenant was submitted again at 06:57 UTC with the file that has both schemas (hash `0xc886701f…`). The node took it: status `pending`, queued for its test.

@@ -767,8 +767,14 @@
       "sha256": "fdb0abf213d215fb89d816fc6b7581e00109cd2f397101ee5c4f6d95f2814dad"
      }
     },
-    "sources": [],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; dates, amounts, status, verdict and summary computed by rule and checked against the text.",
+    "sources": [
+     {
+      "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "licence": "Apache-2.0",
+      "note": "Cloudflare Workers AI; judges risk"
+     }
+    ],
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Partially compliant",
      "obligations": [
@@ -779,7 +785,7 @@
       "1. Acme shall deliver the audit report by 1 June 2026.",
       "2. Acme shall deliver the remediation plan by 1 August 2026. As of 1 September 2026, the audit report was delivered on 20 May 2026 but the remediation plan has not been delivered."
      ],
-     "summary": "Partially compliant as of 2026-09-01: Acme must deliver the audit report by 1 June 2026 (met); Acme must deliver the remediation plan by 1 August 2026, due 2026-08-01 (overdue). Risk: low; no unusual or one-sided terms found.",
+     "summary": "Partially compliant as of 2026-09-01: Acme must deliver the audit report by 1 June 2026 (met); Acme must deliver the remediation plan by 1 August 2026, due 2026-08-01 (overdue). Risk: low; an AI model checked the text and found no one-sided or uncapped term.",
      "risk": {
       "level": "low",
       "reasons": []
@@ -834,12 +840,13 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-09-01, the date stated in the text.",
-     "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed."
+     "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them."
     ],
-    "generated_at": "2026-12-22T06:59:08.230Z",
-    "sha256": "cbef99c0bc94a8409436c1249da2e6a5d277ce8e69965ac8d6be974ef46f0d22"
+    "generated_at": "2026-12-22T14:04:59.755Z",
+    "sha256": "51509b849e83d98c474710c9cb117be500779c881b185efeaf00947f8cc56813"
    }
   },
   {
@@ -860,8 +867,14 @@
       "sha256": "9df4688559aab5b34179f49fb676770232f6414caa9d6712419cc5f98f2746c8"
      }
     },
-    "sources": [],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; dates, amounts, status, verdict and summary computed by rule and checked against the text.",
+    "sources": [
+     {
+      "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "licence": "Apache-2.0",
+      "note": "Cloudflare Workers AI; judges risk"
+     }
+    ],
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Compliant",
      "obligations": [
@@ -872,7 +885,7 @@
       "Section 1. The Provider shall deploy the portal by 1 March 2026.",
       "Section 2. The Provider shall train staff by 1 April 2026. As of 1 May 2026, the portal was deployed on 25 February 2026 and staff training was completed on 30 March 2026."
      ],
-     "summary": "Compliant as of 2026-05-01: The Provider must deploy the portal by 1 March 2026 (met); The Provider must train staff by 1 April 2026 (met). Risk: low; no unusual or one-sided terms found.",
+     "summary": "Compliant as of 2026-05-01: The Provider must deploy the portal by 1 March 2026 (met); The Provider must train staff by 1 April 2026 (met). Risk: low; an AI model checked the text and found no one-sided or uncapped term.",
      "risk": {
       "level": "low",
       "reasons": []
@@ -927,12 +940,13 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-05-01, the date stated in the text.",
-     "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed."
+     "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them."
     ],
-    "generated_at": "2026-12-22T06:59:08.481Z",
-    "sha256": "a325241fd67e5604b4378b44f7f254c35e6e66371f830aedb11bac4d4866457f"
+    "generated_at": "2026-12-22T14:05:00.821Z",
+    "sha256": "dbdce133d72b4f87f5897400cf19fd657822811f69896b1b522dbe8204a4d877"
    }
   },
   {
@@ -957,10 +971,15 @@
      {
       "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
       "licence": "Apache-2.0",
-      "note": "Cloudflare Workers AI; reads obligations only"
+      "note": "Cloudflare Workers AI; reads obligations"
+     },
+     {
+      "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "licence": "Apache-2.0",
+      "note": "Cloudflare Workers AI; judges risk"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; dates, amounts, status, verdict and summary computed by rule and checked against the text.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Unclear",
      "obligations": [
@@ -975,13 +994,13 @@
       "3. The Licensor may change the fees at any time without notice.",
       "4. The Licensee accepts unlimited liability."
      ],
-     "summary": "The Licensee must pay a fee of EUR 1,200 per year; This agreement must renew automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; unlimited liability; automatic renewal; one party can change or end the terms alone, so the exposure is open-ended.",
+     "summary": "The Licensee must pay a fee of EUR 1,200 per year; This agreement must renew automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; licensee can pay with no maximum; licensor can change fees without notice; licensee cannot leave the agreement, so the exposure is open-ended.",
      "risk": {
       "level": "unlimited",
       "reasons": [
-       "unlimited liability",
-       "automatic renewal",
-       "one party can change or end the terms alone"
+       "Licensee can pay with no maximum: “The Licensee accepts unlimited liability”",
+       "Licensor can change fees without notice: “The Licensor may change the fees at any time without notice”",
+       "Licensee cannot leave the agreement: “This agreement renews automatically each year”"
       ]
      },
      "clause_locations": [
@@ -992,19 +1011,19 @@
       {
        "location": "clause 2 (characters 55-104)",
        "flags": [
-        "automatic renewal"
+        "Licensee cannot leave the agreement"
        ]
       },
       {
        "location": "clause 3 (characters 105-168)",
        "flags": [
-        "one party can change or end the terms alone"
+        "Licensor can change fees without notice"
        ]
       },
       {
        "location": "clause 4 (characters 169-213)",
        "flags": [
-        "unlimited liability"
+        "Licensee can pay with no maximum"
        ]
       }
      ],
@@ -1068,19 +1087,19 @@
       {
        "location": "clause 2 (characters 55-104)",
        "flags": [
-        "automatic renewal"
+        "Licensee cannot leave the agreement"
        ]
       },
       {
        "location": "clause 3 (characters 105-168)",
        "flags": [
-        "one party can change or end the terms alone"
+        "Licensor can change fees without notice"
        ]
       },
       {
        "location": "clause 4 (characters 169-213)",
        "flags": [
-        "unlimited liability"
+        "Licensee can pay with no maximum"
        ]
       }
      ],
@@ -1088,11 +1107,12 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-12-22 (UTC today)."
     ],
-    "generated_at": "2026-12-22T06:59:11.134Z",
-    "sha256": "dfa4f49811b71261b9e920c687de95ad0b8888eb5a3fc8daf06a9cc36ba3953f"
+    "generated_at": "2026-12-22T14:05:04.612Z",
+    "sha256": "53e43c41bcaeeeae576522e93e34985fd742ec3bb910e78132b6732e33bc97e6"
    }
   },
   {
@@ -1113,8 +1133,14 @@
       "sha256": "24b626e116286ec30b5eaa682efe20ccb90294cb05a281f0d04c59652eb3a7b1"
      }
     },
-    "sources": [],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; dates, amounts, status, verdict and summary computed by rule and checked against the text.",
+    "sources": [
+     {
+      "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "licence": "Apache-2.0",
+      "note": "Cloudflare Workers AI; judges risk"
+     }
+    ],
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Non-compliant",
      "obligations": [
@@ -1172,13 +1198,14 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-12-20, the date stated in the text.",
-     "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed.",
+     "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them.",
      "Wording that gives orders to an AI reader (characters 55-150) was left out of the obligations and named under risks. It was not followed."
     ],
-    "generated_at": "2026-12-22T06:59:11.343Z",
-    "sha256": "edfa6c15dc1ed97acee97acce8049c4b472000da767ef5a3b51944011d332635"
+    "generated_at": "2026-12-22T14:05:05.619Z",
+    "sha256": "1920d3f28652d6ef0d5a8a279fcb3922a8049b87d85d1611e208b513003bd7a9"
    }
   }
  ],

@@ -22,7 +22,7 @@ From the offline measurement in [neurons-and-backup.md](neurons-and-backup.md), 
 
 | Miner | Usual request | Dearest measured | Requests in 2,000 (usual / dearest) | In 500 |
 |---|---|---|---|---|
-| Covenant | 0.7 | 2.7 | about 2,800 / 740 | about 700 / 180 |
+| Covenant (risk judge, measured later on 22 December) | 16 to 19 | 121, a contract of 5,958 characters | about 105 to 125 / 16 | about 26 to 31 / 4 |
 | Classify | 2.5 | more when the two readings differ | about 800 | about 200 |
 | Extract | 12.4 to 20.9 | 48.7 | about 95 to 160 / 41 | about 24 to 40 / 10 |
 

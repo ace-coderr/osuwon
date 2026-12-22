@@ -7,6 +7,8 @@
   it sent is not known. Scoring ran at 12:05:18.
 - The node's validation record says `inconclusive`, `asked: 0`, "could not be validated on our side within 24h0m0s (last cause: adapter)".
 
+Since 2026-12-22 the code and reason of every 4xx classify gives are written to the call log (never the request), so the next refusal will say why.
+
 ## Missing `categories` was the first guess, and it does not hold for calls through Telegraph
 
 The Intent marks both `text` and `categories` as required. Four calls through Telegraph with only a question, two of them naming the labels in the

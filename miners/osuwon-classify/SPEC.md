@@ -48,7 +48,8 @@ node-check cases are too few to calibrate it.
   sent to Groq's `openai/gpt-oss-20b` (Apache-2.0) instead, and the answer's `sources` says so. Without the secret nothing
   is ever sent outside Cloudflare.
 - Each request's time, source address, method, route, status and client name are kept for a week in the same
-  database, never its content, and no route serves them.
+  database, never its content, and no route serves them. For a request refused with a 4xx, the error code and our reason are kept
+  with it, with no text of the caller's; repeats of the per-minute refusal within a minute are not written.
 
 ## Model use
 Two readings by Granite with the labels in opposite order; Mistral reads once, only if they disagree and the text is

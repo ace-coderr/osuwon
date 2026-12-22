@@ -28,8 +28,9 @@ node-check cases are too few to calibrate it.
 | `confidence` | `result.confidence` |
 
 ## Limits
-- Text at most 6000 characters, about 1,750 tokens with the categories; 2 to 30 categories of at most 80
-  characters. A third reading is made only for short texts. The dearest request is near 150 neurons.
+- Text at most 6000 characters, about 1,750 tokens with the categories; up to 30 categories, each cut at 200 characters.
+- Labels are separated by commas, semicolons, bars or new lines; failing those by "or", "/" or "vs". A single label is
+  weighed against "other", and the answer says so. `categories` is required, as the Intent defines it.
 - Answers within 40 s or returns a labelled 504; each model attempt has 12 s.
 - One label only. If none fits, the closest is returned.
 

@@ -4,7 +4,7 @@ import { requireText } from "../../../packages/core/src/input.ts";
 import { askJson, backupOf, GRANITE, licenceOf, looksLikeInjection, MISTRAL, noteOf, MODELS, type Ai } from "../../../packages/core/src/llm.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { decide, lexicalScores, parseCategories, readVote, type Vote } from "./logic.ts";
+import { decide, lexicalScores, parseCategories, readVote, withAlternative, type Vote } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   AI: Ai;
@@ -29,8 +29,10 @@ export const miner = createMiner<Env>({
   health: () => ({ models: MODELS.map((m) => m.id), max_text_chars: MAX_CHARS }),
   async answer(params, env) {
     const text = requireText(params, "text", MAX_CHARS);
-    const categories = parseCategories(requireText(params, "categories", 1_000));
-    if (categories.length < 2) throw invalidInput("categories must list at least two different labels, separated by commas");
+    const given = parseCategories(requireText(params, "categories", 1_000));
+    if (!given.length) throw invalidInput("categories holds no label");
+    const categories = withAlternative(given);
+    const alone = given.length === 1;
 
     const size = estimateTokens(text) + estimateTokens(categories.join("\n"));
     if (size > MAX_TOKENS) throw tooLarge("text and categories are too long to classify in one request; send a shorter text");
@@ -66,7 +68,7 @@ export const miner = createMiner<Env>({
 
     const sources: Source[] = [...models].map((id) => ({ name: id, licence: licenceOf(id), note: noteOf(id) }));
     const limits = [
-      "The category is always one of the labels sent, even if none fits well; a low confidence says so.",
+      alone ? `Only one category was sent, so it was weighed against "${categories[1]}".` : "The category is always one of the labels sent, even if none fits well; a low confidence says so.",
       "Confidence reflects agreement between independent readings, not a probability from the model.",
     ];
     if (looksLikeInjection(text)) limits.push("The text contains instruction-like wording. It was classified as data and not followed.");
@@ -75,7 +77,11 @@ export const miner = createMiner<Env>({
       inputs: { text, categories: params.categories.trim() },
       sources,
       method: `${votes.length} readings with the category order changed, plus a word-evidence check.`,
-      result: { category: categories[index], reason: reason || `The text fits "${categories[index]}" best among the labels given.`, confidence },
+      result: {
+        category: categories[index],
+        reason: (alone ? `Only one category was given, so it was weighed against "${categories[1]}". ` : "") + (reason || `The text fits "${categories[index]}" best among the labels given.`),
+        confidence,
+      },
       limits,
     };
   },

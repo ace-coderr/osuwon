@@ -68,7 +68,7 @@ test("instructions in the text do not choose the label", async () => {
 test("failures are labelled", async () => {
   const code = async (r: Response) => [r.status, ((await r.json()) as any).error.code];
   assert.deepEqual(await code(await post({ categories: LABELS })), [400, "invalid_input"]);
-  assert.deepEqual(await code(await post({ text: "t", categories: "only" })), [400, "invalid_input"]);
+  assert.deepEqual(await code(await post({ text: "t", categories: " , ; " })), [400, "invalid_input"]);
   assert.deepEqual(await code(await post({ text: "x".repeat(9000), categories: LABELS })), [413, "input_too_large"]);
   assert.deepEqual(await code(await post({ text: "t", categories: LABELS }, { AI: { run: async () => { throw new Error("quota"); } } })), [503, "model_unavailable"]);
 });
@@ -89,4 +89,14 @@ test("the small model reads twice; the larger one is called only to settle a dis
   assert.deepEqual(seen.splice(0), ["granite-4.0-h-micro", "granite-4.0-h-micro"]);
   await post({ text: "Something is off.", categories: LABELS }, spy((n) => (n === 2 ? "technical" : "account issue")));
   assert.deepEqual(seen.splice(0), ["granite-4.0-h-micro", "granite-4.0-h-micro", "mistral-small-3.1-24b-instruct"]);
+});
+
+test("no comma separated string the Intent allows is refused", async () => {
+  for (const categories of ["spam", "positive/negative", "spam vs ham", `${"billing questions about invoices and charges ".repeat(3)}, technical`, "other"]) {
+    const res = await post({ text: TICKET, categories }, ai(() => ({ number: 1, reason: "r" })));
+    assert.equal(res.status, 200, categories);
+  }
+  const body = (await (await post({ text: TICKET, categories: "billing" })).json()) as any;
+  assert.equal(body.result.category, "billing");
+  assert.match(body.result.reason, /^Only one category was given/);
 });

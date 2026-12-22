@@ -4,13 +4,23 @@ import { normalise } from "../../../packages/core/src/text.ts";
 export function parseCategories(raw: string): string[] {
   const text = raw.trim().replace(/^\[([\s\S]*)\]$/, "$1");
   const hard = text.split(/[,;|\n]+/);
-  const parts = hard.length > 1 ? hard : text.split(/\s+\bor\b\s+/i);
+  let parts = hard.length > 1 ? hard : text.split(/\s+\bor\b\s+/i);
+  // "positive/negative", "spam vs ham": read as a list only when nothing else separates the labels.
+  if (parts.length < 2) parts = text.split(/\s*\/\s*|\s+(?:vs\.?|versus)\s+/i);
   const out = new Map<string, string>();
   for (const part of parts) {
     const label = part.replace(/^\s*(?:or|and)\s+/i, "").replace(/^[\s"'“”‘’\-*]+|[\s"'“”‘’.]+$/g, "");
-    if (label && label.length <= 80 && !out.has(label.toLowerCase())) out.set(label.toLowerCase(), label);
+    // A long label is a description of a category: it is cut, never dropped.
+    const kept = label.slice(0, 200).trim();
+    if (kept && !out.has(kept.toLowerCase())) out.set(kept.toLowerCase(), kept);
   }
   return [...out.values()].slice(0, 30);
+}
+
+/** A list of one label is still a question, "is it this or not": the label is weighed against a second one. */
+export function withAlternative(categories: string[]): string[] {
+  if (categories.length !== 1) return categories;
+  return [...categories, categories[0].toLowerCase() === "other" ? "something else" : "other"];
 }
 
 /** Everyday words that point at common label names. Used only as a second, independent signal. */

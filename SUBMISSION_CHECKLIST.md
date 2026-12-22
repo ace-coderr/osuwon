@@ -128,8 +128,8 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 
 ## The demo video
 
-**How long:** "A 2–5 minute demo or accessible equivalent showing real functionality, plus evidence for every claimed contribution. Include
-representative inputs, results, relevant error cases, costs and limitations." (rules, "Submit your work")
+**How long:** 2 to 5 minutes, or an accessible equivalent. The rules' "Submit your work" section asks for real functionality, plus evidence for every
+claimed contribution, with representative inputs and results, relevant error cases, costs and limitations.
 
 **One video or one per track:** the rules do not say. They list the demo among what a submission includes, entries are filed one item at a time, and
 each has its own `demoUrl` (optional in the API, asked for by the rules). Our reading: make **one for Miners and one for Pool**, each 2 to 5 minutes,

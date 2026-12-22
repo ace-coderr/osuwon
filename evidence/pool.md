@@ -186,3 +186,20 @@ The 38 code rows not yet sent were rewritten with smaller examples, so that the 
 | `REGRESSION_VERIFY_GENERAL` | 28 | `aca29cec46bbd6801312877e7e094c00d38f5173bcdbac48fc892840173a2af2` |
 
 SHA-256 of the list of hashes of the whole private copy (11 files): `bf19276bd67153832d2ffdb15d377b6fb75e542c2cb41f00f81f87407abdb7cb`.
+
+### Rewritten rows of the four stopped Intents (hashes recorded 2026-12-22, before upload)
+
+The 68 rows not sent for regression, invoice, service level and return policy were given new questions: the regression questions ask which tests show a regression, the invoice questions name an invoice and a ledger, the service-level questions name a service and a period, and the return questions name a retailer. Every company and service name is made up. Each case was run or computed again; five answers were reworded so that sentence count does not give the better one away. Rows already held or rejected are not sent again.
+
+Each Intent is tried with 5 rows first. The rest is sent only if at least 4 of those 5 are admitted; an Intent that fails again is stopped for good.
+
+| Intent | Rows | SHA-256 of the upload file |
+|---|---|---|
+| `INVOICE_LEDGER_RECONCILE_GENERAL` | 17 | `4b8eccd9c8aad9fa2e0a5be470e3e4cc6b3c7999c46cb62d4a521cb961b95aab` |
+| `REGRESSION_VERIFY_GENERAL` | 23 | `75b982327239adb17ad12fa553d0d8664e99b414850c9f4e64e7123caac1af22` |
+| `RETURN_POLICY_VERIFY_GENERAL` | 11 | `68b66ccf656c5d5f57d5c891ef3bf8f3758e1aed7fef4cbe48dbd8f6c142d7d8` |
+| `SLA_COMPLIANCE_GENERAL` | 17 | `ba48c772d9b6b4faea74323b55049b1fe7f14e3ad764c8f87d60add24e73f1d7` |
+
+SHA-256 of the list of hashes of the whole private copy (13 files): `9ecb7e241361a138f2f483962b67d08e240eacaf415056ce67c22c7fc621afb0`.
+
+Checked before upload: longest question 399 characters; highest prompt trigram-Jaccard 0.33 among these rows and 0.30 against the other rows we hold; the longer answer is the better one in 47% to 55% of pairs in each Intent, and the answer with more sentences in 44% to 55%.

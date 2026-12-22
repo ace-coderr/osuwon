@@ -168,3 +168,14 @@ To show later that the rows did not change between this date and their upload. E
 | `SLA_COMPLIANCE_GENERAL` | 22 | `b461cd50d004c64cb69186505105e8ecfed7d32634e13526f319422076ee26b3` |
 
 The whole private copy (rows, the cases they were built from, the scripts and the row ids, 37 files) has a list of SHA-256 hashes; the SHA-256 of that list is `2d89901ee21ddf01707f5a29cfbe3a77e1073fc143a0f1ad1119e824cd10c384`.
+
+### Rewritten code rows (hashes recorded 2026-12-22, before upload)
+
+The 38 code rows not yet sent were rewritten with smaller examples, so that the earlier code, the new code and the tests fit in the 400 characters the judge reads. Every one was run again, and the build stops on a longer question. They replace lines 21 to 30 of the patch file above and the whole regression file above, which will not be sent. Highest prompt trigram-Jaccard against every other row we hold: 0.29. They are labelled `generated`.
+
+| Intent | Rows | SHA-256 of the upload file |
+|---|---|---|
+| `CODE_PATCH_VERIFY_GENERAL` | 10 | `9f4b443cc61958050a0fb780ba07f1b65d554807c6d85c795282d1d8e1b56df0` |
+| `REGRESSION_VERIFY_GENERAL` | 28 | `aca29cec46bbd6801312877e7e094c00d38f5173bcdbac48fc892840173a2af2` |
+
+SHA-256 of the list of hashes of the whole private copy (11 files): `bf19276bd67153832d2ffdb15d377b6fb75e542c2cb41f00f81f87407abdb7cb`.

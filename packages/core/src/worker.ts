@@ -1,4 +1,4 @@
-import { budgeted, PUBLIC_LIMIT, usedToday, type Db } from "./budget.ts";
+import { ADDRESS_LIMIT, budgeted, DAY_LIMIT, PUBLIC_LIMIT, REVIEWER_LIMIT, usedToday, type Db } from "./budget.ts";
 import { recordCall } from "./calls.ts";
 import { MinerError } from "./errors.ts";
 import { readParams } from "./input.ts";
@@ -63,6 +63,8 @@ export interface CoreEnv {
   BUDGET?: Db;
   /** Addresses of the Telegraph node, comma separated: no per-address limit, and the reserved budget. */
   NODE_IPS?: string;
+  /** A key for judges, set as a Worker secret. A request carrying it in `x-reviewer-key` has its own share of the budget and 60 requests a minute. */
+  REVIEWER_KEY?: string;
   /** A Groq API key, set as a Worker secret. Without it nothing is sent to any provider but Cloudflare. */
   BACKUP_AI_KEY?: string;
   /**
@@ -74,17 +76,27 @@ export interface CoreEnv {
 
 const addresses = (list?: string) => (list ?? "").split(",").map((a) => a.trim()).filter(Boolean);
 
+const REVIEWER_PER_MINUTE = 60;
+
+/** Compared by hash, so the time taken says nothing about how much of a guess was right. */
+async function sameKey(sent: string | null, key: string | undefined): Promise<boolean> {
+  if (!sent || !key?.trim()) return false;
+  const digest = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  const [a, b] = await Promise.all([digest(sent.trim()), digest(key.trim())]);
+  return a.every((byte, i) => byte === b[i]);
+}
+
 export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
   const windows = new Map<string, { start: number; count: number; refused: number }>();
 
   /** `first` marks the first refusal of an address in a minute, the only one worth writing down. */
-  async function allowed(key: string, env: Env): Promise<{ ok: boolean; first: boolean }> {
+  async function allowed(key: string, max: number, limiter?: RateLimiter): Promise<{ ok: boolean; first: boolean }> {
     const now = Date.now();
     if (windows.size > 5000) windows.clear();
     let w = windows.get(key);
     if (!w || now - w.start >= 60_000) windows.set(key, (w = { start: now, count: 0, refused: 0 }));
     // Cloudflare's limiter is approximate and can let a fast burst through, so each instance also counts.
-    const ok = ++w.count <= config.perMinute && (!env.RATE_LIMITER || (await env.RATE_LIMITER.limit({ key })).success);
+    const ok = ++w.count <= max && (!limiter || (await limiter.limit({ key })).success);
     return { ok, first: !ok && ++w.refused === 1 };
   }
 
@@ -100,25 +112,31 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
           if (pathname === "/health") {
             const budget = env.BUDGET && {
               neurons_counted_today: await usedToday(env.BUDGET).catch(() => null),
-              others_refused_from: PUBLIC_LIMIT,
+              day_limit: DAY_LIMIT,
+              public_share: PUBLIC_LIMIT,
+              per_address: ADDRESS_LIMIT,
+              reviewer_share: REVIEWER_LIMIT,
               node_addresses: addresses(env.NODE_IPS).length,
             };
-            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...(await config.health(env)), ...(env.AI && { backup_ai: Boolean(env.BACKUP_AI_KEY) }), ...(budget && { budget }) });
+            return json({ ok: true, miner: config.miner, version: config.version, intent: config.intent, ...(await config.health(env)), ...(env.AI && { backup_ai: Boolean(env.BACKUP_AI_KEY), reviewer_key: Boolean(env.REVIEWER_KEY) }), ...(budget && { budget }) });
           }
           if (pathname !== config.path) return errorResponse(new MinerError("not_found", `use ${config.path} or /health`, 404));
           if (request.method !== "GET" && request.method !== "POST") {
             return errorResponse(new MinerError("method_not_allowed", "use GET or POST", 405), { allow: "GET, POST" });
           }
           // The node is never held to the per-address limit.
-          const limit = fromNode ? null : await allowed(ip, env);
+          // A judge with the key is counted apart, at a higher rate that the 20-a-minute binding does not apply to.
+          const reviewer = !fromNode && (await sameKey(request.headers.get("x-reviewer-key"), env.REVIEWER_KEY));
+          const perMinute = reviewer ? Math.max(REVIEWER_PER_MINUTE, config.perMinute) : config.perMinute;
+          const limit = fromNode ? null : await allowed(reviewer ? `reviewer|${ip}` : ip, perMinute, reviewer ? undefined : env.RATE_LIMITER);
           if (limit && !limit.ok) {
             repeatRefusal = !limit.first;
-            return errorResponse(new MinerError("rate_limited", `limit is ${config.perMinute} requests a minute`, 429, true), { "retry-after": "60" });
+            return errorResponse(new MinerError("rate_limited", `limit is ${perMinute} requests a minute`, 429, true), { "retry-after": "60" });
           }
           const mocked = env.TEST_4006 === "1" && request.headers.get("x-test-4006") === "1";
           const scoped = mocked
             ? { ...env, AI: { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons (mocked by the test switch)"); } } }
-            : env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode) } : env;
+            : env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode ? "node" : reviewer ? "reviewer" : { address: ip }) } : env;
           const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, scoped)), config.deadlineMs);
           return json(await buildEnvelope({
             miner: config.miner,

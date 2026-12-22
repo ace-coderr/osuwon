@@ -35,12 +35,13 @@ node-check cases are too few to calibrate it.
 - One label only. If none fits, the closest is returned.
 
 ## Cost limits
-- 20 requests a minute per IP. The node's addresses (`NODE_IPS`) are exempt.
+- 20 requests a minute per IP. The node's addresses (`NODE_IPS`) are exempt. A request with the reviewer key in
+  `x-reviewer-key` (a Worker secret, given to judges privately) may make 60.
 - The three model miners share a daily count of neurons, kept in our own database (it matched Cloudflare's own
-  figure to within one neuron). From 2,000 only the node's addresses are answered, up to 10,000, which is Cloudflare's
-  whole free allowance; others get a 429 `daily_budget_reached`, which resets at 00:00 UTC. Cloudflare bills usage
-  hours late, so the 8,000 left for the node is a reserve, not a target. A call Cloudflare itself refuses with error
-  4006 spent nothing and is not counted.
+  figure to within one neuron). The public may use 2,000 of them, 500 from any one address; reviewer requests have a
+  separate 2,000; the node is held only to the day's 10,000, Cloudflare's whole free allowance, so at least 6,000 are
+  left for it. A full share is a 429 `daily_budget_reached`, which resets at 00:00 UTC. A call Cloudflare itself refuses
+  with error 4006 spent nothing and is not counted.
 - Where a model is needed it is the small Granite model first (Apache-2.0, about 20 times cheaper per input token); the
   larger Mistral model reads only what the small one could not. Rules go before both: see "Model use" below.
 - If the optional Worker secret `BACKUP_AI_KEY` (a free Groq key) is set, a call that Cloudflare refuses with 4006 is

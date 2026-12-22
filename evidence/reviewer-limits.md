@@ -1,38 +1,39 @@
-# Can a reviewer calling the AI miners directly be refused? (checked 2026-12-22)
+# Can a reviewer calling the AI miners directly be refused? (built and deployed 2026-12-22)
 
-**Yes, two ways.** Calls made through Telegraph are not affected by either.
+Calls made through Telegraph are not held to any of the limits below except the day's 10,000 neurons. The Workers know the node by its address,
+and the call log confirms it: our paid calls through Telegraph arrived from that address (`13.237.89.59`, client `Go-http-client/1.1`).
 
-| | Calls through Telegraph | Direct calls to Extract, Classify, Covenant |
+| Direct calls to Extract, Classify, Covenant | Requests a minute, per address | Daily neurons |
 |---|---|---|
-| Per-minute limit | none | 20 a minute per address, then 429 `rate_limited` |
-| Daily neurons | up to 10,000 | **2,000, shared by every direct caller, our own tests included**, then 429 `daily_budget_reached` until 00:00 UTC |
+| With the reviewer key | 60 | 2,000 of their own |
+| Without it | 20 | 2,000 shared by everyone else, at most 500 from one address |
 
-The Workers know the node by its address. The call log confirms it: our own paid calls through Telegraph on 22 December arrived from that
-address (`13.237.89.59`, client `Go-http-client/1.1`). If the node ever calls from another address it falls under the direct limits.
+The node keeps at least 6,000 of the day's 10,000.
 
-## How far 2,000 neurons goes
+**Using the key.** Send it in the header `x-reviewer-key`. It is in the private submission form, not in this repository:
+
+```
+curl -s https://osuwon-classify.ace-won.workers.dev/classify -H "content-type: application/json" -H "x-reviewer-key: $KEY" -d '{"text":"...","categories":"a, b"}'
+```
+
+## What the shares hold
 
 From the offline measurement in [neurons-and-backup.md](neurons-and-backup.md), by the reserve the counter takes before a call:
 
-| Miner | Usual request | Dearest measured | Requests in 2,000 (usual / dearest) |
-|---|---|---|---|
-| Covenant | 0.7 | 2.7 | about 2,800 / 740 |
-| Classify | 2.5 | more when the two readings differ and the larger model is asked | about 800 |
-| Extract | 12.4 to 20.9 | 48.7 | about 95 to 160 / 41 |
+| Miner | Usual request | Dearest measured | Requests in 2,000 (usual / dearest) | In 500 |
+|---|---|---|---|---|
+| Covenant | 0.7 | 2.7 | about 2,800 / 740 | about 700 / 180 |
+| Classify | 2.5 | more when the two readings differ | about 800 | about 200 |
+| Extract | 12.4 to 20.9 | 48.7 | about 95 to 160 / 41 | about 24 to 40 / 10 |
 
-- A reviewer alone, testing by hand, will not get near it.
-- One address at 20 a minute with large Extract requests uses the whole share in about two minutes. Anyone can do that, and reviewers
-  would then be refused for the rest of the UTC day.
-- A batch of more than 20 test cases sent at once is refused from the 21st.
+## Checked live
+
+At about 14:00 UTC on 2026-12-22 each of the three miners answered one call with the key and one without. The counter rows that day then read
+18.09 neurons under `reviewer` and 17.79 under `public` and under the calling address. The ceilings themselves, the clearing of earlier days'
+addresses and the 61st request in a minute are covered by tests (`packages/core/test/budget.test.ts`), not exercised live.
+
+## Still true
+
+- Four addresses at their cap use up the whole public share; the reviewer share is not touched by that.
 - Our own counter refusing does not switch to the backup model; only Cloudflare running out does.
-- It has happened to the node: on 21 December Cloudflare's own allowance ran out (before the cap and the backup existed) and 6 of the
-  node's Extract calls were refused between 08:00 and 11:00 UTC.
-
-## Proposed fix (not built, not deployed)
-
-1. **A reviewer key.** A request with the header `x-reviewer-key`, matched against a Worker secret, is counted in its own share of 2,000
-   neurons and allowed 60 a minute. The key goes in the private submission form, never in the repository. The node keeps at least 6,000.
-2. **A daily cap per address** of 500 neurons inside the public 2,000, so no single caller can use it all.
-3. Say in the submission that calls through Telegraph are not capped, and run no direct tests of our own during judging.
-
-It is a change to `packages/core` (`budget.ts`, `worker.ts`) and a redeploy of the three AI miners. No `miner.yaml` changes.
+- On 21 December, before these limits existed, Cloudflare's allowance ran out and 6 of the node's Extract calls were refused.

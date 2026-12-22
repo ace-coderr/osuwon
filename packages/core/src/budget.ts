@@ -4,11 +4,24 @@ import type { Ai } from "./llm.ts";
 /**
  * A daily neuron budget shared by the model miners, counted in one D1 table. Cloudflare's free allowance is 10,000
  * neurons a UTC day, and it bills usage hours late, so our own counter is the source of truth (it matched Cloudflare's
- * figure to within 1 neuron on 20 December). Every caller but the Telegraph node (our own tests and tools, the public) is
- * refused once the day's total reaches PUBLIC_LIMIT, which keeps the rest for the node.
+ * figure to within 1 neuron on 20 December). The public (our own tests and tools included) has a share of that, with a
+ * smaller one for each address inside it, and judges who send the reviewer key have a share of their own. The two shares
+ * together leave the Telegraph node at least 6,000.
  */
 export const DAY_LIMIT = 10_000;
 export const PUBLIC_LIMIT = 2_000;
+export const ADDRESS_LIMIT = 500;
+export const REVIEWER_LIMIT = 2_000;
+
+export type Caller = "node" | "reviewer" | { address: string };
+
+/** The counters a call is taken from, narrowest first, each with its ceiling. The row named by the day alone is the total. */
+function shares(day: string, caller: Caller): [row: string, limit: number][] {
+  const total: [string, number] = [day, DAY_LIMIT];
+  if (caller === "node") return [total];
+  if (caller === "reviewer") return [[`${day}|reviewer`, REVIEWER_LIMIT], total];
+  return [[`${day}|ip|${caller.address}`, ADDRESS_LIMIT], [`${day}|public`, PUBLIC_LIMIT], total];
+}
 
 /** Neurons per million tokens, input and output (Workers AI pricing page). */
 const PRICES: Record<string, [number, number]> = {
@@ -66,23 +79,34 @@ export async function usedToday(db: Db): Promise<number> {
 }
 
 /**
- * Takes the dearest the call could cost out of today's budget before making it, then corrects to what it did cost.
+ * Takes the dearest the call could cost out of each of the caller's counters before making it, then corrects to what it did cost.
  * A call that fails or never returns stays counted, except one Cloudflare refuses with error 4006, which spent nothing. If the database cannot be reached the call goes ahead.
  */
-export function budgeted(ai: Ai, db: Db, isNode: boolean): Ai {
+export function budgeted(ai: Ai, db: Db, caller: Caller): Ai {
   return {
     async run(model, inputs) {
       const messages = (inputs.messages ?? []) as { content: string }[];
       const reserve = neurons(model, messages.reduce((n, m) => n + estimateTokens(m.content) + 4, 0), Number(inputs.max_tokens ?? 0));
       const day = today();
-      let counted = false;
+      const taken: string[] = [];
+      const adjust = async (by: number) => {
+        for (const row of taken) await db.prepare("UPDATE neurons SET used = MAX(used + ?2, 0) WHERE day = ?1").bind(row, by).run().catch(() => {});
+      };
       try {
-        const row = await db
-          .prepare("INSERT INTO neurons (day, used) VALUES (?1, ?2) ON CONFLICT(day) DO UPDATE SET used = used + ?2 WHERE used + ?2 <= ?3 RETURNING used")
-          .bind(day, reserve, isNode ? DAY_LIMIT : PUBLIC_LIMIT)
-          .first();
-        if (!row) throw budgetReached();
-        counted = true;
+        for (const [row, limit] of shares(day, caller)) {
+          const counted = await db
+            .prepare("INSERT INTO neurons (day, used) VALUES (?1, ?2) ON CONFLICT(day) DO UPDATE SET used = used + ?2 WHERE used + ?2 <= ?3 RETURNING used")
+            .bind(row, reserve, limit)
+            .first();
+          if (!counted) {
+            // A counter that is full refuses the call: what the narrower ones had set aside goes back.
+            await adjust(-reserve);
+            throw budgetReached();
+          }
+          taken.push(row);
+          // The first call an address makes in a day also clears the addresses of earlier days.
+          if (row.includes("|ip|") && counted.used === reserve) await db.prepare("DELETE FROM neurons WHERE day < ?1 AND day LIKE '%|ip|%'").bind(day).run();
+        }
       } catch (error) {
         if (error instanceof MinerError) throw error;
         console.warn("budget database unavailable", (error as Error)?.message);
@@ -93,15 +117,12 @@ export function budgeted(ai: Ai, db: Db, isNode: boolean): Ai {
       } catch (error) {
         // Cloudflare refused the call because its free allowance is used up: nothing ran and nothing was spent, so the reserve goes back.
         // Any other failure (a timeout, an outage) may have used neurons and stays counted.
-        if (counted && /daily free allocation|\b4006\b/i.test((error as Error)?.message ?? "")) {
-          await db.prepare("UPDATE neurons SET used = MAX(used - ?2, 0) WHERE day = ?1").bind(day, reserve).run().catch(() => {});
-        }
+        if (/daily free allocation|\b4006\b/i.test((error as Error)?.message ?? "")) await adjust(-reserve);
         throw error;
       }
       const usage = (reply as { usage?: { prompt_tokens?: number; completion_tokens?: number } })?.usage;
-      if (counted && typeof usage?.prompt_tokens === "number" && typeof usage.completion_tokens === "number") {
-        const spent = neurons(model, usage.prompt_tokens, usage.completion_tokens);
-        await db.prepare("UPDATE neurons SET used = used + ?2 WHERE day = ?1").bind(day, spent - reserve).run().catch(() => {});
+      if (typeof usage?.prompt_tokens === "number" && typeof usage.completion_tokens === "number") {
+        await adjust(neurons(model, usage.prompt_tokens, usage.completion_tokens) - reserve);
       }
       return reply;
     },

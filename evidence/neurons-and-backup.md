@@ -1,5 +1,7 @@
 # Protecting the free Workers AI allowance (21 December 2026)
 
+> The shares described here were divided further on 2026-12-22: see [reviewer-limits.md](reviewer-limits.md).
+
 We stay on the Workers Free plan: 10,000 neurons a UTC day, no money spent.
 
 ## What used it

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { DECISIONS, MCP_CALLS, MINERS, NODE, POOL_INTENTS, REPO, SUBMITTER } from "./content.mjs";
+import { DECISIONS, MCP_CALLS, MINERS, NODE, UPTIME, POOL_INTENTS, REPO, SUBMITTER } from "./content.mjs";
 import { cells, esc, inline, markdown, table } from "./md.mjs";
 import { COLOR, dissolve, hashCells, layers, markRects, seeded } from "./pixels.mjs";
 
@@ -54,6 +54,8 @@ const readNote = `<p class="note" data-read>Status copied from the node on ${sta
 /** The motif: a row of cells, filled to show how many out of how many. The words beside it say the same. */
 const meter = (k, n, attrs = "") => `<span class="meter" aria-hidden="true"${attrs}>${Array.from({ length: n }, (_, i) => `<i${i < k ? ` class="on" style="--i:${i}"` : ""}></i>`).join("")}</span>`;
 const score = (m) => meter(m.node?.passed ?? 0, m.node?.asked ?? 0, m.id ? ` data-meter="${m.id}"` : "");
+const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? "th"}`;
+const history = (m) => (m.history ? `<p class="note">${m.history}</p>` : "");
 const zone = (to) => `<div class="zone to-${to}" aria-hidden="true"></div>`;
 
 const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
@@ -65,7 +67,7 @@ const EARLY_HASH = `'sha256-${createHash("sha256").update(EARLY).digest("base64"
 
 function page(path, { title, description, body, script = false, home = false }) {
   const url = ORIGIN + BASE + path;
-  const csp = `default-src 'none'; script-src 'self' ${EARLY_HASH}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' ${NODE} ${MINERS.filter((m) => !m.ai).map((m) => `https://${m.slug}.ace-won.workers.dev`).join(" ")}; base-uri 'none'; form-action 'none'`;
+  const csp = `default-src 'none'; script-src 'self' ${EARLY_HASH}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' ${NODE} ${new URL(UPTIME).origin} ${MINERS.filter((m) => !m.ai).map((m) => `https://${m.slug}.ace-won.workers.dev`).join(" ")}; base-uri 'none'; form-action 'none'`;
   const html = `<!doctype html>
 <html lang="en"${home ? " data-home" : ""}>
 <head>
@@ -222,12 +224,12 @@ ${rail(receiptCard, own, "a")}${rail(talkCard, own, "b")}<p class="wrap">${link(
 
 // ---------- miners
 const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l]) => `<li>${esc(s)}<span class="sub">${esc(l)}</span></li>`).join("")}</ul>`;
-const facts = (m) => `<dl class="facts"><div><dt>Intent</dt><dd><code>${m.intent.replace(/_/g, "_<wbr>")}</code></dd></div><div><dt>Registration</dt><dd>${m.id ? link(`${NODE}/api/miners/${m.id}`, `No. ${m.id}`) : m.submitted ? "Submitted; no number from the node yet" : "None yet"}</dd></div><div><dt>Node's test</dt><dd${m.id ? ` data-asked="${m.id}"` : ""}>${asked(m)}</dd></div><div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl>`;
+const facts = (m) => `<dl class="facts"><div><dt>Intent</dt><dd><code>${m.intent.replace(/_/g, "_<wbr>")}</code></dd></div><div><dt>Registration</dt><dd>${m.id ? link(`${NODE}/api/miners/${m.id}`, `No. ${m.id}`) : m.submitted ? "Submitted; no number from the node yet" : "None yet"}</dd></div><div><dt>Node's test</dt><dd${m.id ? ` data-asked="${m.id}"` : ""}>${asked(m)}</dd></div>${m.node?.ranking ? `<div><dt>Network ranking</dt><dd>${ordinal(m.node.ranking.rank)}, score ${m.node.ranking.score.toFixed(4)} where the best is ${m.node.ranking.leader.toFixed(4)}; epoch ${m.node.ranking.epoch}, read ${stamp(m.node.ranking.read_at)}</dd></div>` : ""}<div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl>`;
 
 page("miners/", {
   title: "The Osuwon miners and their status",
   description: "What each Osuwon miner answers, whether the Telegraph node has accepted it, the sources and licences behind it, and its limits.",
-  body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card step"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header>${score(m)}<p>${m.does}</p>${m.parked ? `<p class="note">${m.parked}</p>` : ""}${facts(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
+  body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card step"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header>${score(m)}<p>${m.does}</p>${m.parked ? `<p class="note">${m.parked}</p>` : ""}${facts(m)}${history(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
 });
 
 const SCHEMA = /input_schema is required/;
@@ -238,7 +240,7 @@ for (const m of MINERS) {
   page(`miners/${m.key}/`, {
     title: `Osuwon ${m.name}: ${m.intent}`,
     description: m.does,
-    body: `${head(m.name, m.does)}<div class="wrap detail"><div>${chip(m)}${score(m)}${facts(m)}${m.id ? readNote : ""}</div>${reason}</div>
+    body: `${head(m.name, m.does)}<div class="wrap detail"><div>${chip(m)}${score(m)}${facts(m)}${history(m)}${m.id ? readNote : ""}</div>${reason}</div>
 ${m.parked ? section("Parked", `<p>${m.parked}</p>`) : ""}
 ${section(m.checks.title, `<p>${m.checks.note} Recorded on ${stamp(m.rows[0].receipt.generated_at)} from the running miner.</p>${table(m.checks.head, m.rows.map((r) => m.checks.row(r).map((c) => esc(c))), { cls: "answers" })}<p>${link(`${BASE}try/#${m.key}`, m.ai ? "Open the full recorded receipts" : "Ask it something yourself")}</p>`)}
 ${section("How it differs", `<p>${m.differs}</p><p>${link(blob(m.evidence[0]), m.evidence[1])}</p>`)}
@@ -273,13 +275,22 @@ page("evidence/", {
   title: "Evidence: receipts, decisions and measurements for Osuwon",
   description: "Paid calls with their receipt hashes, every decision the node made about our miners, the questions we contributed, and measured running costs.",
   body: `${head("Evidence", "What the network recorded about these miners, good and bad, and where each figure comes from.")}
-<nav class="wrap onpage" aria-label="On this page"><a href="#receipts">Receipts</a><a href="#decisions">Node decisions</a><a href="#cve">The CVE rejections</a><a href="#pool">Test questions</a><a href="#cost">Running cost</a></nav>
+<nav class="wrap onpage" aria-label="On this page"><a href="#receipts">Receipts</a><a href="#decisions">Node decisions</a><a href="#cve">The CVE rejections</a><a href="#pool">Test questions</a><a href="#uptime">Uptime</a><a href="#cost">Running cost</a></nav>
 ${section("Paid calls to our miners", `<p>On 22 December we asked ${word(ownMiners)} of our miners, ones that were live at the time, two questions each through the Telegraph MCP, paying in test USDC. The hashes are the ones the node returned with each answer. We found no public page on the node that looks a receipt up by its hash.</p>${table(["Call", "Miner", "Asked", "Answer", "Fields the node read", "Cost", "Epoch", "receipt_hash", "signal_hash"], receipts, { cls: "receipts" })}<p>Call X2 lost the phone number's country code. That was a fault in Extract, fixed the same day; the call is shown as it happened. ${link(blob("MCP_EVIDENCE.md"), "All paid probes, including those of other miners")}</p>`, "receipts")}
 ${section("What the node decided", `<p>Every decision we have on record up to 22 December. Times are UTC. The ${link(`${BASE}miners/`, "Miners page")} reads the current status.</p>${table(["When", "Miner", "Decision", "Reason"], DECISIONS.map(([w, m, d, r]) => [w, m, `<span class="status s-${d === "Accepted" ? "active" : "rejected"}">${d}</span>`, r]))}<p>${link(blob("evidence/diagnosis-6718-6665.md"), "Diagnosis of the first rejections")}, ${link(blob("evidence/yaml-schema-rule.md"), "the new schema rule")}</p>`, "decisions")}
 ${section("The CVE rejections", `<p>The CVE miner has been rejected on its answers three times. After the second, on 22 December, we compared each score with the NVD, the CVE.org record and CISA. Wherever they give a version 3 score, it is the same as ours.</p>${table(["CVE", "NVD, version 3.1", "The CVE's own assigner", "CISA", "NVD, old version 2", "Osuwon"], cveRows)}<p>Another miner, number 6723, was tested about a minute after ours and passed 2 of 3, which was enough. When we asked it about the same three CVEs the next day, it gave the same scores as ours. The node does not say which reference it used, so we cannot say why ours matched only one. Our best guess is that some reference entries hold a different figure, such as the old version 2 score. That is a guess. The third rejection came later the same day with the same result, 1 of 2 matched. We have parked the miner there and will not resubmit it. ${link(blob("evidence/cve-6665-attempt3.md"), "The full comparison")}</p>`, "cve")}
 ${section("Test questions we contributed", `<p>${poolTotal} rows across ${POOL_INTENTS.length} Intents, sent on 20 and 21 December from one wallet. The CVE count includes 3 descriptions of truth sources. Counted from the node on ${stamp(status.pool.read_at)}.</p>${poolTable()}<p>${link(`${NODE}/api/evalpool/submissions/mine?submitter=${SUBMITTER}&intent_id=CVE_LOOKUP_CVSS`, "Our CVE rows, straight from the node")}, ${link(blob("evidence/pool.md"), "how the answers were checked")}</p>`, "pool")}
+${section("Uptime and response time", uptimeSection(), "uptime")}
 ${section("Running cost", `<p>Everything runs on Cloudflare's free plan, which allows 10 milliseconds of processor time per request and 10,000 neurons, its unit of AI work, a day.</p><h3>Processor time, in milliseconds</h3>${table(["Miner", "Requests", "Median", "95th percentile", "Longest", "Measured"], [...cpu, ...late], { cls: "nums" })}<p>CVE goes over 10 milliseconds when it looks up an identifier for the first time; repeats took 1 to 4. Extract went over once, and so did the longest requests of Cert and Krona. Covenant, Extract and Classify have been changed since they were timed. ${link(blob("evidence/cpu.md"), "Method and all timings")}, ${link(blob("evidence/phase3.md"), "Threat and URL timings")}, ${link(blob("evidence/cert-krona.md"), "Cert and Krona, every run")}</p><h3>AI work per request, in neurons</h3>${table(["Miner", "Inputs replayed", "Before", "After", "Needed no model"], nrows, { cls: "nums" })}<p>Typical use, estimated by replaying recorded inputs offline before and after rules and a smaller model were put first on 21 December. The “after” figure assumes the larger model is needed for whatever is left. Covenant’s is from before it asked a model about risk: it now takes about 16 to 19 neurons a contract, and 121 for one at the length limit. ${link(blob("evidence/neurons-and-backup.md"), "How the allowance is protected")}</p>`, "cost")}`,
 });
+
+// ---------- uptime: the figures built into the page, which the browser then replaces with fresh ones
+function uptimeSection() {
+  const u = status.uptime;
+  if (!u) return `<p>The log has no reading yet. ${link(UPTIME, "The figures as data")}</p>`;
+  const rows = u.miners.map((r) => [r.miner, r.checks, r.failed, `${((100 * (r.checks - r.failed)) / r.checks).toFixed(2)}%`, r.median_ms ?? "-", r.p95_ms ?? "-"]);
+  return `<p><strong>Logging began on ${stamp(u.since)}.</strong> There is no record of availability before then. Every ${u.every_minutes} minutes a scheduled job on Cloudflare asks each registered miner for its <code>/health</code> and saves the answer.</p><div data-uptime="${UPTIME}"><p data-uptime-note>${u.readings} of ${u.readings_due} half-hourly readings recorded, the last at ${stamp(u.last)}; figures as of ${stamp(u.read_at)}.</p>${table(["Miner", "Checks", "Failed", "Up", "Median ms", "95th percentile ms"], rows, { cls: "nums" })}</div><p>What this does not show: that answers are right (a health check calls no model and no data source), or what an outside caller sees. The check runs on the same network as the miners, so a Cloudflare outage could take both down, and the times are shorter than from elsewhere. An earlier log on GitHub took one reading, on 22 December at 13:16 UTC; its schedule then did not fire. ${link(UPTIME, "The figures as data")}, ${link(blob("tools/uptime/worker.ts"), "the job")}</p>`;
+}
 
 // ---------- sources
 const parts = read("LICENSES.md").replace(/^# .*\n+This is an engineering reading.*\n+/, "## Looked at for other ideas (2026-12-20)\n\n").split(/^(?=## )/m);

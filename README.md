@@ -33,7 +33,7 @@ Our own code is under the [MIT licence](LICENSE). The data the miners read, the 
 - [ADAPTERS.md](ADAPTERS.md): CODE_PATCH_VERIFY and SECURITY_REVIEW adapters
 - [POOL.md](POOL.md): evaluation-pool rules and current contributor counts
 - [evidence/pool.md](evidence/pool.md): what we added to the pool, and a disclosure; the questions and answers are no longer in this repository
-- [Uptime log](https://github.com/ace-coderr/osuwon/tree/uptime-log): a `/health` reading of each live miner about every 30 minutes, from 22 December
+- [Uptime](https://ace-coderr.github.io/osuwon/evidence/#uptime): a `/health` reading of each registered miner every 30 minutes by a Cloudflare cron ([tools/uptime](tools/uptime/worker.ts)); logging began on 22 December
 - [INTENT_PROPOSALS.md](INTENT_PROPOSALS.md): how new Intents work, with two drafts
 - [SECURITY.md](SECURITY.md): notes on the contracts challenge (not this repo's security policy)
 - [MCP_EVIDENCE.md](MCP_EVIDENCE.md): every MCP call, with receipts for the paid ones

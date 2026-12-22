@@ -1,6 +1,8 @@
 // What the site says about each miner. Status, hashes and pool counts are never written here: they are read from the node or computed from the files.
 export const REPO = "https://github.com/ace-coderr/osuwon";
 export const NODE = "https://devnode.telegraphprotocol.com";
+/** Our own uptime log: tools/uptime/worker.ts, a reading every half hour. */
+export const UPTIME = "https://osuwon-uptime.ace-won.workers.dev/uptime";
 export const SUBMITTER = "0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE";
 export const POOL_INTENTS = ["CVE_LOOKUP_CVSS", "CONTRACT_OBLIGATION_AUDIT_GENERAL", "CODE_PATCH_VERIFY_GENERAL", "CONTENT_EXTRACTION_GENERAL", "TEXT_CLASSIFICATION_GENERAL", "REGRESSION_VERIFY_GENERAL", "CODE_REVIEW_GENERAL"];
 
@@ -65,6 +67,7 @@ export const MINERS = [
     checks: { title: "Four of our own check cases, and the answers", note: "These are four of the ten cases we wrote for ourselves; all ten passed on 22 December.", head: ["Text", "Label", "Confidence"], row: (r) => [r.params.text, r.receipt.result.category, String(r.receipt.result.confidence)] },
     differs: "In one of our paid probes a plain support-ticket question could not be served: the node replied that it had no compatible miner. Osuwon reads the text twice with the labels in opposite order, so a label is not favoured for coming first, and rejects any label that is not on your list.",
     evidence: ["MCP_EVIDENCE.md", "Every paid probe, with receipts"],
+    history: "It was accepted with no graded question. It then scored 0 in epoch 249, for reasons we have not established, and 0.9944 in epoch 250, where it ranked 5th. One epoch is not a track record.",
   },
   // Submitted by us; their registration numbers and status are found on the node (site/snapshot.mjs), never written here.
   {

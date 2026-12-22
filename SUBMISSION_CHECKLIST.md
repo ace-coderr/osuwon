@@ -2,7 +2,7 @@
 
 Written 2026-12-22 from [RULES.md](RULES.md), checked against the live [rules page](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules),
 [submission API](https://anjoman.ai/docs/using/hackathon-submission-api) and [Integrations page](https://anjoman.ai/dashboard/integrations) the same day.
-Node figures were read about 12:50 UTC (queue positions a little later) and will move. **Deadline: 1 January 2027, 23:59 UTC.**
+Node figures were read about 12:50 UTC (queue positions a little later, ranks again at 14:58 UTC) and will move. **Deadline: 1 January 2027, 23:59 UTC.**
 
 **Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
 
@@ -11,17 +11,17 @@ Node figures were read about 12:50 UTC (queue positions a little later) and will
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
 2. **Only 4 of our 8 miners are live**, so only 4 can be counted today.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and no contact name, email or Discord name is on file.
-4. **Classify scored 0** in the node's epoch 249 ranking. A counted capability needs 24 of 35 on quality. The cause is [not established](evidence/classify-score.md).
+4. **Classify has no graded question.** It scored 0 in the node's epoch 249 ranking, cause [not established](evidence/classify-score.md), and 0.9944 (5th) in epoch 250. A counted capability needs 24 of 35 on quality.
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
 
 ### What can be counted
 | Miner | Registration | Intent | On the node | Node's test | Network rank and score | Counts today |
 |---|---|---|---|---|---|---|
-| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 2nd, 0.59 (epoch 248) | **yes** |
+| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 5th, 0.59 (epoch 249) | **yes** |
 | [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 6th, 0.50 (epoch 249) | **yes** |
 | [threat](miners/osuwon-threat/SPEC.md) | 6719 | THREAT_INTELLIGENCE_INDICATOR | live | 1 of 1 | 10th, 0.57 (epoch 249) | **yes** |
-| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 16th, **0** (epoch 249) | **yes, weakest** |
+| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 5th, 0.99 (epoch 250); 0 in epoch 249 | **yes, no graded question** |
 | [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | pending, queued at 175 | not asked | none | no |
 | [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | pending, queued at 183 | not asked | none | no |
 | [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | pending, queued at 184 | not asked | none | no |
@@ -35,7 +35,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 |---|---|---|---|
 | Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
 | Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | One direct-call example, for Classify, in [limits](evidence/reviewer-limits.md), none for Extract or Covenant; no list of failure cases per miner for a reviewer; **paste the reviewer key into the private submission form** (never into the repository) |
-| Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded evidence at all |
+| Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded question |
 | Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | Only `/health` since 22 December; no availability figure for real answers |
 | Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |
 | Actual network, costs, limitations | Partly | Sepolia testnet; $0.01 a call; limits per miner | One short statement of serving cost (Cloudflare free plan, 10,000 neurons a day shared by Extract, Covenant and Classify) |
@@ -45,7 +45,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 | Criterion | Points | State |
 |---|---|---|
 | Independently tested quality | 35 | Depends on the judges' own tests |
-| Reliability, uptime, capacity | 20 | **Weak**: an uptime log of `/health` starts on 22 December (branch [uptime-log](https://github.com/ace-coderr/osuwon/tree/uptime-log)). [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
+| Reliability, uptime, capacity | 20 | **Weak**: an [uptime log](https://ace-coderr.github.io/osuwon/evidence/#uptime) of `/health` every 30 minutes starts on 22 December, taken from Cloudflare itself. [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
 | Coverage and consumer outcomes | 15 | Eight Intents built, four live |
 | Verified consumption through Telegraph | 10 | See below |
 | Cost, latency, serving economics | 10 | **Partly**: price and CPU time, no response-time summary |

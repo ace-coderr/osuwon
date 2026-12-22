@@ -1,4 +1,14 @@
-# Classify's score of 0 (checked 2026-12-22)
+# Classify's score: 0 in epoch 249, 0.9944 in epoch 250 (checked 2026-12-22)
+
+## Epoch 250
+
+Read from the node at 14:58 UTC: `osuwon-classify` is ranked 5th with 0.9944; the best score on the Intent is 0.9973. It was scored at 14:34 UTC.
+
+Between the two scorings the label-list change below was deployed (about 13:33 UTC), and our log shows the node's calls at 12:46 (two) and
+14:15 UTC answered 200. That does not show the change is why the score moved: we never saw what the node sent when it was refused. The test is
+still recorded as inconclusive, with no graded question. One epoch is not a track record.
+
+## Epoch 249, the score of 0
 
 **The cause is not established.** What is known:
 

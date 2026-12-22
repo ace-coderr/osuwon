@@ -1,0 +1,18 @@
+# The uptime log: a cron every half hour and one read-only route. Deploy from this folder: node ../../node_modules/wrangler/bin/wrangler.js deploy
+name = "osuwon-uptime"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+# Without this a Worker cannot fetch another Worker of the same account by its public address (error 1042).
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "UPTIME"
+database_name = "osuwon-budget"
+database_id = "28e7a0fb-62af-4477-971d-18bf64aaf61d"

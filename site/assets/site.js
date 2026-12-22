@@ -25,6 +25,21 @@
     setTimeout(() => (b.textContent = "Copy"), 1800);
   });
 
+  // Fresh uptime figures over the ones built into the page. If they cannot be read, the built ones stay, with their own time.
+  const up = document.querySelector("[data-uptime]");
+  if (up) (async () => {
+    const u = await (await fetch(up.dataset.uptime, { signal: AbortSignal.timeout(9000) })).json();
+    if (!u.since) return;
+    const at = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+    up.querySelector("[data-uptime-note]").textContent = `${u.readings} of ${u.readings_due} half-hourly readings recorded, the last at ${at(u.last)}; read just now.`;
+    const body = up.querySelector("tbody"), model = body.rows[0];
+    body.replaceChildren(...u.miners.map((r) => {
+      const row = model.cloneNode(true);
+      [r.miner, r.checks, r.failed, `${((100 * (r.checks - r.failed)) / r.checks).toFixed(2)}%`, r.median_ms ?? "-", r.p95_ms ?? "-"].forEach((v, i) => (row.cells[i].firstElementChild.textContent = v));
+      return row;
+    }));
+  })().catch(() => {});
+
   // Strips move only while they can be seen, and a button stops them.
   const watch = (els, fn, margin) => { const io = new IntersectionObserver((list) => list.forEach((e) => fn(e, io)), { rootMargin: margin || "0px" }); els.forEach((e) => io.observe(e)); };
   watch($(".rail"), (e) => e.target.classList.toggle("run", e.isIntersecting));

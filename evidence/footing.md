@@ -16,7 +16,7 @@ Expected answers were written and committed before the first run (`tools/footing
 | Outage cases | 30/30 | 30/30 |
 | Ordinary DNS questions | 10/10 | 10/10 |
 
-The first run named no wrong provider (`blind-first-22dec.json`). Some remaining misses are AI vendors' verification records, not yet in the provider list.
+The first run named no wrong provider (`blind-first-22dec.json`). The remaining misses in those runs were AI vendors' verification records. Those vendors were added to the provider list afterwards; the scores above are left as they were measured.
 
 ## Disclosed links
 36 links: 22 government contract notices, 10 official statements, 2 annual reports, 2 supplier pages. 31 current, 4 unclear, 1 historical.

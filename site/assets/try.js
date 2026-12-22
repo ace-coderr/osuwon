@@ -37,7 +37,8 @@
       return [...list("Certificate", facts), ...list("Checks", r.checks.map((k) => `${k.check}: ${k.detail}`))];
     },
     footing: (r) => [
-      ...list("Providers by domain", (r.organisations || []).map((o) => `${o.domain || o.organisation}: ${(o.providers || []).map((p) => p.provider).filter((v, i, a) => a.indexOf(v) === i).join(", ") || (o.services || []).map((s) => `${s.service} ${s.exposure}`).join(", ") || "none seen"}`)),
+      ...list("By domain", (r.organisations || []).map((o) => `${o.domain}: ${o.services ? o.services.map((s) => `${s.service} ${s.exposure}`).join(", ")
+        : (r.map.links.filter((l) => l.from === `org:${o.domain}`).map((l) => r.map.nodes.find((n) => n.id === l.to)?.name).join(", ") || "no known provider seen")}`)),
       ...list("Shared by more than one", (r.shared || []).map((s) => `${s.provider}: ${s.domains.join(", ")} (${s.strength})`)),
       ...list("Recorded dependents", (r.dependents || []).map((d) => `Step ${d.order}: ${d.organisation}, supplied by ${d.depends_on}. Effect ${d.effect}.`)),
       ...list("Records", (r.records || []).map(String)),

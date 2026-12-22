@@ -20,10 +20,10 @@ provider, or that only forward other senders' records, are followed a few steps.
 - **verified at some point**: a TXT verification record. It does not show the service is still used.
 
 ## Records
-Records of the same kind that point at one service are one entry, with the others under `also`. For SPF the entry's record is the term (`include:...`); each whole SPF record is listed once in `spf_records`.
+Records of the same kind that point at one service are one entry, with the others under `also`. For SPF the entry's record is the term (`include:...`); each whole SPF record is listed once in `spf_records`. Each record appears once, under its domain: `shared` and the provider query name the domains rather than copying records, the time read is given once per domain, and `map` says which provider each domain reaches.
 
 ## Providers
-`src/providers.json` maps host suffixes and TXT prefixes to companies and carries a version. A record that matches nothing is reported as unknown. Verification records of AI vendors are not listed and show as unknown.
+`src/providers.json` maps host suffixes and TXT prefixes to companies and carries a version. A record that matches nothing is reported as unknown. AI vendors are listed like any other provider, from the verification records they ask domain owners to publish.
 
 ## Outage simulation
 Fixed rules in `src/outage.ts` apply published standards to the records read: RFC 1035 §3.2.1 (TTL), RFC 8767 §4 and §5 (expired records), RFC 9520 §3.2 (cached failures), RFC 1034 §5.3.3 (other name servers),

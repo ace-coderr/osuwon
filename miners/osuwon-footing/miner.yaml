@@ -130,15 +130,14 @@ output_schema:
         ttl: {type: [integer, 'null'], description: Seconds left in the resolver's cache.}
         resolver: {type: string}
         read_at: {type: string}
-        summary: {type: string}
         shared:
           type: array
-          description: Providers seen at two or more of the domains, with the records.
+          description: Providers seen at two or more of the domains. The records behind each are under those domains in organisations.
           items: {type: object}
         shared_unrecognised: {type: array, items: {type: object}}
         organisations:
           type: array
-          description: For each domain, its providers and records, each record with type, TTL, time read and strength.
+          description: 'For each domain, the time read and its records, each with type, TTL and strength. Which provider each domain reaches is in map.'
           items: {type: object}
         provider_query: {type: object, description: Which of the domains depend on the provider asked about.}
         outage: {type: object, description: 'A simulation, labelled as one: what an outage of the provider would do, with assumptions and the standards it rests on.'}

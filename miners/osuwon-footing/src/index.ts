@@ -7,7 +7,7 @@ import { isDnsName } from "../../../packages/feeds/src/doh.ts";
 import { parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
 import { host, lookup, RESOLVER, TYPES, type RecordType } from "./dns.ts";
 import { CHAIN_NOTE, DATASET, impact, MAX_DEPTH } from "./impact.ts";
-import { askProvider, EXPOSURE, parseDomains, providersOf, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
+import { askProvider, EXPOSURE, parseDomains, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
 import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
 import { LIST_VERSION } from "./providers.ts";
 
@@ -30,6 +30,9 @@ const LIST_SOURCE: Source = {
 
 const RECORD_TYPES = Object.keys(TYPES) as RecordType[];
 const CACHE_NOTE = "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher.";
+
+/** A record value often ends in its own full stop. */
+const sentence = (text: string) => (text.endsWith(".") ? text : `${text}.`);
 
 /** The network's DNS record question: does this name have a record of this type? */
 async function recordAnswer(params: Record<string, string>, env: Env) {
@@ -56,7 +59,7 @@ async function recordAnswer(params: Record<string, string>, env: Env) {
       resolver: RESOLVER,
       read_at: found.read_at,
       reason: has
-        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${records.slice(0, 3).join(", ").slice(0, 300)}.`
+        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${sentence(records.slice(0, 3).join(", ").slice(0, 300))}`
         : found.state === "no such name" ? `No. ${name} does not exist in DNS, so it has no ${type} record.` : `No. ${name} exists but has no ${type} record.`,
     },
     limits: [CACHE_NOTE, "Records are shown as published; they are not checked for correctness.", EXPOSURE],
@@ -94,7 +97,7 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
     return {
       ...common,
       method: `${common.method} The outage is a simulation: fixed rules apply the cited standards to those records.`,
-      result: { query: "outage", summary: `${outage.summary} ${EXPOSURE}`, reason: `${outage.summary} ${EXPOSURE}`, outage, map: outageMap(outage), exposure: EXPOSURE },
+      result: { query: "outage", reason: `${outage.summary} ${EXPOSURE}`, outage, map: outageMap(outage), exposure: EXPOSURE },
       limits: ["Simulated: what follows from the records and the standards under the stated assumptions, not a report of an outage or a forecast.", ...limits],
     };
   }
@@ -106,19 +109,20 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
     ...common,
     result: {
       query: asked ? "provider" : "footing",
-      summary,
       reason: summary,
-      ...(asked && { provider_query: asked }),
+      // The records behind these two are listed once, under each domain in "organisations".
+      ...(asked && { provider_query: { ...asked, domains: asked.domains.map(({ domain, answer }) => ({ domain, answer })) } }),
       shared,
       shared_unrecognised: sharedTargets(orgs),
       organisations: orgs.map((o) => ({
         domain: o.domain,
         state: o.state,
         lookups: o.lookups,
-        providers: providersOf(o).map(({ provider, services, strength }) => ({ provider, services, strength })),
+        read_at: o.read_at,
         unrecognised_records: o.records.filter((r) => !r.provider).length + o.unrecognised_txt.length,
-        records: o.records,
-        spf_records: o.spf_records,
+        // The layer follows from the record type and the matched part is inside the record, so neither is repeated.
+        records: o.records.map(({ layer, match, read_at, ...record }) => record),
+        spf_records: o.spf_records.map(({ read_at, ...record }) => record),
         unrecognised_txt: o.unrecognised_txt,
         notes: o.notes,
       })),

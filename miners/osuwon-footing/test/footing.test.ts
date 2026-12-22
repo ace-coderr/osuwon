@@ -21,8 +21,8 @@ function resolver(zone: Zone, asked: string[] = [], down = false) {
     const exists = Object.keys(zone).some((k) => k.split(" ")[1] === name);
     const Answer = (lines ?? []).map((line) => {
       if (line.startsWith("cname:")) {
-        const [owner, target] = line.slice(6).split(">");
-        return { name: owner, type: 5, data: `${target}.` };
+        const [owner, target, ttl] = line.slice(6).split(">");
+        return { name: owner, type: 5, data: `${target}.`, TTL: ttl ? Number(ttl) : undefined };
       }
       return { name, type: TYPES[type], data: type === "TXT" ? `"${line}"` : line };
     });
@@ -87,22 +87,27 @@ test("shared providers carry each record, the time and a strength", async () => 
   assert.equal(res.status, 200);
   assert.ok(await verifyEnvelope(body));
   const r = body.result;
+  const link = (domain: string, provider: string) => r.map.links.find((l: any) => l.from === `org:${domain}` && l.to === `provider:${provider}`);
   const by = (name: string) => r.shared.find((s: any) => s.provider === name);
   assert.deepEqual(by("Amazon").domains, ["alpha.org", "beta.com.au"]);
   assert.equal(by("Amazon").strength, "authorised to send email");
   assert.equal(by("Google").strength, "verified at some point");
   assert.equal(by("Microsoft").strength, "verified at some point");
   assert.equal(by("Akamai"), undefined);
-  for (const s of r.shared) for (const e of s.each) for (const f of e.records) assert.ok(f.record && f.read_at && f.strength);
+  // Every shared provider is backed, for each domain named, by a record listed under that domain.
+  for (const s of r.shared) for (const domain of s.domains) {
+    const org = r.organisations.find((o: any) => o.domain === domain);
+    assert.ok(org.read_at && org.records.some((f: any) => f.provider === s.provider && f.record && f.strength), `${s.provider} at ${domain}`);
+  }
   const alpha = r.organisations[0];
-  assert.equal(alpha.providers.find((p: any) => p.provider === "Microsoft").strength, "in use now");
-  assert.equal(alpha.providers.find((p: any) => p.provider === "Akamai").strength, "in use now");
-  assert.ok(!alpha.providers.some((p: any) => p.provider === "Twilio"), "a refused sender is not authorised");
+  assert.equal(link("alpha.org", "microsoft").strength, "in use now");
+  assert.equal(link("alpha.org", "akamai").strength, "in use now");
+  assert.equal(link("alpha.org", "twilio"), undefined, "a refused sender is not authorised");
   assert.deepEqual(alpha.records.find((f: any) => f.service === "Amazon SES").via, ["alpha.org", "_spf.alpha.org"]);
   assert.deepEqual(alpha.unrecognised_txt, ["some-token=123"]);
   assert.deepEqual(by("Microsoft").in_use_now, ["alpha.org"]);
   assert.deepEqual(by("Microsoft").verification_record_only, ["beta.com.au"]);
-  assert.match(r.summary, /not evidence of an attack, outage or loss/);
+  assert.match(r.reason, /not evidence of an attack, outage or loss/);
   assert.ok(body.limits.includes("A dependency is possible exposure, not evidence of an attack, outage or loss."));
   assert.ok(r.map.links.every((l: any) => r.map.nodes.some((n: any) => n.id === l.from) && r.map.nodes.some((n: any) => n.id === l.to)));
   assert.ok(asked.length < 45);
@@ -127,7 +132,7 @@ test("the provider query separates use, permission and verification", async () =
 test("a missing domain and a silent resolver are not read as 'no dependency'", async () => {
   const gone = await call("/footing?domains=nothing-here.org,alpha.org");
   assert.equal(gone.body.result.organisations[0].state, "no such domain");
-  assert.match(gone.body.result.summary, /nothing-here.org: no such domain/);
+  assert.match(gone.body.result.reason, /nothing-here.org: no such domain/);
   const down = await call("/footing?domains=alpha.org", ZONE, undefined, true);
   assert.equal(down.res.status, 503);
   assert.equal(down.body.error.code, "unavailable");
@@ -231,7 +236,7 @@ test("a failed lookup is never reported as no record", async () => {
 
 test("a company asked as a host name says what it leaves out", async () => {
   const r = (await call("/footing?domains=alpha.org&provider=microsoft.com")).body.result;
-  assert.match(r.summary, /ask for "Microsoft"/);
+  assert.match(r.reason, /ask for "Microsoft"/);
 });
 
 // ---- disclosed links
@@ -300,4 +305,28 @@ test("a service is matched only when the words belong to one supplier", () => {
   const generic = impact("software");
   assert.equal(generic.recognised, false);
   assert.match(generic.reason, /several suppliers/);
+});
+
+test("a repointed website follows its own first CNAME, so that TTL is quoted", async () => {
+  const zone: Zone = {
+    "NS gamma.org": ["ns1.other-host.example."],
+    "A www.gamma.org": ["cname:www.gamma.org>www.gamma.org.edgekey.net>12", "cname:www.gamma.org.edgekey.net>e1.a.akamaiedge.net>21312"],
+  };
+  const { body } = await call("/footing?domains=gamma.org&provider=Akamai&duration=7d", zone);
+  const site = body.result.outage.organisations[0].services.find((s: any) => s.service === "website");
+  assert.match(site.effect, /www\.gamma\.org to www\.gamma\.org\.edgekey\.net, expires \(TTL: 12 seconds/);
+  assert.doesNotMatch(site.effect, /21312/);
+  assert.equal(site.records[0].name, "www.gamma.org");
+});
+
+test("a record value that ends in a full stop gets no second one", async () => {
+  const { body } = await call("/footing?name=delta.org&record_type=MX", { "MX delta.org": ["0 ."] });
+  assert.equal(body.result.reason, "Yes. delta.org has 1 MX record(s): 0 .");
+});
+
+test("AI vendors' verification records are read like any other provider's", () => {
+  for (const [record, vendor] of [["openai-domain-verification=dv-abc", "OpenAI"], ["anthropic-domain-verification-x1y2z3=abc", "Anthropic"], ["cursor-domain-verification-ab12cd=abc", "Anysphere"], ["elevenlabs=abc", "ElevenLabs"]]) {
+    assert.equal(matchRecord("txt", record)?.vendor, vendor);
+  }
+  assert.ok(findProviders("claude").length === 1 && findProviders("chatgpt").length === 1);
 });

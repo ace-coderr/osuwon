@@ -136,6 +136,8 @@ export interface Organisation {
   domain: string;
   state: "read" | "no such domain" | "could not be read";
   lookups: Record<"NS" | "MX" | "TXT" | "CNAME", State>;
+  /** When the domain's records were read. */
+  read_at: string;
   records: Finding[];
   /** Each SPF record read, once. */
   spf_records: { name: string; record: string; ttl: number | null; read_at: string }[];
@@ -261,7 +263,7 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
     CNAME: web.every((l) => l.state === "failed") ? "lookup failed" as State : seen.size ? "found" as State : "none" as State,
   };
   if (ns.state === "ok" && ns.records.length === 0 && isSubdomain(domain)) notes.push("No NS records at this name: it sits inside a parent zone, so its DNS host is the parent's.");
-  return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, records: grouped(records), spf_records: spfRead, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
+  return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, read_at: ns.read_at, records: grouped(records), spf_records: spfRead, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
 }
 
 export async function readDomains(domains: string[], fetcher?: Fetcher): Promise<Organisation[]> {
@@ -302,9 +304,9 @@ export function providersOf(org: Organisation): Provided[] {
 }
 
 export function sharedProviders(orgs: Organisation[]) {
-  const by = new Map<string, { domain: string; strength: Strength; services: string[]; records: Finding[] }[]>();
+  const by = new Map<string, { domain: string; strength: Strength }[]>();
   for (const org of orgs) {
-    for (const p of providersOf(org)) by.set(p.provider, [...(by.get(p.provider) ?? []), { domain: org.domain, strength: p.strength, services: p.services, records: p.records }]);
+    for (const p of providersOf(org)) by.set(p.provider, [...(by.get(p.provider) ?? []), { domain: org.domain, strength: p.strength }]);
   }
   return [...by]
     .filter(([, list]) => list.length > 1)
@@ -320,12 +322,6 @@ export function sharedProviders(orgs: Organisation[]) {
         in_use_now: use,
         authorised_to_send_email: may,
         verification_record_only: at("verified at some point"),
-        each: list.map((l) => {
-          // The strongest records first; the organisation's own list has them all.
-          const records = [...l.records].sort((a, b) => RANK[b.strength] - RANK[a.strength]);
-          const [{ record_type, name, record, ttl, read_at }] = records;
-          return { domain: l.domain, strength: l.strength, services: l.services, records: [{ record_type, name, record, ttl, read_at, strength: records[0].strength }], more_records: records.length - 1 };
-        }),
       };
     })
     .sort((a, b) => RANK[b.strength] - RANK[a.strength] || b.in_use_now.length - a.in_use_now.length || b.domains.length - a.domains.length || a.provider.localeCompare(b.provider));

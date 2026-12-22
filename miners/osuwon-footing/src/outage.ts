@@ -25,15 +25,25 @@ export interface Effect {
   simulated: true;
   effect: string;
   basis: Basis[];
-  records: { record_type: string; name: string; match: string; record: string; ttl: number | null; read_at: string }[];
+  records: { record_type: string; name: string; record: string; ttl: number | null; read_at: string }[];
 }
 
 const seen = (records: Finding[]) => {
   const ttls = records.map((r) => r.ttl).filter((t): t is number => t !== null);
   return ttls.length ? `${Math.max(...ttls)} seconds left in the resolver's cache when read` : "not reported";
 };
+/** The first CNAME of the chain that reaches this record: the organisation's own. Repointing it moves the site, so only its TTL matters. */
+function headOf(record: Finding, chain: Finding[]): Finding {
+  let head = record;
+  for (let i = 0; i < chain.length; i++) {
+    const before = chain.find((r) => r.record === head.name && r !== head);
+    if (!before) break;
+    head = before;
+  }
+  return head;
+}
 const evidence = (records: Finding[]) =>
-  records.slice(0, 3).map((r) => ({ record_type: r.record_type, name: r.name, match: r.match, record: r.record, ttl: r.ttl, read_at: r.read_at }));
+  records.slice(0, 3).map((r) => ({ record_type: r.record_type, name: r.name, record: r.record, ttl: r.ttl, read_at: r.read_at }));
 
 function nameLookup(domain: string, records: Finding[], duration: Duration): Pick<Effect, "effect" | "basis"> {
   if (duration === "24h") {
@@ -73,20 +83,20 @@ function services(org: Organisation, hit: (f: Finding) => boolean, provider: str
   if (org.lookups.NS === "lookup failed") add("name lookup", "could not be read", "unknown", "the NS lookup failed, so nothing is said about it.", [], []);
   else if (ns.length === 0) add("name lookup", "could not be read", "unknown", `there are no NS records at this name; the provider running its parent zone was not read.`, [], []);
   else if (dnsAll) {
-    const e = nameLookup(org.domain, [...mx, ...cname, ...ns], duration);
+    const e = nameLookup(org.domain, [...mx, ...cname.filter((c) => c.name === `www.${org.domain}` || c.name === org.domain), ...ns], duration);
     add("name lookup", "wholly", "full", e.effect, e.basis, nsHit);
   } else if (nsHit.length) {
     add("name lookup", "partly", "reduced", `resolvers move to the name servers that are not ${provider}'s, so names still resolve, some more slowly. This assumes those servers hold the same records.`, ["rfc1034-5.3.3"], nsHit);
   } else add("name lookup", "no record of reliance", "none found", `no NS record points at ${provider}.`, [], ns);
 
   // Website: the CNAME chain of the www name, or the name itself failing.
-  const site = cname[0]?.name ?? `www.${org.domain}`;
-  if (cnameHit.length) {
+  const head = cnameHit.length ? headOf(cnameHit[0], cname) : null;
+  if (head) {
     add("website", "wholly", "full",
-      `${site} points through ${provider}, so it cannot be reached for the ${DURATIONS[duration]}. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached record expires (TTL: ${seen(cnameHit)}).`,
-      ["rfc1035-3.2.1", "rfc9111-4.2.4"], cnameHit);
+      `${head.name} points through ${provider}, so it cannot be reached for the ${DURATIONS[duration]}. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, ${head.name} to ${head.record}, expires (TTL: ${seen([head])}).`,
+      ["rfc1035-3.2.1", "rfc9111-4.2.4"], [head, ...cnameHit.filter((r) => r !== head)]);
   } else if (dnsAll) {
-    const e = nameLookup(org.domain, cname.length ? cname : ns, duration);
+    const e = nameLookup(org.domain, cname.length ? [cname[0]] : ns, duration);
     add("website", "through name lookup", "full", `the site may be running elsewhere, but its name depends on ${provider}. ${e.effect}`, e.basis, nsHit);
   } else if (org.lookups.CNAME === "lookup failed" || org.lookups.NS === "lookup failed") add("website", "could not be read", "unknown", "a lookup needed to say so failed.", [], []);
   else add("website", "no record of reliance", "none found", cname.length ? `the www name's CNAME records do not point at ${provider}.` : `the www name has no CNAME record; an address record does not say who hosts the site.`, [], cname);

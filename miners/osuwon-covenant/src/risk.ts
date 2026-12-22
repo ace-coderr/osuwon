@@ -14,8 +14,10 @@ export const RISK_TASK =
   "payment (charges or interest for paying late, money not returned or held back); " +
   "restrictions (bans on competing, soliciting or dealing with others, rights given for ever, rights or claims given up); " +
   "one-sided duties (answering for other people, or bearing loss whoever caused it). " +
-  "Not risks: an ordinary delivery, price, deadline or notice duty, a liability with a fixed maximum and no exception, or a right both sides share equally. " +
-  'Return {"risks":[{"quote":<words copied exactly from the contract>,"level":<"unlimited" if a party can have to pay with no maximum, else "high">,"why":<the exposure in at most 12 words>}]}; ' +
+  "Not risks: a party's ordinary duty to do its own work or to attend, pay, deliver, return, destroy, keep private or tell someone, with its price and date; paying in parts or in advance; " +
+  "a duty that has been missed; a liability with a fixed maximum and no exception; a right both sides share equally. " +
+  "Judge what the words themselves impose, not what might follow if a duty were broken. " +
+  'Return {"risks":[{"quote":<words copied exactly from the contract>,"level":<"unlimited" if a party can have to pay with no maximum, else "high"; where a limit does not apply to some cases, those cases have no maximum, so "unlimited">,"why":<the exposure in at most 12 words>}]}; ' +
   'return {"risks":[]} if there is none.';
 
 export type Level = "low" | "high" | "unlimited" | "not assessed";

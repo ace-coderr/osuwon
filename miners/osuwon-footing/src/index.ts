@@ -1,4 +1,4 @@
-import { invalidInput, unavailable } from "../../../packages/core/src/errors.ts";
+import { invalidInput, MinerError, unavailable } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
@@ -138,8 +138,9 @@ const miner = createMiner<Env>({
   browser: true,
   health: () => ({ provider_list: LIST_VERSION }),
   async answer(params, env) {
-    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null].filter(Boolean);
-    if (asks.length > 1) throw invalidInput("send either name and record_type, or domains, not both");
+    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null, params.organisation?.trim() ? "organisation" : null].filter(Boolean);
+    if (asks.length > 1) throw invalidInput("send one kind of question: name and record_type, or domains, or organisation");
+    if (asks[0] === "organisation") throw new MinerError("not_available", "questions about disclosed supplier and customer links are not built yet", 501);
     if (asks[0] === "record") return recordAnswer(params, env);
     if (asks[0] === "domains") return footingAnswer(params, env);
     throw invalidInput("send name and record_type for a record question, or domains for a dependency question");

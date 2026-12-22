@@ -59,7 +59,9 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuw
     if (y.input_schema.type !== "object") problems.push("input_schema.type must be object");
     for (const q of declared) if (!props[q.name]) problems.push(`input_schema has no property for the param ${q.name}`);
     for (const r of y.input_schema.required ?? []) if (!needed.includes(r)) problems.push(`input_schema requires ${r}, which is not a required param`);
-    for (const r of needed) if (!(y.input_schema.required ?? []).includes(r)) problems.push(`input_schema does not require the required param ${r}`);
+    // A file that answers several kinds of question states each kind's needs under anyOf.
+    const stated = [...(y.input_schema.required ?? []), ...(y.input_schema.anyOf ?? []).flatMap((o) => o.required ?? [])];
+    for (const r of needed) if (!stated.includes(r)) problems.push(`input_schema does not require the required param ${r}`);
   }
   if (y.output_schema) {
     if (y.output_schema.type !== "object") problems.push("output_schema.type must be object");

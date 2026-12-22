@@ -90,19 +90,20 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 ## Pool track (3 awards of $200; ranked by the count of distinct accepted items)
 
 ### What we have
-226 rows on the node, sent by `0xCf2c…71EE`: 152 `eligible` (145 round 1 question rows, 3 truth sources and 4 round 2 rows) and 74 more from round 2 sent on 22 December (33 admitted, 32 held for review, 5 waiting for the material check, 4 rejected). 68 prepared round 2 rows are not sent, see [evidence/pool.md](evidence/pool.md). The table below counts the 148 rows from 20 and 21 December.
+282 rows on the node, sent by `0xCf2c…71EE` (22 December, 23:43 UTC): 185 `eligible` (145 round 1 question rows, 3 truth sources and 37 round 2 rows), 32 `admitted` and waiting for the next freeze, 51 held for review, 6 waiting for the material check and 8 rejected. 12 prepared invoice rows will not be sent, see [evidence/pool.md](evidence/pool.md).
 
-The eligible rows, by Intent:
-
-| Intent | Rows |
-|---|---|
-| CVE_LOOKUP_CVSS | 50 (47 and 3 truth sources) |
-| CONTRACT_OBLIGATION_AUDIT_GENERAL | 20 |
-| CODE_PATCH_VERIFY_GENERAL | 18 |
-| CONTENT_EXTRACTION_GENERAL | 18 |
-| TEXT_CLASSIFICATION_GENERAL | 16 |
-| REGRESSION_VERIFY_GENERAL | 14 |
-| CODE_REVIEW_GENERAL | 12 |
+| Intent | Eligible | Admitted, waiting |
+|---|---|---|
+| CVE_LOOKUP_CVSS | 50 (47 and 3 truth sources) | 0 |
+| CODE_REVIEW_GENERAL | 36 | 0 |
+| CODE_PATCH_VERIFY_GENERAL | 30 | 0 |
+| CONTRACT_OBLIGATION_AUDIT_GENERAL | 20 | 0 |
+| CONTENT_EXTRACTION_GENERAL | 18 | 0 |
+| TEXT_CLASSIFICATION_GENERAL | 16 | 0 |
+| REGRESSION_VERIFY_GENERAL | 14 | 12 |
+| INVOICE_LEDGER_RECONCILE_GENERAL | 1 | 2 |
+| RETURN_POLICY_VERIFY_GENERAL | 0 | 9 |
+| SLA_COMPLIANCE_GENERAL | 0 | 9 |
 
 `eligible` is the node's check, not the judges' acceptance.
 

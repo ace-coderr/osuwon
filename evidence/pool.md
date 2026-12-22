@@ -10,7 +10,7 @@
 
 Still public: the counts, the row ids ([pool/row-ids.json](../pool/row-ids.json)), how the rows were made and checked, and the case names listed under the second pass. The questions and answers are now kept in a private folder and can be shown to reviewers on request.
 
-Checked against the node on 2026-12-22 at 13:36 UTC: all 145 ids in that file match a row the node holds as ours, and every one is `eligible`. The node listed 148 under our address then; the other 3 are CVE entries that are not in the file. 78 rows of [round 2](#round-2-prepared-and-partly-uploaded-2026-12-22) were added later that day.
+Checked against the node on 2026-12-22 at 13:36 UTC: all 145 ids in that file match a row the node holds as ours, and every one is `eligible`. The node listed 148 under our address then; the other 3 are CVE entries that are not in the file. 134 rows of [round 2](#round-2-prepared-and-partly-uploaded-2026-12-22) were added later that day.
 
 Submitter: `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (the MCP wallet, signed locally on Sepolia, chain id 11155111; the key is read at run time and never stored in the repository). No fee or bond for uploads.
 
@@ -103,7 +103,7 @@ The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`
 
 ### Upload
 
-78 of the 146 rows have been sent, from the same wallet, between 17:23 and 21:00 UTC on 22 December (epochs 251 and 252). All 78 were stored. State at 21:01 UTC:
+The first 78 of the 146 rows were sent from the same wallet, between 17:23 and 21:00 UTC on 22 December (epochs 251 and 252). All 78 were stored. State at 21:01 UTC:
 
 | Intent | Prepared | Sent | Admitted | Eligible | Held for review | Waiting for the check | Rejected (`off_intent`) |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`
 
 The first 20 rows, all patch rows, stopped the upload. Of the 14 among them that show only the patched code, none was admitted; of the 6 that show the code before and after, 4 were. We had taken the earlier code out of most code questions to fit the 400 characters the judge reads.
 
-After that, each Intent was tried with 5 rows first, and the rest was sent only where at least 4 of the 5 were admitted. Code review passed with 5 of 5, and the patch rows, rewritten to show both versions, with 5 of 5. Invoice (1 of 5), service level (0 of 5), return policy (0 of 5) and regression (0 of 5) stopped there. The other 68 rows are not sent.
+After that, each Intent was tried with 5 rows first, and the rest was sent only where at least 4 of the 5 were admitted. Code review passed with 5 of 5, and the patch rows, rewritten to show both versions, with 5 of 5. Invoice (1 of 5), service level (0 of 5), return policy (0 of 5) and regression (0 of 5) stopped there. The other 68 rows were then rewritten and tried once more ([result](#rewritten-rows-upload-and-result)).
 
 Why they stopped is our inference, because the node gives no reason beyond the state. An ask on the three business Intents has to carry an invoice and a ledger, a service and a period, or a retailer, and the held questions mostly name none of these. The regression questions that were sent ask which tests fail without saying that they are about a regression, while all 14 round 1 regression rows, which are eligible, ask that directly.
 
@@ -203,3 +203,21 @@ Each Intent is tried with 5 rows first. The rest is sent only if at least 4 of t
 SHA-256 of the list of hashes of the whole private copy (13 files): `9ecb7e241361a138f2f483962b67d08e240eacaf415056ce67c22c7fc621afb0`.
 
 Checked before upload: longest question 399 characters; highest prompt trigram-Jaccard 0.33 among these rows and 0.30 against the other rows we hold; the longer answer is the better one in 47% to 55% of pairs in each Intent, and the answer with more sentences in 44% to 55%.
+
+### Rewritten rows: upload and result
+
+56 of the 68 rewritten rows were sent between 23:37 and 23:41 UTC on 22 December: a pilot of 5 per Intent, then the rest of the three Intents that passed. Regression, service level and return policy each had 4 of 5 admitted. Invoice had 2 of 5 and is stopped for good: its other 12 rows will not be sent. No row already held or rejected was sent again.
+
+State of all round 2 rows on 22 December at 23:43 UTC:
+
+| Intent | Prepared | Sent | Admitted | Eligible | Held for review | Waiting for the check | Rejected (`off_intent`) |
+|---|---|---|---|---|---|---|---|
+| `CODE_PATCH_VERIFY_GENERAL` | 30 | 30 | 0 | 12 | 13 | 3 | 2 |
+| `CODE_REVIEW_GENERAL` | 28 | 28 | 0 | 24 | 2 | 2 | 0 |
+| `INVOICE_LEDGER_RECONCILE_GENERAL` | 22 | 10 | 2 | 1 | 7 | 0 | 0 |
+| `REGRESSION_VERIFY_GENERAL` | 28 | 28 | 12 | 0 | 10 | 1 | 5 |
+| `RETURN_POLICY_VERIFY_GENERAL` | 16 | 16 | 9 | 0 | 7 | 0 | 0 |
+| `SLA_COMPLIANCE_GENERAL` | 22 | 22 | 9 | 0 | 12 | 0 | 1 |
+| **Total** | **146** | **134** | **32** | **37** | **51** | **6** | **8** |
+
+With the 145 question rows of round 1 and the 3 truth sources, the node holds 282 rows of ours: 185 eligible, 32 admitted and waiting for the next freeze, 51 held for review, 6 waiting for the material check and 8 rejected. A held row is not used unless a person approves it.

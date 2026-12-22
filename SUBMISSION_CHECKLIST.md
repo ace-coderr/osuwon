@@ -35,7 +35,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 |---|---|---|---|
 | Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
 | Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | One direct-call example, for Classify, in [limits](evidence/reviewer-limits.md), none for Extract or Covenant; no list of failure cases per miner for a reviewer; **paste the reviewer key into the private submission form** (never into the repository) |
-| Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded question |
+| Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases, drafted with AI, in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded question |
 | Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | Only `/health` since 22 December; no availability figure for real answers |
 | Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |
 | Actual network, costs, limitations | Partly | Sepolia testnet; $0.01 a call; limits per miner | One short statement of serving cost (Cloudflare free plan, 10,000 neurons a day shared by Extract, Covenant and Classify) |

@@ -21,13 +21,15 @@ const from = opt("--from", 0);
 // Question rows live in a private folder outside the repository; truth-source descriptors stay in it.
 const privateDir = process.env.OSUWON_PRIVATE ?? join(root, "..", "osuwon-private");
 const own = join(root, "pool", intent, file);
-const lines = readFileSync(existsSync(own) ? own : join(privateDir, "pool", intent, file), "utf8").split("\n").filter(Boolean);
+// OSUWON_ROWS names another folder of <INTENT>/<file> to send from (a later round); OSUWON_LOG another upload log.
+const rowsDir = process.env.OSUWON_ROWS ?? join(privateDir, "pool");
+const lines = readFileSync(existsSync(own) ? own : join(rowsDir, intent, file), "utf8").split("\n").filter(Boolean);
 const to = Math.min(lines.length, from + opt("--count", lines.length));
 const wallet = loadWallet();
 if (addressOf(wallet.privateKey).toLowerCase() !== wallet.address.toLowerCase()) throw new Error("wallet file: key does not match its address");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(join(root, "evidence"), { recursive: true });
-const log = join(root, "evidence", "pool-submissions.jsonl");
+const log = process.env.OSUWON_LOG ?? join(root, "evidence", "pool-submissions.jsonl");
 
 async function mine() {
   const rows = [];

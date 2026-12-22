@@ -1,5 +1,7 @@
 # Processing time per request (2026-12-20)
 
+> The test cases and contracts behind these results were drafted with AI (note added 2026-12-22).
+
 Target: under Cloudflare's free limit of 10 ms CPU per request, worst cases included.
 
 **Result: met for contract audit, classification and extraction (p95 4 to 8 ms; one request at 12 ms). Not met for

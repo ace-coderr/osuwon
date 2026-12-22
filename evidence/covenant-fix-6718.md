@@ -1,6 +1,8 @@
 # Covenant #6718: response-shape fix, and the CVE call log
 
-> **Correction, 2026-12-22.** Covenant's risk rules had been partly tuned on rows we ourselves submitted to the evaluation pool, and on these ten contracts, so these scores say little about contracts it has not seen. On 15 new contracts, written afterwards and run once, it got the risk level right on 5 and missed all 10 risky ones ([covenant-blind-run.txt](covenant-blind-run.txt)). The test on the pool's prompts described below (`pool.test.ts`) has been replaced by `contracts.test.ts`.
+> The test cases and contracts behind these results were drafted with AI (note added 2026-12-22).
+
+> **Correction, 2026-12-22.** Covenant's risk rules had been partly tuned on rows we ourselves submitted to the evaluation pool, and on these ten contracts, so these scores say little about contracts it has not seen. On 15 new contracts, drafted with AI afterwards and run once, it got the risk level right on 5 and missed all 10 risky ones ([covenant-blind-run.txt](covenant-blind-run.txt)). The test on the pool's prompts described below (`pool.test.ts`) has been replaced by `contracts.test.ts`.
 
 Date: 2026-12-21. `miner.yaml` of covenant and cve are unchanged; both hashes were checked after the deploy.
 

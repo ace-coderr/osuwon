@@ -49,8 +49,8 @@ risky caught) and then run once: **17 correct, 9 of 10 risky caught, 8 of 10 ord
 ([record](../../evidence/covenant-risk-run.txt)). It passed with nothing to spare on the second mark. Missed: a contract
 where only one side's liability was capped came back not assessed. Wrongly raised: a notice right both sides have, and a
 deposit returned less the cost of the tenant's own damage. The instructions were tuned beforehand on 27 contracts used
-earlier (18 of 18 risky caught, 26 of 27 correct there, which says little). The same author wrote the judge and the
-contracts, and most are short.
+earlier (18 of 18 risky caught, 26 of 27 correct there, which says little). The judge's instructions and the contracts were
+both drafted with AI, and most contracts are short.
 
 **Before the model.** A list of wordings judged risk until 2026-12-22. On 15 unseen contracts it called all 10 risky ones
 low ([record](../../evidence/covenant-blind-run.txt)). Higher scores recorded before that (0.993, 1.000) were partly tuned on

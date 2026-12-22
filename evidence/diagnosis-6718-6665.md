@@ -1,6 +1,8 @@
 # Diagnosis of the two rejections (2026-12-21 12:20 UTC). Nothing resubmitted, nothing redeployed.
 
-> **Note added 2026-12-22.** The covenant fix proposed below was built and tested against pool rows we wrote ourselves. That made it look better than it is: see [covenant-blind-run.txt](covenant-blind-run.txt).
+> The test cases and contracts behind these results were drafted with AI (note added 2026-12-22).
+
+> **Note added 2026-12-22.** The covenant fix proposed below was built and tested against our own pool rows, which were drafted with AI. That made it look better than it is: see [covenant-blind-run.txt](covenant-blind-run.txt).
 
 Spend: 2 paid asks, $0.02 of the $0.20 cap (escrow spendable $0.19 after).
 

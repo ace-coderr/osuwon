@@ -1,5 +1,7 @@
 # osuwon-cert and osuwon-krona: checks before registration (2026-12-22)
 
+> The test cases and contracts behind these results were drafted with AI (note added 2026-12-22).
+
 Both were submitted for registration on 22 December (registrations 6896 and 6897; transactions `0x0b9dc75794d8d801816c0f8a573446df83af80b7cc3598b66616505fee63f44c` and `0x6161b09e314a72f575c337dde51ed41bf4d3a9aa03cd4ca073910acdb715fab1`). Everything below was checked before that, against the deployed Workers.
 
 ## Questions
@@ -12,7 +14,7 @@ Both were submitted for registration on 22 December (registrations 6896 and 6897
 The two cert misses in the first unseen set:
 - `www.gnu.org` did not answer Cloudflare's network (three further tries, all the same). Unchanged: the miner answers 422 and guesses nothing.
 - `incomplete-chain.badssl.com` was called valid because Cloudflare accepts it; OpenSSL refuses it. Fixed: a certificate sent alone, not
-  self-signed, is now `incomplete_chain`. Because the first set was then no longer unseen, a second set was written before being run.
+  self-signed, is now `incomplete_chain`. Because the first set was then no longer unseen, a second set was drafted with AI before being run.
 
 Expected values were set before each run: certificates from `openssl s_client`, the rate from api.frankfurter.dev.
 

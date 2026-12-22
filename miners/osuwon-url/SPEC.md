@@ -14,7 +14,7 @@ Every check is returned with whether it ran, whether it flagged, and what it fou
 |---|---|---|
 | Cloudflare security resolver and plain resolver | host blocked as malware or phishing; the addresses a name resolves to; does the name exist | Cloudflare website and online services terms. **No separate data licence**; a public resolver used one lookup a question, nothing stored |
 | IPsum `levels/2.txt`, `levels/3.txt` | is the host's address on source blocklists | The Unlicense for the file; the 30+ lists behind it keep their own terms. Answers say "at least N" |
-| Rules on the link | EICAR file names, userinfo before `@` | self-written; the EICAR names come from eicar.org's published test files |
+| Rules on the link | EICAR file names, userinfo before `@` | our own; the EICAR names come from eicar.org's published test files |
 
 ## Method (`safe` is false when any of these holds)
 1. The path ends in an EICAR test file name (`eicar.com`, `eicar.com.txt`, `eicar_com.zip`, `eicarcom2.zip`).

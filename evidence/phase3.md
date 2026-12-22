@@ -1,5 +1,7 @@
 # Phase 3: two new no-AI miners (2026-12-21)
 
+> The test cases and contracts behind these results were drafted with AI (note added 2026-12-22).
+
 Built: `osuwon-threat` (THREAT_INTELLIGENCE_INDICATOR) and `osuwon-url` (URL_SCAN_VERDICT). **Not built: `osuwon-hash`** (MALWARE_DETECTION_HASH).
 No Workers AI, no key, no wallet touched. Not registered: registration is the user's step through the Chrome panel.
 
@@ -28,7 +30,7 @@ uses CIRCL, so a CIRCL-only miner would be a near-duplicate wrapper. (`osuwon-th
 |---|---|---|
 | Unit and Worker tests (`npm test`), fake lists and fake resolver | 13 | 11 |
 | Fixed scoring questions, live Worker (`tools/node-check/dec21c-fixed`) | 4 / 4 | 3 / 3 |
-| Unseen questions, live Worker, expected values written before the run (`tools/node-check/dec21c`) | 10 / 10 | 10 / 10 |
+| Unseen questions, live Worker, expected values set before the run (`tools/node-check/dec21c`) | 10 / 10 | 10 / 10 |
 | Local hostile fuzz (`tools/audit/fuzz-feeds.mjs`): 24,000 requests | no 5xx, none over 250 ms, no host fetched but the two resolvers and CIRCL | same |
 | Live hostile requests (`tools/audit/live-feeds.mjs`): 24 cases | all typed | all typed |
 

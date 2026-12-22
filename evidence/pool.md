@@ -4,7 +4,7 @@
 
 - **The rows were drafted with AI, and the labels sent with them do not say so.** All 145 question rows (question, reference answer, better answer, worse answer) were drafted with AI; the wording of the CVE rows comes from AI-drafted templates filled with NVD and CISA KEV values. They were uploaded as `executed_code` (44), `self_written` (54) and `public_record` (47), and none as `generated`. `executed_code` and `public_record` say how an answer was checked or where its facts come from, not who wrote the text, and `self_written` reads as if a person wrote it. The node classes the `executed_code` and `self_written` rows `unverified`, the class a `generated` row gets; it classes the 47 `public_record` rows `attested`, because they carry an NVD link, which a `generated` row would not have been. The pool documentation gives no way to change this after upload: a row that already has a truth cannot be replaced, the same texts sent again count as a duplicate, and we found no documented way to withdraw a row.
 - **The rows were public.** All 145 question rows, with their reference answer, better answer and worse answer, were in this public repository from the first push on 2026-12-20 (21:02 UTC) until 2026-12-22. So were the files they were written in. They were removed from the current files on 2026-12-22 and **remain in git history**, which we have not rewritten. Anyone could have read or copied them, and still can.
-- **20 rows were used to test one of our miners.** The 20 contract rows were the test set for `osuwon-covenant`, and its rules were changed on 2026-12-21 until it passed them. Scores we reported for it from ten contracts of our own (0.993, then 1.000) overstated it. On 15 contracts written on 2026-12-22 after the last rule change, and run once, it got the risk level right on 5 and missed all 10 risky ones ([covenant-blind-run.txt](covenant-blind-run.txt)). The word list has since been replaced by a model judgement, which got 17 of 20 levels right on a further unseen set, with 9 of 10 risky contracts caught ([covenant-risk-run.txt](covenant-risk-run.txt)). A few sentences of pool rows were also reused in other tests and notes.
+- **20 rows were used to test one of our miners.** The 20 contract rows were the test set for `osuwon-covenant`, and its rules were changed on 2026-12-21 until it passed them. Scores we reported for it from ten test contracts drafted with AI (0.993, then 1.000) overstated it. On 15 contracts drafted with AI on 2026-12-22 after the last rule change, and run once, it got the risk level right on 5 and missed all 10 risky ones ([covenant-blind-run.txt](covenant-blind-run.txt)). The word list has since been replaced by a model judgement, which got 17 of 20 levels right on a further unseen set, with 9 of 10 risky contracts caught ([covenant-risk-run.txt](covenant-risk-run.txt)). A few sentences of pool rows were also reused in other tests and notes.
 - **We add questions to Intents we mine.** We run miners for contract audit, extraction, classification and CVE look-up, and sent rows to all four pools.
 - **We uploaded CVE truth sources while running a CVE miner.** On 2026-12-21, after `osuwon-cve` (6665) was rejected, we uploaded three truth sources for `CVE_LOOKUP_CVSS`, the Intent that miner serves. The node takes the reference our miner is checked against from truth sources, so this could affect our own result. One of the three reads NVD, the same source our miner reads.
 
@@ -136,3 +136,18 @@ These figures are the result of editing, not how the rows first came out: in the
 ### Review
 
 30 rows drawn with a fixed seed were read in full: 3 were dropped and 4 corrected, mostly because an answer relied on something the question did not show. The same fault was then looked for elsewhere (the remaining invoice, service-level and return rows were read, question and reference answer): 3 more rows were dropped and several corrected. The other 70 code rows were then read in full: none was dropped and 19 were corrected, because an answer relied on an input or earlier code the question does not show, claimed something not quite true, or offered a wrong answer nobody would plausibly give. Both readings were done by the same AI, not by a person.
+
+### Hashes of the prepared files (recorded 2026-12-22)
+
+To show later that the rows did not change between this date and their upload. Each hash is the SHA-256 of one file as it will be sent. The files stay private.
+
+| Intent | Rows | SHA-256 of the upload file |
+|---|---|---|
+| `CODE_PATCH_VERIFY_GENERAL` | 30 | `329f2dae1c968d00df4ef7e23a2c45be300eb9f4f4ec3d08f81b4249ce1965fc` |
+| `CODE_REVIEW_GENERAL` | 28 | `b056a26e770b1c0b0fb8ea7e41918a3fe1e187495fbcfa4a4f16b37d738be5e2` |
+| `INVOICE_LEDGER_RECONCILE_GENERAL` | 22 | `f9c2e950139a264acceb05b4ddbaba078eef6a1dbc40b439d74662d901d56767` |
+| `REGRESSION_VERIFY_GENERAL` | 28 | `cdc7f1730a6173339a6b8bc3ef3e6d77e7c0eefd8cb665b2417f9b6c9d24aa3a` |
+| `RETURN_POLICY_VERIFY_GENERAL` | 16 | `86bcc5af4608e1209ff5f1f47d85e05a4d9162e5d8e610a5bdf6de8c51264f70` |
+| `SLA_COMPLIANCE_GENERAL` | 22 | `b461cd50d004c64cb69186505105e8ecfed7d32634e13526f319422076ee26b3` |
+
+The whole private copy (rows, the cases they were built from, the scripts and the row ids, 37 files) has a list of SHA-256 hashes; the SHA-256 of that list is `2d89901ee21ddf01707f5a29cfbe3a77e1073fc143a0f1ad1119e824cd10c384`.

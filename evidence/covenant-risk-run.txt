@@ -1,3 +1,5 @@
+NOTE added 2026-12-22: the test cases and contracts behind these results were drafted with AI.
+
 Run once, 2026-12-22T14:01Z, against the deployed osuwon-covenant, version 3c3686bb-3ffa-4b3b-a50d-83c354f3dc4c, with the reviewer key.
 Contracts, expected levels and pass mark: tools/covenant-live/blind2-22dec.mjs, committed in df0a5fd and 50615dd before this run.
 

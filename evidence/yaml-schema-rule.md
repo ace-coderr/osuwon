@@ -1,5 +1,7 @@
 # The node now requires input_schema and output_schema (2026-12-22)
 
+> The test cases and contracts behind these results were drafted with AI (note added 2026-12-22).
+
 Rejection text, identical for osuwon-covenant (6718, 05:34:29 UTC) and osuwon-cve (6665, 05:47:18 UTC):
 `YAML schema validation failed: [(root): Must validate "then" as "if" was valid (root): input_schema is required (root): output_schema is required]`
 

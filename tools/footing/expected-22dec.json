@@ -1,0 +1,346 @@
+{
+ "organisations": {
+  "coles.com.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Mimecast"
+   ],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [
+    "Salesforce",
+    "Mimecast"
+   ],
+   "verification": [
+    "Apple",
+    "GlobalSign",
+    "SAP",
+    "Imperva",
+    "OneTrust",
+    "Microsoft",
+    "Miro",
+    "Cisco",
+    "Docusign",
+    "Google",
+    "Figma",
+    "Jamf",
+    "Coursera",
+    "Zscaler",
+    "Atlassian",
+    "Adobe",
+    "Sinch"
+   ]
+  },
+  "telstra.com.au": {
+   "dns": [
+    "Akamai",
+    "Telstra"
+   ],
+   "mail": [
+    "unknown"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [],
+   "verification": [
+    "QuoVadis",
+    "Google",
+    "Meta"
+   ]
+  },
+  "qantas.com": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Akamai"
+   ],
+   "spf": [
+    "Proofpoint"
+   ],
+   "verification": [
+    "Amazon",
+    "Microsoft",
+    "Meta"
+   ]
+  },
+  "commbank.com.au": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Cloudflare"
+   ],
+   "spf": [
+    "Microsoft",
+    "Aventri"
+   ],
+   "verification": [
+    "Microsoft"
+   ]
+  },
+  "westpac.com.au": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [
+    "Microsoft"
+   ],
+   "verification": [
+    "Salesforce",
+    "Adobe",
+    "Flexera",
+    "Atlassian",
+    "Google",
+    "Apple",
+    "Canva",
+    "OpenAI",
+    "Microsoft",
+    "Cisco",
+    "Figma",
+    "Jamf",
+    "Anthropic"
+   ]
+  },
+  "anz.com.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [],
+   "verification": [
+    "Meta",
+    "GlobalSign",
+    "Google"
+   ]
+  },
+  "ato.gov.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "unknown"
+   ],
+   "web": [
+    "Akamai"
+   ],
+   "spf": [
+    "Campaign Monitor",
+    "Amazee.io",
+    "Amazon"
+   ],
+   "verification": [
+    "Apple",
+    "Cisco",
+    "Uber",
+    "Tencent"
+   ]
+  },
+  "medibank.com.au": {
+   "dns": [
+    "unknown"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [
+    "Proofpoint"
+   ],
+   "verification": [
+    "SAP",
+    "Loom",
+    "Microsoft",
+    "Miro",
+    "Meta",
+    "OneTrust",
+    "GlobalSign",
+    "Apple",
+    "Atlassian",
+    "Google",
+    "Postman",
+    "Cisco",
+    "Docusign"
+   ]
+  },
+  "tollgroup.com": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Cloudflare"
+   ],
+   "spf": [
+    "Microsoft",
+    "Valimail",
+    "Salesforce"
+   ],
+   "verification": [
+    "Salesforce",
+    "Adobe",
+    "Anthropic",
+    "Smartsheet",
+    "Microsoft",
+    "Meta",
+    "Apple",
+    "Atlassian"
+   ]
+  },
+  "transurban.com": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [
+    "Proofpoint",
+    "Microsoft"
+   ],
+   "verification": [
+    "VMware",
+    "Miro",
+    "Docusign",
+    "Apple",
+    "GlobalSign",
+    "Atlassian",
+    "Google",
+    "HubSpot",
+    "Gauntlet",
+    "Meta",
+    "Cisco"
+   ]
+  }
+ },
+ "akamai_7d": {
+  "coles.com.au": [
+   "wholly",
+   "through name lookup",
+   "through name lookup"
+  ],
+  "telstra.com.au": [
+   "partly",
+   "no record of reliance",
+   "no record of reliance"
+  ],
+  "qantas.com": [
+   "wholly",
+   "wholly",
+   "through name lookup"
+  ],
+  "commbank.com.au": [
+   "no record of reliance",
+   "no record of reliance",
+   "no record of reliance"
+  ],
+  "westpac.com.au": [
+   "no record of reliance",
+   "no record of reliance",
+   "no record of reliance"
+  ],
+  "anz.com.au": [
+   "wholly",
+   "through name lookup",
+   "no record of reliance"
+  ],
+  "ato.gov.au": [
+   "wholly",
+   "wholly",
+   "through name lookup"
+  ],
+  "medibank.com.au": [
+   "no record of reliance",
+   "no record of reliance",
+   "no record of reliance"
+  ],
+  "tollgroup.com": [
+   "wholly",
+   "through name lookup",
+   "through name lookup"
+  ],
+  "transurban.com": [
+   "no record of reliance",
+   "no record of reliance",
+   "no record of reliance"
+  ]
+ },
+ "questions": [
+  {
+   "name": "iana.org",
+   "record_type": "AAAA",
+   "has_record": true
+  },
+  {
+   "name": "iana.org",
+   "record_type": "CAA",
+   "has_record": true
+  },
+  {
+   "name": "wikipedia.org",
+   "record_type": "NS",
+   "has_record": true
+  },
+  {
+   "name": "gov.au",
+   "record_type": "SOA",
+   "has_record": true
+  },
+  {
+   "name": "_dmarc.telstra.com.au",
+   "record_type": "TXT",
+   "has_record": true
+  },
+  {
+   "name": "www.qantas.com",
+   "record_type": "CNAME",
+   "has_record": true
+  },
+  {
+   "name": "example.com",
+   "record_type": "SRV",
+   "has_record": false
+  },
+  {
+   "name": "8.8.8.8",
+   "record_type": "PTR",
+   "has_record": true
+  },
+  {
+   "name": "no-such-host-osuwon-check.com",
+   "record_type": "A",
+   "has_record": false
+  },
+  {
+   "name": "anz.com.au",
+   "record_type": "MX",
+   "has_record": false
+  }
+ ]
+}

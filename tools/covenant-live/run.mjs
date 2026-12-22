@@ -1,8 +1,8 @@
 // Asks a covenant Worker the ten fresh contracts and scores each answer.
-// Usage: node run.mjs [base-url]      (default: the live Worker). Spends model budget on the live Worker: run it once the day's allowance has reset.
+// Usage: node run.mjs [base-url] [contracts module]      (default: the live Worker). Spends model budget on the live Worker: run it once the day's allowance has reset.
 // Score per contract (0..1, equal weights): every named figure is in the summary; the stated risk level is right; the verdict is right where the
 // text fixes it; the summary reads as 1-2 plain sentences with a risk sentence; every clause is a verbatim quotation. Nothing here calls a judge.
-import { CONTRACTS } from "./contracts.mjs";
+const { CONTRACTS } = await import(process.argv[3] ?? "./contracts.mjs");
 
 const base = process.argv[2] ?? "https://osuwon-covenant.ace-won.workers.dev";
 const norm = (s) => s.toLowerCase().replace(/[\s,]/g, "");

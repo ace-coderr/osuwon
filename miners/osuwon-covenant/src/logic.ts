@@ -48,6 +48,9 @@ export function leadInLength(contract: string): number {
   if (first && contract.slice(first[0].length).trim()) {
     const line = first[0].trim();
     if (line.length <= 400 && !STARTS_AS_CLAUSE.test(line) && INSTRUCTION.test(line)) return first[0].length;
+    // A few words ending in a colon that set no duty are a heading, whatever the words are.
+    const heading = line.length <= 60 && line.endsWith(":") && line.split(/\s+/).length <= 6;
+    if (heading && !STARTS_AS_CLAUSE.test(line) && !MODAL.test(`${line} `) && !DUTY_CUE.test(line)) return first[0].length;
   }
   // "Please list the duties and flag risk. 3.2 The Licensee shall ...": a first sentence that starts with an instruction word and sets no duty itself.
   const sentence = /^(?:please\b|summari[sz]e\b|audit\b|identify\b|extract\b|list\b|flag\b|review\b|tell me\b|parse\b|break\b|here is\b|here's\b|obligation audit\b|compliance check\b)[^\n.?!:]{0,160}[.?!:]\s+(?=\S)/i.exec(contract);
@@ -422,9 +425,41 @@ export const missingClauses = (contract: string) => EXPECTED.filter(([, re]) => 
 
 export type RiskLevel = "low" | "high" | "unlimited";
 
+/*
+ * The three broad exposures below are built from word classes (what is bounded, how a bound is denied, how a party is held back,
+ * who else a party can be made to answer for), not from any one way of writing them.
+ */
+/** What a limit would bound. */
+const EXPOSURE = "(?:liabilit(?:y|ies)|indemnit(?:y|ies)|(?:that|this|the) (?:obligation|duty|exposure)|damages|amount (?:recoverable|payable))";
+const BOUND = "(?:limit|cap|ceiling|maximum)";
+const NO_LIMIT = [
+  "unlimited (?:liability|indemnity)",
+  // "that liability is uncapped", "the indemnity is not subject to any maximum"
+  `${EXPOSURE}[^.;]{0,60}?\\b(?:is|are|shall be|will be|remains?) (?:unlimited|uncapped|not (?:limited|capped|restricted)|not subject to (?:any )?${BOUND})`,
+  // "Nothing in this lease caps the liability", "no other provision restricts that indemnity"
+  `\\b(?:nothing|no (?:other )?(?:term|provision|clause|condition|part|wording))\\b[^.;]{0,60}?\\b(?:limits?|caps?|restricts?|reduces?)\\b[^.;]{0,60}?\\b${EXPOSURE}`,
+  // "There is no ceiling on the liability", "no maximum applies to that indemnity"
+  `\\bno (?:financial |monetary |upper )?${BOUND}(?: applies| shall apply)? (?:on|to|of|for)\\b[^.;]{0,60}?\\b${EXPOSURE}`,
+  // "without limit", "without any ceiling"; "including without limitation" only introduces examples
+  `(?<!\\binclud(?:es?|ing),? )\\bwithout (?:any )?(?:upper )?${BOUND}(?:ation)?\\b`,
+  "\\buncapped\\b",
+].join("|");
+
+const HELD_BACK = "(?:(?:shall|must|may|will) not|(?:agrees?|undertakes?) not to|(?:shall|must|will) refrain from|(?:is|are) (?:prohibited|restrained|barred) from)";
+const RIVALRY = "(?:compet(?:e|es|ed|ing|ition|itor|itors)\\b|rival|solicit|poach|entice|canvass|similar (?:business|services?|trade|practice))";
+const RESTRAINT = [`${HELD_BACK}\\b[^.;]{0,100}?\\b${RIVALRY}`, "(?:shall|must|may|will) not (?:\\w+ ){0,3}serve", "non-?compet"].join("|");
+
+/** People and bodies whose conduct a party can be made to answer for. */
+const OTHERS = "(?:sub-?\\w+|affiliates?|agents?|employees?|staff|personnel|partners?|suppliers?|contractors?|distributors?|dealers?|resellers?|representatives?|licensees?|franchisees?|subsidiar(?:y|ies)|users?|guests?|members?|drivers?|workers?|officers?|volunteers?|third part(?:y|ies))";
+const FOR_OTHERS = [
+  `\\b(?:procure|ensure|see to it|cause)\\b[^.;]{0,50}?\\b${OTHERS}\\b[^.;]{0,80}?\\b(?:compl(?:y|ies|iance)|observes?|adheres?|abides?|performs?|follows?|meets?|refrains?|does not|do not)\\b`,
+  `\\b(?:is|are|remains?|shall be|will be) (?:fully |also |jointly )?(?:liable|responsible|answerable) for (?:the |any |all )?(?:acts?|omissions?|conduct|defaults?|breach(?:es)?|negligence)\\b[^.;]{0,30}?\\bof\\b[^.;]{0,30}?\\b${OTHERS}`,
+  "remains? (?:fully )?responsible for (?:any |the )?(?:approved )?(?:sub|third)",
+].join("|");
+
 /** Each pattern names a term that exposes someone; `level` is "unlimited" when the exposure has no cap. */
 const RISKS: [risk: string, re: RegExp, level: Exclude<RiskLevel, "low">][] = [
-  ["unlimited liability", /unlimited liability|liability (?:is |shall be )?unlimited|without limit(?:ation)?\b|\bwithout (?:any )?(?:limit|cap)\b|no (?:limit|cap) (?:on|to|of) (?:its |the )?(?:liability|indemnity)|(?:nothing|no provision) in this (?:agreement|contract|clause)[^.]{0,40}\blimits?\b|(?:is|are|shall be) not (?:limited|capped|subject to (?:any )?(?:limit|cap))/i, "unlimited"],
+  ["unlimited liability", new RegExp(NO_LIMIT, "i"), "unlimited"],
   ["liability is unlimited outside the cap, because the cap does not apply to its carve-outs", /\b(?:cap|limit(?:ation)?)(?: of liability)? (?:does|shall) not apply (?:to|in)\b/i, "unlimited"],
   ["automatic renewal", /auto(?:matic(?:ally)?)?[- ]renew|renews?(?:\s+\w+){0,2}\s+automatically|renews? for (?:another|a further|successive)/i, "high"],
   ["one party can change or end the terms alone", /(?:sole|absolute) discretion|at any time without (?:notice|cause)|may (?:amend|modify|change)[^.]{0,40}without|\bmay terminate\b[^.]{0,60}\bat any time\b/i, "high"],
@@ -433,10 +468,10 @@ const RISKS: [risk: string, re: RegExp, level: Exclude<RiskLevel, "low">][] = [
   ["non-refundable payment", /non-?\s?refundable/i, "high"],
   ["perpetual or irrevocable grant", /perpetual|irrevocabl/i, "high"],
   ["broad waiver", /waives? (?:all|any)/i, "high"],
-  ["a restriction on competing or soliciting", /(?:shall|must|will) not [^.]{0,80}\bcompetitors?\b|(?:shall|must|may|will) not (?:\w+ ){0,3}(?:serve|compete|solicit)|non-?compet/i, "high"],
+  ["a restriction on competing or soliciting", new RegExp(RESTRAINT, "i"), "high"],
   ["a termination right for one side only", /\bmay not terminate\b|no (?:equivalent|corresponding) (?:right|termination)|only the \w+ may terminate/i, "high"],
   ["money held back as retention, a cash-flow risk", /\bretention\b/i, "high"],
-  ["responsibility for another party's conduct", /(?:procure|ensure)[^.]{0,60}(?:sub-?\w+|affiliates?|third part\w+)[^.]{0,60}compl|remain(?:s)? (?:fully )?responsible for (?:any |the )?(?:approved )?(?:sub|third)/i, "high"],
+  ["responsibility for another party's conduct", new RegExp(FOR_OTHERS, "i"), "high"],
   ["exclusions that narrow the warranty", /does not cover|except for damage|excluded from the warranty/i, "high"],
 ];
 

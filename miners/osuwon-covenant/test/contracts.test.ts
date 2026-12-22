@@ -34,14 +34,9 @@ const CONTRACTS: { id: string; risk: "unlimited" | "high" | "low"; figures: stri
     text: "Set out the steps. The Purchaser paid a holding fee of AUD 1,250 on reservation, which the Dealer confirms it has received. The remaining AUD 3,750 is payable on collection." },
 ];
 
-// Known gaps, found on 2026-12-22 when these contracts replaced the pool rows. The expectations are what a careful reader would
-// say, and the miner gets them wrong: its risk rules were fitted to the wording of the pool rows. Listed as "todo" so the run
-// reports them without failing; they are not fixed or deployed.
-const GAPS: Record<string, string> = {
-  "indemnity-no-ceiling": "an indemnity that no other term limits is read as low risk",
-  restraint: "a ban on working for a competitor after the engagement is read as low risk unless worded as on the pool rows",
-  "flow-down": "a duty to make third parties comply is read as low risk unless it names sub-distributors",
-};
+// Three of these were read as low risk when they were first run, on 2026-12-22, and the "Terms to check:" heading was read as a
+// clause. The rules were then widened. They were widened knowing these contracts, so passing them shows no more than that the
+// faults are fixed; the unseen score is in evidence/covenant-blind-run.txt.
 
 let caller = 0;
 /** The model is stood in for by the rule reading of the same clauses, so the test needs no AI and gives the same answer each run. */
@@ -62,7 +57,7 @@ const askWorker = async (prompt: string) => {
   return { res, body: (await res.json()) as any, lead };
 };
 for (const c of CONTRACTS) {
-  test(`${c.id}: figures, risk judgement and plain shape`, { todo: GAPS[c.id] }, async () => {
+  test(`${c.id}: figures, risk judgement and plain shape`, async () => {
     const { res, body, lead } = await askWorker(c.text);
     assert.equal(res.status, 200, JSON.stringify(body).slice(0, 200));
     assert.equal(await verifyEnvelope(body), true);
@@ -111,11 +106,11 @@ test("the question in front of a clause is not clause 1", () => {
   for (const keep of ["1. The Hirer shall collect.\n2. The Owner shall insure.", "CATERING AGREEMENT\nThe Caterer shall supply lunch.", "Contract: (1) Caterer supplies the menu by 4 June 2027.", "The Hirer shall pay EUR 90. Who insures the marquee?"]) assert.equal(leadInLength(keep), 0, keep);
 });
 
-test('a label such as "Terms to check:" on its own line is not clause 1', { todo: "only a few label words are recognised" }, () => {
+test('a label such as "Terms to check:" on its own line is not clause 1', () => {
   assert.equal(leadInLength("Terms to check:\nThis lease runs for 9 months."), "Terms to check:\n".length);
 });
 
-test('"No other term of this licence limits that indemnity" is unlimited liability', { todo: GAPS["indemnity-no-ceiling"] }, async () => {
+test('"No other term of this licence limits that indemnity" is unlimited liability', async () => {
   const { body } = await askWorker(CONTRACTS[1].text);
   assert.equal(body.result.risk.level, "unlimited");
   assert.match(body.result.summary, /Risk: unlimited; unlimited liability/);

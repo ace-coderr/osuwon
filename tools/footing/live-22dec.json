@@ -1,0 +1,288 @@
+{
+ "at": "2026-12-22T21:41:01.618Z",
+ "target": "https://osuwon-footing.ace-won.workers.dev",
+ "layers": {
+  "dns": {
+   "expected": 11,
+   "found": 11,
+   "missed": 0,
+   "wrong": 0
+  },
+  "mail": {
+   "expected": 9,
+   "found": 9,
+   "missed": 0,
+   "wrong": 0
+  },
+  "web": {
+   "expected": 10,
+   "found": 10,
+   "missed": 0,
+   "wrong": 0
+  },
+  "spf": {
+   "expected": 15,
+   "found": 15,
+   "missed": 0,
+   "wrong": 0
+  },
+  "verification": {
+   "expected": 76,
+   "found": 71,
+   "missed": 5,
+   "wrong": 1
+  }
+ },
+ "outage": {
+  "cases": 30,
+  "right": 30
+ },
+ "questions": {
+  "cases": 10,
+  "right": 10
+ },
+ "misses": [
+  "telstra.com.au verification: missed QuoVadis",
+  "telstra.com.au verification: not expected DigiCert",
+  "westpac.com.au verification: missed OpenAI",
+  "westpac.com.au verification: missed Anthropic",
+  "tollgroup.com verification: missed Anthropic",
+  "transurban.com verification: missed Gauntlet"
+ ],
+ "got": {
+  "coles.com.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Mimecast"
+   ],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [
+    "Mimecast",
+    "Salesforce"
+   ],
+   "verification": [
+    "SAP",
+    "Microsoft",
+    "GlobalSign",
+    "Google",
+    "Apple",
+    "OneTrust",
+    "Cisco",
+    "Miro",
+    "Figma",
+    "Imperva",
+    "Docusign",
+    "Adobe",
+    "Sinch",
+    "Zscaler",
+    "Atlassian",
+    "Jamf",
+    "Coursera"
+   ]
+  },
+  "telstra.com.au": {
+   "dns": [
+    "Akamai",
+    "Telstra"
+   ],
+   "mail": [
+    "unknown"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [],
+   "verification": [
+    "Meta",
+    "DigiCert",
+    "Google"
+   ]
+  },
+  "qantas.com": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Akamai"
+   ],
+   "spf": [
+    "Proofpoint"
+   ],
+   "verification": [
+    "Microsoft",
+    "Meta",
+    "Amazon"
+   ]
+  },
+  "commbank.com.au": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Cloudflare"
+   ],
+   "spf": [
+    "Microsoft",
+    "Aventri"
+   ],
+   "verification": [
+    "Microsoft"
+   ]
+  },
+  "westpac.com.au": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [
+    "Microsoft"
+   ],
+   "verification": [
+    "Salesforce",
+    "Adobe",
+    "Apple",
+    "Atlassian",
+    "Canva",
+    "Cisco",
+    "Microsoft",
+    "Figma",
+    "Flexera",
+    "Google",
+    "Jamf"
+   ]
+  },
+  "anz.com.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [],
+   "verification": [
+    "GlobalSign",
+    "Google",
+    "Meta"
+   ]
+  },
+  "ato.gov.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "unknown"
+   ],
+   "web": [
+    "Akamai"
+   ],
+   "spf": [
+    "Campaign Monitor",
+    "Amazee.io",
+    "Amazon"
+   ],
+   "verification": [
+    "Tencent",
+    "Cisco",
+    "Uber",
+    "Apple"
+   ]
+  },
+  "medibank.com.au": {
+   "dns": [
+    "unknown"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [
+    "Proofpoint"
+   ],
+   "verification": [
+    "Microsoft",
+    "Apple",
+    "Atlassian",
+    "Cisco",
+    "Docusign",
+    "Meta",
+    "GlobalSign",
+    "Google",
+    "Loom",
+    "Miro",
+    "OneTrust",
+    "Postman",
+    "SAP"
+   ]
+  },
+  "tollgroup.com": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Cloudflare"
+   ],
+   "spf": [
+    "Valimail",
+    "Microsoft",
+    "Salesforce"
+   ],
+   "verification": [
+    "Salesforce",
+    "Apple",
+    "Adobe",
+    "Atlassian",
+    "Smartsheet",
+    "Microsoft",
+    "Meta"
+   ]
+  },
+  "transurban.com": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [
+    "Proofpoint",
+    "Microsoft"
+   ],
+   "verification": [
+    "VMware",
+    "GlobalSign",
+    "Apple",
+    "Atlassian",
+    "Cisco",
+    "Docusign",
+    "Meta",
+    "Google",
+    "HubSpot",
+    "Miro"
+   ]
+  }
+ }
+}

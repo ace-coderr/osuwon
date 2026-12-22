@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T21:38:05.168Z",
+ "at": "2026-12-22T21:43:37.702Z",
  "target": "local",
  "layers": {
   "dns": {
@@ -65,23 +65,23 @@
     "Salesforce"
    ],
    "verification": [
-    "Adobe",
     "GlobalSign",
-    "Figma",
-    "Microsoft",
-    "Miro",
-    "OneTrust",
-    "Apple",
-    "Imperva",
-    "SAP",
-    "Google",
-    "Zscaler",
-    "Jamf",
-    "Coursera",
     "Docusign",
+    "Imperva",
+    "Coursera",
     "Cisco",
+    "Adobe",
+    "Apple",
+    "Figma",
+    "Jamf",
+    "Google",
+    "OneTrust",
+    "Sinch",
     "Atlassian",
-    "Sinch"
+    "SAP",
+    "Miro",
+    "Microsoft",
+    "Zscaler"
    ]
   },
   "telstra.com.au": {
@@ -97,9 +97,9 @@
    ],
    "spf": [],
    "verification": [
-    "Meta",
+    "Google",
     "DigiCert",
-    "Google"
+    "Meta"
    ]
   },
   "qantas.com": {
@@ -116,9 +116,9 @@
     "Proofpoint"
    ],
    "verification": [
-    "Microsoft",
+    "Meta",
     "Amazon",
-    "Meta"
+    "Microsoft"
    ]
   },
   "commbank.com.au": {
@@ -197,9 +197,9 @@
     "Amazon"
    ],
    "verification": [
-    "Apple",
     "Cisco",
     "Tencent",
+    "Apple",
     "Uber"
    ]
   },
@@ -249,12 +249,12 @@
    ],
    "verification": [
     "Microsoft",
-    "Smartsheet",
+    "Adobe",
+    "Apple",
     "Atlassian",
     "Meta",
-    "Adobe",
-    "Salesforce",
-    "Apple"
+    "Smartsheet",
+    "Salesforce"
    ]
   },
   "transurban.com": {

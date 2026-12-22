@@ -117,6 +117,7 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
         providers: providersOf(o).map(({ provider, services, strength }) => ({ provider, services, strength })),
         unrecognised_records: o.records.filter((r) => !r.provider).length + o.unrecognised_txt.length,
         records: o.records,
+        spf_records: o.spf_records,
         unrecognised_txt: o.unrecognised_txt,
         notes: o.notes,
       })),

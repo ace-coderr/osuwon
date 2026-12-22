@@ -21,8 +21,10 @@ export interface Finding {
   record_type: "NS" | "MX" | "SPF" | "CNAME" | "TXT";
   /** The name that was looked up. */
   name: string;
-  /** The record as the resolver gave it. */
+  /** The record as the resolver gave it. For SPF it is the term; the whole record is in spf_records under the same name. */
   record: string;
+  /** Further records of the same kind at the same name that point at the same service. */
+  also?: string[];
   /** The part of the record the provider was read from. */
   match: string;
   provider: string | null;
@@ -135,6 +137,8 @@ export interface Organisation {
   state: "read" | "no such domain" | "could not be read";
   lookups: Record<"NS" | "MX" | "TXT" | "CNAME", State>;
   records: Finding[];
+  /** Each SPF record read, once. */
+  spf_records: { name: string; record: string; ttl: number | null; read_at: string }[];
   /** TXT records that match nothing in the list, shortened. Who they belong to is unknown. */
   unrecognised_txt: string[];
   notes: string[];
@@ -150,6 +154,22 @@ function finding(layer: Layer, type: Finding["record_type"], name: string, recor
     provider: p?.vendor ?? null, service: p?.service ?? null, strength, ttl: from.ttl, read_at: from.read_at,
     ...(via && { via }), ...(own && { note: "a name under the domain itself; DNS does not say who runs it" }),
   };
+}
+
+/** Records that say the same thing are kept as one finding. Records with no known provider stay apart, since their targets differ. */
+function grouped(records: Finding[]): Finding[] {
+  const by = new Map<string, Finding>();
+  const out: Finding[] = [];
+  for (const f of records) {
+    const key = `${f.record_type} ${f.name} ${f.service} ${f.strength}`;
+    const first = f.provider ? by.get(key) : undefined;
+    if (first) (first.also ??= []).push(f.record.slice(0, 120));
+    else {
+      out.push(f);
+      if (f.provider) by.set(key, f);
+    }
+  }
+  return out;
 }
 
 async function readDomain(domain: string, ask: (name: string, type: RecordType) => Promise<Lookup>, follow: { left: number }): Promise<Organisation> {
@@ -191,27 +211,29 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
   // SPF: each permitted sender, then the includes that name no known provider, a few levels down.
   let addresses = 0;
   let skipped = 0;
+  const spfRead: Organisation["spf_records"] = [];
   const visited = new Set<string>([domain]);
   let level: { name: string; record: string; ttl: number | null; read_at: string; via: string[] }[] = spfs.map((record) => ({ name: domain, record, ttl: txt.ttl, read_at: txt.read_at, via: [domain] }));
   for (let depth = 0; level.length && depth <= MAX_DEPTH; depth++) {
     const next: { name: string; via: string[] }[] = [];
     for (const s of level) {
       const spf = parseSpf(s.record);
+      spfRead.push({ name: s.name, record: s.record.slice(0, 1200), ttl: s.ttl, read_at: s.read_at });
       addresses += spf.addresses;
       const chain = depth ? s.via : undefined;
       for (const m of spf.macros) {
-        records.push({ ...finding("email sending", "SPF", s.name, s.record, m.term, "spf", m.suffix, "authorised to send email", s, domain, chain), note: "the name is built per message; the provider is read from its fixed ending" });
+        records.push({ ...finding("email sending", "SPF", s.name, m.term, m.term, "spf", m.suffix, "authorised to send email", s, domain, chain), note: "the name is built per message; the provider is read from its fixed ending" });
       }
       for (const target of [...spf.includes, ...(spf.redirect ? [spf.redirect] : [])]) {
         const term = target === spf.redirect ? `redirect=${target}` : `include:${target}`;
-        const f = finding("email sending", "SPF", s.name, s.record, term, "spf", target, "authorised to send email", s, domain, chain);
+        const f = finding("email sending", "SPF", s.name, term, term, "spf", target, "authorised to send email", s, domain, chain);
         records.push(f);
         if ((f.provider && !forwards(target)) || visited.has(target)) continue;
         visited.add(target);
         next.push({ name: target, via: [...s.via, target] });
       }
       for (const h of spf.hosts) {
-        records.push(finding("email sending", "SPF", s.name, s.record, h.term, "spf", h.host, "authorised to send email", s, domain, chain));
+        records.push(finding("email sending", "SPF", s.name, h.term, h.term, "spf", h.host, "authorised to send email", s, domain, chain));
       }
     }
     if (depth === MAX_DEPTH) {
@@ -239,7 +261,7 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
     CNAME: web.every((l) => l.state === "failed") ? "lookup failed" as State : seen.size ? "found" as State : "none" as State,
   };
   if (ns.state === "ok" && ns.records.length === 0 && isSubdomain(domain)) notes.push("No NS records at this name: it sits inside a parent zone, so its DNS host is the parent's.");
-  return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, records, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
+  return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, records: grouped(records), spf_records: spfRead, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
 }
 
 export async function readDomains(domains: string[], fetcher?: Fetcher): Promise<Organisation[]> {
@@ -301,7 +323,8 @@ export function sharedProviders(orgs: Organisation[]) {
         each: list.map((l) => {
           // The strongest records first; the organisation's own list has them all.
           const records = [...l.records].sort((a, b) => RANK[b.strength] - RANK[a.strength]);
-          return { domain: l.domain, strength: l.strength, services: l.services, records: records.slice(0, 2), more_records: Math.max(0, records.length - 2) };
+          const [{ record_type, name, record, ttl, read_at }] = records;
+          return { domain: l.domain, strength: l.strength, services: l.services, records: [{ record_type, name, record, ttl, read_at, strength: records[0].strength }], more_records: records.length - 1 };
         }),
       };
     })

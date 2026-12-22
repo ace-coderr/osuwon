@@ -19,6 +19,9 @@ provider, or that only forward other senders' records, are followed a few steps.
 - **authorised to send email**: SPF permits it. That is permission, not proof of use.
 - **verified at some point**: a TXT verification record. It does not show the service is still used.
 
+## Records
+Records of the same kind that point at one service are one entry, with the others under `also`. For SPF the entry's record is the term (`include:...`); each whole SPF record is listed once in `spf_records`.
+
 ## Providers
 `src/providers.json` maps host suffixes and TXT prefixes to companies and carries a version. A record that matches nothing is reported as unknown. Verification records of AI vendors are not listed and show as unknown.
 

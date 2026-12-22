@@ -24,7 +24,8 @@ const DATE_LIKE = /\b(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})\b/;
 const EMAIL = /\b[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}\b/g;
 const URL_RE = /\bhttps?:\/\/[^\s"'<>)\]]+/g;
 const PERCENT = /\b\d{1,12}(?:\.\d{1,8})?\s?%/g;
-const PHONE = /(?<![\w\/.-])\+?\d{1,3}[ -]?(?:\(\d{2,4}\)[ -]?)?\d{3}[ -]\d{3,4}(?:[ -]\d{2,4})?(?![\w\/-])/g;
+// A number with a "+" keeps its country code whatever the grouping ("+233 24 555 0183"); one without it needs the usual 3 + 3-4 grouping.
+const PHONE = /(?<![\w\/.-])(?:\+\d{1,3}[ -]?(?:\(\d{1,4}\)[ -]?)?\d{2,4}(?:[ -]\d{2,4}){1,3}|\d{1,3}[ -]?(?:\(\d{2,4}\)[ -]?)?\d{3}[ -]\d{3,4}(?:[ -]\d{2,4})?)(?![\w\/-])/g;
 const AMOUNT = "([$€£₦]?\\s?\\d[\\d,]{0,30}(?:\\.\\d{1,2})?)";
 
 const firstDate = (doc: string) => {

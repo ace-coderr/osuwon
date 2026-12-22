@@ -179,3 +179,11 @@ test("a list field that the small model gave one item for is read again by the l
   assert.match(body.result.fields.organisations, /Dangote Refinery/);
   assert.ok(calls.some((m) => m.includes("granite")) && calls.some((m) => m.includes("mistral")), calls.join());
 });
+
+test("a phone number written with a plus keeps its country code, whatever the grouping", () => {
+  assert.equal(ruleValue("phone", "Please call me on +233 24 555 0183 if you cannot attend."), "+233 24 555 0183");
+  assert.equal(ruleValue("phone", "Call +234 803 555 0147 today."), "+234 803 555 0147");
+  assert.equal(ruleValue("phone", "Tel: +44 20 7946 0958."), "+44 20 7946 0958");
+  assert.equal(ruleValue("phone", "Tel: 415 555 0132."), "415 555 0132");
+  assert.equal(ruleValue("phone", "Invoice dated 2026-12-12 for 12 000 items"), null);
+});

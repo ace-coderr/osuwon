@@ -2,7 +2,7 @@ import { invalidInput, tooLarge } from "../../../packages/core/src/errors.ts";
 import { isDnsName } from "../../../packages/feeds/src/doh.ts";
 import { host, lookup, type Lookup, type RecordType } from "./dns.ts";
 import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
-import { findProviders, matchRecord, type Kind } from "./providers.ts";
+import { findProviders, forwards, matchRecord, vendorNamed, type Kind } from "./providers.ts";
 
 export const MAX_DOMAINS = 6;
 /** Cloudflare's free plan allows 50 outgoing calls a request. What the domains' own lookups leave under 46 is shared between them for SPF includes. */
@@ -95,14 +95,15 @@ export interface Spf {
   /** Hosts named by a:, mx: and exists: terms. */
   hosts: { term: string; host: string }[];
   addresses: number;
-  macros: number;
+  /** Names built per message; only their fixed ending can be read. */
+  macros: { term: string; suffix: string }[];
 }
 
 export const isSpf = (txt: string) => /^v=spf1(\s|$)/i.test(txt);
 
 /** Only terms that let a sender pass are read; a term marked "-", "~" or "?" permits nothing. */
 export function parseSpf(txt: string): Spf {
-  const out: Spf = { includes: [], redirect: null, hosts: [], addresses: 0, macros: 0 };
+  const out: Spf = { includes: [], redirect: null, hosts: [], addresses: 0, macros: [] };
   let hasAll = false;
   for (const term of txt.trim().split(/\s+/).slice(1)) {
     const lower = term.toLowerCase();
@@ -113,8 +114,10 @@ export function parseSpf(txt: string): Spf {
     if (r) out.redirect = host(r[1]);
     if (!m) continue;
     const target = host(m[3].split("/")[0]);
-    if (target.includes("%{")) out.macros++;
-    else if (!isDnsName(target)) continue;
+    if (target.includes("%{")) {
+      const suffix = target.slice(target.lastIndexOf("}") + 1).replace(/^\./, "");
+      if (suffix.includes(".") && isDnsName(suffix)) out.macros.push({ term: `${m[2]}:${target}`, suffix });
+    } else if (!isDnsName(target)) continue;
     else if (m[2] === "include") out.includes.push(target);
     else out.hosts.push({ term: `${m[2]}:${target}`, host: target });
   }
@@ -182,7 +185,7 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
     if (isSpf(record)) continue;
     const p = matchRecord("txt", record);
     if (!p) unrecognised.push(record.length > 80 ? `${record.slice(0, 77)}...` : record);
-    else records.push(finding("domain verification", "TXT", domain, record, p.txt!.find((t) => record.toLowerCase().startsWith(t))!, "txt", record, "verified at some point", txt, domain));
+    else records.push(finding("domain verification", "TXT", domain, record, p.txt!.find((t) => record.toLowerCase().includes(t)) ?? record.slice(0, 60), "txt", record, "verified at some point", txt, domain));
   }
 
   // SPF: each permitted sender, then the includes that name no known provider, a few levels down.
@@ -195,13 +198,15 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
     for (const s of level) {
       const spf = parseSpf(s.record);
       addresses += spf.addresses;
-      if (spf.macros) notes.push(`An SPF term at ${s.name} is built per message (a macro) and cannot be read from DNS alone.`);
       const chain = depth ? s.via : undefined;
+      for (const m of spf.macros) {
+        records.push({ ...finding("email sending", "SPF", s.name, s.record, m.term, "spf", m.suffix, "authorised to send email", s, domain, chain), note: "the name is built per message; the provider is read from its fixed ending" });
+      }
       for (const target of [...spf.includes, ...(spf.redirect ? [spf.redirect] : [])]) {
         const term = target === spf.redirect ? `redirect=${target}` : `include:${target}`;
         const f = finding("email sending", "SPF", s.name, s.record, term, "spf", target, "authorised to send email", s, domain, chain);
         records.push(f);
-        if (f.provider || visited.has(target)) continue;
+        if ((f.provider && !forwards(target)) || visited.has(target)) continue;
         visited.add(target);
         next.push({ name: target, via: [...s.via, target] });
       }
@@ -336,17 +341,19 @@ export function providerMatcher(query: string) {
         : f.service !== null && services.has(f.service);
   return {
     recognised: named.length > 0 || suffix !== null,
+    hint: suffix && vendorNamed(suffix) ? `Only records pointing at ${suffix} are counted; ask for "${vendorNamed(suffix)}" to include all of its services.` : null,
     matched_as: suffix ? [`records pointing at ${suffix}`] : wholeVendor ? [...vendors] : [...services],
     hit,
   };
 }
 
 export function askProvider(query: string, orgs: Organisation[]) {
-  const { recognised, matched_as, hit } = providerMatcher(query);
+  const { recognised, matched_as, hint, hit } = providerMatcher(query);
   const domains = orgs.map((org) => {
     const records = recognised ? org.records.filter(hit) : [];
+    const partial = Object.values(org.lookups).includes("lookup failed");
     const answer: Strength | "no record found" | "not answered" =
-      !recognised || org.state !== "read" ? "not answered" : records.length ? strongest(records) : "no record found";
+      !recognised || org.state !== "read" ? "not answered" : records.length ? strongest(records) : partial ? "not answered" : "no record found";
     return { domain: org.domain, answer, records };
   });
   const list = (a: string) => domains.filter((d) => d.answer === a).map((d) => d.domain);
@@ -354,6 +361,7 @@ export function askProvider(query: string, orgs: Organisation[]) {
     asked: query,
     recognised,
     matched_as,
+    ...(hint && { hint }),
     in_use_now: list("in use now"),
     authorised_to_send_email_only: list("authorised to send email"),
     verification_record_only: list("verified at some point"),
@@ -395,6 +403,8 @@ export function summarise(orgs: Organisation[], shared: ReturnType<typeof shared
     parts.push(now.length ? `${orgs[0].domain}: in use now, ${andList(now)}.` : `${orgs[0].domain}: no known provider was found in an NS, MX or CNAME record.`);
     if (may.length) parts.push(`Authorised to send email: ${andList(may)}.`);
   }
+  if (asked?.hint) parts.push(asked.hint);
+  if (asked && asked.not_answered.length && asked.recognised) parts.push(`Not answered for ${andList(asked.not_answered)}.`);
   for (const o of unread) parts.push(`${o.domain}: ${o.state}.`);
   return `${parts.join(" ")} ${EXPOSURE}`.trim();
 }

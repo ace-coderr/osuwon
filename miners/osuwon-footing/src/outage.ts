@@ -88,7 +88,7 @@ function services(org: Organisation, hit: (f: Finding) => boolean, provider: str
   } else if (dnsAll) {
     const e = nameLookup(org.domain, cname.length ? cname : ns, duration);
     add("website", "through name lookup", "full", `the site may be running elsewhere, but its name depends on ${provider}. ${e.effect}`, e.basis, nsHit);
-  } else if (org.lookups.CNAME === "lookup failed") add("website", "could not be read", "unknown", "the lookup of the www name failed.", [], []);
+  } else if (org.lookups.CNAME === "lookup failed" || org.lookups.NS === "lookup failed") add("website", "could not be read", "unknown", "a lookup needed to say so failed.", [], []);
   else add("website", "no record of reliance", "none found", cname.length ? `the www name's CNAME records do not point at ${provider}.` : `the www name has no CNAME record; an address record does not say who hosts the site.`, [], cname);
 
   // Incoming email: the MX records.
@@ -97,6 +97,7 @@ function services(org: Organisation, hit: (f: Finding) => boolean, provider: str
   else if (mxHit.length === mx.length) add("incoming email", "wholly", "full", `mail to ${org.domain} is not accepted. ${mailWaits(duration)}`, ["rfc5321-4.5.4.1"], mxHit);
   else if (dnsAll) add("incoming email", "through name lookup", "full", `once cached records expire, senders cannot look up where to deliver mail for ${org.domain}. ${mailWaits(duration)}`, ["rfc5321-5.1", "rfc5321-4.5.4.1"], nsHit);
   else if (mxHit.length) add("incoming email", "partly", "reduced", `senders try the MX hosts that are not ${provider}'s, so mail can still arrive there. DNS does not show whether that route holds the same mailboxes.`, ["rfc5321-5.1"], mx);
+  else if (org.lookups.NS === "lookup failed") add("incoming email", "could not be read", "unknown", "the NS lookup failed, so it is not known whether the address could still be looked up.", [], mx);
   else add("incoming email", "no record of reliance", "none found", `no MX record points at ${provider}.`, [], mx);
 
   return out;
@@ -106,7 +107,7 @@ const andList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).j
 const RELIES: Relies[] = ["wholly", "partly", "through name lookup"];
 
 export function simulate(query: string, duration: Duration, orgs: Organisation[]) {
-  const { recognised, matched_as, hit } = providerMatcher(query);
+  const { recognised, matched_as, hint, hit } = providerMatcher(query);
   const organisations = orgs.map((org) => {
     if (!recognised || org.state !== "read") return { domain: org.domain, affected: "unknown" as const, services: [] as Effect[], open_questions: [org.state !== "read" ? `The records of ${org.domain}: ${org.state}.` : `Which records would be ${query}'s?`] };
     const list = services(org, hit, query, duration);
@@ -128,13 +129,14 @@ export function simulate(query: string, duration: Duration, orgs: Organisation[]
   const parts: string[] = [];
   if (!recognised) parts.push(`"${query}" is not in the provider list, so no outage can be simulated for it. Use a name from the list or a host name such as pphosted.com.`);
   else {
-    parts.push(`Simulated outage of ${query} lasting ${DURATIONS[duration]}.`);
-    if (lost.names.length) parts.push(`Name lookup fails for ${andList(lost.names)}.`);
-    if (lost.web.length) parts.push(`Website unreachable: ${andList(lost.web)}.`);
-    if (lost.mail.length) parts.push(`Incoming email stops: ${andList(lost.mail)}.`);
-    if (reduced.length) parts.push(`Reduced exposure, with another provider in DNS: ${andList(reduced)}.`);
+    parts.push(`Simulated outage of ${query} lasting ${DURATIONS[duration]}, on the stated assumptions.`);
+    if (lost.names.length) parts.push(`In the simulation, name lookup would fail for ${andList(lost.names)}.`);
+    if (lost.web.length) parts.push(`The website would be unreachable for ${andList(lost.web)}.`);
+    if (lost.mail.length) parts.push(`Incoming email would not be delivered for ${andList(lost.mail)}${duration === "24h" ? " until the provider returns" : ""}.`);
+    if (reduced.length) parts.push(`Another provider appears in DNS, so exposure is reduced, for ${andList(reduced)}.`);
     if (!lost.names.length && !lost.web.length && !lost.mail.length && !reduced.length) parts.push("No name lookup, website or incoming email of these domains was found to rely on it in DNS.");
     if (unknown.length) parts.push(`Unknown: ${andList(unknown)}.`);
+    if (hint) parts.push(hint);
   }
 
   return {

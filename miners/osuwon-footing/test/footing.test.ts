@@ -76,7 +76,7 @@ test("only SPF terms that permit a sender are read", () => {
   assert.deepEqual(spf.includes, ["a.net"]);
   assert.deepEqual(spf.hosts, [{ term: "a:mail.e.net", host: "mail.e.net" }]);
   assert.equal(spf.redirect, "g.net");
-  assert.equal(spf.macros, 1);
+  assert.deepEqual(spf.macros, [{ term: "include:%{d}.f.net", suffix: "f.net" }]);
   assert.equal(parseSpf("v=spf1 redirect=g.net -all").redirect, null);
   assert.equal(txtValue('"abc" "d\\"e"'), 'abcd"e');
 });
@@ -207,4 +207,28 @@ test("an outage needs a known provider and a listed duration", async () => {
   for (const path of ["/footing?domains=solo.org&provider=cloudflare&duration=2d", "/footing?domains=solo.org&duration=24h", "/footing?domains=solo.org&name=solo.org&record_type=A"]) {
     assert.equal((await call(path, OUT)).res.status, 400, path);
   }
+});
+
+test("a per-message SPF name is read by its fixed ending, and quoted TXT values still match", () => {
+  const spf = parseSpf("v=spf1 include:%{ir}.%{v}.%{d}.spf.has.pphosted.com exists:%{i}._spf.mta.salesforce.com -all");
+  assert.deepEqual(spf.macros.map((m) => m.suffix), ["spf.has.pphosted.com", "_spf.mta.salesforce.com"]);
+  assert.equal(matchRecord("spf", spf.macros[0].suffix)?.vendor, "Proofpoint");
+  assert.equal(matchRecord("txt", "\"vmware-cloud-verification-1\",")?.vendor, "VMware");
+  assert.equal(matchRecord("txt", "2849mvt.impervadns.net")?.vendor, "Imperva");
+});
+
+test("a failed lookup is never reported as no record", async () => {
+  const flaky = (zone: Zone, dead: string) => { const ok = resolver(zone); return async (url: string) => (decodeURIComponent(url).includes(dead) ? new Response("", { status: 500 }) : ok(url)); };
+  const get = async (path: string) => ((await (await worker.fetch(new Request(`https://x.test${path}`), { FETCHER: flaky(OUT, "name=other.org&type=NS") })).json()) as any).result;
+  const q = (await get("/footing?domains=other.org,solo.org&provider=proofpoint")).provider_query;
+  assert.deepEqual(q.not_answered, ["other.org"]);
+  assert.deepEqual(q.no_record_found, ["solo.org"]);
+  const o = (await get("/footing?domains=other.org&provider=cloudflare&duration=7d")).outage.organisations[0];
+  assert.ok(o.services.every((s: any) => s.relies === "could not be read"));
+  assert.equal(o.affected, "unknown");
+});
+
+test("a company asked as a host name says what it leaves out", async () => {
+  const r = (await call("/footing?domains=alpha.org&provider=microsoft.com")).body.result;
+  assert.match(r.summary, /ask for "Microsoft"/);
 });

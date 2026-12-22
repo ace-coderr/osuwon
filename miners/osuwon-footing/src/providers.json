@@ -1,5 +1,5 @@
 {
- "version": "2026-12-22.1",
+ "version": "2026-12-22.2",
  "note": "A pattern is a host name suffix (whole labels) or, after re:, a regular expression; txt entries are prefixes of a TXT record. A record that matches nothing is reported as unknown.",
  "providers": [
   {
@@ -214,6 +214,9 @@
    "cname": [
     "incapdns.net",
     "impervadns.net"
+   ],
+   "txt": [
+    "re:^[a-z0-9]+\\.impervadns\\.net$"
    ]
   },
   {
@@ -397,7 +400,8 @@
    "service": "Telstra DNS",
    "ns": [
     "telstra.net",
-    "telstra.com.au"
+    "telstra.com.au",
+    "bigpond.com"
    ]
   },
   {
@@ -451,7 +455,8 @@
    "spf": [
     "mimecast.com",
     "mimecast.co.za",
-    "mimecast-offshore.com"
+    "mimecast-offshore.com",
+    "mim.ec"
    ]
   },
   {
@@ -707,7 +712,8 @@
    "vendor": "Salesforce",
    "service": "Salesforce",
    "spf": [
-    "_spf.salesforce.com"
+    "_spf.salesforce.com",
+    "mta.salesforce.com"
    ],
    "cname": [
     "force.com",
@@ -790,6 +796,9 @@
    "cname": [
     "hubspot.net",
     "hs-sites.com"
+   ],
+   "txt": [
+    "hubspot-domain-verification="
    ]
   },
   {
@@ -856,6 +865,9 @@
    "spf": [
     "successfactors.com",
     "successfactors.eu"
+   ],
+   "txt": [
+    "successfactors-site-verification="
    ]
   },
   {
@@ -1257,6 +1269,116 @@
    "txt": [
     "yahoo-verification-key="
    ]
+  },
+  {
+   "vendor": "Valimail",
+   "service": "Valimail",
+   "spf": [
+    "vali.email"
+   ]
+  },
+  {
+   "vendor": "Amazee.io",
+   "service": "Amazee.io",
+   "spf": [
+    "amazee.io"
+   ]
+  },
+  {
+   "vendor": "Aventri",
+   "service": "Aventri",
+   "spf": [
+    "aventri.com"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "service": "Cisco Intersight",
+   "txt": [
+    "intersight="
+   ]
+  },
+  {
+   "vendor": "DigiCert",
+   "service": "QuoVadis",
+   "txt": [
+    "quovadis="
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "service": "Microsoft Dynamics 365",
+   "txt": [
+    "d365mktkey=",
+    "msfpkey="
+   ]
+  },
+  {
+   "vendor": "VMware",
+   "service": "VMware Cloud",
+   "txt": [
+    "vmware-cloud-verification-"
+   ]
+  },
+  {
+   "vendor": "Figma",
+   "service": "Figma",
+   "txt": [
+    "figma-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Coursera",
+   "service": "Coursera",
+   "txt": [
+    "coursera-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Zscaler",
+   "service": "Zscaler",
+   "txt": [
+    "zscaler-verification-"
+   ]
+  },
+  {
+   "vendor": "Sinch",
+   "service": "Sinch",
+   "txt": [
+    "sinch-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Flexera",
+   "service": "Flexera",
+   "txt": [
+    "flexera-domain-verification-"
+   ]
+  },
+  {
+   "vendor": "Uber",
+   "service": "Uber",
+   "txt": [
+    "uber-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Tencent",
+   "service": "Tencent",
+   "txt": [
+    "qqmail-site-verification="
+   ]
+  },
+  {
+   "vendor": "Loom",
+   "service": "Loom",
+   "txt": [
+    "loom-site-verification="
+   ]
   }
+ ],
+ "spf_forwarders": [
+  "mim.ec",
+  "vali.email"
  ]
 }

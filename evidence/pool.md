@@ -93,3 +93,41 @@ Signed with the MCP wallet `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (key rea
 | `3afba0cf38eb` | `shodan-cvedb.yaml` | HTTP 200, accepted 1, duplicate 0, rejected 0 | `admitted` |
 
 The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`, 16 submitters (15 eligible, 1 pending: ours), and no new `duplicate_case`. Truth sources are frozen at epoch rollover, so these count from the next epoch after the upload (the active snapshot is still the one from epoch 238); re-read the status after the rollover to see them become `eligible`. The per-row record is in `evidence/pool-submissions.jsonl`.
+
+## Round 2 (prepared 2026-12-22, not uploaded)
+
+146 new rows, kept in a private folder. No question, answer or sample is in this repository. We run no miner on any of these six Intents. A pre-commit and commit-message check compares what is being committed with the private rows and blocks a match.
+
+| Intent | Rows | How the truth was checked |
+|---|---|---|
+| `CODE_PATCH_VERIFY_GENERAL` | 30 | code before and after the patch run; tests and quoted outputs must match the run |
+| `REGRESSION_VERIFY_GENERAL` | 28 | suite run on the old and new build; the failing set must match the run |
+| `CODE_REVIEW_GENERAL` | 28 | each behaviour the answer quotes is produced by running the code |
+| `INVOICE_LEDGER_RECONCILE_GENERAL` | 22 | figures and verdict computed by script from the question's inputs |
+| `SLA_COMPLIANCE_GENERAL` | 22 | figures and verdict computed by script from the question's inputs |
+| `RETURN_POLICY_VERIFY_GENERAL` | 16 | dates, amounts and verdict computed by script from the question's inputs |
+| **Total** | **146** | 152 drafted, 6 dropped on review and not replaced |
+
+Code was run with Python 3.13.15 (`-I`) and Node; the build stops at the first result that differs from what the case expects. The sentences explaining a result were read, not machine-checked.
+
+Limits checked: every question is at most 400 characters (the length the judge reads). Highest prompt trigram-Jaccard is 0.32 inside round 2 and 0.31 against the round 1 rows (our limit: 0.33). The node's own duplicate and material checks have not run, because nothing has been uploaded.
+
+### Can a shortcut guess the better answer?
+
+Share of the 146 pairs a shortcut guesses right, choosing between the better and the worse answer. A tie counts as half, so 50% means it tells nothing.
+
+| Shortcut | Guesses right |
+|---|---|
+| the longer answer | 51% |
+| the one with more numbers | 47% |
+| the one with more hedging words | 50% |
+| the one sharing more words with the question | 53% |
+| the one with longer words on average | 54% |
+| the one with more negation words | 60% |
+| the one with more sentences | 63% |
+
+These figures are the result of editing, not how the rows first came out: in the first draft the worse answer was the longer one in every pair, and answers were rewritten until the first three shortcuts were near 50%. The last two shortcuts still carry some signal.
+
+### Review
+
+30 rows drawn with a fixed seed were read in full: 3 were dropped and 4 corrected, mostly because an answer relied on something the question did not show. The same fault was then looked for elsewhere (the remaining invoice, service-level and return rows were read, question and reference answer): 3 more rows were dropped and several corrected. The other code rows were not re-read in full.

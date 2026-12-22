@@ -138,3 +138,14 @@ test("one sentence that reports one duty done and another not done is read as tw
   assert.match(body.result.obligations[0], /audit report.*\(met\)$/);
   assert.match(body.result.obligations[1], /remediation plan.*\(overdue\)$/);
 });
+
+test("a hyphenated renewal period such as 12-month is carried into the summary", async () => {
+  const text = "Audit this clause. This Agreement starts on 1 January 2027 and continues for 24 months. It then renews automatically for successive 12-month periods unless either party gives written notice at least 90 days before the end of the current period.";
+  const res = await miner.fetch(
+    new Request("https://m.test/audit", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.252" }, body: JSON.stringify({ contract: text }) }),
+    { AI: { run: async () => ({ response: "{}" }) }, NOW: () => new Date("2026-12-22T12:00:00Z") } as any,
+  );
+  const body = (await res.json()) as any;
+  assert.match(body.result.summary, /12-month/);
+  assert.match(body.result.summary, /automatic renewal/);
+});

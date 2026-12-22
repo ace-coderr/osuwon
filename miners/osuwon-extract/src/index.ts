@@ -102,11 +102,18 @@ export const miner = createMiner<Env>({
         value = first.value;
         model = first.model;
         note(first.model);
-        const left = open.filter((f) => resolveFields([f], value.fields, doc)[f] === null);
+        // A list field ("organisations", "people") for which the small model named a single item is read again by the larger model: the small one often stops at the first.
+        const single = (f: string) => {
+          const v = resolveFields([f], value.fields, doc)[f];
+          return wantsEntities(f) && /s$/i.test(f.trim()) && typeof v === "string" && !/[,;]|\band\b/i.test(v);
+        };
+        const left = open.filter((f) => resolveFields([f], value.fields, doc)[f] === null || single(f));
         if (left.length && first.model === GRANITE.id) {
           try {
             const second = await ask(left, [MISTRAL, GRANITE], false);
-            value = { ...value, fields: { ...value.fields, ...second.value.fields } };
+            // What the second reading leaves empty never wipes out what the first already gave.
+            const better = Object.fromEntries(Object.entries(second.value.fields).filter(([, v]) => v !== null && v !== undefined && v !== ""));
+            value = { ...value, fields: { ...value.fields, ...better } };
             note(second.model);
           } catch (error) {
             console.warn("extract: second reading unavailable", (error as Error)?.message);

@@ -1,0 +1,57 @@
+started 2026-12-22T05:16:25Z
+2026-12-22T05:16:30Z probe: the model answered
+=== covenant: ten fresh contracts
+f01-instalments-comma  http 200  793 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f02-overdue-delivery  http 200  190 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f03-indemnity-uncapped  http 200  258 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f04-auto-renewal  http 200  3920 ms  score 0.93  {"figures":0.6666666666666666,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+    missing figures: 12-month
+f05-late-interest  http 200  3359 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f06-liability-cap-carveouts  http 200  184 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f07-non-compete  http 200  165 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f08-paid-and-open  http 200  3591 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f09-one-sided-termination  http 200  5375 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+f10-retention-missed-milestone  http 200  189 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+
+SCORE 0.993 over 10 contracts; 9 perfect; 0 not answered
+
+f01-instalments-comma
+  Unclear | risk low
+  The Licensee must pay the Licence Fee of GBP 48,000 in three instalments: GBP 16,000 within 7 days of signature, GBP 16,000 within 60 days of signature and GBP 16,000 within 120 days of signature. Risk: low; no unusual or one-sided terms found.
+
+f02-overdue-delivery
+  Non-compliant | risk low
+  Non-compliant as of 2026-12-21: The Supplier must deliver 40 pallets of cement to the Buyer's depot by 10 November 2026, due 2026-11-10 (overdue); The Buyer must pay NGN 2,400,000 within 14 days of delivery. Risk: low; no unusual or one-sided terms found.
+
+f03-indemnity-uncapped
+  Unclear | risk unlimited
+  The Vendor must indemnify the Client against every claim, loss and expense arising out of any data breach affecting the Client's customers; Nothing in this Agreement limits that indemnity. Risk: unlimited; unlimited liability, so the exposure is open-ended.
+
+f04-auto-renewal
+  Unclear | risk high
+  This Agreement starts on 1 January 2027 and continues for 24 months, due 2027-01-01 (not yet due); Either party must give written notice at least 90 days before the end of the current period. Risk: high; automatic renewal.
+
+f05-late-interest
+  Unclear | risk high
+  The Customer must pay each invoice within 30 days of the invoice date; Amounts must bear interest at 2% per month until paid; The Supplier may suspend the service if an invoice is more than 15 days overdue. Risk: high; interest on late payment.
+
+f06-liability-cap-carveouts
+  Unclear | risk unlimited
+  Each party's total liability under this Agreement is limited to USD 250,000; That limit does not apply to liability for fraud, wilful misconduct or breach of confidentiality. Risk: unlimited; liability is unlimited outside the cap, because the cap does not apply to its carve-outs, so the exposure is open-ended.
+
+f07-non-compete
+  Unclear | risk high
+  The Agent must not solicit any customer of the Company with whom the Agent dealt in the last 12 months; The Agent must not work for a competitor of the Company in Kenya (clause terms: 18 months). Risk: high; a restriction on competing or soliciting.
+
+f08-paid-and-open
+  Compliant | risk low
+  Compliant as of 2026-12-21: The Client paid the first instalment of EUR 6,500 on 3 December 2026 (met); The second instalment of EUR 6,500 is due on 15 February 2027, due 2027-02-15 (not yet due). Risk: low; no unusual or one-sided terms found.
+
+f09-one-sided-termination
+  Unclear | risk high
+  The Lessor must terminate this lease at any time on 14 days' written notice; The Lessee must not terminate this lease before the end of the 36-month term; The Lessee must pay rent of KES 85,000 on the first day of each month. Risk: high; one party can change or end the terms alone; a termination right for one side only.
+
+f10-retention-missed-milestone
+  Non-compliant | risk high
+  Non-compliant as of 2026-12-21: The Employer must pay 85% of each certified milestone within 21 days of certification and release the 15% retention 90 days after practical completion; The Contractor must complete the first milestone by 30 November 2026, due 2026-11-30 (overdue). Risk: high; money held back as retention, a cash-flow risk.
+finished 2026-12-22T05:17:42Z

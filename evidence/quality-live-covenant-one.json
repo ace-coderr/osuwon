@@ -1,0 +1,144 @@
+{
+ "ran_at": "2026-12-22T05:17:42.581Z",
+ "passed": 1,
+ "total": 1,
+ "rows": [
+  {
+   "miner": "osuwon-covenant",
+   "case": 6,
+   "q": "Flag risky clauses in this licence.",
+   "pass": true,
+   "status": 200,
+   "ms": 4442,
+   "models": [
+    "@cf/mistralai/mistral-small-3.1-24b-instruct"
+   ],
+   "failed": [],
+   "result": {
+    "verdict": "Unclear",
+    "obligations": [
+     "The Licensee must pay a fee of EUR 1,200 per year",
+     "This agreement renews automatically each year",
+     "The Licensor may change the fees at any time without notice",
+     "The Licensee accepts unlimited liability"
+    ],
+    "clauses": [
+     "1. The Licensee shall pay a fee of EUR 1,200 per year.",
+     "2. This agreement renews automatically each year.",
+     "3. The Licensor may change the fees at any time without notice.",
+     "4. The Licensee accepts unlimited liability."
+    ],
+    "summary": "The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; unlimited liability; automatic renewal; one party can change or end the terms alone, so the exposure is open-ended.",
+    "risk": {
+     "level": "unlimited",
+     "reasons": [
+      "unlimited liability",
+      "automatic renewal",
+      "one party can change or end the terms alone"
+     ]
+    },
+    "clause_locations": [
+     {
+      "location": "clause 1 (characters 0-54)",
+      "flags": []
+     },
+     {
+      "location": "clause 2 (characters 55-104)",
+      "flags": [
+       "automatic renewal"
+      ]
+     },
+     {
+      "location": "clause 3 (characters 105-168)",
+      "flags": [
+       "one party can change or end the terms alone"
+      ]
+     },
+     {
+      "location": "clause 4 (characters 169-213)",
+      "flags": [
+       "unlimited liability"
+      ]
+     }
+    ],
+    "obligation_details": [
+     {
+      "clause": 1,
+      "party": "The Licensee",
+      "action": "pay a fee of EUR 1,200 per year",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": "EUR 1,200",
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 2,
+      "party": null,
+      "action": "This agreement renews automatically each year.",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 3,
+      "party": null,
+      "action": "The Licensor may change the fees at any time without notice.",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     },
+     {
+      "clause": 4,
+      "party": null,
+      "action": "The Licensee accepts unlimited liability.",
+      "deadline": null,
+      "trigger": null,
+      "condition": null,
+      "payment": null,
+      "penalty": null,
+      "status": "open"
+     }
+    ],
+    "missing_clauses": [
+     "governing law",
+     "termination",
+     "limitation of liability",
+     "confidentiality",
+     "dispute resolution",
+     "intellectual property",
+     "indemnity",
+     "force majeure"
+    ],
+    "risks": [
+     {
+      "location": "clause 2 (characters 55-104)",
+      "flags": [
+       "automatic renewal"
+      ]
+     },
+     {
+      "location": "clause 3 (characters 105-168)",
+      "flags": [
+       "one party can change or end the terms alone"
+      ]
+     },
+     {
+      "location": "clause 4 (characters 169-213)",
+      "flags": [
+       "unlimited liability"
+      ]
+     }
+    ],
+    "as_of": "2026-12-22"
+   }
+  }
+ ]
+}

@@ -165,3 +165,17 @@ test("a tax written with its rate and amount returns the amount, and the rate is
   assert.equal(body.result.fields.vat, "13,500");
   assert.deepEqual(body.result.rates, { vat: "7.5%" });
 });
+
+test("a list field that the small model gave one item for is read again by the larger model", async () => {
+  const calls: string[] = [];
+  const text = "Dangote Refinery said on 2 December 2026 that chief executive David Bird met officials of the Nigerian National Petroleum Company in Lagos.";
+  const ai = { run: async (model: string) => {
+    calls.push(model);
+    return { response: JSON.stringify({ fields: { organisations: model.includes("granite") ? "Nigerian National Petroleum Company" : "Dangote Refinery, Nigerian National Petroleum Company" } }) };
+  } };
+  const res = await miner.fetch(new Request("https://m.test/extract", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.77" }, body: JSON.stringify({ content: text, fields: "organisations" }) }), { AI: ai } as any);
+  const body = (await res.json()) as any;
+  assert.equal(res.status, 200);
+  assert.match(body.result.fields.organisations, /Dangote Refinery/);
+  assert.ok(calls.some((m) => m.includes("granite")) && calls.some((m) => m.includes("mistral")), calls.join());
+});

@@ -461,7 +461,7 @@ function restate(c: Clause): string {
 }
 
 /** Amounts, periods and rates in a clause: "USD 7,000", "30 days", "1.5% per month", "12 months". */
-const TERM = /(?:\b[A-Z]{3}\s?|[$€£₦])\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%(?:\s+per\s+\w+)?|(?:business |calendar |working )?(?:hours?|days?|weeks?|months?|years?|units?|instalments?))\b/g;
+const TERM = /(?:\b[A-Z]{3}\s?|[$€£₦])\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?[\s-]?(?:%(?:\s+per\s+\w+)?|(?:business |calendar |working )?(?:hours?|days?|weeks?|months?|years?|units?|instalments?))\b/g;
 const plainFigure = (t: string) => t.replace(/[\s,]/g, "").toLowerCase();
 
 /**

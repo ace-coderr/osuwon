@@ -22,6 +22,7 @@
     classify: (r) => [r.category, `${r.reason} Confidence ${r.confidence}.`],
     cert: (r) => [r.certificate_valid ? "Certificate is valid" : "Certificate is not valid", r.reason],
     krona: (r) => [`1 US dollar = ${r.rate} Swedish kronor`, r.reason],
+    footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: "Recorded dependents" }[r.query], r.reason],
   };
   const BODY = {
     threat: (r) => list("What each source said", r.evidence.map((e) => `${e.source}: ${e.checked ? e.detail : "not checked"}`)),
@@ -35,6 +36,12 @@
       const facts = c ? [`Issued by ${c.issuer_organisation || c.issuer || "an unnamed issuer"}`, `Valid from ${c.not_before.slice(0, 10)} to ${c.not_after.slice(0, 10)}`, `Days to expiry: ${c.days_to_expiry}`, `Names: ${c.names.slice(0, 5).join(", ")}${c.names_total > 5 ? ` and ${c.names_total - 5} more` : ""}`] : [`Not read: ${r.certificate_note}`];
       return [...list("Certificate", facts), ...list("Checks", r.checks.map((k) => `${k.check}: ${k.detail}`))];
     },
+    footing: (r) => [
+      ...list("Providers by domain", (r.organisations || []).map((o) => `${o.domain || o.organisation}: ${(o.providers || []).map((p) => p.provider).filter((v, i, a) => a.indexOf(v) === i).join(", ") || (o.services || []).map((s) => `${s.service} ${s.exposure}`).join(", ") || "none seen"}`)),
+      ...list("Shared by more than one", (r.shared || []).map((s) => `${s.provider}: ${s.domains.join(", ")} (${s.strength})`)),
+      ...list("Recorded dependents", (r.dependents || []).map((d) => `Step ${d.order}: ${d.organisation}, supplied by ${d.depends_on}. Effect ${d.effect}.`)),
+      ...list("Records", (r.records || []).map(String)),
+    ],
     krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),
   };
 

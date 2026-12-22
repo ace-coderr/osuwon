@@ -15,7 +15,14 @@ const fixed = {
 const only = process.argv.slice(2);
 const picked = { covenant: [3, 4, 6, 10], extract: [3, 5, 7, 10], classify: [1, 7, 8, 10] };
 
-const jobs = [];
+// Footing answers four kinds of question, so its questions are listed whole.
+const footing = [
+  { domains: "nab.com.au,auspost.com.au", provider: "Microsoft" },
+  { domains: "nab.com.au,homeaffairs.gov.au", provider: "Akamai", duration: "7d" },
+  { organisation: "Inghams" },
+  { name: "example.com", record_type: "MX" },
+];
+const jobs = footing.map((params) => ({ miner: "footing", path: "/footing", params, method: "GET" }));
 for (const [miner, f] of Object.entries(fixed)) for (const v of f.values) jobs.push({ miner, path: f.path, params: { [f.param]: v }, method: "GET" });
 for (const [miner, list] of Object.entries(picked)) {
   const c = cases(miner);
@@ -48,6 +55,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m]])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

@@ -1947,5 +1947,2271 @@
     "sha256": "23b60420b69fc66379ae7127c6e68cae43e42fd61c536c18a446ebfa77b1f9e9"
    }
   }
+ ],
+ "footing": [
+  {
+   "path": "/footing",
+   "params": {
+    "domains": "nab.com.au,auspost.com.au",
+    "provider": "Microsoft"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-footing",
+    "version": "1.0.0",
+    "intent": "DNS_RECORD_LOOKUP_GENERAL",
+    "inputs": {
+     "domains": "nab.com.au, auspost.com.au",
+     "provider": "Microsoft"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, read through Cloudflare's 1.1.1.1 resolver over HTTPS",
+      "url": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+      "licence": "DNS records as their owners publish them; no data licence published by the resolver; Cloudflare website and online services terms"
+     },
+     {
+      "name": "Osuwon provider list",
+      "url": "https://github.com/ace-coderr/osuwon/blob/main/miners/osuwon-footing/src/providers.json",
+      "version": "2026-12-22.2",
+      "licence": "MIT"
+     }
+    ],
+    "method": "Reads each domain's NS, MX and TXT records and the CNAME chain of its www name from public DNS (no other name is guessed), follows SPF includes that name no known provider, and matches host names against a versioned list. Nothing is scanned or probed, and no language model is used.",
+    "result": {
+     "query": "provider",
+     "summary": "Microsoft: in use now at nab.com.au and auspost.com.au. A dependency is possible exposure, not evidence of an attack, outage or loss.",
+     "reason": "Microsoft: in use now at nab.com.au and auspost.com.au. A dependency is possible exposure, not evidence of an attack, outage or loss.",
+     "provider_query": {
+      "asked": "Microsoft",
+      "recognised": true,
+      "matched_as": [
+       "Microsoft"
+      ],
+      "in_use_now": [
+       "nab.com.au",
+       "auspost.com.au"
+      ],
+      "authorised_to_send_email_only": [],
+      "verification_record_only": [],
+      "no_record_found": [],
+      "not_answered": [],
+      "domains": [
+       {
+        "domain": "nab.com.au",
+        "answer": "in use now",
+        "records": [
+         {
+          "layer": "incoming mail",
+          "record_type": "MX",
+          "name": "nab.com.au",
+          "record": "10 nabcts.mail.protection.outlook.com.",
+          "match": "nabcts.mail.protection.outlook.com",
+          "provider": "Microsoft",
+          "service": "Microsoft 365",
+          "strength": "in use now",
+          "ttl": 300,
+          "read_at": "2026-12-22T22:37:02.071Z"
+         },
+         {
+          "layer": "domain verification",
+          "record_type": "TXT",
+          "name": "nab.com.au",
+          "record": "MS=B34886031F72F633E16587D4BB20E1EC5F83F5FD",
+          "match": "ms=",
+          "provider": "Microsoft",
+          "service": "Microsoft 365",
+          "strength": "verified at some point",
+          "ttl": 300,
+          "read_at": "2026-12-22T22:37:02.073Z",
+          "also": [
+           "MS=ms92727887"
+          ]
+         },
+         {
+          "layer": "email sending",
+          "record_type": "SPF",
+          "name": "mail1.nab.com.au",
+          "record": "include:spf.protection.outlook.com",
+          "match": "include:spf.protection.outlook.com",
+          "provider": "Microsoft",
+          "service": "Microsoft 365",
+          "strength": "authorised to send email",
+          "ttl": 300,
+          "read_at": "2026-12-22T22:37:02.079Z",
+          "via": [
+           "nab.com.au",
+           "mail1.nab.com.au"
+          ]
+         }
+        ]
+       },
+       {
+        "domain": "auspost.com.au",
+        "answer": "in use now",
+        "records": [
+         {
+          "layer": "incoming mail",
+          "record_type": "MX",
+          "name": "auspost.com.au",
+          "record": "5 auspost-com-au.mail.protection.outlook.com.",
+          "match": "auspost-com-au.mail.protection.outlook.com",
+          "provider": "Microsoft",
+          "service": "Microsoft 365",
+          "strength": "in use now",
+          "ttl": 1800,
+          "read_at": "2026-12-22T22:37:02.071Z"
+         },
+         {
+          "layer": "domain verification",
+          "record_type": "TXT",
+          "name": "auspost.com.au",
+          "record": "MS=ms82491724",
+          "match": "ms=",
+          "provider": "Microsoft",
+          "service": "Microsoft 365",
+          "strength": "verified at some point",
+          "ttl": 900,
+          "read_at": "2026-12-22T22:37:02.075Z"
+         },
+         {
+          "layer": "email sending",
+          "record_type": "SPF",
+          "name": "auspost.com.au",
+          "record": "include:spf.protection.outlook.com",
+          "match": "include:spf.protection.outlook.com",
+          "provider": "Microsoft",
+          "service": "Microsoft 365",
+          "strength": "authorised to send email",
+          "ttl": 900,
+          "read_at": "2026-12-22T22:37:02.075Z"
+         }
+        ]
+       }
+      ]
+     },
+     "shared": [
+      {
+       "provider": "Microsoft",
+       "domains": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "strength": "in use now",
+       "in_use_now": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "authorised_to_send_email": [],
+       "verification_record_only": [],
+       "each": [
+        {
+         "domain": "nab.com.au",
+         "strength": "in use now",
+         "services": [
+          "Microsoft 365"
+         ],
+         "records": [
+          {
+           "record_type": "MX",
+           "name": "nab.com.au",
+           "record": "10 nabcts.mail.protection.outlook.com.",
+           "ttl": 300,
+           "read_at": "2026-12-22T22:37:02.071Z",
+           "strength": "in use now"
+          }
+         ],
+         "more_records": 2
+        },
+        {
+         "domain": "auspost.com.au",
+         "strength": "in use now",
+         "services": [
+          "Microsoft 365"
+         ],
+         "records": [
+          {
+           "record_type": "MX",
+           "name": "auspost.com.au",
+           "record": "5 auspost-com-au.mail.protection.outlook.com.",
+           "ttl": 1800,
+           "read_at": "2026-12-22T22:37:02.071Z",
+           "strength": "in use now"
+          }
+         ],
+         "more_records": 2
+        }
+       ]
+      },
+      {
+       "provider": "Apple",
+       "domains": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "strength": "verified at some point",
+       "in_use_now": [],
+       "authorised_to_send_email": [],
+       "verification_record_only": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "each": [
+        {
+         "domain": "nab.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Apple (domain verification)"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "nab.com.au",
+           "record": "apple-domain-verification=Uj8dskahm-b63FvA01vjKXH8Vv7LsFlFKlXUM_Oo2mc",
+           "ttl": 300,
+           "read_at": "2026-12-22T22:37:02.073Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        },
+        {
+         "domain": "auspost.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Apple (domain verification)"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "auspost.com.au",
+           "record": "apple-domain-verification=50Gnk5kEoAyPHT0a",
+           "ttl": 900,
+           "read_at": "2026-12-22T22:37:02.075Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        }
+       ]
+      },
+      {
+       "provider": "Atlassian",
+       "domains": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "strength": "verified at some point",
+       "in_use_now": [],
+       "authorised_to_send_email": [],
+       "verification_record_only": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "each": [
+        {
+         "domain": "nab.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Atlassian Cloud"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "nab.com.au",
+           "record": "atlassian-domain-verification=Ex4XKAxioccvosa4Ep2mlggoggkQED2w0ue55TmPgUtxDvrO7j3VwGMnzGhWwjKL",
+           "ttl": 300,
+           "read_at": "2026-12-22T22:37:02.073Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        },
+        {
+         "domain": "auspost.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Atlassian Cloud"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "auspost.com.au",
+           "record": "atlassian-domain-verification=NGYtVhNsQC28U6rzJs6528KE2IoW6MnlyxhakoXFLpDVWpjWwaF63tt9Hoh4NkZp",
+           "ttl": 900,
+           "read_at": "2026-12-22T22:37:02.075Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        }
+       ]
+      },
+      {
+       "provider": "Docusign",
+       "domains": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "strength": "verified at some point",
+       "in_use_now": [],
+       "authorised_to_send_email": [],
+       "verification_record_only": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "each": [
+        {
+         "domain": "nab.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Docusign"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "nab.com.au",
+           "record": "docusign=7fb5de51-7d22-4fab-a7c8-9984a16ee212",
+           "ttl": 300,
+           "read_at": "2026-12-22T22:37:02.073Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        },
+        {
+         "domain": "auspost.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Docusign"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "auspost.com.au",
+           "record": "docusign=56bb2bba-ac0d-46e6-bcfd-e9ea89b0e063",
+           "ttl": 900,
+           "read_at": "2026-12-22T22:37:02.075Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        }
+       ]
+      },
+      {
+       "provider": "Google",
+       "domains": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "strength": "verified at some point",
+       "in_use_now": [],
+       "authorised_to_send_email": [],
+       "verification_record_only": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "each": [
+        {
+         "domain": "nab.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Google (domain verification)"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "nab.com.au",
+           "record": "google-site-verification=0Se3LlWCLSazQpU8DjbPK_4gH_rEhiKIvLKJcc3cYeQ",
+           "ttl": 300,
+           "read_at": "2026-12-22T22:37:02.073Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        },
+        {
+         "domain": "auspost.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "Google (domain verification)"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "auspost.com.au",
+           "record": "google-site-verification=QhD6-X_6KSi05yMSb1_h_vv9q7HYMu6HhDzDD0OuOKI",
+           "ttl": 900,
+           "read_at": "2026-12-22T22:37:02.075Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        }
+       ]
+      },
+      {
+       "provider": "TeamViewer",
+       "domains": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "strength": "verified at some point",
+       "in_use_now": [],
+       "authorised_to_send_email": [],
+       "verification_record_only": [
+        "nab.com.au",
+        "auspost.com.au"
+       ],
+       "each": [
+        {
+         "domain": "nab.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "TeamViewer"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "nab.com.au",
+           "record": "teamviewer-sso-verification=bb54a7fb35dd47e7816ab1b2669b7fe7",
+           "ttl": 300,
+           "read_at": "2026-12-22T22:37:02.073Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        },
+        {
+         "domain": "auspost.com.au",
+         "strength": "verified at some point",
+         "services": [
+          "TeamViewer"
+         ],
+         "records": [
+          {
+           "record_type": "TXT",
+           "name": "auspost.com.au",
+           "record": "teamviewer-sso-verification=7f77d2c585df479386dbd182e0d5093b",
+           "ttl": 900,
+           "read_at": "2026-12-22T22:37:02.075Z",
+           "strength": "verified at some point"
+          }
+         ],
+         "more_records": 0
+        }
+       ]
+      }
+     ],
+     "shared_unrecognised": [],
+     "organisations": [
+      {
+       "domain": "nab.com.au",
+       "state": "read",
+       "lookups": {
+        "NS": "found",
+        "MX": "found",
+        "TXT": "found",
+        "CNAME": "found"
+       },
+       "providers": [
+        {
+         "provider": "Akamai",
+         "services": [
+          "Akamai delivery"
+         ],
+         "strength": "in use now"
+        },
+        {
+         "provider": "Microsoft",
+         "services": [
+          "Microsoft 365"
+         ],
+         "strength": "in use now"
+        },
+        {
+         "provider": "Apple",
+         "services": [
+          "Apple (domain verification)"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Atlassian",
+         "services": [
+          "Atlassian Cloud"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Docusign",
+         "services": [
+          "Docusign"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Dynatrace",
+         "services": [
+          "Dynatrace"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Google",
+         "services": [
+          "Google (domain verification)"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Jamf",
+         "services": [
+          "Jamf"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Meta",
+         "services": [
+          "Meta (domain verification)"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Nitro",
+         "services": [
+          "Nitro"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "OneTrust",
+         "services": [
+          "OneTrust"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "TeamViewer",
+         "services": [
+          "TeamViewer"
+         ],
+         "strength": "verified at some point"
+        }
+       ],
+       "unrecognised_records": 10,
+       "records": [
+        {
+         "layer": "dns hosting",
+         "record_type": "NS",
+         "name": "nab.com.au",
+         "record": "ns2.national.com.au.",
+         "match": "ns2.national.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "in use now",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "dns hosting",
+         "record_type": "NS",
+         "name": "nab.com.au",
+         "record": "ns1.national.com.au.",
+         "match": "ns1.national.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "in use now",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "incoming mail",
+         "record_type": "MX",
+         "name": "nab.com.au",
+         "record": "10 nabcts.mail.protection.outlook.com.",
+         "match": "nabcts.mail.protection.outlook.com",
+         "provider": "Microsoft",
+         "service": "Microsoft 365",
+         "strength": "in use now",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.071Z"
+        },
+        {
+         "layer": "web delivery",
+         "record_type": "CNAME",
+         "name": "www.nab.com.au",
+         "record": "www.nab.com.au.edgekey.net",
+         "match": "www.nab.com.au.edgekey.net",
+         "provider": "Akamai",
+         "service": "Akamai delivery",
+         "strength": "in use now",
+         "ttl": 1800,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "web delivery",
+         "record_type": "CNAME",
+         "name": "www.nab.com.au.edgekey.net",
+         "record": "e191523.a.akamaiedge.net",
+         "match": "e191523.a.akamaiedge.net",
+         "provider": "Akamai",
+         "service": "Akamai delivery",
+         "strength": "in use now",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "Dynatrace-site-verification=c43ee6d7-5b44-4568-851f-d53d62f10bb0__5asd47449qknmhcfmkncvtdka0",
+         "match": "dynatrace-site-verification=",
+         "provider": "Dynatrace",
+         "service": "Dynatrace",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "MS=B34886031F72F633E16587D4BB20E1EC5F83F5FD",
+         "match": "ms=",
+         "provider": "Microsoft",
+         "service": "Microsoft 365",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z",
+         "also": [
+          "MS=ms92727887"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "apple-domain-verification=Uj8dskahm-b63FvA01vjKXH8Vv7LsFlFKlXUM_Oo2mc",
+         "match": "apple-domain-verification=",
+         "provider": "Apple",
+         "service": "Apple (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "atlassian-domain-verification=Ex4XKAxioccvosa4Ep2mlggoggkQED2w0ue55TmPgUtxDvrO7j3VwGMnzGhWwjKL",
+         "match": "atlassian-domain-verification=",
+         "provider": "Atlassian",
+         "service": "Atlassian Cloud",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "docusign=7fb5de51-7d22-4fab-a7c8-9984a16ee212",
+         "match": "docusign=",
+         "provider": "Docusign",
+         "service": "Docusign",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z",
+         "also": [
+          "docusign=c2648b34-fef3-4011-8482-42454a9c1a8b",
+          "docusign=cecdb312-6af1-4865-a78f-aabe5a09148d",
+          "docusign=cfea9b96-cb11-48b1-ad2f-9efb39a82872"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "facebook-domain-verification=oodptc6w9ruhoej448rleih1xwfqsc",
+         "match": "facebook-domain-verification=",
+         "provider": "Meta",
+         "service": "Meta (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z",
+         "also": [
+          "workplace-domain-verification=D8HgHJunvL5DFHjKUmouh9kMt1hBoC"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "google-site-verification=0Se3LlWCLSazQpU8DjbPK_4gH_rEhiKIvLKJcc3cYeQ",
+         "match": "google-site-verification=",
+         "provider": "Google",
+         "service": "Google (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "jamf-site-verification=1l5_cXM0IvopOobkPfypZQ",
+         "match": "jamf-site-verification=",
+         "provider": "Jamf",
+         "service": "Jamf",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "nitro-verification-code=ODU1ODk0NTA2MzkxNTI0ODUxNg==",
+         "match": "nitro-verification-code=",
+         "provider": "Nitro",
+         "service": "Nitro",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "onetrust-domain-verification=00db59cfd9ef427a9b5b362f58a28a64",
+         "match": "onetrust-domain-verification=",
+         "provider": "OneTrust",
+         "service": "OneTrust",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z",
+         "also": [
+          "onetrust-domain-verification=2fb912c85766492da2ffb421c862298b",
+          "onetrust-domain-verification=5f987a63ab65495cb7542910e62a7255"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "nab.com.au",
+         "record": "teamviewer-sso-verification=bb54a7fb35dd47e7816ab1b2669b7fe7",
+         "match": "teamviewer-sso-verification=",
+         "provider": "TeamViewer",
+         "service": "TeamViewer",
+         "strength": "verified at some point",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "nab.com.au",
+         "record": "include:mail1.nab.com.au",
+         "match": "include:mail1.nab.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "authorised to send email",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z",
+         "note": "a name under the domain itself; DNS does not say who runs it"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "nab.com.au",
+         "record": "include:mail2.nab.com.au",
+         "match": "include:mail2.nab.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "authorised to send email",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z",
+         "note": "a name under the domain itself; DNS does not say who runs it"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "mail1.nab.com.au",
+         "record": "include:spf.protection.outlook.com",
+         "match": "include:spf.protection.outlook.com",
+         "provider": "Microsoft",
+         "service": "Microsoft 365",
+         "strength": "authorised to send email",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.079Z",
+         "via": [
+          "nab.com.au",
+          "mail1.nab.com.au"
+         ]
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "mail2.nab.com.au",
+         "record": "include:mercury_spf.nab.com.au",
+         "match": "include:mercury_spf.nab.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "authorised to send email",
+         "ttl": 7200,
+         "read_at": "2026-12-22T22:37:02.079Z",
+         "via": [
+          "nab.com.au",
+          "mail2.nab.com.au"
+         ],
+         "note": "a name under the domain itself; DNS does not say who runs it"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "mail2.nab.com.au",
+         "record": "include:portfolio_spf.nab.com.au",
+         "match": "include:portfolio_spf.nab.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "authorised to send email",
+         "ttl": 7200,
+         "read_at": "2026-12-22T22:37:02.079Z",
+         "via": [
+          "nab.com.au",
+          "mail2.nab.com.au"
+         ],
+         "note": "a name under the domain itself; DNS does not say who runs it"
+        }
+       ],
+       "spf_records": [
+        {
+         "name": "nab.com.au",
+         "record": "v=spf1 a include:mail1.nab.com.au include:mail2.nab.com.au ~all",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.073Z"
+        },
+        {
+         "name": "mail1.nab.com.au",
+         "record": "v=spf1 ip4:164.53.221.175 ip4:164.53.221.176 ip4:164.53.235.175 ip4:164.53.235.176 ip4:164.53.221.136 ip4:164.53.235.136 ip4:155.60.224.148 ip4:155.60.224.149 ip4:155.60.128.70 ip4:155.60.128.71 ip4:155.60.128.72 include:spf.protection.outlook.com ~all",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.079Z"
+        },
+        {
+         "name": "mail2.nab.com.au",
+         "record": "v=spf1 ip4:13.237.54.241/32 ip4:3.105.70.21/32 ip4:3.106.99.10/32 ip4:103.3.196.0/24 ip4:203.32.185.0/24 ip4:203.41.57.145 ip4:203.33.141.90 ip4:164.80.0.140 include:mercury_spf.nab.com.au include:portfolio_spf.nab.com.au ~all",
+         "ttl": 7200,
+         "read_at": "2026-12-22T22:37:02.079Z"
+        },
+        {
+         "name": "mercury_spf.nab.com.au",
+         "record": "v=spf1 ip4:198.21.0.116 ~all",
+         "ttl": 7200,
+         "read_at": "2026-12-22T22:37:02.083Z"
+        },
+        {
+         "name": "portfolio_spf.nab.com.au",
+         "record": "v=spf1 ip4:13.111.27.13 ip4:13.111.27.30 ~all",
+         "ttl": 7200,
+         "read_at": "2026-12-22T22:37:02.083Z"
+        }
+       ],
+       "unrecognised_txt": [
+        "00D1I000001f9z7=1TBRG000000087F",
+        "504kY3XNt/YAIwPMUcOEl89GXxsDEAGPh7qUzzOmjAW8NbVmEv/yHEk+xgKDTqog8e9eS7xecZ9J+...",
+        "National Australia Bank Ltd",
+        "gxtdGnpeSy/CICGnbbG6EG9kFUN/mEu21hTGuSkzqJ9rEkaM2iVRggWpt7As4zHXcLS+m2yrpwtmg..."
+       ],
+       "notes": [
+        "SPF also lists 22 address range(s) directly; they are not traced to a provider."
+       ]
+      },
+      {
+       "domain": "auspost.com.au",
+       "state": "read",
+       "lookups": {
+        "NS": "found",
+        "MX": "found",
+        "TXT": "found",
+        "CNAME": "none"
+       },
+       "providers": [
+        {
+         "provider": "Amazon",
+         "services": [
+          "Amazon Route 53",
+          "Amazon SES"
+         ],
+         "strength": "in use now"
+        },
+        {
+         "provider": "Microsoft",
+         "services": [
+          "Microsoft 365"
+         ],
+         "strength": "in use now"
+        },
+        {
+         "provider": "Exclaimer",
+         "services": [
+          "Exclaimer email signatures"
+         ],
+         "strength": "authorised to send email"
+        },
+        {
+         "provider": "Salesforce",
+         "services": [
+          "Salesforce Marketing Cloud",
+          "Salesforce"
+         ],
+         "strength": "authorised to send email"
+        },
+        {
+         "provider": "Adobe",
+         "services": [
+          "Adobe (domain verification)"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Apple",
+         "services": [
+          "Apple (domain verification)"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Atlassian",
+         "services": [
+          "Atlassian Cloud"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Cisco",
+         "services": [
+          "Cisco Webex"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Confluent",
+         "services": [
+          "Confluent"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "DataDome",
+         "services": [
+          "DataDome"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Docusign",
+         "services": [
+          "Docusign"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Google",
+         "services": [
+          "Google (domain verification)"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "IBM",
+         "services": [
+          "IBM"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Palo Alto Networks",
+         "services": [
+          "Palo Alto Networks"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Postman",
+         "services": [
+          "Postman"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Smartsheet",
+         "services": [
+          "Smartsheet"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "TeamViewer",
+         "services": [
+          "TeamViewer"
+         ],
+         "strength": "verified at some point"
+        },
+        {
+         "provider": "Zoho",
+         "services": [
+          "Zoho (domain verification)"
+         ],
+         "strength": "verified at some point"
+        }
+       ],
+       "unrecognised_records": 6,
+       "records": [
+        {
+         "layer": "dns hosting",
+         "record_type": "NS",
+         "name": "auspost.com.au",
+         "record": "ns-1137.awsdns-14.org.",
+         "match": "ns-1137.awsdns-14.org",
+         "provider": "Amazon",
+         "service": "Amazon Route 53",
+         "strength": "in use now",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.071Z",
+         "also": [
+          "ns-1916.awsdns-47.co.uk.",
+          "ns-443.awsdns-55.com.",
+          "ns-729.awsdns-27.net."
+         ]
+        },
+        {
+         "layer": "incoming mail",
+         "record_type": "MX",
+         "name": "auspost.com.au",
+         "record": "5 auspost-com-au.mail.protection.outlook.com.",
+         "match": "auspost-com-au.mail.protection.outlook.com",
+         "provider": "Microsoft",
+         "service": "Microsoft 365",
+         "strength": "in use now",
+         "ttl": 1800,
+         "read_at": "2026-12-22T22:37:02.071Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "MS=ms82491724",
+         "match": "ms=",
+         "provider": "Microsoft",
+         "service": "Microsoft 365",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "SFMC-4zdIzjCl4EAkh8n35D9jYqKSx0T8Hb2OKQkZQn7C",
+         "match": "sfmc-",
+         "provider": "Salesforce",
+         "service": "Salesforce Marketing Cloud",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "adobe-idp-site-verification=0e52f0bd-f839-45cd-b18f-47d4798dea26docusign=36e0f82f-5052-43a6-9c03-4d8176181528",
+         "match": "adobe-idp-site-verification=",
+         "provider": "Adobe",
+         "service": "Adobe (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z",
+         "also": [
+          "adobe-idp-site-verification=37c19850ef587f53b8cc6e8c69a4cc32aef9d3b22b99f3c47349429ee089e25d"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "amazonses:/v+IHsT/qY8EgpdO8cs1JGpNAEiGLHKStOosZZ5oEQM=",
+         "match": "amazonses:",
+         "provider": "Amazon",
+         "service": "Amazon SES",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "apple-domain-verification=50Gnk5kEoAyPHT0a",
+         "match": "apple-domain-verification=",
+         "provider": "Apple",
+         "service": "Apple (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "atlassian-domain-verification=NGYtVhNsQC28U6rzJs6528KE2IoW6MnlyxhakoXFLpDVWpjWwaF63tt9Hoh4NkZp",
+         "match": "atlassian-domain-verification=",
+         "provider": "Atlassian",
+         "service": "Atlassian Cloud",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z",
+         "also": [
+          "atlassian-domain-verification=XxGS0eRL7GiNFF2xlGaUZqKaopxAcKxJUHbgN23otws9bUTgmH0fl/jziLjyaE6H",
+          "atlassian-domain-verification=iC7AyNyu7kc6Va0vacT04MRpZ2R7RS6ALXwJOfII9hMESmbcvHsa3ap/nALcHred"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "ciscocidomainverification=2931c84a6b1ecb9f4013038f588d5078624e9a635333e1e75925dbd7ec656984",
+         "match": "ciscocidomainverification=",
+         "provider": "Cisco",
+         "service": "Cisco Webex",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "confluent-verification=81cf19f5-883e-4ad4-9a4e-801aed230470",
+         "match": "confluent-verification=",
+         "provider": "Confluent",
+         "service": "Confluent",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "datadome-domain-verify=7BUhNEeR3NFYt0HRSJT9e1aKRiDMcm0Q",
+         "match": "datadome-domain-verify=",
+         "provider": "DataDome",
+         "service": "DataDome",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "docusign=56bb2bba-ac0d-46e6-bcfd-e9ea89b0e063",
+         "match": "docusign=",
+         "provider": "Docusign",
+         "service": "Docusign",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z",
+         "also": [
+          "docusign=6d398523-2dea-4cdc-9c2b-4dab7f8cdc82"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "google-site-verification=QhD6-X_6KSi05yMSb1_h_vv9q7HYMu6HhDzDD0OuOKI",
+         "match": "google-site-verification=",
+         "provider": "Google",
+         "service": "Google (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z",
+         "also": [
+          "google-site-verification=exVrGvBG_7svPXfsaVllZ33K9NH2lvwmsD_T5XSsLuI"
+         ]
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "ibmid=1af4d09c-0d95-4830-883b-7f0a8cce9967",
+         "match": "ibmid=",
+         "provider": "IBM",
+         "service": "IBM",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "paloaltonetworks-site-verification=0379854f9b2ada15809a6ac120bd03794eac9b220953fef7cec2dadcc68cd064",
+         "match": "paloaltonetworks-site-verification=",
+         "provider": "Palo Alto Networks",
+         "service": "Palo Alto Networks",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "postman-domain-verification=8a5fabacc3d171d13b9131e0ba012a321fb42302c398e161ba3b32e1766cb52c56ef20af07e233cc914e969273b173a46f8b2d86e59517942e14988f548e9c3a",
+         "match": "postman-domain-verification=",
+         "provider": "Postman",
+         "service": "Postman",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "smartsheet-site-validation=Dkq3VKbrOHxF-B5iwRguJdZMbzz8gzVq",
+         "match": "smartsheet-site-validation=",
+         "provider": "Smartsheet",
+         "service": "Smartsheet",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "teamviewer-sso-verification=7f77d2c585df479386dbd182e0d5093b",
+         "match": "teamviewer-sso-verification=",
+         "provider": "TeamViewer",
+         "service": "TeamViewer",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "domain verification",
+         "record_type": "TXT",
+         "name": "auspost.com.au",
+         "record": "zoho-verification=zb01587049.zmverify.zoho.com",
+         "match": "zoho-verification=",
+         "provider": "Zoho",
+         "service": "Zoho (domain verification)",
+         "strength": "verified at some point",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "auspost.com.au",
+         "record": "include:spf.protection.outlook.com",
+         "match": "include:spf.protection.outlook.com",
+         "provider": "Microsoft",
+         "service": "Microsoft 365",
+         "strength": "authorised to send email",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "auspost.com.au",
+         "record": "include:spf.auspost.com.au",
+         "match": "include:spf.auspost.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "authorised to send email",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z",
+         "note": "a name under the domain itself; DNS does not say who runs it"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "auspost.com.au",
+         "record": "include:spf2.auspost.com.au",
+         "match": "include:spf2.auspost.com.au",
+         "provider": null,
+         "service": null,
+         "strength": "authorised to send email",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z",
+         "note": "a name under the domain itself; DNS does not say who runs it"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "auspost.com.au",
+         "record": "include:amazonses.com",
+         "match": "include:amazonses.com",
+         "provider": "Amazon",
+         "service": "Amazon SES",
+         "strength": "authorised to send email",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "auspost.com.au",
+         "record": "include:_spf.salesforce.com",
+         "match": "include:_spf.salesforce.com",
+         "provider": "Salesforce",
+         "service": "Salesforce",
+         "strength": "authorised to send email",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "layer": "email sending",
+         "record_type": "SPF",
+         "name": "auspost.com.au",
+         "record": "include:spf.exclaimer.net",
+         "match": "include:spf.exclaimer.net",
+         "provider": "Exclaimer",
+         "service": "Exclaimer email signatures",
+         "strength": "authorised to send email",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        }
+       ],
+       "spf_records": [
+        {
+         "name": "auspost.com.au",
+         "record": "v=spf1 include:spf.protection.outlook.com include:spf.auspost.com.au include:spf2.auspost.com.au include:amazonses.com include:_spf.salesforce.com include:spf.exclaimer.net -all",
+         "ttl": 900,
+         "read_at": "2026-12-22T22:37:02.075Z"
+        },
+        {
+         "name": "spf.auspost.com.au",
+         "record": "v=spf1 ip4:205.223.86.0/24 ip4:205.223.87.0/24 ip4:202.43.87.130/32 ip4:203.89.255.141/32 ip4:202.92.101.238/24 ip4:103.22.209.0/24 ip4:54.252.100.123 ip4:223.27.15.35  -all",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.083Z"
+        },
+        {
+         "name": "spf2.auspost.com.au",
+         "record": "v=spf1 ip4:202.146.214.95 ip4:54.153.131.110/32  ip4:54.66.252.242/32 ip4:155.144.114.40 ip4:155.144.114.163 ip4:168.245.19.159 -all",
+         "ttl": 300,
+         "read_at": "2026-12-22T22:37:02.083Z"
+        }
+       ],
+       "unrecognised_txt": [
+        "00d30000001ggceeag",
+        "7WADrLONe8b81cWN_qpD",
+        "hv/eyuuzJm0OwG4SKf9YIp6D0loqnMQDqkWxyJ14F5MQJQC/Dq327ybJwCX9wPNV5MAKWB4DB/ndS...",
+        "ruf=mailto:dmarc_afrf@auth.returnpath.net;"
+       ],
+       "notes": [
+        "SPF also lists 14 address range(s) directly; they are not traced to a provider."
+       ]
+      }
+     ],
+     "map": {
+      "nodes": [
+       {
+        "id": "org:nab.com.au",
+        "type": "organisation",
+        "name": "nab.com.au"
+       },
+       {
+        "id": "org:auspost.com.au",
+        "type": "organisation",
+        "name": "auspost.com.au"
+       },
+       {
+        "id": "provider:akamai",
+        "type": "provider",
+        "name": "Akamai"
+       },
+       {
+        "id": "provider:microsoft",
+        "type": "provider",
+        "name": "Microsoft"
+       },
+       {
+        "id": "provider:apple",
+        "type": "provider",
+        "name": "Apple"
+       },
+       {
+        "id": "provider:atlassian",
+        "type": "provider",
+        "name": "Atlassian"
+       },
+       {
+        "id": "provider:docusign",
+        "type": "provider",
+        "name": "Docusign"
+       },
+       {
+        "id": "provider:dynatrace",
+        "type": "provider",
+        "name": "Dynatrace"
+       },
+       {
+        "id": "provider:google",
+        "type": "provider",
+        "name": "Google"
+       },
+       {
+        "id": "provider:jamf",
+        "type": "provider",
+        "name": "Jamf"
+       },
+       {
+        "id": "provider:meta",
+        "type": "provider",
+        "name": "Meta"
+       },
+       {
+        "id": "provider:nitro",
+        "type": "provider",
+        "name": "Nitro"
+       },
+       {
+        "id": "provider:onetrust",
+        "type": "provider",
+        "name": "OneTrust"
+       },
+       {
+        "id": "provider:teamviewer",
+        "type": "provider",
+        "name": "TeamViewer"
+       },
+       {
+        "id": "provider:amazon",
+        "type": "provider",
+        "name": "Amazon"
+       },
+       {
+        "id": "provider:exclaimer",
+        "type": "provider",
+        "name": "Exclaimer"
+       },
+       {
+        "id": "provider:salesforce",
+        "type": "provider",
+        "name": "Salesforce"
+       },
+       {
+        "id": "provider:adobe",
+        "type": "provider",
+        "name": "Adobe"
+       },
+       {
+        "id": "provider:cisco",
+        "type": "provider",
+        "name": "Cisco"
+       },
+       {
+        "id": "provider:confluent",
+        "type": "provider",
+        "name": "Confluent"
+       },
+       {
+        "id": "provider:datadome",
+        "type": "provider",
+        "name": "DataDome"
+       },
+       {
+        "id": "provider:ibm",
+        "type": "provider",
+        "name": "IBM"
+       },
+       {
+        "id": "provider:palo-alto-networks",
+        "type": "provider",
+        "name": "Palo Alto Networks"
+       },
+       {
+        "id": "provider:postman",
+        "type": "provider",
+        "name": "Postman"
+       },
+       {
+        "id": "provider:smartsheet",
+        "type": "provider",
+        "name": "Smartsheet"
+       },
+       {
+        "id": "provider:zoho",
+        "type": "provider",
+        "name": "Zoho"
+       }
+      ],
+      "links": [
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:akamai",
+        "relation": "web delivery",
+        "strength": "in use now"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:microsoft",
+        "relation": "incoming mail, domain verification, email sending",
+        "strength": "in use now"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:apple",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:atlassian",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:docusign",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:dynatrace",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:google",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:jamf",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:meta",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:nitro",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:onetrust",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:nab.com.au",
+        "to": "provider:teamviewer",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:amazon",
+        "relation": "dns hosting, domain verification, email sending",
+        "strength": "in use now"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:microsoft",
+        "relation": "incoming mail, domain verification, email sending",
+        "strength": "in use now"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:exclaimer",
+        "relation": "email sending",
+        "strength": "authorised to send email"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:salesforce",
+        "relation": "domain verification, email sending",
+        "strength": "authorised to send email"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:adobe",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:apple",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:atlassian",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:cisco",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:confluent",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:datadome",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:docusign",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:google",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:ibm",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:palo-alto-networks",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:postman",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:smartsheet",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:teamviewer",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       },
+       {
+        "from": "org:auspost.com.au",
+        "to": "provider:zoho",
+        "relation": "domain verification",
+        "strength": "verified at some point"
+       }
+      ]
+     },
+     "exposure": "A dependency is possible exposure, not evidence of an attack, outage or loss."
+    },
+    "limits": [
+     "A dependency is possible exposure, not evidence of an attack, outage or loss.",
+     "Only public DNS is read. A provider that leaves no trace there (a payment processor, a database, a warehouse system) does not appear, so an empty result does not mean there is no dependency.",
+     "\"Verified at some point\" means a verification record is present; it does not show the service is still used.",
+     "\"Authorised to send email\" means SPF permits the sender, not that it sends.",
+     "NS, MX and CNAME records show where a name points when read; a company behind that provider is not visible.",
+     "Each domain is read on its own; an organisation may use other domains with other providers.",
+     "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher."
+    ],
+    "generated_at": "2026-12-22T22:37:02.083Z",
+    "sha256": "2481bc0216bd5e20560abf63353ce5e3f0ee11f485265cfe764051c1098f954a"
+   }
+  },
+  {
+   "path": "/footing",
+   "params": {
+    "domains": "nab.com.au,homeaffairs.gov.au",
+    "provider": "Akamai",
+    "duration": "7d"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-footing",
+    "version": "1.0.0",
+    "intent": "DNS_RECORD_LOOKUP_GENERAL",
+    "inputs": {
+     "domains": "nab.com.au, homeaffairs.gov.au",
+     "provider": "Akamai",
+     "duration": "7d"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, read through Cloudflare's 1.1.1.1 resolver over HTTPS",
+      "url": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+      "licence": "DNS records as their owners publish them; no data licence published by the resolver; Cloudflare website and online services terms"
+     },
+     {
+      "name": "Osuwon provider list",
+      "url": "https://github.com/ace-coderr/osuwon/blob/main/miners/osuwon-footing/src/providers.json",
+      "version": "2026-12-22.2",
+      "licence": "MIT"
+     }
+    ],
+    "method": "Reads each domain's NS, MX and TXT records and the CNAME chain of its www name from public DNS (no other name is guessed), follows SPF includes that name no known provider, and matches host names against a versioned list. Nothing is scanned or probed, and no language model is used. The outage is a simulation: fixed rules apply the cited standards to those records.",
+    "result": {
+     "query": "outage",
+     "summary": "Simulated outage of Akamai lasting 7 days, on the stated assumptions. In the simulation, name lookup would fail for homeaffairs.gov.au. The website would be unreachable for nab.com.au and homeaffairs.gov.au. Incoming email would not be delivered for homeaffairs.gov.au. A dependency is possible exposure, not evidence of an attack, outage or loss.",
+     "reason": "Simulated outage of Akamai lasting 7 days, on the stated assumptions. In the simulation, name lookup would fail for homeaffairs.gov.au. The website would be unreachable for nab.com.au and homeaffairs.gov.au. Incoming email would not be delivered for homeaffairs.gov.au. A dependency is possible exposure, not evidence of an attack, outage or loss.",
+     "outage": {
+      "label": "simulated",
+      "provider": "Akamai",
+      "duration": "7d",
+      "recognised": true,
+      "matched_as": [
+       "Akamai"
+      ],
+      "summary": "Simulated outage of Akamai lasting 7 days, on the stated assumptions. In the simulation, name lookup would fail for homeaffairs.gov.au. The website would be unreachable for nab.com.au and homeaffairs.gov.au. Incoming email would not be delivered for homeaffairs.gov.au.",
+      "assumptions": [
+       "Every system of Akamai is unavailable for the whole 7 days.",
+       "Nobody changes a record or switches provider during that time.",
+       "The records stay as they were when read.",
+       "Resolvers, mail senders and browsers behave as the cited standards describe.",
+       "Only reliance visible in public DNS is counted."
+      ],
+      "what_would_change_it": [
+       "A standby provider or failover that DNS does not show.",
+       "The organisation pointing its names elsewhere, which needs its own name servers to be up.",
+       "An outage of one region or one product only.",
+       "Resolvers that keep expired records longer or shorter, or mail senders that queue longer or shorter, than the standards suggest."
+      ],
+      "open_questions": [
+       "Do payment, booking or internal systems of these organisations run on Akamai? Public DNS cannot show it."
+      ],
+      "organisations": [
+       {
+        "domain": "nab.com.au",
+        "affected": "yes",
+        "services": [
+         {
+          "service": "name lookup",
+          "relies": "no record of reliance",
+          "exposure": "none found",
+          "simulated": true,
+          "effect": "Simulated: no NS record points at Akamai.",
+          "basis": [],
+          "records": [
+           {
+            "record_type": "NS",
+            "name": "nab.com.au",
+            "match": "ns2.national.com.au",
+            "record": "ns2.national.com.au.",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.416Z"
+           },
+           {
+            "record_type": "NS",
+            "name": "nab.com.au",
+            "match": "ns1.national.com.au",
+            "record": "ns1.national.com.au.",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.416Z"
+           }
+          ]
+         },
+         {
+          "service": "website",
+          "relies": "wholly",
+          "exposure": "full",
+          "simulated": true,
+          "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached record expires (TTL: 1800 seconds left in the resolver's cache when read).",
+          "basis": [
+           "rfc1035-3.2.1",
+           "rfc9111-4.2.4"
+          ],
+          "records": [
+           {
+            "record_type": "CNAME",
+            "name": "www.nab.com.au",
+            "match": "www.nab.com.au.edgekey.net",
+            "record": "www.nab.com.au.edgekey.net",
+            "ttl": 1800,
+            "read_at": "2026-12-22T22:37:02.416Z"
+           },
+           {
+            "record_type": "CNAME",
+            "name": "www.nab.com.au.edgekey.net",
+            "match": "e191523.a.akamaiedge.net",
+            "record": "e191523.a.akamaiedge.net",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.416Z"
+           }
+          ]
+         },
+         {
+          "service": "incoming email",
+          "relies": "no record of reliance",
+          "exposure": "none found",
+          "simulated": true,
+          "effect": "Simulated: no MX record points at Akamai.",
+          "basis": [],
+          "records": [
+           {
+            "record_type": "MX",
+            "name": "nab.com.au",
+            "match": "nabcts.mail.protection.outlook.com",
+            "record": "10 nabcts.mail.protection.outlook.com.",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.416Z"
+           }
+          ]
+         }
+        ],
+        "open_questions": []
+       },
+       {
+        "domain": "homeaffairs.gov.au",
+        "affected": "yes",
+        "services": [
+         {
+          "service": "name lookup",
+          "relies": "wholly",
+          "exposure": "full",
+          "simulated": true,
+          "effect": "Simulated: Lookups of names under homeaffairs.gov.au fail for the rest of the 7 days, past the 1 to 3 days suggested for using expired records, unless its name servers are moved to another provider.",
+          "basis": [
+           "rfc1035-3.2.1",
+           "rfc8767-5"
+          ],
+          "records": [
+           {
+            "record_type": "NS",
+            "name": "homeaffairs.gov.au",
+            "match": "a4-64.akam.net",
+            "record": "a4-64.akam.net.",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.417Z"
+           }
+          ]
+         },
+         {
+          "service": "website",
+          "relies": "wholly",
+          "exposure": "full",
+          "simulated": true,
+          "effect": "Simulated: www.homeaffairs.gov.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached record expires (TTL: 21600 seconds left in the resolver's cache when read).",
+          "basis": [
+           "rfc1035-3.2.1",
+           "rfc9111-4.2.4"
+          ],
+          "records": [
+           {
+            "record_type": "CNAME",
+            "name": "www.homeaffairs.gov.au",
+            "match": "main.homeaffairs.gov.au.edgekey.net",
+            "record": "main.homeaffairs.gov.au.edgekey.net",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.421Z"
+           },
+           {
+            "record_type": "CNAME",
+            "name": "main.homeaffairs.gov.au.edgekey.net",
+            "match": "e207796.dscb.akamaiedge.net",
+            "record": "e207796.dscb.akamaiedge.net",
+            "ttl": 21600,
+            "read_at": "2026-12-22T22:37:02.421Z"
+           }
+          ]
+         },
+         {
+          "service": "incoming email",
+          "relies": "through name lookup",
+          "exposure": "full",
+          "simulated": true,
+          "effect": "Simulated: once cached records expire, senders cannot look up where to deliver mail for homeaffairs.gov.au. This is longer than the 4 to 5 days a sender is expected to keep trying. Mail sent early in the outage can be returned undelivered; mail sent in the last few days can still be queued and arrive afterwards.",
+          "basis": [
+           "rfc5321-5.1",
+           "rfc5321-4.5.4.1"
+          ],
+          "records": [
+           {
+            "record_type": "NS",
+            "name": "homeaffairs.gov.au",
+            "match": "a4-64.akam.net",
+            "record": "a4-64.akam.net.",
+            "ttl": 300,
+            "read_at": "2026-12-22T22:37:02.417Z"
+           }
+          ]
+         }
+        ],
+        "open_questions": []
+       }
+      ],
+      "standards": {
+       "rfc1035-3.2.1": {
+        "standard": "RFC 1035",
+        "section": "3.2.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc1035#section-3.2.1",
+        "says": "A record may be cached for its TTL before the source is asked again."
+       },
+       "rfc8767-5": {
+        "standard": "RFC 8767",
+        "section": "4 and 5",
+        "url": "https://www.rfc-editor.org/rfc/rfc8767#section-5",
+        "says": "A resolver may go on using an expired record when the name server cannot be reached; the suggested limit is 1 to 3 days."
+       },
+       "rfc5321-4.5.4.1": {
+        "standard": "RFC 5321",
+        "section": "4.5.4.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1",
+        "says": "Undelivered mail is queued and retried, at intervals of at least 30 minutes; a sender should keep trying for at least 4 to 5 days before giving up."
+       },
+       "rfc5321-5.1": {
+        "standard": "RFC 5321",
+        "section": "5.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1",
+        "says": "A temporary DNS error means mail is queued and retried; a sender tries the MX hosts in order of preference."
+       },
+       "rfc9111-4.2.4": {
+        "standard": "RFC 9111",
+        "section": "4.2.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4",
+        "says": "A cache that is cut off from a site may show a saved, out-of-date copy, unless the site forbade it."
+       }
+      }
+     },
+     "map": {
+      "nodes": [
+       {
+        "id": "provider:akamai",
+        "type": "provider",
+        "name": "Akamai"
+       },
+       {
+        "id": "org:nab.com.au",
+        "type": "organisation",
+        "name": "nab.com.au"
+       },
+       {
+        "id": "service:nab.com.au:website",
+        "type": "service",
+        "name": "website"
+       },
+       {
+        "id": "org:homeaffairs.gov.au",
+        "type": "organisation",
+        "name": "homeaffairs.gov.au"
+       },
+       {
+        "id": "service:homeaffairs.gov.au:name-lookup",
+        "type": "service",
+        "name": "name lookup"
+       },
+       {
+        "id": "service:homeaffairs.gov.au:website",
+        "type": "service",
+        "name": "website"
+       },
+       {
+        "id": "service:homeaffairs.gov.au:incoming-email",
+        "type": "service",
+        "name": "incoming email"
+       }
+      ],
+      "links": [
+       {
+        "from": "provider:akamai",
+        "to": "service:nab.com.au:website",
+        "relation": "relies wholly (simulated)"
+       },
+       {
+        "from": "service:nab.com.au:website",
+        "to": "org:nab.com.au",
+        "relation": "service of"
+       },
+       {
+        "from": "provider:akamai",
+        "to": "service:homeaffairs.gov.au:name-lookup",
+        "relation": "relies wholly (simulated)"
+       },
+       {
+        "from": "service:homeaffairs.gov.au:name-lookup",
+        "to": "org:homeaffairs.gov.au",
+        "relation": "service of"
+       },
+       {
+        "from": "provider:akamai",
+        "to": "service:homeaffairs.gov.au:website",
+        "relation": "relies wholly (simulated)"
+       },
+       {
+        "from": "service:homeaffairs.gov.au:website",
+        "to": "org:homeaffairs.gov.au",
+        "relation": "service of"
+       },
+       {
+        "from": "provider:akamai",
+        "to": "service:homeaffairs.gov.au:incoming-email",
+        "relation": "relies through name lookup (simulated)"
+       },
+       {
+        "from": "service:homeaffairs.gov.au:incoming-email",
+        "to": "org:homeaffairs.gov.au",
+        "relation": "service of"
+       }
+      ]
+     },
+     "exposure": "A dependency is possible exposure, not evidence of an attack, outage or loss."
+    },
+    "limits": [
+     "Simulated: what follows from the records and the standards under the stated assumptions, not a report of an outage or a forecast.",
+     "A dependency is possible exposure, not evidence of an attack, outage or loss.",
+     "Only public DNS is read. A provider that leaves no trace there (a payment processor, a database, a warehouse system) does not appear, so an empty result does not mean there is no dependency.",
+     "\"Verified at some point\" means a verification record is present; it does not show the service is still used.",
+     "\"Authorised to send email\" means SPF permits the sender, not that it sends.",
+     "NS, MX and CNAME records show where a name points when read; a company behind that provider is not visible.",
+     "Each domain is read on its own; an organisation may use other domains with other providers.",
+     "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher."
+    ],
+    "generated_at": "2026-12-22T22:37:02.425Z",
+    "sha256": "f3c9d8eab0e3ca6d3e7c99bb68320552aadbd289ca54a0dbbdc2a4452e3ffd5f"
+   }
+  },
+  {
+   "path": "/footing",
+   "params": {
+    "organisation": "Inghams"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-footing",
+    "version": "1.0.0",
+    "intent": "DNS_RECORD_LOOKUP_GENERAL",
+    "inputs": {
+     "organisation": "Inghams",
+     "depth": "3"
+    },
+    "sources": [
+     {
+      "name": "Osuwon supplier and customer link list",
+      "url": "https://github.com/ace-coderr/osuwon/blob/main/miners/osuwon-footing/src/links.json",
+      "version": "2026-12-22.1",
+      "licence": "MIT for the list; quoted words belong to their publishers"
+     },
+     {
+      "name": "annual report",
+      "url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+      "date": "2025-08-22",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "annual report",
+      "url": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/6a8b78f8909c47b86b4e4272_8f6de2a6e99043d52befecadd676e820_2026%20Endeavour%20Group%20Appendix%204E%20and%20Pre%20Financial%20Statements%2024%20August%202026.pdf",
+      "date": "2026-08-24",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     }
+    ],
+    "method": "Follows recorded supplier to customer links. No name is matched loosely and no effect is inferred. No language model.",
+    "result": {
+     "query": "impact",
+     "asked": "Inghams",
+     "recognised": true,
+     "matched_as": "organisation",
+     "name": "Inghams",
+     "depth": 3,
+     "reason": "Recorded as depending on Inghams directly: Woolworths Group. Further along the recorded links, which may concern unrelated services: Endeavour Group (two steps). What a disruption would do is unknown where no source says.",
+     "summary": "Recorded as depending on Inghams directly: Woolworths Group. Further along the recorded links, which may concern unrelated services: Endeavour Group (two steps). What a disruption would do is unknown where no source says.",
+     "dependents": [
+      {
+       "order": 1,
+       "organisation": "Woolworths Group",
+       "depends_on": "Inghams",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Woolworths Group",
+         "supplies": "poultry",
+         "service": "chicken supply",
+         "quote": "The renewal of our multi-year supply agreement with Woolworths",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-22",
+         "status": "current"
+        }
+       ],
+       "effect": "unknown",
+       "question": "If Inghams stops supplying poultry, what does Woolworths Group lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Endeavour Group",
+       "depends_on": "Woolworths Group",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Woolworths Group",
+         "supplies": "poultry",
+         "service": "chicken supply",
+         "quote": "The renewal of our multi-year supply agreement with Woolworths",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-22",
+         "status": "current"
+        },
+        {
+         "supplier": "Woolworths Group",
+         "customer": "Endeavour Group",
+         "supplies": "technology systems and other key services",
+         "service": "finance, merchandising and supply chain systems, being moved off Woolworths systems",
+         "quote": "key dependencies on Woolworths Group and other outsourced providers who operate",
+         "source_url": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/6a8b78f8909c47b86b4e4272_8f6de2a6e99043d52befecadd676e820_2026%20Endeavour%20Group%20Appendix%204E%20and%20Pre%20Financial%20Statements%2024%20August%202026.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-24",
+         "checked": "2026-12-22",
+         "status": "current"
+        }
+       ],
+       "effect": "unknown",
+       "question": "If Woolworths Group stops supplying technology systems and other key services, what does Endeavour Group lose, and does it have another supplier for it?"
+      }
+     ],
+     "ended_links_not_followed": [],
+     "recorded_suppliers": [],
+     "similar_names": [],
+     "loops_met": 0,
+     "note": "Each link says only what its source says. A chain of links does not show that a problem passes along it.",
+     "coverage": {
+      "links_held": 36,
+      "organisations": 38,
+      "current": 31,
+      "unclear": 4,
+      "historical": 1,
+      "sources_checked": "2026-12-22",
+      "dataset_version": "2026-12-22.1",
+      "note": "36 links from public documents are held. A missing link does not mean there is no dependency."
+     },
+     "map": {
+      "nodes": [
+       {
+        "id": "org:inghams",
+        "type": "organisation",
+        "name": "Inghams"
+       },
+       {
+        "id": "org:woolworths group",
+        "type": "organisation",
+        "name": "Woolworths Group"
+       },
+       {
+        "id": "org:endeavour group",
+        "type": "organisation",
+        "name": "Endeavour Group"
+       }
+      ],
+      "links": [
+       {
+        "from": "org:inghams",
+        "to": "org:woolworths group",
+        "relation": "supplies poultry",
+        "strength": "current"
+       },
+       {
+        "from": "org:woolworths group",
+        "to": "org:endeavour group",
+        "relation": "supplies technology systems and other key services",
+        "strength": "current"
+       }
+      ]
+     },
+     "exposure": "A dependency is possible exposure, not evidence of an attack, outage or loss."
+    },
+    "limits": [
+     "36 links from public documents are held. A missing link does not mean there is no dependency.",
+     "Each link says only what its source says. A chain of links does not show that a problem passes along it.",
+     "An effect is stated only where a source states it; otherwise it is unknown.",
+     "Status is as of the date each source was checked.",
+     "A dependency is possible exposure, not evidence of an attack, outage or loss."
+    ],
+    "generated_at": "2026-12-22T22:37:02.658Z",
+    "sha256": "c55e824c3157c57b4faa8ff8bce0bda627efdc96efd3a5e1ee1fdb17667790f7"
+   }
+  },
+  {
+   "path": "/footing",
+   "params": {
+    "name": "example.com",
+    "record_type": "MX"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-footing",
+    "version": "1.0.0",
+    "intent": "DNS_RECORD_LOOKUP_GENERAL",
+    "inputs": {
+     "name": "example.com",
+     "record_type": "MX"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, read through Cloudflare's 1.1.1.1 resolver over HTTPS",
+      "url": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+      "licence": "DNS records as their owners publish them; no data licence published by the resolver; Cloudflare website and online services terms"
+     }
+    ],
+    "method": "One public DNS lookup. No language model.",
+    "result": {
+     "query": "record",
+     "has_record": true,
+     "name": "example.com",
+     "record_type": "MX",
+     "records": [
+      "0 ."
+     ],
+     "ttl": 280,
+     "resolver": "cloudflare-dns.com",
+     "read_at": "2026-12-22T22:37:02.925Z",
+     "reason": "Yes. example.com has 1 MX record(s): 0 .."
+    },
+    "limits": [
+     "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher.",
+     "Records are shown as published; they are not checked for correctness.",
+     "A dependency is possible exposure, not evidence of an attack, outage or loss."
+    ],
+    "generated_at": "2026-12-22T22:37:02.925Z",
+    "sha256": "f5cd1b9fc2620e8412f8bcbbf29800e3bffb7a2d14eb4e2fd36e8d3947fbe8ea"
+   }
+  }
  ]
 }

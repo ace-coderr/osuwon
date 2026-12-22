@@ -48,7 +48,7 @@ const chip = (m) => m.id
   ? `<span class="status s-${m.node.status}" data-status="${m.id}"${m.parked ? " data-parked" : ""}>${m.parked && m.node.status === "rejected" ? "Rejected, parked" : WORDS[m.node.status] ?? esc(m.node.status)}</span>`
   : m.submitted
     ? `<span class="status s-pending">Submitted, not listed yet</span>`
-    : `<span class="status s-none">Not registered</span>`;
+    : `<span class="status s-none">Not registered yet</span>`;
 const asked = (m) => m.node?.asked ? `Passed ${m.node.passed} of ${m.node.asked} graded question${m.node.asked === 1 ? "" : "s"}` : m.node?.status === "pending" ? "Not decided yet" : m.node?.status === "active" ? "Accepted with no graded question" : m.id ? "No question asked at the last attempt" : m.submitted ? "Not listed by the node yet" : "Not tested by the node";
 const readNote = `<p class="note" data-read>Status copied from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</p>`;
 
@@ -138,6 +138,7 @@ const TRY = {
   cve: { label: "CVE identifier", examples: ["CVE-2024-3094", "CVE-2014-0160", "CVE-2021-44228"] },
   cert: { label: "Domain name", examples: ["expired.badssl.com", "github.com", "self-signed.badssl.com", "google.com"] },
   krona: { label: "Currency", examples: ["SEK", "USD/SEK"] },
+  footing: { label: "1 to 6 domain names, with commas", examples: ["nab.com.au,auspost.com.au", "homeaffairs.gov.au", "bunnings.com.au,coles.com.au"] },
 };
 
 /** The console. Miners that use no model answer live; on the Try it page the others show recorded receipts. */
@@ -174,6 +175,7 @@ const SHOWN = {
   extract: () => { const r = recordedRow("extract"); const a = r.receipt.result; const f = Object.entries(a.fields).slice(0, 4); return [r, `Fields wanted: ${r.params.fields}`, "Fields found", `<dl>${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(clip(v ?? "not in the document", 60))}</dd></div>`).join("")}</dl>`, { fields: Object.fromEntries(f) }]; },
   cert: () => { const r = recordedRow("cert", (x) => x.params.host === "expired.badssl.com"); const a = r.receipt.result; return [r, r.params.host, a.certificate_valid ? "Certificate is valid" : "Certificate is not valid", `<p>${esc(clip(a.reason, 170))}</p>`, { certificate_valid: a.certificate_valid, reason_code: a.reason_code, days_to_expiry: a.certificate?.days_to_expiry ?? null }]; },
   krona: () => { const r = recordedRow("krona"); const a = r.receipt.result; return [r, r.params.currency, `${a.rate} SEK to 1 USD`, `<p>${esc(clip(a.reason, 170))}</p>`, { rate: a.rate, rate_date: a.rate_date, agree: a.agree }]; },
+  footing: () => { const r = recordedRow("footing", (x) => x.params.duration); const o = r.receipt.result.outage; if (o.label !== "simulated") throw new Error("the footing outage receipt is no longer marked simulated"); return [r, `${r.params.domains} · ${r.params.provider} unavailable for ${r.params.duration}`, `Simulated outage of ${r.params.provider}`, `<p>${esc(clip(o.summary, 200))}</p>`, { label: o.label, provider: o.provider, duration: o.duration }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
 const feature = (m, i) => {

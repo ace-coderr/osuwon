@@ -8,7 +8,7 @@
    "updated_at": "2026-12-22T12:40:51Z",
    "asked": 2,
    "passed": 1,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": null
   },
   "6716": {
@@ -19,13 +19,13 @@
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": {
     "rank": 1,
-    "score": 0.5578,
-    "epoch": 251,
-    "leader": 0.5578,
-    "read_at": "2026-12-22T17:29:22Z"
+    "score": 0.8911,
+    "epoch": 252,
+    "leader": 0.8911,
+    "read_at": "2026-12-22T22:37:03Z"
    }
   },
   "6717": {
@@ -36,13 +36,13 @@
    "updated_at": "2026-12-22T07:47:21Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": {
-    "rank": 5,
-    "score": 0.9944,
-    "epoch": 250,
-    "leader": 0.9944,
-    "read_at": "2026-12-22T17:29:22Z"
+    "rank": 4,
+    "score": 0.5,
+    "epoch": 252,
+    "leader": 0.9967,
+    "read_at": "2026-12-22T22:37:03Z"
    }
   },
   "6718": {
@@ -53,7 +53,7 @@
    "updated_at": "2026-12-22T06:57:41Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": null
   },
   "6719": {
@@ -64,13 +64,13 @@
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": {
     "rank": 10,
     "score": 0.5651,
     "epoch": 249,
     "leader": 0.5959,
-    "read_at": "2026-12-22T17:29:22Z"
+    "read_at": "2026-12-22T22:37:03Z"
    }
   },
   "6720": {
@@ -81,13 +81,13 @@
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": {
-    "rank": 5,
-    "score": 0.59,
-    "epoch": 250,
-    "leader": 0.5998,
-    "read_at": "2026-12-22T17:29:22Z"
+    "rank": 4,
+    "score": 0.5922,
+    "epoch": 252,
+    "leader": 0.5994,
+    "read_at": "2026-12-22T22:37:03Z"
    }
   },
   "6896": {
@@ -98,7 +98,7 @@
    "updated_at": "2026-12-22T12:43:15Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": null
   },
   "6897": {
@@ -109,12 +109,12 @@
    "updated_at": "2026-12-22T12:43:16Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T21:01:17Z",
+   "read_at": "2026-12-22T22:37:03Z",
    "ranking": null
   }
  },
  "pool": {
-  "read_at": "2026-12-22T21:01:17Z",
+  "read_at": "2026-12-22T22:37:03Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",
@@ -241,60 +241,60 @@
   ]
  },
  "uptime": {
-  "read_at": "2026-12-22T21:02:10.837Z",
+  "read_at": "2026-12-22T22:37:12.314Z",
   "since": "2026-12-22T15:30:04.000Z",
-  "last": "2026-12-22T21:00:04.000Z",
-  "readings": 12,
-  "readings_due": 12,
+  "last": "2026-12-22T22:30:04.000Z",
+  "readings": 15,
+  "readings_due": 15,
   "every_minutes": 30,
   "miners": [
    {
     "miner": "osuwon-cert",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
     "median_ms": 343,
     "p95_ms": 679
    },
    {
     "miner": "osuwon-classify",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
     "median_ms": 216,
     "p95_ms": 371
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 190,
+    "median_ms": 196,
     "p95_ms": 388
    },
    {
     "miner": "osuwon-extract",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 218,
+    "median_ms": 224,
     "p95_ms": 459
    },
    {
     "miner": "osuwon-krona",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 312,
+    "median_ms": 316,
     "p95_ms": 526
    },
    {
     "miner": "osuwon-threat",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 260,
+    "median_ms": 293,
     "p95_ms": 620
    },
    {
     "miner": "osuwon-url",
-    "checks": 12,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 275,
+    "median_ms": 281,
     "p95_ms": 633
    }
   ]

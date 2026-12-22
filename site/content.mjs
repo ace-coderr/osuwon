@@ -88,6 +88,15 @@ export const MINERS = [
     differs: "An existing miner we asked, <code>0-verifywire-fx-now</code>, returned the ECB-based figure and was right. Osuwon gives the Riksbank's own fixing, puts the ECB's beside it with both dates, and says whether they agree.",
     evidence: ["evidence/cert-krona.md", "Our checks before registration"],
   },
+  {
+    key: "footing", name: "Footing", intent: "DNS_RECORD_LOOKUP_GENERAL", ai: false, path: "/footing", param: "domains",
+    does: "Says whether a domain has a DNS record, which providers organisations visibly share, what a simulated outage of one would touch, and who is recorded as depending on whom.",
+    sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them; no data licence published by the resolver"], ["Supplier statements and annual reports", "A short quotation from each, credited by its link"], ["AusTender contract notices, Department of Finance", "CC BY 3.0 AU"]],
+    limits: ["A dependency is possible exposure, not evidence of an attack, outage or loss.", "Public DNS shows only part of what an organisation uses.", "A simulated outage is not a forecast.", "The list of disclosed links is small: a missing link does not mean no dependency."],
+    checks: { title: "What it answers", note: "Four kinds of question about the same organisations.", head: ["Asked", "Answer"], row: (r) => [Object.values(r.params).join(" · "), r.receipt.result.reason] },
+    differs: "Other miners on this Intent return the records. Osuwon Footing also says which of them several organisations share, shows the record behind each claim with its time to live, and keeps public-DNS findings apart from disclosed supplier links.",
+    evidence: ["evidence/footing.md", "How it was checked"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP on 22 December 2026 (receipts on the Evidence page). */

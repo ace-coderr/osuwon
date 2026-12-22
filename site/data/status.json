@@ -8,7 +8,7 @@
    "updated_at": "2026-12-22T12:40:51Z",
    "asked": 2,
    "passed": 1,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": null
   },
   "6716": {
@@ -19,13 +19,13 @@
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": {
-    "rank": 6,
-    "score": 0.5,
-    "epoch": 249,
-    "leader": 0.9116,
-    "read_at": "2026-12-22T15:31:45Z"
+    "rank": 1,
+    "score": 0.5578,
+    "epoch": 251,
+    "leader": 0.5578,
+    "read_at": "2026-12-22T17:29:22Z"
    }
   },
   "6717": {
@@ -36,13 +36,13 @@
    "updated_at": "2026-12-22T07:47:21Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": {
     "rank": 5,
     "score": 0.9944,
     "epoch": 250,
-    "leader": 0.9973,
-    "read_at": "2026-12-22T15:31:45Z"
+    "leader": 0.9944,
+    "read_at": "2026-12-22T17:29:22Z"
    }
   },
   "6718": {
@@ -53,7 +53,7 @@
    "updated_at": "2026-12-22T06:57:41Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": null
   },
   "6719": {
@@ -64,13 +64,13 @@
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": {
     "rank": 10,
     "score": 0.5651,
     "epoch": 249,
     "leader": 0.5959,
-    "read_at": "2026-12-22T15:31:45Z"
+    "read_at": "2026-12-22T17:29:22Z"
    }
   },
   "6720": {
@@ -81,13 +81,13 @@
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": {
     "rank": 5,
-    "score": 0.59235,
-    "epoch": 249,
-    "leader": 0.59965,
-    "read_at": "2026-12-22T15:31:45Z"
+    "score": 0.59,
+    "epoch": 250,
+    "leader": 0.5998,
+    "read_at": "2026-12-22T17:29:22Z"
    }
   },
   "6896": {
@@ -98,7 +98,7 @@
    "updated_at": "2026-12-22T12:43:15Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": null
   },
   "6897": {
@@ -109,12 +109,12 @@
    "updated_at": "2026-12-22T12:43:16Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T15:31:45Z",
+   "read_at": "2026-12-22T17:29:22Z",
    "ranking": null
   }
  },
  "pool": {
-  "read_at": "2026-12-22T15:31:45Z",
+  "read_at": "2026-12-22T17:29:22Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",
@@ -137,6 +137,18 @@
    {
     "intent": "CODE_PATCH_VERIFY_GENERAL",
     "states": [
+     [
+      "quarantine",
+      15
+     ],
+     [
+      "admitted",
+      4
+     ],
+     [
+      "rejected",
+      1
+     ],
      [
       "eligible",
       18
@@ -178,65 +190,77 @@
       12
      ]
     ]
+   },
+   {
+    "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+    "states": []
+   },
+   {
+    "intent": "SLA_COMPLIANCE_GENERAL",
+    "states": []
+   },
+   {
+    "intent": "RETURN_POLICY_VERIFY_GENERAL",
+    "states": []
    }
   ]
  },
  "uptime": {
-  "read_at": "2026-12-22T15:31:56.714Z",
+  "read_at": "2026-12-22T17:29:37.386Z",
   "since": "2026-12-22T15:30:04.000Z",
-  "last": "2026-12-22T15:30:04.000Z",
-  "readings": 1,
-  "readings_due": 1,
+  "last": "2026-12-22T17:00:04.000Z",
+  "readings": 4,
+  "readings_due": 4,
   "every_minutes": 30,
   "miners": [
    {
     "miner": "osuwon-cert",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 188,
-    "p95_ms": 188
+    "median_ms": 427,
+    "p95_ms": 679
    },
    {
     "miner": "osuwon-classify",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 84,
-    "p95_ms": 84
+    "median_ms": 247,
+    "p95_ms": 350
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 93,
-    "p95_ms": 93
+    "median_ms": 236,
+    "p95_ms": 311
    },
    {
     "miner": "osuwon-extract",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 98,
-    "p95_ms": 98
+    "median_ms": 218,
+    "p95_ms": 293
    },
    {
     "miner": "osuwon-krona",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 163,
-    "p95_ms": 163
+    "median_ms": 320,
+    "p95_ms": 383
    },
    {
     "miner": "osuwon-threat",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 166,
-    "p95_ms": 166
+    "median_ms": 260,
+    "p95_ms": 298
    },
    {
     "miner": "osuwon-url",
-    "checks": 1,
+    "checks": 4,
     "failed": 0,
-    "median_ms": 163,
-    "p95_ms": 163
+    "median_ms": 275,
+    "p95_ms": 389
    }
   ]
  }

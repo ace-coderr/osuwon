@@ -10,7 +10,7 @@
 
 Still public: the counts, the row ids ([pool/row-ids.json](../pool/row-ids.json)), how the rows were made and checked, and the case names listed under the second pass. The questions and answers are now kept in a private folder and can be shown to reviewers on request.
 
-Checked against the node on 2026-12-22 at 13:36 UTC: all 145 ids in that file match a row the node holds as ours, and every one is `eligible`. The node lists 148 under our address; the other 3 are CVE entries that are not in the file.
+Checked against the node on 2026-12-22 at 13:36 UTC: all 145 ids in that file match a row the node holds as ours, and every one is `eligible`. The node listed 148 under our address then; the other 3 are CVE entries that are not in the file. 20 rows of [round 2](#round-2-prepared-and-partly-uploaded-2026-12-22) were added later that day.
 
 Submitter: `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (the MCP wallet, signed locally on Sepolia, chain id 11155111; the key is read at run time and never stored in the repository). No fee or bond for uploads.
 
@@ -99,9 +99,26 @@ Signed with the MCP wallet `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (key rea
 
 The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`, 16 submitters (15 eligible, 1 pending: ours), and no new `duplicate_case`. Truth sources are frozen at epoch rollover, so these count from the next epoch after the upload (the active snapshot is still the one from epoch 238); re-read the status after the rollover to see them become `eligible`. The per-row record is in `evidence/pool-submissions.jsonl`.
 
-## Round 2 (prepared 2026-12-22, not uploaded)
+## Round 2 (prepared and partly uploaded 2026-12-22)
 
-146 new rows, kept in a private folder. No question, answer or sample is in this repository. We run no miner on any of these six Intents. The rows were drafted with AI, and all 146 are labelled `generated` in the file to be uploaded, so the node will class them `unverified`. How each answer was checked is recorded beside the row in the private folder (code run: 86; computed by script: 60); the upload format documents no field for it. A pre-commit and commit-message check compares what is being committed with the private rows and blocks a match.
+### Upload, paused after 20 rows
+
+20 of the 146 rows, all `CODE_PATCH_VERIFY_GENERAL`, were sent at 17:23 UTC in epoch 251 from the same wallet. All 20 were stored. The upload stopped on the node's material check and nothing else has been sent. State at 17:29 UTC:
+
+| Intent | Prepared | Sent | Admitted | Held for review | Waiting for the check | Rejected |
+|---|---|---|---|---|---|---|
+| `CODE_PATCH_VERIFY_GENERAL` | 30 | 20 | 4 | 12 | 3 | 1 (`off_intent`) |
+| `REGRESSION_VERIFY_GENERAL` | 28 | 0 | - | - | - | - |
+| `CODE_REVIEW_GENERAL` | 28 | 0 | - | - | - | - |
+| `INVOICE_LEDGER_RECONCILE_GENERAL` | 22 | 0 | - | - | - | - |
+| `SLA_COMPLIANCE_GENERAL` | 22 | 0 | - | - | - | - |
+| `RETURN_POLICY_VERIFY_GENERAL` | 16 | 0 | - | - | - | - |
+
+Admitted rows join the pool at the next freeze, so the 4 should be `eligible` and used from epoch 252. Of the 14 sent questions that show only the patched code, none was admitted; of the 6 that show the code before and after, 4 were. Our reading is that the check counts the earlier code as a missing input: we had taken it out of most code questions to fit the 400 characters the judge reads. The node does not return its reasons, so this is an inference. A sent row that has a reference answer cannot be replaced.
+
+### What was prepared
+
+146 new rows, kept in a private folder. No question, answer or sample is in this repository. We run no miner on any of these six Intents. The rows were drafted with AI, and all 146 are labelled `generated` in the upload file, so the node classes them `unverified`. How each answer was checked is recorded beside the row in the private folder (code run: 86; computed by script: 60); the upload format documents no field for it. A pre-commit and commit-message check compares what is being committed with the private rows and blocks a match.
 
 | Intent | Rows | How the truth was checked |
 |---|---|---|
@@ -115,7 +132,7 @@ The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`
 
 Code was run with Python 3.13.15 (`-I`) and Node; the build stops at the first result that differs from what the case expects. The sentences explaining a result were read by the AI that drafted them, not by a person, and not machine-checked.
 
-Limits checked: every question is at most 400 characters (the length the judge reads). Highest prompt trigram-Jaccard is 0.32 inside round 2 and 0.31 against the round 1 rows (our limit: 0.33). The node's own duplicate and material checks have not run, because nothing has been uploaded.
+Limits checked: every question is at most 400 characters (the length the judge reads). Highest prompt trigram-Jaccard is 0.32 inside round 2 and 0.31 against the round 1 rows (our limit: 0.33). The node's duplicate and material checks have run only on the 20 rows sent.
 
 ### Can a shortcut guess the better answer?
 

@@ -90,7 +90,9 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 ## Pool track (3 awards of $200; ranked by the count of distinct accepted items)
 
 ### What we have
-148 rows the node lists as `eligible`: 145 question rows and 3 truth sources, sent by `0xCf2c…71EE`.
+168 rows on the node, sent by `0xCf2c…71EE`: 148 `eligible` (145 question rows and 3 truth sources) and 20 round 2 rows sent on 22 December (4 admitted, 12 held for review, 3 waiting for the material check, 1 rejected). 126 prepared round 2 rows are not sent: the upload is paused, see [evidence/pool.md](evidence/pool.md).
+
+The eligible rows, by Intent:
 
 | Intent | Rows |
 |---|---|
@@ -105,6 +107,7 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 `eligible` is the node's check, not the judges' acceptance.
 
 ### Disclosure (send this with the entry)
+- The round 2 rows were drafted with AI too. They are labelled `generated`, so the node classes them `unverified`.
 - All 145 question rows were drafted with AI. They were labelled `executed_code`, `self_written` or `public_record`, not `generated`, and the pool documentation gives no way to change a label after upload. The answers were checked by running code, or by script against the text, NVD and the CISA KEV list.
 - All 145 question rows and their answers were in our public repository from the first push on 20 December (21:02 UTC) until 22 December,
   and **remain in git history**.
@@ -121,17 +124,17 @@ The full wording is at the top of [evidence/pool.md](evidence/pool.md).
 | **Not leaked** | **At risk** | rows removed from the current files on 22 December | they stay in git history; see "Disclosure" |
 | Provenance and reference validity | Partly | Text drafted with AI; answers checked by running code or by script; 29 of 145 re-checked by the same AI | No person or outside check; the labels sent do not say the text was drafted with AI; CVE scores are as of 20 December |
 | Scope, diversity, reproducibility | Have | seven Intents; [tools/pool](tools/pool) holds the method; rebuilding needs the private case files | |
-| Batch IDs, counts, provenance, review evidence | Partly | [upload log](evidence/pool-submissions.jsonl), [row ids](pool/row-ids.json) | no `details.inventory` written |
+| Batch IDs, counts, provenance, review evidence | Partly | [upload log](evidence/pool-submissions.jsonl), [row ids](pool/row-ids.json) | `details.inventory` drafted privately, not filed |
 | Measurement validity at least 28 of 40 | Partly | each row has a better and a worse answer | no baseline run showing the rows separate good from bad answers |
 | Demonstrated improvement (part of 20 points) | **Missing** | | |
 
 ### The entry
 | Requirement | State | Notes |
 |---|---|---|
-| One signed submission **per row**, by the wallet that sent it | **Missing** | 148 submissions; the API takes 30 a minute, and we have no script for it |
-| `contactName`, `contactEmail`, `discordUsername` | **Missing** | |
-| `details.mcp` (required) | Partly | a real mission-related request; reuse section 6 |
-| `details.inventory`, `evidence` | **Missing** | |
+| One signed submission **per row**, by the wallet that sent it | Drafted, not filed | drafted privately for the eligible and admitted rows, with a script; none signed or sent. The API takes 30 a minute. 68 of the drafts (code and contract rows) still need a mission-related MCP request |
+| `contactName`, `contactEmail`, `discordUsername` | Set at filing | the script reads them when it sends; they are not stored with the drafts |
+| `details.mcp` (required) | Partly | filled for CVE, extraction and classification rows; code and contract rows still need a request |
+| `details.inventory`, `evidence` | Drafted | one per entry; no demo link yet |
 | 2 to 5 minute demo or equivalent | **Missing** | |
 
 ## The demo video

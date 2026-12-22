@@ -16,6 +16,10 @@ const intent = args[0];
 const opt = (name, fallback) => (args.includes(name) ? Number(args[args.indexOf(name) + 1]) : fallback);
 const send = args.includes("--send");
 const file = args.includes("--file") ? args[args.indexOf("--file") + 1] : "upload.jsonl";
+// OSUWON_QUIET: the node's errors can echo parts of a row, so print only counts and error codes and write no log here.
+const quiet = Boolean(process.env.OSUWON_QUIET);
+const code = (text) => String(text).split(":").slice(0, 2).join(":").slice(0, 60);
+const counts = (r) => ({ code: r.code, error: r.error && code(r.error), received: r.received, accepted: r.accepted, duplicate: r.duplicate, rejected: r.rejected, errors: r.errors?.map(code), state_counts_of_intent: r.state_counts });
 const batchSize = opt("--batch", 20);
 const from = opt("--from", 0);
 // Question rows live in a private folder outside the repository; truth-source descriptors stay in it.
@@ -56,8 +60,8 @@ for (let start = from; start < to; start += batchSize) {
     body,
   });
   const reply = await res.json().catch(() => ({}));
-  console.log(`batch ${start}-${start + part.length - 1}: HTTP ${res.status}`, JSON.stringify(reply));
-  appendFileSync(log, JSON.stringify({ at: new Date().toISOString(), intent, from: start, rows: part.length, sha256: sha, http: res.status, reply }) + "\n");
+  console.log(`batch ${start}-${start + part.length - 1}: HTTP ${res.status}`, JSON.stringify(quiet ? counts(reply) : reply));
+  if (!quiet) appendFileSync(log, JSON.stringify({ at: new Date().toISOString(), intent, from: start, rows: part.length, sha256: sha, http: res.status, reply }) + "\n");
   if (res.status !== 200 || reply.rejected || reply.duplicate || (reply.errors?.length ?? 0) || reply.accepted !== part.length) { console.log("STOP: the batch was not fully accepted."); process.exit(1); }
   // the node checks each row after the upload; give it a moment, then look at the states of this batch
   let states = {};

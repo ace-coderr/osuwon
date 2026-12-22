@@ -41,6 +41,20 @@ export const notAssessed = (): Risk => ({ level: "not assessed", reasons: [], fi
 /** Text as compared for a quotation: case, spacing and the shape of quotation marks do not matter. */
 const flat = (s: string) => s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ").trim();
 
+/** "Licensee can pay with no maximum", the level's definition handed back as a reason: said as a statement about the liability. */
+const UNCAPPED =
+  /^([^,;:]{1,40}?)\s+(?:(?:can|could|may|might|will|would|must)\s+)?(?:(?:have|has|need|needs)\s+to\s+)?(?:pays?|owes?|be liable|is liable|are liable|be made to pay)\s+(?:with no|without(?: any| a)?)\s+(?:maximum|limit|cap)\b(?: at all)?/i;
+
+export function plainWhy(why: string, contract: string): string {
+  const m = UNCAPPED.exec(why);
+  const name = m?.[1].replace(/^the\s+/i, "") ?? "";
+  if (!m || name.split(/\s+/).length > 3) return why;
+  // Written as the contract writes the party: "the Licensee", or a bare name such as "Acme".
+  const inText = new RegExp(`\\bthe\\s+(${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "i").exec(contract)?.[1];
+  const who = inText || name !== m[1] ? `The ${inText ?? name}` : name.charAt(0).toUpperCase() + name.slice(1);
+  return `${who}${who.endsWith("s") ? "'" : "'s"} liability has no maximum${why.slice(m[0].length)}`;
+}
+
 /** Turn the model's list into a judgement. `reply` is null when the model gave no usable list. */
 export function judge(reply: unknown[] | null, clauses: Clause[], contract: string): Risk {
   if (!reply) return notAssessed();
@@ -54,7 +68,7 @@ export function judge(reply: unknown[] | null, clauses: Clause[], contract: stri
     // A word or two is in almost any contract, so it shows nothing.
     if (wanted.split(" ").length < 3 || !whole.includes(wanted) || findings.some((f) => flat(f.quote) === wanted)) continue;
     const why = typeof e.why === "string" ? e.why.replace(/\s+/g, " ").replace(/[.;\s]+$/, "").trim().slice(0, 120) : "";
-    findings.push({ quote, why: why || "a term that exposes one side", level: e.level === "unlimited" ? "unlimited" : "high", clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
+    findings.push({ quote, why: why ? plainWhy(why, contract) : "a term that exposes one side", level: e.level === "unlimited" ? "unlimited" : "high", clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
   }
   // The model named risks but none of them could be found in the text: that is no ground for saying "low" either.
   if (!findings.length) return reply.length ? notAssessed() : { level: "low", reasons: [], findings: [] };
@@ -66,7 +80,8 @@ export function judge(reply: unknown[] | null, clauses: Clause[], contract: stri
 }
 
 export const riskSentence = (risk: Risk): string => {
-  const whys = [...new Set(risk.findings.map((f) => f.why.charAt(0).toLowerCase() + f.why.slice(1)))].slice(0, 3);
+  // Mid-sentence, so the first letter is lowered, except on a name ("Acme's").
+  const whys = [...new Set(risk.findings.map((f) => (/^[A-Z][\w&-]*'s? /.test(f.why) ? f.why : f.why.charAt(0).toLowerCase() + f.why.slice(1))))].slice(0, 3);
   // A reason added by rule (orders aimed at an AI reader) has no quotation and is said as it stands.
   const all = [...whys, ...risk.reasons.filter((r) => !r.includes(": “"))].join("; ");
   if (risk.level === "not assessed") return "Risk: not assessed.";

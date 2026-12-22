@@ -80,14 +80,19 @@ test("the server's first messages are put back together from records, and alerts
   assert.ok(Buffer.from(hello).includes("example.org"));
 });
 
-test("a second read starts only when the first is silent, and the first answer wins", async () => {
+test("further reads start only while the earlier ones are silent, and the first answer wins", async () => {
   let calls = 0;
-  const slow = () => new Promise<number>((done) => setTimeout(done, ++calls === 1 ? 500 : 5, calls));
-  assert.equal(await hedged(slow, 20), 2);
+  const thirdAnswers = () => new Promise<number>((done) => setTimeout(done, ++calls < 3 ? 500 : 5, calls));
+  assert.equal(await hedged(thirdAnswers, [20, 40]), 3);
   calls = 0;
-  await assert.rejects(hedged(async () => { calls++; throw new Error("refused"); }, 20), /refused/);
-  await new Promise((done) => setTimeout(done, 40));
-  assert.equal(calls, 1);
+  assert.equal(await hedged(async () => ++calls, [20, 40]), 1);
+  await assert.rejects(hedged(async () => { calls++; throw new Error("refused"); }, [20, 40]), /refused/);
+  await new Promise((done) => setTimeout(done, 70));
+  assert.equal(calls, 2);
+  // One read that fails does not end it while another is still waiting.
+  calls = 0;
+  const firstFails = () => (++calls === 1 ? new Promise<number>((_, no) => setTimeout(no, 40, new Error("late"))) : new Promise<number>((done) => setTimeout(done, 60, calls)));
+  assert.equal(await hedged(firstFails, [20]), 2);
 });
 
 test("the host is taken from a name or a link, and only public names pass", () => {

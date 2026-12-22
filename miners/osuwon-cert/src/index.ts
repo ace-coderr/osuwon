@@ -12,7 +12,9 @@ export interface Env extends CoreEnv {
 }
 
 const WAIT_MS = 7_000;
-const SECOND_READ_AFTER_MS = 2_000;
+/** A silent server is read again beside the first try; every read gives up at the same moment. Waiting costs no CPU time. */
+const MORE_READS_AT_MS = [2_000, 4_000];
+const READS_END_MS = 8_500;
 
 /** A plain TCP socket: no TLS from the platform, because tls.ts speaks the first part of the handshake itself. */
 const tcp: Connect = async (host) => {
@@ -33,7 +35,7 @@ async function platformCheck(host: string, fetcher: Fetcher): Promise<{ platform
 
 async function served(host: string, connect: Connect): Promise<{ chain: Certificate[] | null; detail: string }> {
   try {
-    const chain = (await hedged(() => readServedChain(host, connect, WAIT_MS - SECOND_READ_AFTER_MS), SECOND_READ_AFTER_MS)).slice(0, 8).map(parseCertificate);
+    const chain = (await hedged((at) => readServedChain(host, connect, READS_END_MS - at), MORE_READS_AT_MS)).slice(0, 8).map(parseCertificate);
     return { chain, detail: `read ${chain.length} certificate(s) the server presented` };
   } catch (error) {
     return { chain: null, detail: error instanceof HandshakeError ? error.message : "the certificate could not be decoded" };

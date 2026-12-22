@@ -330,6 +330,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     const part = partFor(clause, action);
     const { relative, payment } = part;
     const party = str(item.party);
+    if (party && !MODAL.test(clause.text)) action = asTheClauseSaysIt(action, party, clause.text);
     const trigger = str(item.trigger);
     const condition = str(item.condition);
     const penalty = str(item.penalty);
@@ -454,6 +455,33 @@ export function plainVerb(action: string): string {
   return base + (m[2] ?? "");
 }
 
+const ADVERB = /^(?:\w+ly\s+)?/i;
+/** Words that carry their own tense or sense, so that "must" cannot go in front of them. */
+const OWN_VERB = /^(?:may|might|can|cannot|could|should|would|shall|will|must|is|are|was|were|has|have|does|do)\b/i;
+/** Verbs that say how things stand rather than set a task: "renews", "accepts", "warrants". */
+const STATES = /^(?:renews?|continues?|expires?|starts?|begins?|commences?|ends?|terminates?|runs?|lasts?|remains?|becomes?|appl(?:y|ies)|accepts?|acknowledges?|agrees?|confirms?|represents?|warrants?|guarantees?|grants?|reserves?|owns?|retains?)\b/i;
+/** The subject is the deal or its paper, which owes nobody anything. */
+const THE_DEAL = /^(?:(?:this|the|each)\s+)?(?:agreement|contract|lease|licen[cs]e|subscription|membership|arrangement|term|policy|deed|booking|warranty)$/i;
+
+/** A reading may give "renew" for a clause that says "This agreement renews": the clause's own form is kept. */
+function asTheClauseSaysIt(action: string, party: string, clause: string): string {
+  const said = new RegExp(`${party.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+(?:\\w+ly\\s+)?([A-Za-z]+)`, "i").exec(clause)?.[1];
+  const lead = ADVERB.exec(action)![0];
+  const verb = action.slice(lead.length).split(/\s/)[0];
+  return said && said !== verb && plainVerb(said).toLowerCase() === verb.toLowerCase() ? lead + said + action.slice(lead.length + verb.length) : action;
+}
+
+/** What follows the party: "must" goes before a task ("delivers the logo"), never before "renews automatically" or "may change". */
+function afterParty(party: string, action: string): string {
+  const lead = ADVERB.exec(action)![0];
+  const rest = action.slice(lead.length);
+  const stated = plainVerb(rest) !== rest;
+  if (OWN_VERB.test(rest) || (stated && STATES.test(rest))) return action;
+  // "This Agreement shall renew": read by rule as "renew", and said of the agreement as "renews".
+  if (THE_DEAL.test(party) && STATES.test(rest)) return lead + rest.replace(/^\S+/, (v) => (/[^aeiou]y$/i.test(v) ? `${v.slice(0, -1)}ies` : `${v}s`));
+  return `must ${plainVerb(action)}`;
+}
+
 /** "The Hirer must pay EUR 900 within 5 days of booking, due 2026-11-03 (overdue)": one plain sentence, no codes or clause numbers. */
 export function obligationSentence(o: Obligation): string {
   let act = tidy(o.action).replace(numbering, "");
@@ -461,7 +489,7 @@ export function obligationSentence(o: Obligation): string {
   let text =
     MODAL.test(act) && /^[A-Z]/.test(act) ? act.replace(/\b(?:shall|will|agrees to|undertakes to|is required to)\b/i, "must")
     // A verb phrase ("delivers the logo") follows the party; a whole sentence a model gave as the action ("The fee ... is due") stands as it is.
-    : o.party && !act.toLowerCase().startsWith(o.party.toLowerCase()) && !/^[A-Z]/.test(act) ? `${o.party} must ${plainVerb(act)}`
+    : o.party && !act.toLowerCase().startsWith(o.party.toLowerCase()) && !/^[A-Z]/.test(act) ? `${o.party} ${afterParty(o.party, act)}`
     : act.charAt(0).toUpperCase() + act.slice(1);
   const has = (needle: string) => text.toLowerCase().includes(needle.toLowerCase());
   if (o.deadline && o.status !== "met" && !has(o.deadline)) text += `, due ${o.deadline}`;

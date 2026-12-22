@@ -41,3 +41,23 @@ itself takes 0.1 to 0.7 ms, measured locally; the rest is the platform.
 
 ## YAML
 Both carry `input_schema` and `output_schema`. Checked by `tools/yaml-check/check.mjs` against the node's Intent definitions.
+
+## A third read of a slow server (2026-12-22, after registration)
+One direct call in three to `expired.badssl.com` had returned "the server did not finish its part of the handshake in time". The miner already
+read a second time after 2 seconds, so both reads had been silent. It now also starts a third at 4 seconds, and all give up at 8.5 seconds
+instead of 7.
+
+All runs are the same host, one request after another, from one place. The certificate was read on every try of every run, old code
+included (50 of 50 before the change in the alternated and baseline runs), so **these runs do not show how much rarer the failure is**.
+
+| Run | Code | Certificate read | CPU p50 / p95 / max, ms |
+|---|---|---|---|
+| Baseline | old | 20/20 | not measured |
+| old 1 / old 2 | old | 30/30, 30/30 | 4 / 10 / 10 and 4 / 8 / 14 |
+| Straight after a deploy, not warmed | third read, second at 1.5 s | 20/20 | 11 / 22 / 25 |
+| new 1 / new 2 | third read, second at 1.5 s | 30/30, 30/30 | 4 / 9 / 11 and 7 / 11 / 21 |
+| **Deployed** | third read, second back at 2 s | **20/20** | **6 / 9 / 16** |
+
+The second read went back to 2 seconds so that an answer under 4 seconds costs what it did before. As before, p95 is under 10 ms and the
+maximum is not. One request of the "new 1" run took 8.2 seconds in all and still had the certificate; the old limit of 7 seconds would
+probably have lost it.

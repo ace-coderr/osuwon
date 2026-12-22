@@ -89,19 +89,24 @@ export function parseServerFlight(bytes: Uint8Array): Uint8Array[] | null {
   return null;
 }
 
-/** Runs a second attempt beside a first that is still silent after `after` ms; the first answer wins. A quick failure is final. */
-export function hedged<T>(attempt: () => Promise<T>, after: number): Promise<T> {
+/**
+ * Starts another attempt beside the silent ones at each of `after` ms; the first answer wins. A failure is final once every attempt
+ * started so far has failed, so a quick refusal is never asked about again.
+ */
+export function hedged<T>(attempt: (startedAt: number) => Promise<T>, after: number[]): Promise<T> {
   return new Promise((resolve, reject) => {
     let started = 0, failed = 0;
-    const run = () => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const stop = () => timers.forEach(clearTimeout);
+    const run = (at: number) => {
       started++;
-      attempt().then(
-        (value) => (clearTimeout(timer), resolve(value)),
-        (error) => ++failed === started && (clearTimeout(timer), reject(error)),
+      attempt(at).then(
+        (value) => (stop(), resolve(value)),
+        (error) => ++failed === started && (stop(), reject(error)),
       );
     };
-    const timer = setTimeout(run, after);
-    run();
+    for (const at of after) timers.push(setTimeout(run, at, at));
+    run(0);
   });
 }
 

@@ -9,7 +9,7 @@ Two looks at the host, both live and both on port 443.
    Any other ordinary status means the handshake succeeded. The other 52x statuses and 530 are no verdict.
 2. **The certificate.** A Worker cannot see the certificate of its own requests, so the miner opens a plain TCP connection, sends a TLS 1.2
    ClientHello and reads up to the `Certificate` message, which TLS 1.2 sends unencrypted (`src/tls.ts`, `src/x509.ts`). No keys are exchanged.
-   If the first read is silent after 2 seconds a second one runs beside it.
+   A silent server is read again beside the first try after 2 and 4 seconds; all reads give up at 8.5 seconds.
 
 `certificate_valid` is false when the certificate is expired, not yet valid, for another name, self-signed or sent without its intermediate,
 whatever Cloudflare said; or when Cloudflare refused it. If there is no verdict and nothing readable is wrong, the answer is a typed 422

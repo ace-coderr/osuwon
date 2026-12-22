@@ -1,9 +1,22 @@
-// Menu, copy buttons, and the live status read from the node's public endpoint. If the node cannot be reached, the copy built into the site is shown and said to be one.
+// Menu, intro skip, copy buttons, moving strips, and the live status read from the node's public endpoint. If the node cannot be reached, the copy built into the site is shown and said to be one.
 (() => {
   const $ = (s, r = document) => [...r.querySelectorAll(s)];
-  document.documentElement.classList.add("js");
+  const root = document.documentElement;
+
   const menu = document.querySelector(".menu"), nav = document.getElementById("nav");
-  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
+  const setMenu = (open) => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); };
+  menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+
+  // The intro ends by itself; any key, press or the button ends it at once.
+  if (root.classList.contains("first")) {
+    const end = () => root.classList.remove("first");
+    addEventListener("keydown", end, { once: true });
+    addEventListener("pointerdown", end, { once: true });
+    setTimeout(end, 1250);
+  }
+  if (root.classList.contains("arrive")) setTimeout(() => root.classList.remove("arrive"), 500);
 
   for (const b of $("[data-copy]")) b.addEventListener("click", async () => {
     let done = true;
@@ -12,20 +25,41 @@
     setTimeout(() => (b.textContent = "Copy"), 1800);
   });
 
+  // Strips move only while they can be seen, and a button stops them.
+  const watch = (els, fn, margin) => { const io = new IntersectionObserver((list) => list.forEach((e) => fn(e, io)), { rootMargin: margin || "0px" }); els.forEach((e) => io.observe(e)); };
+  watch($(".rail"), (e) => e.target.classList.toggle("run", e.isIntersecting));
+  watch($(".feature,.card"), (e, io) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+  for (const b of $("[data-hold]")) b.addEventListener("click", () => {
+    const held = b.closest("section,.strip").classList.toggle("held");
+    b.setAttribute("aria-pressed", String(held));
+    b.textContent = held ? "Play" : "Pause";
+  });
+
+  // The home page's console script is fetched only when the console is near.
+  const console_ = document.querySelector("[data-console]");
+  if (console_ && !document.querySelector('script[src*="try.js"]')) watch([console_], (e, io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const s = document.createElement("script");
+    s.src = document.querySelector('script[src*="site.js"]').src.replace(/site\.js.*/, "try.js");
+    document.head.append(s);
+  }, "700px");
+
   // The style sheet skips what is off screen at first. Once the page has loaded, lay the rest out one piece at a time, so screenshots and searches see it all.
   const later = window.requestIdleCallback || ((f) => setTimeout(f, 60));
   addEventListener("load", () => {
-    const rest = $(".hero~section,.pagehead~section~section,.card,.receipts tbody tr");
+    const rest = $(".feature,.wall,.check,.ctawrap,.faq,.pagehead~section~section,.card,.receipts tbody tr");
     const next = () => { const e = rest.shift(); if (e) { e.classList.add("laid"); later(next); } };
-    later(next);
+    setTimeout(() => later(next), 300);
   });
 
   const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/", IDS = [6719, 6720, 6716, 6718, 6665, 6717];
   const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pending evaluation", deregistered: "Withdrawn" };
-  const dial = document.querySelector("[data-dial]");
-  const wanted = dial ? IDS : IDS.filter((id) => document.querySelector(`[data-status="${id}"],[data-asked="${id}"]`));
+  const count = document.querySelector("[data-live]");
+  const wanted = count ? IDS : IDS.filter((id) => document.querySelector(`[data-status="${id}"],[data-asked="${id}"]`));
   if (!wanted.length) return;
   const time = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+  const cells = (k, n) => Array.from({ length: n }, (_, i) => { const c = document.createElement("i"); if (i < k) { c.className = "on"; c.style.setProperty("--i", i); } return c; });
 
   async function fromNode(id) {
     const r = await fetch(NODE + id, { signal: AbortSignal.timeout(9000) });
@@ -35,7 +69,8 @@
 
   function show(id, m) {
     for (const e of $(`[data-status="${id}"]`)) { e.className = `status s-${/^[a-z]+$/.test(m.status) ? m.status : "none"}`; e.textContent = WORDS[m.status] || m.status; }
-    for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : "No question asked at the last attempt";
+    for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : m.status === "active" ? "Accepted with no graded question" : "No question asked at the last attempt";
+    for (const e of $(`[data-meter="${id}"]`)) e.replaceChildren(...cells(m.passed || 0, Math.min(m.asked || 0, 20)));
     for (const e of $(`[data-reason="${id}"]`)) {
       e.hidden = m.status !== "rejected";
       if (e.hidden) continue;
@@ -56,10 +91,10 @@
     all.forEach((m, i) => m && show(wanted[i], m));
     const oldest = copy && wanted.filter((_, i) => !got[i].value).map((id) => copy[id].read_at).sort()[0];
     if (!failed || oldest) for (const e of $("[data-read]")) e.textContent = failed ? `The node did not answer just now. This is our copy from ${time(oldest)}.` : `Read from the node just now, ${time(new Date().toISOString())}.`;
-    if (dial && all.every(Boolean)) {
+    if (count && all.every(Boolean)) {
       const live = all.filter((m) => m.status === "active").length;
-      document.querySelector("[data-live]").textContent = live;
-      dial.style.setProperty("--a", `${-75 + (150 * live) / Number(dial.dataset.dial)}deg`);
+      count.textContent = live;
+      for (const e of $("[data-livemeter]")) e.replaceChildren(...cells(live, all.length));
     }
   })();
 })();

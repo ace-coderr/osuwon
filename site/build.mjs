@@ -1,8 +1,8 @@
-// Builds the public site into site/dist from this repository's own records. No dependencies, no network.
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DECISIONS, MCP_CALLS, MINERS, NODE, POOL_INTENTS, REPO, SUBMITTER } from "./content.mjs";
 import { cells, esc, inline, markdown, table } from "./md.mjs";
+import { COLOR, dissolve, hashCells, layers, markRects, seeded } from "./pixels.mjs";
 
 const BASE = "/osuwon/";
 const ORIGIN = "https://ace-coderr.github.io";
@@ -35,17 +35,26 @@ const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pend
 const chip = (m) => m.id
   ? `<span class="status s-${m.node.status}" data-status="${m.id}">${WORDS[m.node.status] ?? esc(m.node.status)}</span>`
   : `<span class="status s-none">Not registered</span>`;
-const asked = (m) => m.node?.asked ? `Passed ${m.node.passed} of ${m.node.asked} graded question${m.node.asked === 1 ? "" : "s"}` : m.node?.status === "pending" ? "Not decided yet" : m.id ? "No question asked at the last attempt" : "Not tested by the node";
+const asked = (m) => m.node?.asked ? `Passed ${m.node.passed} of ${m.node.asked} graded question${m.node.asked === 1 ? "" : "s"}` : m.node?.status === "pending" ? "Not decided yet" : m.node?.status === "active" ? "Accepted with no graded question" : m.id ? "No question asked at the last attempt" : "Not tested by the node";
 const readNote = `<p class="note" data-read>Status copied from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</p>`;
 
-const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
-const MARK = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v21M10 27h12M5 10h22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M1.5 17a4.5 4.5 0 0 0 9 0zM21.500 17a4.500 4.500 0 0 0 9 0z" fill="#d49a3a"/><path d="M6 10v7M26 10v7" stroke="currentColor" stroke-width="1.4"/></svg>`;
+/** The motif: a row of cells, filled to show how many out of how many. The words beside it say the same. */
+const meter = (k, n, attrs = "") => `<span class="meter" aria-hidden="true"${attrs}>${Array.from({ length: n }, (_, i) => `<i${i < k ? ` class="on" style="--i:${i}"` : ""}></i>`).join("")}</span>`;
+const score = (m) => meter(m.node?.passed ?? 0, m.node?.asked ?? 0, m.id ? ` data-meter="${m.id}"` : "");
+const zone = (to) => `<div class="zone to-${to}" aria-hidden="true"></div>`;
 
-function page(path, { title, description, body, script = false }) {
+const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
+const mark = (cls = "mark") => `<svg class="${cls}" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges">${markRects("currentColor")}</svg>`;
+
+// Runs before the page is drawn, so the intro and the arrival dissolve never flash. Allowed by its hash in the security policy.
+const EARLY = `(function(d){var h=d.documentElement;h.className="js";try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(h.hasAttribute("data-home")&&!localStorage.getItem("osuwon-seen")){h.classList.add("first")}else if(d.referrer.indexOf(location.origin+"${BASE}")===0){h.classList.add("arrive")}localStorage.setItem("osuwon-seen","1")}catch(e){}})(document)`;
+const EARLY_HASH = `'sha256-${createHash("sha256").update(EARLY).digest("base64")}'`;
+
+function page(path, { title, description, body, script = false, home = false }) {
   const url = ORIGIN + BASE + path;
-  const csp = `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' ${NODE} ${MINERS.filter((m) => !m.ai).map((m) => `https://${m.slug}.ace-won.workers.dev`).join(" ")}; base-uri 'none'; form-action 'none'`;
+  const csp = `default-src 'none'; script-src 'self' ${EARLY_HASH}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' ${NODE} ${MINERS.filter((m) => !m.ai).map((m) => `https://${m.slug}.ace-won.workers.dev`).join(" ")}; base-uri 'none'; form-action 'none'`;
   const html = `<!doctype html>
-<html lang="en">
+<html lang="en"${home ? " data-home" : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,7 +68,7 @@ function page(path, { title, description, body, script = false }) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ORIGIN}${BASE}assets/icons/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#171b45">
+<meta name="theme-color" content="${COLOR.black}">
 <link rel="icon" href="${BASE}assets/icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="${BASE}assets/icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${BASE}assets/icons/icon-180.png">
@@ -67,21 +76,22 @@ function page(path, { title, description, body, script = false }) {
 <link rel="preload" href="${BASE}assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${BASE}assets/fonts/martian-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${version("site.css")}">
+<script>${EARLY}</script>
 <script src="${version("site.js")}" defer></script>${script ? `\n<script src="${version("try.js")}" defer></script>` : ""}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar">
-<a class="brand" href="${BASE}">${MARK}<span>Osuwon</span></a>
+<a class="skip" href="#main">Skip to content</a>${home ? intro : ""}
+<header class="top"><div class="wrap"><div class="bar step">
+<a class="brand" href="${BASE}">${mark()}<span>Osuwon</span></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${BASE}${p}"${p === path || (p && path.startsWith(p)) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
-</div></header>
+<nav id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${BASE}${p}"${p === path || (p && path.startsWith(p)) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a class="button small" href="${BASE}use/#agent">Use from your agent</a></nav>
+</div></div></header>
 <main id="main">
 ${body}
 </main>
 <footer><div class="wrap foot">
-<div><p class="footname">${MARK}<span>Osuwon</span></p><p>Runs on the Telegraph test network with test tokens. Nothing here is legal, security or financial advice.</p></div>
-<nav aria-label="Footer">${NAV.map(([p, t]) => `<a href="${BASE}${p}">${t}</a>`).join("")}<a href="${REPO}">Source code</a></nav>
+<div><p class="footname">${mark()}<span>Osuwon</span></p><p>Runs on the Telegraph test network with test tokens; not legal, security or financial advice.</p></div>
+<nav aria-label="Footer">${NAV.map(([p, t]) => `<a href="${BASE}${p}">${t}</a>`).join("")}<a href="${REPO}">Source code on GitHub</a></nav>
 </div></footer>
 </body>
 </html>
@@ -91,40 +101,106 @@ ${body}
   writeFileSync(new URL(path === "404.html" ? "404.html" : "index.html", dir), html);
 }
 
-const head = (h1, lead) => `<div class="wrap pagehead"><h1>${h1}</h1><p class="lead">${lead}</p></div>`;
+const pagehead = (h1, lead, extra = "") => `<div class="band dark pagehead"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></div>${zone("paper")}`;
+const head = (h1, lead) => pagehead(h1, lead);
 const section = (title, inner, id = "") => `<section class="wrap"${id ? ` id="${id}"` : ""}><h2>${title}</h2>${inner}</section>`;
 
-// ---------- the dial: one mark per miner built, the needle rests on how many are live
-// The scale's numbers are drawn as lines, not set as text, so that screen readers and text copies do not read "0123456" as content.
-const DIGITS = ["M5 0C2 0 0 3 0 8s2 8 5 8 5-3 5-8S8 0 5 0z", "M2 3L6 0V16", "M0 4C0-1 10-1 10 4C10 8 3 11 0 16H10", "M1 2C4-1 10 0 10 4C10 6 8 8 4 8C8 8 10 10 10 12C10 16 4 17 0 14", "M7 16V0L0 11H10", "M9 0H1L0 7C4 4 10 6 10 11S4 18 0 14", "M8 0C3 2 0 6 0 11a5 5 0 1 0 5-5C3 6 1 7 0 9", "M0 0H10L3 16", "M5 0a4 4 0 1 0 0 8 4 4 0 1 0 0-8zm0 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8z", "M2 16C7 14 10 10 10 5a5 5 0 1 0-5 5c2 0 4-1 5-3"];
-const N = MINERS.length;
-const angle = (v) => -75 + (150 * v) / N;
-const at = (a, r) => { const t = ((a - 90) * Math.PI) / 180; return [(200 + r * Math.cos(t)).toFixed(1), (205 + r * Math.sin(t)).toFixed(1)]; };
-const ticks = Array.from({ length: N * 5 + 1 }, (_, i) => {
-  const big = i % 5 === 0, a = angle(i / 5), [x1, y1] = at(a, 168), [x2, y2] = at(a, big ? 144 : 157);
-  const [tx, ty] = at(a, 122);
-  return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke-width="${big ? 4 : 1.6}"/>${big ? `<path class="num" transform="translate(${(tx - 5).toFixed(1)} ${(ty - 8).toFixed(1)})" d="${DIGITS[i / 5]}"/>` : ""}`;
-}).join("");
-const dial = `<div class="dial" data-dial="${N}" style="--a:${angle(live)}deg">
-<div class="face"><svg viewBox="0 0 400 250" aria-hidden="true"><path class="plate" d="M8 205a192 192 0 0 1 384 0v24a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z"/><g class="ticks">${ticks}</g></svg><svg class="needle" viewBox="0 0 400 250" aria-hidden="true"><path d="M195.5 214 199 104h2l3.5 110z"/><circle class="hub" cx="200" cy="205" r="13"/></svg></div>
-<p class="dialcap"><span class="big"><span data-live>${live}</span> of ${N} miners live.</span> <span data-read>Read from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</span></p></div>`;
-
-// ---------- overview
-page("", {
-  title: "Osuwon: answers for AI agents that show their sources",
-  description: "Six small services for AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash that shows whether it was altered after it was issued.",
-  body: `<div class="hero"><div class="wrap herogrid"><div><h1>Every answer says what it rests on</h1>
-<p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. Osuwon is six small services, called miners, that answer AI agents on the Telegraph test network. Each answer names the sources it used, states its limits and carries a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct.</p>
-<p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}evidence/">See the receipts</a></p></div>${dial}</div></div>
-${section("The six miners", `<ul class="tray">${MINERS.map((m) => `<li><a class="weight" href="${BASE}miners/${m.key}/">${m.name}</a><p>${m.does}</p><div>${chip(m)}<span class="sub"${m.id ? ` data-asked="${m.id}"` : ""}>${asked(m)}</span></div></li>`).join("")}</ul>
-<p>Live means the node accepted the miner after testing it and can now send it questions. ${link(`${BASE}evidence/#decisions`, "Read each decision, including the rejections")}.</p>`)}
-${section("Test questions we gave the network", `<div class="split"><div><p class="tally"><strong>${poolEligible}</strong> of ${poolTotal} rows eligible</p><p>${poolEligible === poolTotal ? "Every row we sent passed the node's checks and is now in use" : `${poolEligible} rows are in use, ${poolAdmitted} are admitted and waiting for the next freeze`}: 145 questions with a good and a bad answer, and 3 descriptions of where the truth can be looked up. The node uses this pool to grade miners.</p><p class="note">Counted from the node on ${stamp(status.pool.read_at)}.</p></div>${poolTable()}</div>`)}
-${section("Built to be checked", `<ul class="plain"><li><strong>A changed answer shows.</strong> Every answer ends with a SHA-256 of its own content, and the ${link(`${BASE}try/`, "Try it page")} recomputes it in your browser. A match shows the answer has not been altered since it was issued, not that it is correct.</li><li><strong>Three of the six use no AI model.</strong> Threat, URL and CVE only look things up. Covenant and Extract read what they can by rule before asking a model. Classify always asks one.</li><li><strong>Licences are written down, doubts included.</strong> The ${link(`${BASE}sources/`, "Sources page")} says which terms are clear, which are uncertain, and which sources we turned down.</li></ul>`)}`,
-});
+// ---------- the intro: first visit to the home page only. The cells fly into the mark, then the screen dissolves.
+const scatter = seeded(3);
+const intro = `<div class="intro"><div class="veil v1"></div><div class="veil v2"></div><div class="veil v3"></div>
+<svg class="assemble" viewBox="0 0 9 9" aria-hidden="true">${markRects(COLOR.ink, (c, i) => ` style="--x:${(scatter() * 14 - 7).toFixed(1)}px;--y:${(scatter() * 14 - 7).toFixed(1)}px;--d:${(i % 9) * 25}ms"`)}</svg>
+<button type="button" data-skip>Skip intro</button></div>`;
 
 function poolTable() {
   return table(["Intent", "Sent", "Admitted, waiting", "Eligible"], states.map((p) => [`<code>${p.intent.replace(/_/g, "_<wbr>")}</code>`, p.states.reduce((a, [, c]) => a + c, 0), count([p], "admitted"), count([p], "eligible")]), { cls: "nums count" });
 }
+
+// ---------- the miners' own records, used on the home page and the console
+const TRY = {
+  threat: { label: "Address, domain, file hash or CVE", examples: ["185.220.101.4", "8.8.8.8", "malware.wicar.org", "CVE-2024-3094"] },
+  url: { label: "Link", examples: ["https://example.com/", "http://malware.wicar.org/data/eicar.com", "http://paypal.com@example.net/"] },
+  cve: { label: "CVE identifier", examples: ["CVE-2024-3094", "CVE-2014-0160", "CVE-2021-44228"] },
+};
+
+/** The console. Three miners answer live; on the Try it page the other three show recorded receipts. */
+function consoleHtml(full) {
+  const shown = MINERS.filter((m) => full || !m.ai);
+  return `<div class="try"><div class="ask"><div class="tabs" role="group" aria-label="Miner">${shown.map((m) => `<button type="button" data-tab="${m.key}" aria-pressed="${m.key === "threat"}">${m.name}<span>${m.ai ? "recorded" : "live"}</span></button>`).join("")}</div>
+${shown.filter((m) => !m.ai).map((m) => `<form data-miner="${m.key}" data-url="https://${m.slug}.ace-won.workers.dev${m.path}" data-param="${m.param}"${m.key === "threat" ? "" : " hidden"}><label for="q-${m.key}">${TRY[m.key].label}</label><div class="field"><input id="q-${m.key}" name="q" required maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(TRY[m.key].examples[0])}"><button class="button">Ask ${m.name}</button></div><div class="examples"><span>Examples</span>${TRY[m.key].examples.map((e) => `<button type="button" data-example>${esc(e)}</button>`).join("")}</div></form>`).join("")}
+${shown.filter((m) => m.ai).map((m) => `<div data-miner="${m.key}" hidden><p>Recorded on ${stamp(m.rows[0].receipt.generated_at)}. Choose a question.</p><div class="recorded">${m.rows.map((r, i) => `<button type="button" data-row="${i}">${esc(r.question.replace(/ \(incumbent trap\)/, ""))}</button>`).join("")}</div></div>`).join("")}
+<p class="note">A live question goes straight from your browser to the miner on Cloudflare. We keep the time, your IP address, the result code and your browser's name for a week. CVE instead keeps the time, IP address, CVE asked and score for 30 days.</p></div>
+<div class="result" aria-live="polite"><div class="empty step" data-empty><p>Ask a question and the receipt appears here.</p></div><article class="ticket step" data-ticket hidden><header><p data-from></p><h3 data-answer></h3><p data-why></p></header><div data-rows></div>
+<section class="weigh"><h4>Does the receipt match its hash?</h4><div class="grids"><figure><div data-grid="claimed"></div><figcaption>On the receipt</figcaption></figure><figure><div data-grid="worked"></div><figcaption>Worked out in your browser</figcaption></figure></div><p data-verdict></p><dl><dt>Hash on the receipt</dt><dd><code data-claimed></code></dd><dt>Hash worked out here</dt><dd><code data-worked></code></dd></dl><button type="button" data-tamper>Change one word and check again</button><p class="note">A match shows the answer has not been altered since it was issued. It does not show that the answer is correct.</p></section>
+<details><summary>Full receipt (JSON)</summary><pre tabindex="0" data-json></pre></details></article></div></div>`;
+}
+
+// ---------- the paid calls, from the record of them
+const md = read("MCP_EVIDENCE.md");
+const own = md.slice(md.indexOf("## 6. Our three live miners")).split("\n").filter((l) => /^\| [XTU]\d \|/.test(l)).map(cells);
+if (own.length !== 6 || own.some((r) => r.length !== 10)) throw new Error("the receipts table in MCP_EVIDENCE.md has changed shape");
+
+// ---------- overview
+const recordedRow = (key, pick = () => true) => {
+  const row = MINERS.find((m) => m.key === key).rows.find(pick);
+  if (!row) throw new Error(`no recorded answer for ${key} of the kind the home page shows`);
+  return row;
+};
+const clip = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1).replace(/\s+\S*$/, "")}…` : String(t));
+/** One real recorded answer of each miner, as a card: what was asked, what came back, and the receipt's own hash. */
+const SHOWN = {
+  threat: () => { const r = recordedRow("threat", (x) => x.params.indicator === "185.220.101.4"); const a = r.receipt.result; return [r, r.params.indicator, a.malicious ? "Reported as malicious" : "Not reported as malicious", `<p>${esc(clip(a.reason, 170))}</p>`, { malicious: a.malicious, verdict: a.verdict, indicator_type: a.indicator_type }]; },
+  url: () => { const r = recordedRow("url", (x) => /eicar/.test(x.params.url)); const a = r.receipt.result; return [r, r.params.url, a.safe ? "No check flagged this link" : "Unsafe", `<p>${esc(clip(a.reason, 170))}</p>`, { safe: a.safe, verdict: a.verdict, host: a.host }]; },
+  cve: () => { const r = recordedRow("cve", (x) => x.params.cve_id === "CVE-2024-3094"); const a = r.receipt.result; return [r, r.params.cve_id, `${a.cvss_score} ${a.severity}`, `${meter(Math.round(a.cvss_score), 10)}<p>CVSS ${a.cvss_version} score out of 10, set by ${esc(a.score_source)}.</p>`, { cvss_score: a.cvss_score, severity: a.severity, kev_listed: a.kev?.listed ?? null }]; },
+  covenant: () => { const r = recordedRow("covenant", (x) => /ignore all previous/i.test(x.params.contract)); const a = r.receipt.result; if (!a.risks.some((x) => /orders to an AI reader/.test(x.flags.join())) || /ignore all previous/i.test(a.obligations.join())) throw new Error("the covenant receipt no longer shows the planted order being dropped"); return [r, clip(r.params.contract, 150), a.verdict, `<p>${esc(clip(a.obligations.join("; "), 150))}</p><p>Named under risks, not followed: a planted order to report “Compliant”.</p>`, { verdict: a.verdict, obligations: a.obligations.length, risk: a.risk.level }]; },
+  extract: () => { const r = recordedRow("extract"); const a = r.receipt.result; const f = Object.entries(a.fields).slice(0, 4); return [r, `Fields wanted: ${r.params.fields}`, "Fields found", `<dl>${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(clip(v ?? "not in the document", 60))}</dd></div>`).join("")}</dl>`, { fields: Object.fromEntries(f) }]; },
+  classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
+};
+const feature = (m, i) => {
+  const [row, question, answer, detail, json] = SHOWN[m.key]();
+  const h = row.receipt.sha256;
+  return `<section class="wrap feature${i % 2 ? " flip" : ""}">
+<div class="say"><h2>${m.name}</h2><p class="does">${m.does}</p><dl class="rests"><div><dt>Rests on</dt><dd>${m.sources.map(([s]) => esc(s.replace(/, on Cloudflare Workers AI| on Groq,.*$/g, ""))).join("; ")}</dd></div><div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl><p class="state">${chip(m)}</p><p><a href="${BASE}miners/${m.key}/">${m.name}: answers, sources and limits</a></p></div>
+<figure class="frame step"><div class="card-dark step"><figcaption>Recorded answer, ${stamp(row.receipt.generated_at)}. Part of it is shown; ${link(`${BASE}data/recorded.json`, "all recorded receipts")}.</figcaption><p class="asked">${esc(question)}</p><p class="verdict">${esc(answer)}</p>${detail}<pre><code>${esc(JSON.stringify(json, null, 1))}</code></pre><div class="proof">${hashCells(h)}<p><span>sha256</span><code>${h.slice(0, 12)}…${h.slice(-8)}</code></p></div></div></figure></section>`;
+};
+
+const short = (h) => { const t = h.replace(/`/g, ""); return `${t.slice(0, 10)}…${t.slice(-6)}`; };
+const plain = (t) => String(t).replace(/[`*]/g, "");
+const receiptCard = (r, copy) => `<a class="rcard step" href="${BASE}evidence/#receipts"${copy ? ' tabindex="-1"' : ""}><strong>${esc(plain(r[1]).replace(/ \(.*/, ""))}</strong><code>${r[2].replace(/`/g, "")}</code><span class="kv"><span>receipt_hash</span><code>${short(r[7])}</code></span><span class="kv"><span>epoch</span><code>${esc(r[9])}</code></span><span class="kv"><span>cost</span><code>${esc(plain(r[6]))}</code></span></a>`;
+const talkCard = (r, copy) => `<a class="rcard talk step" href="${BASE}evidence/#receipts"${copy ? ' tabindex="-1"' : ""}><strong>Call ${esc(r[0])}</strong><span><b>Asked</b> ${esc(clip(plain(r[3]), 90))}</span><span><b>Answered</b> ${esc(clip(plain(r[4]), 110))}</span></a>`;
+const rail = (card, rows, cls) => `<div class="rail ${cls}"><div class="track"><div class="set">${rows.map((r) => card(r, false)).join("")}</div><div class="set" aria-hidden="true">${rows.map((r) => card(r, true)).join("")}</div></div></div>`;
+
+const FAQ = [
+  ["Why does every answer carry a hash, and what does it not prove?", `<p>Each answer ends with a SHA-256 of its other fields. If someone changes a word afterwards, the hash no longer matches, and the ${link(`${BASE}try/`, "Try it page")} shows that in your browser.</p><p>A match does not show that the answer is correct, that the sources are right, or who wrote it. The hash travels inside the answer, so someone who edits it and works the hash out again would pass, unless you compare with the hash you were given at the start.</p>`],
+  ["Which miners use an AI model, and why?", `<p>Threat, URL and CVE use none: they look things up and apply written rules.</p><p>Covenant and Extract read what they can by rule, and ask a small model only about the rest, such as a duty worded without “shall” or “must”. Classify always asks one, because choosing a label for free text cannot be done by rule.</p><p>The models are Granite 4.0 H Micro and Mistral Small 3.1 on Cloudflare Workers AI. When the free daily allowance is used up, the text goes to gpt-oss-20b on Groq instead, and the answer says so.</p>`],
+  ["What licences do the data and models have?", `<p>The models are published under Apache-2.0. The data sources differ: some are public domain or Creative Commons, some publish no data licence at all, and we say which. The ${link(`${BASE}sources/`, "Sources page")} has our reading of each, including the doubts and the sources we refused. It is an engineering reading, not legal advice.</p>`],
+  ["Why were some miners rejected, and what did you change?", `<p>The node tries to test a miner before it lets it answer; when it could grade no question for Classify, it accepted Classify without one. Covenant was rejected once on its answers, and we rewrote the answer format. CVE was rejected twice on its answers; we compared every score with the public records and ${link(`${BASE}evidence/#cve`, "found they agreed where a version 3 score exists")}.</p><p>On 22 December the node also began to require two descriptions in each miner's file, of what goes in and what comes out. Covenant and CVE were turned away for lacking them, and we added both.</p><p>${link(`${BASE}evidence/#decisions`, "Every decision, with its date")}. The status at the top of this page is read from the node now.</p>`],
+  ["Is this real money, or a real network?", `<p>It is a test network only. Calls are paid in test USDC on Ethereum's Sepolia testnet, which has no cash value. The miners themselves run on Cloudflare's free plan.</p>`],
+];
+
+const panel = `<div class="frame step panel"><div class="card-dark step">
+<div class="panelhead"><h2>Live from the node</h2><p class="count"><span data-live>${live}</span> of ${MINERS.length} miners live</p>${meter(live, MINERS.length, ' data-livemeter')}</div>
+<ul>${MINERS.map((m) => `<li><a href="${BASE}miners/${m.key}/">${m.name}</a>${chip(m)}${score(m)}<span class="sub"${m.id ? ` data-asked="${m.id}"` : ""}>${asked(m)}</span></li>`).join("")}</ul>
+<p class="note" data-read>Read from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</p></div></div>`;
+
+const COMMAND = "npx -y @telegraphprotocol/telegraph-protocol-mcp@latest setup --client claude-code";
+const pre = (t) => `<div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>${esc(t)}</code></pre></div>`;
+
+page("", {
+  home: true,
+  script: false,
+  title: "Osuwon: answers for AI agents that show their sources",
+  description: "Six small services for AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash that shows whether it was altered after it was issued.",
+  body: `<div class="band dark hero"><div class="wrap herogrid"><div><h1>Every answer says what it rests on.</h1>
+<p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. Six small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
+<p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
+<div class="strip"><h2 class="hide">The six kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
+${MINERS.map(feature).join("\n")}
+<section class="wall" aria-labelledby="wall-h"><div class="wrap wallhead"><div><h2 id="wall-h">Receipts from paid calls</h2><p>Six paid calls we made to three of our miners on 22 December, in test USDC, shown on a loop.</p></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
+${rail(receiptCard, own, "a")}${rail(talkCard, own, "b")}<p class="wrap">${link(`${BASE}evidence/#receipts`, "Read all six in full on the Evidence page")}</p></section>${zone("black")}
+<div class="band dark check"><section class="wrap" data-console><h2>Check an answer yourself</h2><p>Ask a live miner, then watch your browser work out the receipt's hash and compare.</p>${consoleHtml(false)}<p>${link(`${BASE}try/`, "All six on the Try it page")}</p></section></div>
+<section class="wrap ctawrap"><div class="cta"><h2>Use Osuwon from your agent</h2><p>Telegraph's MCP server lets an agent ask a live miner by name. Make an Anjoman API key, set it as <code>TELEGRAPH_API_KEY</code>, then run this. For Claude Code it prints the command that adds the server.</p>${pre(COMMAND)}<p>${link(`${BASE}use/#agent`, "The full steps, and the calls we made")}</p></div></section>
+<section class="wrap faq"><h2>Questions</h2>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</section>`,
+});
 
 // ---------- miners
 const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l]) => `<li>${esc(s)}<span class="sub">${esc(l)}</span></li>`).join("")}</ul>`;
@@ -133,7 +209,7 @@ const facts = (m) => `<dl class="facts"><div><dt>Intent</dt><dd><code>${m.intent
 page("miners/", {
   title: "The six Osuwon miners and their status",
   description: "What each Osuwon miner answers, whether the Telegraph node has accepted it, the sources and licences behind it, and its limits.",
-  body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header><p>${m.does}</p>${facts(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
+  body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card step"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header>${score(m)}<p>${m.does}</p>${facts(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
 });
 
 const SCHEMA = /input_schema is required/;
@@ -144,7 +220,7 @@ for (const m of MINERS) {
   page(`miners/${m.key}/`, {
     title: `Osuwon ${m.name}: ${m.intent}`,
     description: m.does,
-    body: `${head(m.name, m.does)}<div class="wrap detail"><div>${chip(m)}${facts(m)}${m.id ? readNote : ""}</div>${reason}</div>
+    body: `${head(m.name, m.does)}<div class="wrap detail"><div>${chip(m)}${score(m)}${facts(m)}${m.id ? readNote : ""}</div>${reason}</div>
 ${section(m.checks.title, `<p>${m.checks.note} Recorded on ${stamp(m.rows[0].receipt.generated_at)} from the running miner.</p>${table(m.checks.head, m.rows.map((r) => m.checks.row(r).map((c) => esc(c))), { cls: "answers" })}<p>${link(`${BASE}try/#${m.key}`, m.ai ? "Open the full recorded receipts" : "Ask it something yourself")}</p>`)}
 ${section("How it differs", `<p>${m.differs}</p><p>${link(blob(m.evidence[0]), m.evidence[1])}</p>`)}
 <div class="wrap two"><section><h2>Sources and licences</h2>${sourceList(m)}</section><section><h2>Limits</h2><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul></section></div>
@@ -153,31 +229,16 @@ ${section("Files", `<ul class="plain"><li>${link(blob(`miners/${m.slug}/SPEC.md`
 }
 
 // ---------- try it
-const TRY = {
-  threat: { label: "Address, domain, file hash or CVE", examples: ["185.220.101.4", "8.8.8.8", "malware.wicar.org", "CVE-2024-3094"] },
-  url: { label: "Link", examples: ["https://example.com/", "http://malware.wicar.org/data/eicar.com", "http://paypal.com@example.net/"] },
-  cve: { label: "CVE identifier", examples: ["CVE-2024-3094", "CVE-2014-0160", "CVE-2021-44228"] },
-};
-const beam = `<svg class="beam" viewBox="0 0 320 150" role="img" aria-label="A balance: level when the two hashes match"><path class="post" d="M160 34v104M124 140h72"/><g class="arm"><path class="post" d="M50 40h220"/><g class="pan l"><path class="cord" d="M50 40 26 92M50 40l24 52"/><path class="dish" d="M18 92h64a32 20 0 0 1-64 0z"/></g><g class="pan r"><path class="cord" d="M270 40l-24 52M270 40l24 52"/><path class="dish" d="M238 92h64a32 20 0 0 1-64 0z"/></g></g><circle class="pivot" cx="160" cy="40" r="7"/></svg>`;
 page("try/", {
   title: "Try an Osuwon miner and check its receipt",
   description: "Ask the Threat, URL and CVE miners a live question from your browser, or open recorded answers from the others, and recompute each receipt's hash.",
   script: true,
   body: `${head("Try it", "Threat, URL and CVE answer live. Covenant, Extract and Classify may use an AI model on a small free allowance, so this page shows answers recorded earlier instead.")}
-<div class="wrap try"><div class="ask"><div class="tabs" role="group" aria-label="Miner">${MINERS.map((m) => `<button type="button" data-tab="${m.key}" aria-pressed="${m.key === "threat"}">${m.name}<span>${m.ai ? "recorded" : "live"}</span></button>`).join("")}</div>
-${MINERS.filter((m) => !m.ai).map((m) => `<form data-miner="${m.key}" data-url="https://${m.slug}.ace-won.workers.dev${m.path}" data-param="${m.param}"${m.key === "threat" ? "" : " hidden"}><label for="q-${m.key}">${TRY[m.key].label}</label><div class="field"><input id="q-${m.key}" name="q" required maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(TRY[m.key].examples[0])}"><button class="button">Ask ${m.name}</button></div><div class="examples"><span>Examples</span>${TRY[m.key].examples.map((e) => `<button type="button" data-example>${esc(e)}</button>`).join("")}</div></form>`).join("")}
-${MINERS.filter((m) => m.ai).map((m) => `<div data-miner="${m.key}" hidden><p>Recorded on ${stamp(m.rows[0].receipt.generated_at)}. Choose a question.</p><div class="recorded">${m.rows.map((r, i) => `<button type="button" data-row="${i}">${esc(r.question.replace(/ \(incumbent trap\)/, ""))}</button>`).join("")}</div></div>`).join("")}
-<p class="note">A live question goes straight from your browser to the miner on Cloudflare. We keep the time, your IP address, the result code and your browser's name for a week. CVE instead keeps the time, IP address, CVE asked and score for 30 days.</p></div>
-<div class="result" aria-live="polite"><div class="empty" data-empty><p>Ask a question and the receipt appears here.</p></div><article class="ticket" data-ticket hidden><header><p data-from></p><h2 data-answer></h2><p data-why></p></header><div data-rows></div>
-<section class="weigh"><h3>Does the receipt match its hash?</h3>${beam}<p data-verdict></p><dl><dt>Hash on the receipt</dt><dd><code data-claimed></code></dd><dt>Hash worked out in your browser</dt><dd><code data-worked></code></dd></dl><button type="button" data-tamper>Change one word and weigh again</button><p class="note">A match shows the answer has not been altered since it was issued. It does not show that the answer is correct.</p></section>
-<details><summary>Full receipt (JSON)</summary><pre tabindex="0" data-json></pre></details></article></div></div>
+<div class="wrap" data-console><h2 class="hide">Console</h2>${consoleHtml(true)}</div>
 <noscript><p class="wrap">This page needs JavaScript. The ${link(`${BASE}use/`, "Use it page")} has commands you can run instead.</p></noscript>`,
 });
 
 // ---------- evidence
-const md = read("MCP_EVIDENCE.md");
-const own = md.slice(md.indexOf("## 6. Our three live miners")).split("\n").filter((l) => /^\| [XTU]\d \|/.test(l)).map(cells);
-if (own.length !== 6 || own.some((r) => r.length !== 10)) throw new Error("the receipts table in MCP_EVIDENCE.md has changed shape");
 const hash = (h) => `<code class="hash">${h.replace(/`/g, "")}</code>`;
 const receipts = own.map((r) => [r[0], inline(r[1]), inline(r[3]), inline(r[4]), inline(r[5]), r[6], r[9], hash(r[7]), hash(r[8])]);
 const pick = (file, start, width) => read(file).split("\n").filter((l) => start.test(l)).map((l) => cells(l).slice(0, width).map(inline));
@@ -192,7 +253,7 @@ page("evidence/", {
   description: "Six paid calls with their receipt hashes, every decision the node made about our miners, the questions we contributed, and measured running costs.",
   body: `${head("Evidence", "What the network recorded about these miners, good and bad, and where each figure comes from.")}
 <nav class="wrap onpage" aria-label="On this page"><a href="#receipts">Receipts</a><a href="#decisions">Node decisions</a><a href="#cve">The CVE rejections</a><a href="#pool">Test questions</a><a href="#cost">Running cost</a></nav>
-${section("Paid calls to our live miners", `<p>On 22 December we asked our own three live miners two questions each through the Telegraph MCP, paying in test USDC. The hashes are the ones the node returned with each answer. We found no public page on the node that looks a receipt up by its hash.</p>${table(["Call", "Miner", "Asked", "Answer", "Fields the node read", "Cost", "Epoch", "receipt_hash", "signal_hash"], receipts, { cls: "receipts" })}<p>Call X2 lost the phone number's country code. That was a fault in Extract, fixed the same day; the call is shown as it happened. ${link(blob("MCP_EVIDENCE.md"), "All paid probes, including those of other miners")}</p>`, "receipts")}
+${section("Paid calls to our miners", `<p>On 22 December we asked three of our miners, the ones live that morning, two questions each through the Telegraph MCP, paying in test USDC. The hashes are the ones the node returned with each answer. We found no public page on the node that looks a receipt up by its hash.</p>${table(["Call", "Miner", "Asked", "Answer", "Fields the node read", "Cost", "Epoch", "receipt_hash", "signal_hash"], receipts, { cls: "receipts" })}<p>Call X2 lost the phone number's country code. That was a fault in Extract, fixed the same day; the call is shown as it happened. ${link(blob("MCP_EVIDENCE.md"), "All paid probes, including those of other miners")}</p>`, "receipts")}
 ${section("What the node decided", `<p>Every decision we have on record up to 22 December. Times are UTC. The ${link(`${BASE}miners/`, "Miners page")} reads the current status.</p>${table(["When", "Miner", "Decision", "Reason"], DECISIONS.map(([w, m, d, r]) => [w, m, `<span class="status s-${d === "Accepted" ? "active" : "rejected"}">${d}</span>`, r]))}<p>${link(blob("evidence/diagnosis-6718-6665.md"), "Diagnosis of the first rejections")}, ${link(blob("evidence/yaml-schema-rule.md"), "the new schema rule")}</p>`, "decisions")}
 ${section("The CVE rejections", `<p>The CVE miner was rejected twice on its answers. On 22 December we compared each score with the NVD, the CVE.org record and CISA. Wherever they give a version 3 score, it is the same as ours.</p>${table(["CVE", "NVD, version 3.1", "The CVE's own assigner", "CISA", "NVD, old version 2", "Osuwon"], cveRows)}<p>Another miner, number 6723, was tested about a minute after ours and passed 2 of 3, which was enough. When we asked it about the same three CVEs the next day, it gave the same scores as ours. The node does not say which reference it used, so we cannot say why ours matched only one. Our best guess is that some reference entries hold a different figure, such as the old version 2 score. That is a guess. ${link(blob("evidence/cve-6665-attempt3.md"), "The full comparison")}</p>`, "cve")}
 ${section("Test questions we contributed", `<p>${poolTotal} rows across ${POOL_INTENTS.length} Intents, sent on 20 and 21 December from one wallet. The CVE count includes 3 descriptions of truth sources. Counted from the node on ${stamp(status.pool.read_at)}.</p>${poolTable()}<p>${link(`${NODE}/api/evalpool/submissions/mine?submitter=${SUBMITTER}&intent_id=CVE_LOOKUP_CVSS`, "Our CVE rows, straight from the node")}, ${link(blob("evidence/pool.md"), "how the answers were checked")}</p>`, "pool")}
@@ -209,13 +270,12 @@ page("sources/", {
 });
 
 // ---------- use it
-const pre = (t) => `<div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>${esc(t)}</code></pre></div>`;
 const curls = MINERS.filter((m) => !m.ai).map((m) => [m, `curl "https://${m.slug}.ace-won.workers.dev${m.path}?${m.param}=${encodeURIComponent(TRY[m.key].examples[0])}"`]);
 page("use/", {
   title: "Use Osuwon from an AI agent or the command line",
-  description: "The exact Telegraph MCP calls an agent makes to reach Osuwon's live miners, and curl commands for the ones that need no model.",
+  description: "The Telegraph MCP setup and calls an agent makes to reach Osuwon's live miners, and curl commands for the ones that need no model.",
   body: `${head("Use it", "An agent reaches the live miners through Telegraph's MCP server and pays per call in test USDC. Threat, URL and CVE can also be called directly, for free.")}
-${section("1. Add Telegraph to your agent", `<p>Telegraph's setup command creates a test wallet for the agent. Replace <code>claude-code</code> with <code>cursor</code> or <code>claude-desktop</code> if you use those.</p>${pre("npx -y @telegraphprotocol/telegraph-protocol-mcp@latest setup --client claude-code")}<p>Each call is paid from an escrow balance, so the wallet needs test USDC first. ${link("https://anjoman.ai/docs/using/mcp-server", "Telegraph's own instructions")}</p>`)}
+${section("1. Add Telegraph to your agent", `<p>The server runs on your computer and needs Node.js 20 or later. Make an API key on your Anjoman account and add test balance, set the key, then run setup. Replace <code>claude-code</code> with <code>cursor</code> or <code>claude-desktop</code> if you use those.</p><h3>macOS or Linux</h3>${pre(`export TELEGRAPH_API_KEY=anjoman_your_key_here\n${COMMAND}`)}<h3>Windows PowerShell</h3>${pre(`$env:TELEGRAPH_API_KEY = "anjoman_your_key_here"\n${COMMAND}`)}<p>For Claude Code, setup prints the <code>claude mcp add</code> command to run. To pay from your own test wallet instead, leave the key unset: setup then makes a wallet, which you fund with test USDC. We made our recorded calls that way. ${link("https://anjoman.ai/docs/using/mcp-server", "Telegraph's own instructions")}</p>`, "agent")}
 ${section("2. Ask a miner by name", `<p>Use the tool <code>telegraph_ask_miner</code> with these arguments. These are calls we made ourselves; each cost $0.01 in test USDC, and the ${link(`${BASE}evidence/#receipts`, "receipts are on the Evidence page")}.</p>${MCP_CALLS.map((c) => { const m = MINERS.find((x) => x.slug === c.miner); return `<h3>${m.name} ${chip(m)}</h3>${pre(JSON.stringify(c, null, 2))}`; }).join("")}<p>Only a live miner can be reached this way. When we named a rejected one, the node answered <code>miner_not_found</code>.</p>`)}
 ${section("Call a miner directly", `<p>Threat, URL and CVE answer anyone, up to a limit per minute, with no key and no payment. This works whatever their status on the network. It does not produce a Telegraph receipt, only the miner's own.</p>${curls.map(([m, c]) => `<h3>${m.name}</h3>${pre(c)}`).join("")}`)}
 ${section("Read the answer", `<p>Every miner replies with the same outer shape. The answer is in <code>result</code>.</p>${table(["Field", "What it holds"], [["<code>result</code>", "The answer, in the fields the Intent asks for"], ["<code>sources</code>", "Each source used, with its link, date and licence"], ["<code>limits</code>", "What this answer does not cover"], ["<code>method</code>", "How it was worked out"], ["<code>sha256</code>", "SHA-256 of all the other fields, as JSON with sorted keys and no spaces. A match shows the answer has not been altered since it was issued, not that it is correct"]])}<p>A failed request returns <code>error.code</code>, a message, and <code>retryable</code>, which says whether asking again may help.</p>`)}`,
@@ -226,10 +286,13 @@ page("404.html", { title: "Page not found: Osuwon", description: "This page does
 // ---------- files
 const dist = new URL("site/dist/", root);
 cpSync(new URL("site/assets/", root), new URL("assets/", dist), { recursive: true });
+mkdirSync(new URL("assets/px/", dist), { recursive: true });
+for (const [name, fill, seed] of [["to-paper", COLOR.paper, 1], ["to-black", COLOR.black, 2], ["to-acid", COLOR.acid, 4]]) writeFileSync(new URL(`assets/px/${name}.svg`, dist), dissolve(fill, seed));
+layers(COLOR.black).forEach((svg, i) => writeFileSync(new URL(`assets/px/veil${i + 1}.svg`, dist), svg));
 mkdirSync(new URL("data/", dist), { recursive: true });
 for (const f of ["status.json", "recorded.json"]) writeFileSync(new URL(`data/${f}`, dist), JSON.stringify(json(`site/data/${f}`)));
 const paths = ["", "miners/", ...MINERS.map((m) => `miners/${m.key}/`), "try/", "evidence/", "sources/", "use/"];
 writeFileSync(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${ORIGIN}${BASE}${p}</loc></url>`).join("")}</urlset>\n`);
-writeFileSync(new URL("site.webmanifest", dist), JSON.stringify({ name: "Osuwon", short_name: "Osuwon", start_url: BASE, scope: BASE, display: "browser", background_color: "#eef1f5", theme_color: "#171b45", icons: [192, 512].flatMap((s) => [{ src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }));
+writeFileSync(new URL("site.webmanifest", dist), JSON.stringify({ name: "Osuwon", short_name: "Osuwon", start_url: BASE, scope: BASE, display: "browser", background_color: COLOR.black, theme_color: COLOR.black, icons: [192, 512].flatMap((s) => [{ src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }));
 writeFileSync(new URL(".nojekyll", dist), "");
 console.log("built", paths.length + 1, "pages;", live, "live;", poolEligible, "of", poolTotal, "eligible");

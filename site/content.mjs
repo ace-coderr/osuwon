@@ -84,4 +84,5 @@ export const DECISIONS = [
   ["2026-12-21 19:15", "CVE", "Rejected", "1 of 3 graded answers matched the node's reference; 2 needed"],
   ["2026-12-22 05:34", "Covenant", "Rejected", "The YAML lacked input and output schemas, which the node had begun to require. No question was asked"],
   ["2026-12-22 05:47", "CVE", "Rejected", "Same schema rule. No question was asked"],
+  ["2026-12-22 07:47", "Classify", "Accepted", "No graded question: the node recorded its test as inconclusive and made it routable"],
 ];

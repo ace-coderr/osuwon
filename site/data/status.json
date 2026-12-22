@@ -1,13 +1,13 @@
 {
  "miners": {
   "6665": {
-   "status": "rejected",
-   "reason": "YAML schema validation failed: [(root): Must validate \"then\" as \"if\" was valid (root): input_schema is required (root): output_schema is required]. This will NOT be retried: fix the YAML and re-submit the registration with updateMiner().",
-   "yaml_hash": "7958070b8fe96a876598e74ccbac52b035c5eeffa778df7c33d62c2ca8551afc",
-   "updated_at": "2026-12-22T05:47:18Z",
+   "status": "pending",
+   "reason": null,
+   "yaml_hash": "cb99bd08632a54818232dce868c5ebefe53f9ddef31751d81a28df2de9b7831a",
+   "updated_at": "2026-12-22T07:16:53Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T06:56:48Z"
+   "read_at": "2026-12-22T11:27:52Z"
   },
   "6716": {
    "status": "active",
@@ -16,25 +16,25 @@
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-22T06:56:48Z"
+   "read_at": "2026-12-22T11:27:52Z"
   },
   "6717": {
-   "status": "pending",
+   "status": "active",
    "reason": null,
    "yaml_hash": "da47c858ff208945ee1b6732c8f7c741c8c55cc2458e8c7f6877d6be152543fe",
-   "updated_at": "2026-12-21T06:19:14Z",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-22T06:56:48Z"
+   "updated_at": "2026-12-22T07:47:21Z",
+   "asked": 0,
+   "passed": 0,
+   "read_at": "2026-12-22T11:27:52Z"
   },
   "6718": {
-   "status": "rejected",
-   "reason": "YAML schema validation failed: [(root): Must validate \"then\" as \"if\" was valid (root): input_schema is required (root): output_schema is required]. This will NOT be retried: fix the YAML and re-submit the registration with updateMiner().",
-   "yaml_hash": "37bf54d46d1d413ae51e442e77e5354da3e26c835defa98c580b55ac2e48a1d7",
-   "updated_at": "2026-12-22T05:34:29Z",
+   "status": "pending",
+   "reason": null,
+   "yaml_hash": "c886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa",
+   "updated_at": "2026-12-22T06:57:41Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T06:56:48Z"
+   "read_at": "2026-12-22T11:27:52Z"
   },
   "6719": {
    "status": "active",
@@ -43,7 +43,7 @@
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-22T06:56:48Z"
+   "read_at": "2026-12-22T11:27:52Z"
   },
   "6720": {
    "status": "active",
@@ -52,11 +52,11 @@
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-22T06:56:48Z"
+   "read_at": "2026-12-22T11:27:52Z"
   }
  },
  "pool": {
-  "read_at": "2026-12-22T06:56:48Z",
+  "read_at": "2026-12-22T11:27:52Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",

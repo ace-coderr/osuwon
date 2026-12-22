@@ -1,7 +1,7 @@
 // The console: asks the three miners that use no model, shows recorded receipts of the others, and recomputes each receipt's hash.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ticket = $("[data-ticket]"), empty = $("[data-empty]"), beam = $(".beam");
+  const ticket = $("[data-ticket]"), empty = $("[data-empty]");
   let recorded = null, receipt = null, tampered = false, turn = 0;
 
   /** The same rule the miners use: sorted keys, no spaces. */
@@ -30,21 +30,38 @@
     classify: () => [],
   };
 
+  /** A SHA-256 drawn as 8 by 8 cells, one per hex digit. Cells that differ from the other hash are outlined. */
+  function draw(box, hex, other) {
+    box.textContent = "";
+    if (!/^[0-9a-f]{64}$/.test(hex)) return;
+    const paths = ["", "", "", ""];
+    let differ = "";
+    for (let i = 0; i < 64; i++) {
+      const d = `M${(i % 8) * 10} ${Math.floor(i / 8) * 10}h9v9h-9z`;
+      paths[parseInt(hex[i], 16) >> 2] += d;
+      if (other && other[i] !== hex[i]) differ += d;
+    }
+    const make = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+    const svg = make("svg", { class: "hashcells", viewBox: "0 0 79 79", "aria-hidden": "true" });
+    svg.append(...paths.map((d, i) => make("path", { class: `l${i}`, d })), make("path", { class: "differ", d: differ }));
+    box.append(svg);
+  }
+
   async function weigh() {
     const mine = ++turn;
     const { sha256: claimed, ...rest } = receipt;
     if (tampered) rest.method = rest.method.replace(/\S+/, "Altered");
-    beam.classList.remove("level");
     const worked = await sha256(canonical(rest));
     if (mine !== turn) return;
     const same = worked === claimed, v = $("[data-verdict]");
     $("[data-claimed]").textContent = claimed;
     $("[data-worked]").textContent = worked;
+    draw($('[data-grid="claimed"]'), claimed);
+    draw($('[data-grid="worked"]'), worked, claimed);
     v.textContent = same ? "Yes. The two hashes are the same." : "No. The content no longer matches its hash.";
     v.className = same ? "ok" : "bad";
-    $("[data-tamper]").textContent = tampered ? "Put the word back" : "Change one word and weigh again";
+    $("[data-tamper]").textContent = tampered ? "Put the word back" : "Change one word and check again";
     $("[data-json]").textContent = JSON.stringify({ ...rest, sha256: claimed }, null, 2);
-    setTimeout(() => mine === turn && beam.classList.toggle("level", same), 250);
   }
 
   function show(miner, r, from) {
@@ -72,7 +89,7 @@
     say($(`form[data-miner="${key}"]`) ? "Ask a question and the receipt appears here." : "Choose a recorded question and its receipt appears here.");
   }
   for (const t of $$("[data-tab]")) t.addEventListener("click", () => { history.replaceState(null, "", `#${t.dataset.tab}`); open(t.dataset.tab); });
-  addEventListener("hashchange", () => open(location.hash.slice(1)));
+  addEventListener("hashchange", () => { if ($(`[data-tab="${location.hash.slice(1)}"]`)) open(location.hash.slice(1)); });
 
   let asking = 0;
   for (const f of $$("form[data-miner]")) {

@@ -38,3 +38,4 @@ New sha256: `0xc886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa`
 - Extract, threat, URL and classify keep their `miner.yaml` unchanged, because the node checks that file against the hash registered with it. Each has a `miner.v2.yaml` with both schemas, to be submitted **only at that miner's next edit**.
 - Classify is registered (6717). An earlier version of this note said it was not.
 - Covenant was submitted again at 06:57 UTC with the file that has both schemas (hash `0xc886701f…`). The node took it: status `pending`, queued for its test.
+- CVE was submitted again at 07:16 UTC with both schemas and is queued. Classify was accepted at 07:47 UTC with no graded question (the node recorded its test as inconclusive); its `miner.yaml` has no schemas, so use `miner.v2.yaml` at its next edit.

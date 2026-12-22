@@ -45,6 +45,31 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuw
         params[p.name] = p;
       }
   }
+  // Since 2026-12-22 (between 04:24 and 05:21 UTC) the node refuses a YAML without both schemas: (root): Must validate "then" as "if" was valid,
+  // input_schema is required, output_schema is required. The "if" is not published. It hit a POST miner (covenant) and a GET miner (cve) alike, so it is
+  // read here as kind: miner, i.e. every miner. YAMLs accepted earlier stay active until their next updateMiner. See evidence/yaml-schema-rule.md.
+  if (y.kind === "miner" && !(y.input_schema && y.output_schema)) problems.push("input_schema and output_schema are required on the next registerMiner or updateMiner");
+  if (y.input_schema) {
+    const groups = y.endpoints.flatMap((e) => Object.values(e.params ?? {}));
+    const declared = groups.flatMap((g) => [...(g.required ?? []), ...(g.optional ?? [])]);
+    const needed = groups.flatMap((g) => g.required ?? []).map((q) => q.name);
+    const props = y.input_schema.properties ?? {};
+    if (y.input_schema.type !== "object") problems.push("input_schema.type must be object");
+    for (const q of declared) if (!props[q.name]) problems.push(`input_schema has no property for the param ${q.name}`);
+    for (const r of y.input_schema.required ?? []) if (!needed.includes(r)) problems.push(`input_schema requires ${r}, which is not a required param`);
+    for (const r of needed) if (!(y.input_schema.required ?? []).includes(r)) problems.push(`input_schema does not require the required param ${r}`);
+  }
+  if (y.output_schema) {
+    if (y.output_schema.type !== "object") problems.push("output_schema.type must be object");
+    for (const [intent, map] of Object.entries(y.intent_mapping ?? {}))
+      for (const [field, spec] of Object.entries(map.output ?? {})) {
+        let node = y.output_schema;
+        for (const part of String(spec.path).split(".")) {
+          node = node?.properties?.[part];
+        }
+        if (!node) problems.push(`${intent}: mapped path ${spec.path} (${field}) is not described by output_schema`);
+      }
+  }
   for (const intent of y.semantics.supported_intents) {
     const schema = await (await get(`${NODE}/engine/v1/intents/${intent}`)).json();
     const map = y.intent_mapping[intent];
@@ -71,7 +96,7 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuw
     const paths = [...Object.values(map.output).map((o) => o.path), ...Object.values(y.semantics.signal_mapping)];
     for (const p of paths) if (at(answer, p) === undefined) problems.push(`path ${p} is absent from the live answer`);
   }
-  console.log(`${name}: ${problems.length ? "PROBLEMS" : "ok"}  sha256=${createHash("sha256").update(bytes).digest("hex")}  ${bytes.length} bytes`);
+  console.log(`${name}: ${problems.length ? "PROBLEMS" : "ok"}  schemas=${y.input_schema && y.output_schema ? "both" : "none"}  sha256=${createHash("sha256").update(bytes).digest("hex")}  ${bytes.length} bytes`);
   for (const p of problems) console.log(`  - ${p}`);
   bad += problems.length;
 }

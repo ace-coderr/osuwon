@@ -17,6 +17,104 @@ circuit_cooldown_seconds: 30
 errors:
   message_path: error.message
   code_path: error.code
+input_schema:
+  type: object
+  required: [contract]
+  properties:
+    contract:
+      type: string
+      maxLength: 6000
+      description: >-
+        The full contract or clause text, copied word for word with any facts about performance and dates. A single
+        https link to a document on an allowed public host is also accepted. At most 6000 characters.
+output_schema:
+  type: object
+  required: [miner, version, intent, result, limits, sha256]
+  properties:
+    miner: { type: string }
+    version: { type: string }
+    intent: { type: string }
+    inputs:
+      type: object
+      description: >-
+        What was sent. A contract longer than 200 characters is echoed as its length and sha256 instead of the text.
+    sources:
+      type: array
+      items:
+        type: object
+        properties:
+          name: { type: string }
+          licence: { type: string }
+          note: { type: string }
+          url: { type: string }
+          date: { type: string }
+    method: { type: string }
+    result:
+      type: object
+      required: [verdict, obligations, clauses, summary]
+      properties:
+        verdict:
+          type: string
+          enum: [Compliant, Partially compliant, Non-compliant, Unclear]
+        obligations:
+          type: array
+          items: { type: string }
+        clauses:
+          type: array
+          items: { type: string }
+        summary: { type: string }
+        risk:
+          type: object
+          properties:
+            level:
+              type: string
+              enum: [low, high, unlimited]
+            reasons:
+              type: array
+              items: { type: string }
+        risks:
+          type: array
+          items:
+            type: object
+            properties:
+              location: { type: string }
+              flags:
+                type: array
+                items: { type: string }
+        missing_clauses:
+          type: array
+          items: { type: string }
+        clause_locations:
+          type: array
+          items:
+            type: object
+            properties:
+              location: { type: string }
+              flags:
+                type: array
+                items: { type: string }
+        obligation_details:
+          type: array
+          items:
+            type: object
+            properties:
+              clause: { type: number }
+              party: { type: [string, "null"] }
+              action: { type: string }
+              deadline:
+                type: [string, "null"]
+                description: ISO date (YYYY-MM-DD) when one is stated or can be computed, else null.
+              trigger: { type: [string, "null"] }
+              condition: { type: [string, "null"] }
+              payment: { type: [string, "null"] }
+              penalty: { type: [string, "null"] }
+              status: { type: string }
+        as_of: { type: string }
+    limits:
+      type: array
+      items: { type: string }
+    generated_at: { type: string }
+    sha256: { type: string }
 limitations:
   - code: MAX_CONTRACT_LENGTH
     message: contract must be at most 6000 characters; text that is mostly figures is limited to about 1800

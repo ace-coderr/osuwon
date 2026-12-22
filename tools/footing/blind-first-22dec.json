@@ -1,0 +1,284 @@
+{
+ "at": "2026-12-22T21:35:30.749Z",
+ "target": "local",
+ "layers": {
+  "dns": {
+   "expected": 11,
+   "found": 10,
+   "missed": 1,
+   "wrong": 0
+  },
+  "mail": {
+   "expected": 9,
+   "found": 9,
+   "missed": 0,
+   "wrong": 0
+  },
+  "web": {
+   "expected": 10,
+   "found": 10,
+   "missed": 0,
+   "wrong": 0
+  },
+  "spf": {
+   "expected": 15,
+   "found": 8,
+   "missed": 7,
+   "wrong": 0
+  },
+  "verification": {
+   "expected": 76,
+   "found": 55,
+   "missed": 21,
+   "wrong": 0
+  }
+ },
+ "outage": {
+  "cases": 30,
+  "right": 30
+ },
+ "questions": {
+  "cases": 10,
+  "right": 10
+ },
+ "misses": [
+  "coles.com.au spf: missed Salesforce",
+  "coles.com.au spf: missed Mimecast",
+  "coles.com.au verification: missed SAP",
+  "coles.com.au verification: missed Imperva",
+  "coles.com.au verification: missed Cisco",
+  "coles.com.au verification: missed Figma",
+  "coles.com.au verification: missed Coursera",
+  "coles.com.au verification: missed Zscaler",
+  "coles.com.au verification: missed Sinch",
+  "telstra.com.au dns: missed Telstra",
+  "telstra.com.au verification: missed QuoVadis",
+  "qantas.com spf: missed Proofpoint",
+  "commbank.com.au spf: missed Aventri",
+  "westpac.com.au verification: missed Flexera",
+  "westpac.com.au verification: missed OpenAI",
+  "westpac.com.au verification: missed Microsoft",
+  "westpac.com.au verification: missed Figma",
+  "westpac.com.au verification: missed Anthropic",
+  "ato.gov.au spf: missed Amazee.io",
+  "ato.gov.au verification: missed Uber",
+  "ato.gov.au verification: missed Tencent",
+  "medibank.com.au spf: missed Proofpoint",
+  "medibank.com.au verification: missed SAP",
+  "medibank.com.au verification: missed Loom",
+  "tollgroup.com spf: missed Valimail",
+  "tollgroup.com verification: missed Anthropic",
+  "transurban.com verification: missed VMware",
+  "transurban.com verification: missed HubSpot",
+  "transurban.com verification: missed Gauntlet"
+ ],
+ "got": {
+  "coles.com.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Mimecast"
+   ],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [],
+   "verification": [
+    "Microsoft",
+    "OneTrust",
+    "GlobalSign",
+    "Docusign",
+    "Google",
+    "Miro",
+    "Apple",
+    "Jamf",
+    "Atlassian",
+    "Adobe"
+   ]
+  },
+  "telstra.com.au": {
+   "dns": [
+    "Akamai",
+    "unknown"
+   ],
+   "mail": [
+    "unknown"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [],
+   "verification": [
+    "Google",
+    "Meta"
+   ]
+  },
+  "qantas.com": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Akamai"
+   ],
+   "spf": [],
+   "verification": [
+    "Meta",
+    "Amazon",
+    "Microsoft"
+   ]
+  },
+  "commbank.com.au": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Cloudflare"
+   ],
+   "spf": [
+    "Microsoft"
+   ],
+   "verification": [
+    "Microsoft"
+   ]
+  },
+  "westpac.com.au": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [
+    "Microsoft"
+   ],
+   "verification": [
+    "Salesforce",
+    "Adobe",
+    "Apple",
+    "Atlassian",
+    "Canva",
+    "Cisco",
+    "Google",
+    "Jamf"
+   ]
+  },
+  "anz.com.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [],
+   "verification": [
+    "GlobalSign",
+    "Google",
+    "Meta"
+   ]
+  },
+  "ato.gov.au": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "unknown"
+   ],
+   "web": [
+    "Akamai"
+   ],
+   "spf": [
+    "Campaign Monitor",
+    "Amazon"
+   ],
+   "verification": [
+    "Apple",
+    "Cisco"
+   ]
+  },
+  "medibank.com.au": {
+   "dns": [
+    "unknown"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Amazon"
+   ],
+   "spf": [],
+   "verification": [
+    "Microsoft",
+    "Apple",
+    "Atlassian",
+    "Cisco",
+    "Docusign",
+    "Meta",
+    "GlobalSign",
+    "Google",
+    "Miro",
+    "OneTrust",
+    "Postman"
+   ]
+  },
+  "tollgroup.com": {
+   "dns": [
+    "Akamai"
+   ],
+   "mail": [
+    "Microsoft"
+   ],
+   "web": [
+    "Cloudflare"
+   ],
+   "spf": [
+    "Microsoft",
+    "Salesforce"
+   ],
+   "verification": [
+    "Adobe",
+    "Smartsheet",
+    "Microsoft",
+    "Salesforce",
+    "Meta",
+    "Apple",
+    "Atlassian"
+   ]
+  },
+  "transurban.com": {
+   "dns": [
+    "Amazon"
+   ],
+   "mail": [
+    "Proofpoint"
+   ],
+   "web": [
+    "Imperva"
+   ],
+   "spf": [
+    "Proofpoint",
+    "Microsoft"
+   ],
+   "verification": [
+    "GlobalSign",
+    "Apple",
+    "Atlassian",
+    "Cisco",
+    "Docusign",
+    "Meta",
+    "Google",
+    "Miro"
+   ]
+  }
+ }
+}

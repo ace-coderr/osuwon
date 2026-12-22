@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import worker from "../../miners/osuwon-footing/src/index.ts";
 
-const base = process.argv[2];
+const base = process.argv[2] || null;
 const expected = JSON.parse(readFileSync(new URL("./expected-22dec.json", import.meta.url), "utf8"));
 const ask = async (query) => {
   const url = `${base ?? "https://local"}/footing?${new URLSearchParams(query)}`;

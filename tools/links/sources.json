@@ -1,0 +1,29 @@
+{
+  "read": "2026-12-22",
+  "hosts": {
+    "api.tenders.gov.au": { "terms": "https://creativecommons.org/licenses/by/3.0/au/", "note": "Documented public API of the Department of Finance; the data states CC BY 3.0 AU." },
+    "www.relexsolutions.com": { "terms": "https://www.relexsolutions.com/policy/terms-of-use-website/", "note": "No clause on automated access found." },
+    "www.pinelabs.com": { "terms": "https://www.pinelabs.com/terms-of-use", "note": "No clause on automated access found." },
+    "www.knapp.com": { "terms": "https://www.knapp.com/en/home/legal-notes/", "note": "No clause on automated access found." },
+    "inghams.com.au": { "terms": "https://inghams.com.au/terms-of-use/", "note": "No clause on automated access found." },
+    "cdn.prod.website-files.com": { "terms": "https://www.endeavourgroup.com.au/terms-conditions", "note": "File host of Endeavour Group's investor pages. No clause on automated access found." },
+    "news.microsoft.com": { "terms": "https://www.microsoft.com/en-us/legal/terms-of-use", "note": "The clause on scraping covers its AI services, not its news pages." },
+    "www.nationaltribune.com.au": { "terms": "https://www.nationaltribune.com.au/terms-of-use/", "note": "Republishes official statements. No clause on automated access found." },
+    "auspost.com.au": { "terms": "https://auspost.com.au/terms-conditions", "note": "No clause on automated access found." },
+    "ir.expediagroup.com": { "terms": "https://legal.expediagroup.com/intellectual-property", "note": "No clause on automated access found on the pages read." },
+    "media.bunnings.com.au": { "terms": null, "note": "Its robots.txt allows this path. The terms page on www.bunnings.com.au refuses scripts, so the terms were NOT read." },
+    "cloud.google.com": { "terms": "https://policies.google.com/terms", "note": "Forbids automated access only against robots.txt, which is followed." },
+    "www.mirakl.com": { "terms": "https://www.mirakl.com/terms-of-service/", "note": "No clause on automated access found." }
+  },
+  "not_used": {
+    "aws.amazon.com": "Terms forbid data mining, robots and similar tools.",
+    "www.prnewswire.com": "Terms forbid any robot or automatic process.",
+    "www.ipc.be": "Terms forbid any robot or automatic device.",
+    "www.asx.com.au": "Terms forbid spiders and robots; announcements hosted by ASX are not opened.",
+    "newsroom.auspost.com.au": "robots.txt disallows everything.",
+    "www.woolworthsgroup.com.au": "Refuses scripted access.",
+    "news.nab.com.au": "Refuses scripted access.",
+    "www.bunnings.com.au": "Shows a bot check; not worked around.",
+    "investors.inghams.com.au": "robots.txt disallows its files."
+  }
+}

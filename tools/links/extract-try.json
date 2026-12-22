@@ -1,0 +1,156 @@
+{
+ "run_at": "2026-12-22T22:26:17.143Z",
+ "miner": "osuwon-extract, direct endpoint",
+ "cases": [
+  {
+   "id": "ww-relex",
+   "expected": {
+    "supplier": "RELEX Solutions",
+    "customer": "Woolworths Group",
+    "supplies": "replenishment planning software"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "RELEX Solutions",
+    "customer": "Woolworths Group",
+    "what is supplied": "Replenishment Platform"
+   }
+  },
+  {
+   "id": "ww-pinelabs",
+   "expected": {
+    "supplier": "Pine Labs",
+    "customer": "Woolworths Group",
+    "supplies": "gift card technology platform (Qwikcilver)"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Pine Labs",
+    "customer": "Woolworths Group",
+    "what is supplied": "gift card ecosystem"
+   }
+  },
+  {
+   "id": "ww-inghams",
+   "expected": {
+    "supplier": "Inghams",
+    "customer": "Woolworths Group",
+    "supplies": "poultry"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Inghams Group Limited",
+    "customer": "Woolworths",
+    "what is supplied": "chicken"
+   }
+  },
+  {
+   "id": "edv-ww",
+   "expected": {
+    "supplier": "Woolworths Group",
+    "customer": "Endeavour Group",
+    "supplies": "technology systems and other key services"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Woolworths Group and other outsourced providers",
+    "customer": null,
+    "what is supplied": null
+   }
+  },
+  {
+   "id": "ap-telstra",
+   "expected": {
+    "supplier": "Telstra",
+    "customer": "Australia Post",
+    "supplies": "network connectivity"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Telstra",
+    "customer": "Australia Post",
+    "what is supplied": "next-generation connectivity"
+   }
+  },
+  {
+   "id": "ap-qantas",
+   "expected": {
+    "supplier": "Qantas",
+    "customer": "Australia Post",
+    "supplies": "air freight"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Australia Post",
+    "customer": "Qantas",
+    "what is supplied": "freight operations"
+   }
+  },
+  {
+   "id": "nab-ap",
+   "expected": {
+    "supplier": "Australia Post",
+    "customer": "NAB",
+    "supplies": "banking services at post offices (Bank@Post)"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Australia Post",
+    "customer": null,
+    "what is supplied": "banking services"
+   }
+  },
+  {
+   "id": "bun-tcs",
+   "expected": {
+    "supplier": "Tata Consultancy Services",
+    "customer": "Bunnings",
+    "supplies": "technology services"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Tata Consultancy Services",
+    "customer": "Bunnings",
+    "what is supplied": "technology services"
+   }
+  },
+  {
+   "id": "ap-microsoft",
+   "expected": {
+    "supplier": "Microsoft",
+    "customer": "Australia Post",
+    "supplies": "cloud computing and security"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Microsoft",
+    "customer": "Australia Post",
+    "what is supplied": null
+   }
+  },
+  {
+   "id": "bun-mirakl",
+   "expected": {
+    "supplier": "Mirakl",
+    "customer": "Bunnings",
+    "supplies": "online marketplace software"
+   },
+   "passage_holds_quote": true,
+   "status": 200,
+   "got": {
+    "supplier": "Mirakl",
+    "customer": "Bunnings Warehouse",
+    "what is supplied": "Marketplace"
+   }
+  }
+ ]
+}

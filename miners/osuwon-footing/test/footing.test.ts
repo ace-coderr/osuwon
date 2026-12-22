@@ -5,6 +5,7 @@ import { txtValue, TYPES } from "../src/dns.ts";
 import worker from "../src/index.ts";
 import { isSubdomain, parseDomain, parseDomains, parseSpf } from "../src/logic.ts";
 import { findProviders, matchRecord } from "../src/providers.ts";
+import { DATASET, impact, type Dataset, type Link } from "../src/impact.ts";
 
 type Zone = Record<string, string[]>;
 
@@ -231,4 +232,72 @@ test("a failed lookup is never reported as no record", async () => {
 test("a company asked as a host name says what it leaves out", async () => {
   const r = (await call("/footing?domains=alpha.org&provider=microsoft.com")).body.result;
   assert.match(r.summary, /ask for "Microsoft"/);
+});
+
+// ---- disclosed links
+
+const link = (supplier: string, customer: string, extra: Partial<Link> = {}): Link => ({
+  id: `${supplier}-${customer}`, supplier, customer, supplies: `${supplier} service`, service: null, quote: "q", url: "https://example.org/x", source_type: "official statement",
+  document_date: "2026-01-01", checked: "2026-12-22", status: "current", status_reason: "", ...extra,
+});
+const made = (links: Link[]): Dataset => ({ version: "test", links, entities: { "Bravo Group": ["bravo"] } });
+
+test("dependents are followed step by step along recorded links, with the proof of each step", () => {
+  const data = made([link("Alpha", "Bravo Group"), link("Bravo Group", "Charlie"), link("Charlie", "Delta"), link("Delta", "Echo")]);
+  const r = impact("alpha", 3, data);
+  assert.deepEqual(r.dependents.map((d) => [d.order, d.organisation]), [[1, "Bravo Group"], [2, "Charlie"], [3, "Delta"]]);
+  assert.deepEqual(r.dependents[2].path.map((p) => p.supplier), ["Alpha", "Bravo Group", "Charlie"]);
+  assert.equal(r.dependents[0].effect, "unknown");
+  assert.match(r.dependents[0].question ?? "", /another supplier/);
+  assert.equal(impact("alpha", 1, data).dependents.length, 1);
+  assert.equal(r.coverage.links_held, 4);
+  assert.match(r.coverage.note, /does not mean there is no dependency/);
+});
+
+test("a loop is walked once", () => {
+  const data = made([link("Alpha", "Bravo Group"), link("Bravo Group", "Alpha"), link("Bravo Group", "Charlie"), link("Charlie", "Bravo Group")]);
+  const r = impact("Alpha", 3, data);
+  assert.deepEqual(r.dependents.map((d) => d.organisation), ["Bravo Group", "Charlie"]);
+  assert.equal(r.loops_met, 2);
+});
+
+test("an ended link is listed, not followed, and direction is never reversed", () => {
+  const data = made([link("Alpha", "Bravo Group", { status: "historical" }), link("Bravo Group", "Charlie")]);
+  const r = impact("Alpha", 3, data);
+  assert.equal(r.dependents.length, 0);
+  assert.equal(r.ended_links_not_followed.length, 1);
+  assert.equal(impact("Charlie", 3, data).dependents.length, 0);
+  assert.equal(impact("Charlie", 3, data).recorded_suppliers[0].supplier, "Bravo Group");
+});
+
+test("an unknown or merely similar name is not matched", () => {
+  const data = made([link("Alpha", "Bravo Group")]);
+  for (const name of ["Bravo Holdings", "Alph", "Zulu"]) assert.equal(impact(name, 3, data).recognised, false, name);
+  assert.deepEqual(impact("Bravo Holdings", 3, data).similar_names, ["Bravo Group"]);
+  assert.equal(impact("bravo", 3, data).name, "Bravo Group");
+  assert.equal(impact("Bravo Group Pty Ltd", 3, data).name, "Bravo Group");
+});
+
+test("the dataset holds what each link needs, and the endpoint answers from it", async () => {
+  for (const l of DATASET.links) {
+    for (const k of ["supplier", "customer", "supplies", "quote", "url", "checked", "status"] as const) assert.ok(l[k], `${l.id} ${k}`);
+    assert.ok(["current", "historical", "unclear"].includes(l.status), l.id);
+    assert.notEqual(l.supplier, l.customer, l.id);
+  }
+  const res = await worker.fetch(new Request("https://x/footing?organisation=Telstra"), {});
+  const body = (await res.json()) as any;
+  assert.equal(res.status, 200);
+  assert.equal(body.result.query, "impact");
+  assert.equal(body.result.dependents[0].organisation, "Australia Post");
+  assert.ok(body.limits.some((l: string) => l.includes("does not mean there is no dependency")));
+  assert.match(body.sha256, /^[0-9a-f]{64}$/);
+  const bad = await worker.fetch(new Request("https://x/footing?organisation=Telstra&depth=9"), {});
+  assert.equal(bad.status, 400);
+});
+
+test("a service is matched only when the words belong to one supplier", () => {
+  assert.equal(impact("Bank@Post").dependents[0].organisation, "NAB");
+  const generic = impact("software");
+  assert.equal(generic.recognised, false);
+  assert.match(generic.reason, /several suppliers/);
 });

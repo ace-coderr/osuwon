@@ -1,4 +1,4 @@
-import { invalidInput, MinerError, unavailable } from "../../../packages/core/src/errors.ts";
+import { invalidInput, unavailable } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
@@ -6,6 +6,7 @@ import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts"
 import { isDnsName } from "../../../packages/feeds/src/doh.ts";
 import { parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
 import { host, lookup, RESOLVER, TYPES, type RecordType } from "./dns.ts";
+import { CHAIN_NOTE, DATASET, impact, MAX_DEPTH } from "./impact.ts";
 import { askProvider, EXPOSURE, parseDomains, providersOf, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
 import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
 import { LIST_VERSION } from "./providers.ts";
@@ -128,6 +129,30 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
   };
 }
 
+/** Who is recorded as depending on an organisation or service, from public documents only. */
+function impactAnswer(params: Record<string, string>) {
+  if (params.provider?.trim() || params.duration?.trim()) throw invalidInput("provider and duration belong to questions about domains, not about an organisation");
+  const organisation = requireText(params, "organisation", 120);
+  const raw = params.depth?.trim();
+  const depth = raw ? Number(raw) : MAX_DEPTH;
+  if (!Number.isInteger(depth) || depth < 1 || depth > MAX_DEPTH) throw invalidInput(`depth must be a whole number from 1 to ${MAX_DEPTH}`);
+  const result = impact(organisation, depth);
+  const used = [...result.dependents.flatMap((d) => d.path), ...result.ended_links_not_followed, ...result.recorded_suppliers];
+  const sources: Source[] = [...new Map(used.map((l) => [l.source_url, l])).values()].slice(0, 40).map((l) => ({
+    name: l.source_type,
+    url: l.source_url,
+    date: l.document_date ?? undefined,
+    licence: l.source_type === "government contract notice" ? "CC BY 3.0 AU (AusTender, Department of Finance)" : "a short quotation, credited by its link; the page stays its publisher's",
+  }));
+  return {
+    inputs: { organisation, depth: String(depth) },
+    sources: [{ name: "Osuwon supplier and customer link list", url: `${REPO}/blob/main/miners/osuwon-footing/src/links.json`, version: DATASET.version, licence: "MIT for the list; quoted words belong to their publishers" }, ...sources],
+    method: "Follows recorded supplier to customer links. No name is matched loosely and no effect is inferred. No language model.",
+    result: { ...result, exposure: EXPOSURE },
+    limits: [result.coverage.note, CHAIN_NOTE, "An effect is stated only where a source states it; otherwise it is unknown.", "Status is as of the date each source was checked.", EXPOSURE],
+  };
+}
+
 const miner = createMiner<Env>({
   miner: "osuwon-footing",
   version: "1.0.0",
@@ -141,10 +166,10 @@ const miner = createMiner<Env>({
   async answer(params, env) {
     const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null, params.organisation?.trim() ? "organisation" : null].filter(Boolean);
     if (asks.length > 1) throw invalidInput("send one kind of question: name and record_type, or domains, or organisation");
-    if (asks[0] === "organisation") throw new MinerError("not_available", "questions about disclosed supplier and customer links are not built yet", 501);
+    if (asks[0] === "organisation") return impactAnswer(params);
     if (asks[0] === "record") return recordAnswer(params, env);
     if (asks[0] === "domains") return footingAnswer(params, env);
-    throw invalidInput("send name and record_type for a record question, or domains for a dependency question");
+    throw invalidInput("send name and record_type for a record question, or domains or organisation for a dependency question");
   },
 });
 

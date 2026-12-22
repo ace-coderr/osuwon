@@ -1,0 +1,659 @@
+{
+ "version": "2026-12-22.1",
+ "links": [
+  {
+   "id": "ww-relex",
+   "supplier": "RELEX Solutions",
+   "customer": "Woolworths Group",
+   "supplies": "replenishment planning software",
+   "service": "stock replenishment for distribution centres and stores",
+   "quote": "RELEX chosen by Woolworths Group to Modernise Replenishment Platform",
+   "url": "https://www.relexsolutions.com/news/relex-chosen-by-woolworths-group-to-modernise-replenishment-platform/",
+   "source_type": "official statement",
+   "document_date": "2025-04-14",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
+   "id": "ww-pinelabs",
+   "supplier": "Pine Labs",
+   "customer": "Woolworths Group",
+   "supplies": "gift card technology platform (Qwikcilver)",
+   "service": "gift card programs",
+   "quote": "Pine Labs powers the technology platform supporting Woolworths’ gift card programs",
+   "url": "https://www.pinelabs.com/media-analyst/pine-labs-extends-five-year-technology-partnership-with-woolworths-group",
+   "source_type": "official statement",
+   "document_date": "2026-09-28",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "extended for five years in 2026"
+  },
+  {
+   "id": "ww-knapp",
+   "supplier": "KNAPP",
+   "customer": "Woolworths Group",
+   "supplies": "warehouse automation",
+   "service": "online grocery order fulfilment in Western Sydney",
+   "quote": "Woolworths and KNAPP have reached a major milestone in their long-standing partnership",
+   "url": "https://www.knapp.com/en/newsroom/press/woolworths-and-knapp-set-a-new-benchmark-in-e-grocery-fulfillment/",
+   "source_type": "official statement",
+   "document_date": "2025-06-24",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
+   "id": "ww-inghams",
+   "supplier": "Inghams",
+   "customer": "Woolworths Group",
+   "supplies": "poultry",
+   "service": "chicken supply",
+   "quote": "The renewal of our multi-year supply agreement with Woolworths",
+   "url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+   "source_type": "annual report",
+   "document_date": "2025-08-22",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "multi-year supply agreement renewed in the 2025 financial year"
+  },
+  {
+   "id": "edv-ww",
+   "supplier": "Woolworths Group",
+   "customer": "Endeavour Group",
+   "supplies": "technology systems and other key services",
+   "service": "finance, merchandising and supply chain systems, being moved off Woolworths systems",
+   "quote": "key dependencies on Woolworths Group and other outsourced providers who operate",
+   "url": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/6a8b78f8909c47b86b4e4272_8f6de2a6e99043d52befecadd676e820_2026%20Endeavour%20Group%20Appendix%204E%20and%20Pre%20Financial%20Statements%2024%20August%202026.pdf",
+   "source_type": "annual report",
+   "document_date": "2026-08-24",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "stated in the 2026 accounts; a separation programme is running into the 2027 financial year"
+  },
+  {
+   "id": "ap-microsoft",
+   "supplier": "Microsoft",
+   "customer": "Australia Post",
+   "supplies": "cloud computing and security",
+   "service": "cloud capabilities and security across the business",
+   "quote": "Australia Post has announced that it is extending its partnership with Microsoft",
+   "url": "https://news.microsoft.com/en-au/features/australia-post-renews-partnership-with-microsoft-to-boost-security-and-foster-successful-ai-adoption/",
+   "source_type": "official statement",
+   "document_date": "2024-06-19",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "extended for three years in June 2024"
+  },
+  {
+   "id": "ap-telstra",
+   "supplier": "Telstra",
+   "customer": "Australia Post",
+   "supplies": "network connectivity",
+   "service": "connectivity at post offices, delivery centres, data centres and corporate sites",
+   "quote": "Telstra will provide advanced connectivity solutions across Australia Post’s post offices",
+   "url": "https://www.nationaltribune.com.au/australia-post-invests-in-future-ready-connectivity-through-new-telstra-agreement/",
+   "source_type": "official statement",
+   "document_date": "2026-09-27",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "three-year agreement announced in 2026"
+  },
+  {
+   "id": "ap-salesforce",
+   "supplier": "Salesforce",
+   "customer": "Australia Post",
+   "supplies": "customer relationship software",
+   "service": "customer sales, service and marketing",
+   "quote": "Australia Post has today announced a new multi-year deal with Salesforce",
+   "url": "https://www.nationaltribune.com.au/australia-post-inks-deal-with-salesforce-to-support-its-digital-transformation-strategy/",
+   "source_type": "official statement",
+   "document_date": "2024-02-28",
+   "checked": "2026-12-22",
+   "status": "unclear",
+   "status_reason": "a multi-year deal announced in February 2024 with no end date stated, more than 24 months ago"
+  },
+  {
+   "id": "ap-qantas",
+   "supplier": "Qantas",
+   "customer": "Australia Post",
+   "supplies": "air freight",
+   "service": "carrying mail and parcels by air",
+   "quote": "Australia Post and Qantas have renewed our partnership for another 10 years",
+   "url": "https://auspost.com.au/campaign-corner/qantas-australia-post-partnership",
+   "source_type": "official statement",
+   "document_date": "2026-07-27",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "renewed for ten years in 2026"
+  },
+  {
+   "id": "nab-ap",
+   "supplier": "Australia Post",
+   "customer": "NAB",
+   "supplies": "banking services at post offices (Bank@Post)",
+   "service": "over-the-counter banking for NAB customers",
+   "quote": "updated in-principle Bank@Post agreements with Commonwealth Bank, NAB and Westpac",
+   "url": "https://auspost.com.au/campaign-corner/New-Bank-At-Post-agreements-with-major-banks",
+   "source_type": "official statement",
+   "document_date": "2025-02-12",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "agreement in principle, announced for ten years in 2025"
+  },
+  {
+   "id": "nab-microsoft",
+   "supplier": "Microsoft",
+   "customer": "NAB",
+   "supplies": "cloud computing",
+   "service": "banking applications on Microsoft Azure",
+   "quote": "NAB and Microsoft sign five-year multi-cloud partnership",
+   "url": "https://news.microsoft.com/en-au/features/nab-and-microsoft-sign-five-year-multi-cloud-partnership-to-boost-resilience-speed-and-innovation/",
+   "source_type": "official statement",
+   "document_date": "2020-07-14",
+   "checked": "2026-12-22",
+   "status": "unclear",
+   "status_reason": "a five-year term announced in 2020 has passed; no renewal is recorded here"
+  },
+  {
+   "id": "bun-tcs",
+   "supplier": "Tata Consultancy Services",
+   "customer": "Bunnings",
+   "supplies": "technology services",
+   "service": "delivery of Bunnings technology services",
+   "quote": "Bunnings has announced a new technology services partnership with Tata Consultancy Services",
+   "url": "https://media.bunnings.com.au/api/public/content/3433abe788934918ad7966746b6ccb4d?v=802a2164",
+   "source_type": "official statement",
+   "document_date": "2026-11-17",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
+   "id": "bun-google",
+   "supplier": "Google Cloud",
+   "customer": "Bunnings",
+   "supplies": "cloud AI services",
+   "service": "the Buddy online shopping assistant",
+   "quote": "Bunnings turned to Google Cloud to launch “Buddy,” an agentic shopping assistant",
+   "url": "https://cloud.google.com/customers/bunnings",
+   "source_type": "supplier page",
+   "document_date": null,
+   "checked": "2026-12-22",
+   "status": "unclear",
+   "status_reason": "the customer page carries no date"
+  },
+  {
+   "id": "bun-mirakl",
+   "supplier": "Mirakl",
+   "customer": "Bunnings",
+   "supplies": "online marketplace software",
+   "service": "the MarketLink marketplace",
+   "quote": "partnering with Mirakl to launch an online marketplace known as MarketLink",
+   "url": "https://www.mirakl.com/blogs/marketplace/bunnings-warehouse-announces-plans-for-mirakl-powered-marketplace/",
+   "source_type": "supplier page",
+   "document_date": "2019-10-17",
+   "checked": "2026-12-22",
+   "status": "unclear",
+   "status_reason": "announced in 2019; nothing recorded here says it still runs"
+  },
+  {
+   "id": "cn4279745",
+   "supplier": "Commonwealth Bank",
+   "customer": "Department of Home Affairs",
+   "supplies": "Transactional Banking Services",
+   "service": null,
+   "quote": "Transactional Banking Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4279745",
+   "source_type": "government contract notice",
+   "document_date": "2026-09-30",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-09-22 to 2031-09-21",
+   "end_date": "2031-09-21",
+   "record": {
+    "supplier_name": "COMMONWEALTH BANK OF AUSTRALIA",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4264270",
+   "supplier": "Data#3",
+   "customer": "Department of Home Affairs",
+   "supplies": "Software Support and Maintenance",
+   "service": null,
+   "quote": "Software Support and Maintenance",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4264270",
+   "source_type": "government contract notice",
+   "document_date": "2026-09-04",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-07-07 to 2031-06-29",
+   "end_date": "2031-06-29",
+   "record": {
+    "supplier_name": "DATA#3 LIMITED",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4287973",
+   "supplier": "Teradata",
+   "customer": "Department of Home Affairs",
+   "supplies": "IT Software Procurement",
+   "service": null,
+   "quote": "IT Software Procurement",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4287973",
+   "source_type": "government contract notice",
+   "document_date": "2026-11-10",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-10-31 to 2029-10-30",
+   "end_date": "2029-10-30",
+   "record": {
+    "supplier_name": "TERADATA AUSTRALIA PTY LTD",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4292500",
+   "supplier": "Unisys",
+   "customer": "Department of Home Affairs",
+   "supplies": "Provision of End User Services (EUS)",
+   "service": null,
+   "quote": "Provision of End User Services (EUS)",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4292500",
+   "source_type": "government contract notice",
+   "document_date": "2026-12-02",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-10-29 to 2029-10-28",
+   "end_date": "2029-10-28",
+   "record": {
+    "supplier_name": "UNISYS AUSTRALIA PTY LIMITED",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4260370",
+   "supplier": "VMware",
+   "customer": "Department of Home Affairs",
+   "supplies": "Software Subscription",
+   "service": null,
+   "quote": "Software Subscription",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4260370",
+   "source_type": "government contract notice",
+   "document_date": "2026-07-10",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-07-06 to 2029-06-28",
+   "end_date": "2029-06-28",
+   "record": {
+    "supplier_name": "VMWARE AUSTRALIA PTY LTD (USD)",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4282948",
+   "supplier": "Sell & Parker",
+   "customer": "Department of Home Affairs",
+   "supplies": "Nationally Managed Destruction/Disposal Services",
+   "service": null,
+   "quote": "Nationally Managed Destruction/Disposal Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4282948",
+   "source_type": "government contract notice",
+   "document_date": "2026-10-16",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-09-20 to 2029-06-29",
+   "end_date": "2029-06-29",
+   "record": {
+    "supplier_name": "SELL AND PARKER PTY LTD",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4261332",
+   "supplier": "IBM",
+   "customer": "Department of Home Affairs",
+   "supplies": "IT Hardware Equipment and Software",
+   "service": null,
+   "quote": "IT Hardware Equipment and Software",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4261332",
+   "source_type": "government contract notice",
+   "document_date": "2026-07-15",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-23 to 2031-06-29",
+   "end_date": "2031-06-29",
+   "record": {
+    "supplier_name": "IBM AUSTRALIA LTD",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4260353",
+   "supplier": "NTT",
+   "customer": "Department of Home Affairs",
+   "supplies": "Software Support and Maintenance",
+   "service": null,
+   "quote": "Software Support and Maintenance",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4260353",
+   "source_type": "government contract notice",
+   "document_date": "2026-07-30",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2029-06-29",
+   "end_date": "2029-06-29",
+   "record": {
+    "supplier_name": "NTT AUSTRALIA PTY LTD (AUD)",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4254654",
+   "supplier": "Dell",
+   "customer": "Department of Home Affairs",
+   "supplies": "Hardware Support and Maintenance",
+   "service": null,
+   "quote": "Hardware Support and Maintenance",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4254654",
+   "source_type": "government contract notice",
+   "document_date": "2026-06-26",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "DELL AUSTRALIA PTY LIMITED",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4281371",
+   "supplier": "SAP",
+   "customer": "Department of Home Affairs",
+   "supplies": "Cloud Services",
+   "service": null,
+   "quote": "Cloud Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4281371",
+   "source_type": "government contract notice",
+   "document_date": "2026-10-08",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-09-28 to 2029-09-27",
+   "end_date": "2029-09-27",
+   "record": {
+    "supplier_name": "SAP AUSTRALIA PTY LTD",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4260364",
+   "supplier": "IDEMIA",
+   "customer": "Department of Home Affairs",
+   "supplies": "IT Hardware and Software Support and Maintenance",
+   "service": null,
+   "quote": "IT Hardware and Software Support and Maintenance",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4260364",
+   "source_type": "government contract notice",
+   "document_date": "2026-07-10",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-07-01 to 2029-06-29",
+   "end_date": "2029-06-29",
+   "record": {
+    "supplier_name": "IDEMIA AUSTRALASIA PTY LTD",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4252151",
+   "supplier": "Datacom",
+   "customer": "Department of Home Affairs",
+   "supplies": "IT Software",
+   "service": null,
+   "quote": "IT Software",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4252151",
+   "source_type": "government contract notice",
+   "document_date": "2026-06-19",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2029-06-29",
+   "end_date": "2029-06-29",
+   "record": {
+    "supplier_name": "DATACOM SYSTEMS AU PTY LTD",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4290625",
+   "supplier": "Australia Post",
+   "customer": "Department of Home Affairs",
+   "supplies": "General Mail Services",
+   "service": null,
+   "quote": "General Mail Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4290625",
+   "source_type": "government contract notice",
+   "document_date": "2026-11-24",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-11-30 to 2028-11-29",
+   "end_date": "2028-11-29",
+   "record": {
+    "supplier_name": "AUSTRALIAN POSTAL CORPORATION",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4261308",
+   "supplier": "Pegasystems",
+   "customer": "Department of Home Affairs",
+   "supplies": "Professional Services",
+   "service": null,
+   "quote": "Professional Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4261308",
+   "source_type": "government contract notice",
+   "document_date": "2026-07-15",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "PEGASYSTEMS LIMITED",
+    "buyer_name": "Department of Home Affairs"
+   }
+  },
+  {
+   "id": "cn4267605",
+   "supplier": "Australia Post",
+   "customer": "Australian Taxation Office",
+   "supplies": "Provision of Postage Services",
+   "service": null,
+   "quote": "Provision of Postage Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4267605",
+   "source_type": "government contract notice",
+   "document_date": "2026-08-07",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "AUSTRALIA POST A/C 8287642",
+    "buyer_name": "Australian Taxation Office"
+   }
+  },
+  {
+   "id": "cn4268547",
+   "supplier": "Australia Post",
+   "customer": "Australian Securities and Investments Commission",
+   "supplies": "FY26/27 Domestic and international postage/ services",
+   "service": null,
+   "quote": "FY26/27 Domestic and international postage/ services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4268547",
+   "source_type": "government contract notice",
+   "document_date": "2026-08-11",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "AUSTRALIA POST",
+    "buyer_name": "Australian Securities and Investments Commission"
+   }
+  },
+  {
+   "id": "cn4278586",
+   "supplier": "Australia Post",
+   "customer": "Department of Industry, Science and Resources",
+   "supplies": "Mailing, Storage and Delivery Services",
+   "service": null,
+   "quote": "Mailing, Storage and Delivery Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4278586",
+   "source_type": "government contract notice",
+   "document_date": "2026-09-23",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-09-22 to 2029-06-29",
+   "end_date": "2029-06-29",
+   "record": {
+    "supplier_name": "AUSTRALIA POST 6349977 - DIISR",
+    "buyer_name": "Department of Industry, Science and Resources"
+   }
+  },
+  {
+   "id": "cn4255198",
+   "supplier": "Australia Post",
+   "customer": "Department of the Prime Minister and Cabinet",
+   "supplies": "Mail, Freight, Courier Services",
+   "service": null,
+   "quote": "Mail, Freight, Courier Services",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4255198",
+   "source_type": "government contract notice",
+   "document_date": "2026-06-29",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "Australian Postal Corporation",
+    "buyer_name": "Department of the Prime Minister and Cabinet"
+   }
+  },
+  {
+   "id": "cn4270331",
+   "supplier": "Australia Post",
+   "customer": "Services Australia",
+   "supplies": "Agent and Access Point",
+   "service": null,
+   "quote": "Agent and Access Point",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4270331",
+   "source_type": "government contract notice",
+   "document_date": "2026-08-19",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-06-30 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "Australian Postal Corporation",
+    "buyer_name": "Services Australia"
+   }
+  },
+  {
+   "id": "cn4295597",
+   "supplier": "Bunnings",
+   "customer": "Department of Defence",
+   "supplies": "Wood Products",
+   "service": null,
+   "quote": "Wood Products",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4295597",
+   "source_type": "government contract notice",
+   "document_date": "2026-12-15",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-12-08 to 2027-02-27",
+   "end_date": "2027-02-27",
+   "record": {
+    "supplier_name": "BUNNINGS GROUP LIMITED BUNNINGS",
+    "buyer_name": "Department of Defence"
+   }
+  },
+  {
+   "id": "cn4274383",
+   "supplier": "Bunnings",
+   "customer": "National Emergency Management Agency",
+   "supplies": "Consumable Items for soft shelter capability camp",
+   "service": null,
+   "quote": "Consumable Items for soft shelter capability camp",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4274383",
+   "source_type": "government contract notice",
+   "document_date": "2026-09-04",
+   "checked": "2026-12-22",
+   "status": "current",
+   "status_reason": "contract period 2026-08-25 to 2027-06-29",
+   "end_date": "2027-06-29",
+   "record": {
+    "supplier_name": "BUNNINGS GROUP LIMITED",
+    "buyer_name": "National Emergency Management Agency"
+   }
+  },
+  {
+   "id": "cn4289865",
+   "supplier": "NAB",
+   "customer": "Australian Office of Financial Management",
+   "supplies": "Syndication panel fee of JLM services on issuance of Treasury Bond 21 June 2057",
+   "service": null,
+   "quote": "Syndication panel fee of JLM services on issuance of Treasury Bond 21 June 2057",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4289865",
+   "source_type": "government contract notice",
+   "document_date": "2026-11-19",
+   "checked": "2026-12-22",
+   "status": "historical",
+   "status_reason": "contract period 2026-11-12 to 2026-11-26",
+   "end_date": "2026-11-26",
+   "record": {
+    "supplier_name": "National Australia Bank Limited",
+    "buyer_name": "Australian Office of Financial Management"
+   }
+  }
+ ],
+ "checked": "2026-12-22",
+ "entities": {
+  "Woolworths Group": [
+   "woolworths",
+   "woolworths group limited"
+  ],
+  "Australia Post": [
+   "australian postal corporation",
+   "auspost"
+  ],
+  "NAB": [
+   "national australia bank",
+   "national australia bank limited"
+  ],
+  "Bunnings": [
+   "bunnings group",
+   "bunnings warehouse",
+   "bunnings group limited"
+  ],
+  "Department of Home Affairs": [
+   "home affairs"
+  ],
+  "Endeavour Group": [
+   "endeavour group limited"
+  ],
+  "Commonwealth Bank": [
+   "commonwealth bank of australia",
+   "cba"
+  ],
+  "Tata Consultancy Services": [
+   "tcs"
+  ],
+  "Sell & Parker": [
+   "sell and parker"
+  ],
+  "Expedia Group": [
+   "expedia"
+  ]
+ },
+ "status_rule": "current: a stated term or contract period that has not ended, or a statement from the last 24 months with no end stated. historical: ended. unclear: anything else, including undated pages."
+}

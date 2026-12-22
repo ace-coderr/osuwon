@@ -1,0 +1,239 @@
+{
+ "run_at": "2026-12-22T22:28:22.562Z",
+ "right": 15,
+ "cases": 15,
+ "rows": [
+  {
+   "ask": "Telstra",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "Australia Post"
+     ],
+     [
+      "NAB",
+      "Department of Home Affairs",
+      "Australian Taxation Office",
+      "Australian Securities and Investments Commission",
+      "Department of Industry, Science and Resources",
+      "Department of the Prime Minister and Cabinet",
+      "Services Australia"
+     ],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Microsoft",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "Australia Post",
+      "NAB"
+     ],
+     [
+      "Department of Home Affairs",
+      "Australian Taxation Office",
+      "Australian Securities and Investments Commission",
+      "Department of Industry, Science and Resources",
+      "Department of the Prime Minister and Cabinet",
+      "Services Australia"
+     ],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Inghams",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "Woolworths Group"
+     ],
+     [
+      "Endeavour Group"
+     ],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "woolworths",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "Endeavour Group"
+     ],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Commonwealth Bank",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "Department of Home Affairs"
+     ],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Tata Consultancy Services",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "Bunnings"
+     ],
+     [
+      "Department of Defence",
+      "National Emergency Management Agency"
+     ],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Bank@Post",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [
+      "NAB"
+     ],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "NAB",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Home Affairs",
+   "right": true,
+   "got": {
+    "recognised": true,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Coles",
+   "right": true,
+   "got": {
+    "recognised": false,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Woolworths Holdings",
+   "right": true,
+   "got": {
+    "recognised": false,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": [
+    "Woolworths Group"
+   ]
+  },
+  {
+   "ask": "Endeavour Energy",
+   "right": true,
+   "got": {
+    "recognised": false,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "National Australia Day Council",
+   "right": true,
+   "got": {
+    "recognised": false,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Nabisco",
+   "right": true,
+   "got": {
+    "recognised": false,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  },
+  {
+   "ask": "Optus",
+   "right": true,
+   "got": {
+    "recognised": false,
+    "orders": [
+     [],
+     [],
+     []
+    ]
+   },
+   "similar": []
+  }
+ ]
+}

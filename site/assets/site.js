@@ -12,6 +12,14 @@
     setTimeout(() => (b.textContent = "Copy"), 1800);
   });
 
+  // The style sheet skips what is off screen at first. Once the page has loaded, lay the rest out one piece at a time, so screenshots and searches see it all.
+  const later = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+  addEventListener("load", () => {
+    const rest = $(".hero~section,.pagehead~section~section,.card,.receipts tbody tr");
+    const next = () => { const e = rest.shift(); if (e) { e.classList.add("laid"); later(next); } };
+    later(next);
+  });
+
   const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/", IDS = [6719, 6720, 6716, 6718, 6665];
   const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Waiting for the node", deregistered: "Withdrawn" };
   const dial = document.querySelector("[data-dial]");

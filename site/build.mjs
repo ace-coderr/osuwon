@@ -266,7 +266,7 @@ const lic = [...parts.filter((p) => p.startsWith("## Used by")), ...parts.filter
 page("sources/", {
   title: "Sources and licences behind Osuwon's answers",
   description: "The data sources and models we considered, whether its terms allow a paid service, and the ones we refused to use.",
-  body: `${head("Sources and licences", "Our reading of each source's terms, including the ones we turned down and the ones we are unsure of. It is an engineering reading, not legal advice.")}<div class="wrap prose"><p class="note">Taken from ${link(blob("LICENSES.md"), "LICENSES.md")}. What the miners use comes first, then everything else we looked at, including for miners we did not build.</p>${markdown(lic, { shift: 0 })}</div>`,
+  body: `${head("Sources and licences", "Our reading of each source's terms, including the ones we turned down and the ones we are unsure of. It is an engineering reading, not legal advice.")}<div class="wrap prose"><p>Osuwon's own code is under the ${link(blob("LICENSE"), "MIT licence")}. The data, models and libraries keep their own terms, set out in ${link(blob("LICENSES.md"), "LICENSES.md")}.</p><p class="note">The text below is that file. What the miners use comes first, then everything else we looked at, including for miners we did not build.</p>${markdown(lic, { shift: 0 })}</div>`,
 });
 
 // ---------- use it

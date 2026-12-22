@@ -15,6 +15,10 @@ Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part
 
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
 
+## Licence
+
+Our own code is under the [MIT licence](LICENSE). The data the miners read, the models and the libraries keep their own terms, recorded in [LICENSES.md](LICENSES.md). The fonts in `site/assets/fonts` are under the SIL Open Font Licence, kept beside them.
+
 ## Research
 
 - [GO_NO_GO.md](GO_NO_GO.md): what to do, ranked by chance of an award per day of work

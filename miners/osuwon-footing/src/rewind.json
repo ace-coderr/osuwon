@@ -1,0 +1,382 @@
+{
+ "incidents": {
+  "yotpo-2026-12": {
+   "name": "Yotpo, December 2026",
+   "supplier": "Yotpo",
+   "aliases": [
+    "yotpo"
+   ],
+   "cutoff": "2026-12-10T00:00:00Z",
+   "crawls": [
+    {
+     "id": "CC-MAIN-2026-43",
+     "published": "2026-10-21"
+    },
+    {
+     "id": "CC-MAIN-2026-47",
+     "published": "2026-11-23"
+    }
+   ],
+   "rules": "https://github.com/ace-coderr/osuwon/blob/main/tools/rewind/RULES.md",
+   "list_sha256": {
+    "blind": "13215d47cd0bbdf26db9b68fbb89a0883822a4aac08b4317307a2e41ab7a7084",
+    "trial": "e0746d9a1c34ba309d678674825940e2f4fb3658d09becb2791cf206e9d5af8b"
+   },
+   "first_result_sha256": "fd6e3fc39aa414bfd1e35887bd94be0319af5a014a4864a39b384d47c348c61e",
+   "run_finished": "2026-12-22T23:16:17.461Z",
+   "blind": {
+    "shops": 150,
+    "usable": 102,
+    "seen_by_crawl": {
+     "CC-MAIN-2026-47": 5,
+     "CC-MAIN-2026-43": 1
+    },
+    "lookup_failures": 3,
+    "confirmed": 2,
+    "found": 2,
+    "missed": 0,
+    "no_usable_pages": 0,
+    "stated_not_affected": 0
+   },
+   "trial": {
+    "shops": 31,
+    "usable": 26,
+    "seen_by_crawl": {
+     "CC-MAIN-2026-47": 10,
+     "CC-MAIN-2026-43": 2
+    },
+    "lookup_failures": 2,
+    "confirmed": 21,
+    "found": 12,
+    "missed": 5,
+    "no_usable_pages": 4,
+    "stated_not_affected": 0
+   },
+   "confirmed_shops": [
+    {
+     "shop": "beaconlighting.com.au",
+     "group": "blind",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261117103211",
+      "url": "https://www.beaconlighting.com.au/?srsltid=AfmBOooiAEn38e-qNfdUefc22JbedGsrgcGiuUTBUuGF99MJycQbI-IQ",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://support.beaconlighting.com.au/hc/en-us/articles/65519518438553-What-do-I-need-to-know-about-the-recent-Yotpo-cybersecurity-incident",
+      "date": "2026-12-18"
+     }
+    },
+    {
+     "shop": "beginningboutique.com.au",
+     "group": "blind",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261119054254",
+      "url": "https://www.beginningboutique.com.au/",
+      "host": "cdn-loyalty.yotpo.com"
+     },
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://www.beginningboutique.co.uk/pages/data-security-update",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "aje.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "alpha-h.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261114024740",
+      "url": "https://alpha-h.com/",
+      "host": "cdn-loyalty.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "billini.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261118014421",
+      "url": "https://www.billini.com/",
+      "host": "cdn-loyalty.yotpo.com"
+     },
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://www.billini.com/pages/data-breach-notice",
+      "date": "2026-12-16"
+     }
+    },
+    {
+     "shop": "bonds.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261117193322",
+      "url": "https://www.bonds.com.au/",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "brasnthings.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261114085717",
+      "url": "https://www.brasnthings.com/",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "davidjones.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "decjuba.com.au",
+     "group": "trial",
+     "usable": false,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "independenceaustralia.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "jag.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261117190254",
+      "url": "https://jag.com.au/",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "kathmandu.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261110060715",
+      "url": "https://www.kathmandu.com.au/",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "kmart.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640",
+      "date": "2026-12-19"
+     }
+    },
+    {
+     "shop": "lskd.co",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261117155952",
+      "url": "https://www.lskd.co/",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "meshki.com.au",
+     "group": "trial",
+     "usable": false,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "musclenation.org",
+     "group": "trial",
+     "usable": false,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "mxstore.com.au",
+     "group": "trial",
+     "usable": false,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "purebaby.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261116043751",
+      "url": "https://purebaby.com.au/products/2-pack-easy-neck-ss-bodysuit-pale-pink-bear-pack",
+      "host": "cdn-loyalty.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "pushys.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "ripcurl.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261116190216",
+      "url": "https://www.ripcurl.com/",
+      "host": "cdn-widgetsrepository.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "saba.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-43",
+      "captured": "20261007005209",
+      "url": "https://www.saba.com.au/?gclid=CjwKCAiA_9r_BRBZEiwAHZ_v1-cskmEgPsTOyw8fsverQWqSuO7cJ8M2w1whU8zBUye4fs0qbSFC9RoCLW8QAvD_BwE",
+      "host": "api-cdn.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "sportscraft.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-43",
+      "captured": "20261006025227",
+      "url": "https://www.sportscraft.com.au/",
+      "host": "api-cdn.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    },
+    {
+     "shop": "volcom.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261114105651",
+      "url": "https://www.volcom.com.au/products/caliper-ew-short-17-navy-1",
+      "host": "cdn-loyalty.yotpo.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+      "date": "2026-12-17"
+     }
+    }
+   ]
+  }
+ }
+}

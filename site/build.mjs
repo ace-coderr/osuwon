@@ -3,6 +3,8 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DECISIONS, MCP_CALLS, MINERS, NODE, UPTIME, POOL_INTENTS, REPO, SUBMITTER } from "./content.mjs";
 import { cells, esc, inline, markdown, table } from "./md.mjs";
 import { COLOR, dissolve, hashCells, layers, markRects, seeded } from "./pixels.mjs";
+import { rewindPage } from "./rewind.mjs";
+import { CASES, linkCase } from "../miners/osuwon-footing/src/rewind.ts";
 
 const BASE = "/osuwon/";
 const ORIGIN = "https://ace-coderr.github.io";
@@ -59,7 +61,8 @@ const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 <
 const history = (m) => (m.history ? `<p class="note">${m.history}</p>` : "");
 const zone = (to) => `<div class="zone to-${to}" aria-hidden="true"></div>`;
 
-const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
+const REWIND = Object.entries(json("miners/osuwon-footing/src/rewind.json").incidents)[0] ?? null;
+const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ...(REWIND ? [["rewind/", "Rewind"]] : []), ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
 const mark = (cls = "mark") => `<svg class="${cls}" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges">${markRects("currentColor")}</svg>`;
 
 // Runs before the page is drawn, so the intro and the arrival dissolve never flash. Allowed by its hash in the security policy.
@@ -93,7 +96,7 @@ function page(path, { title, description, body, script = false, home = false }) 
 <link rel="preload" href="${BASE}assets/fonts/martian-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${version("site.css")}">
 <script>${EARLY}</script>
-<script src="${version("site.js")}" defer></script>${script ? `\n<script src="${version("try.js")}" defer></script>` : ""}
+<script src="${version("site.js")}" defer></script>${script ? `\n<script src="${version(script === true ? "try.js" : script)}" defer></script>` : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>${home ? intro : ""}
@@ -318,6 +321,12 @@ ${section("Read the answer", `<p>Every miner replies with the same outer shape. 
 
 page("404.html", { title: "Page not found: Osuwon", description: "This page does not exist.", body: `${head("Page not found", `Nothing is weighed here. ${link(BASE, "Go to the overview")}.`)}` });
 
+// ---------- rewind
+if (REWIND) {
+  const cases = Object.entries(CASES).map(([id, found]) => [id, found, linkCase(id, found, found.cutoff.slice(0, 10)).rewind]);
+  page("rewind/", rewindPage({ incident: REWIND, cases }, { esc, link, table, section, head }));
+}
+
 // ---------- files
 const dist = new URL("site/dist/", root);
 cpSync(new URL("site/assets/", root), new URL("assets/", dist), { recursive: true });
@@ -326,7 +335,7 @@ for (const [name, fill, seed] of [["to-paper", COLOR.paper, 1], ["to-black", COL
 layers(COLOR.black).forEach((svg, i) => writeFileSync(new URL(`assets/px/veil${i + 1}.svg`, dist), svg));
 mkdirSync(new URL("data/", dist), { recursive: true });
 for (const f of ["status.json", "recorded.json"]) writeFileSync(new URL(`data/${f}`, dist), JSON.stringify(json(`site/data/${f}`)));
-const paths = ["", "miners/", ...MINERS.map((m) => `miners/${m.key}/`), "try/", "evidence/", "sources/", "use/"];
+const paths = ["", "miners/", ...MINERS.map((m) => `miners/${m.key}/`), "try/", ...(REWIND ? ["rewind/"] : []), "evidence/", "sources/", "use/"];
 writeFileSync(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${ORIGIN}${BASE}${p}</loc></url>`).join("")}</urlset>\n`);
 writeFileSync(new URL("site.webmanifest", dist), JSON.stringify({ name: "Osuwon", short_name: "Osuwon", start_url: BASE, scope: BASE, display: "browser", background_color: COLOR.black, theme_color: COLOR.black, icons: [192, 512].flatMap((s) => [{ src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }));
 writeFileSync(new URL(".nojekyll", dist), "");

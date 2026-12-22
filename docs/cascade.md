@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 145,
- "read_at": "2026-12-22T22:33:16.914Z"
+ "ttl": 300,
+ "read_at": "2026-12-22T23:25:17.566Z"
 }
 ```
 
@@ -33,7 +33,6 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,auspos
 ```
 ```json
 {
- "summary": "Microsoft: in use now at nab.com.au and auspost.com.au. A dependency is possible exposure, not evidence of an attack, outage or loss.",
  "provider_query": {
   "asked": "Microsoft",
   "recognised": true,
@@ -51,94 +50,11 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,auspos
   "domains": [
    {
     "domain": "nab.com.au",
-    "answer": "in use now",
-    "records": [
-     {
-      "layer": "incoming mail",
-      "record_type": "MX",
-      "name": "nab.com.au",
-      "record": "10 nabcts.mail.protection.outlook.com.",
-      "match": "nabcts.mail.protection.outlook.com",
-      "provider": "Microsoft",
-      "service": "Microsoft 365",
-      "strength": "in use now",
-      "ttl": 263,
-      "read_at": "2026-12-22T22:33:17.629Z"
-     },
-     {
-      "layer": "domain verification",
-      "record_type": "TXT",
-      "name": "nab.com.au",
-      "record": "MS=B34886031F72F633E16587D4BB20E1EC5F83F5FD",
-      "match": "ms=",
-      "provider": "Microsoft",
-      "service": "Microsoft 365",
-      "strength": "verified at some point",
-      "ttl": 263,
-      "read_at": "2026-12-22T22:33:17.629Z",
-      "also": [
-       "MS=ms92727887"
-      ]
-     },
-     {
-      "layer": "email sending",
-      "record_type": "SPF",
-      "name": "mail1.nab.com.au",
-      "record": "include:spf.protection.outlook.com",
-      "match": "include:spf.protection.outlook.com",
-      "provider": "Microsoft",
-      "service": "Microsoft 365",
-      "strength": "authorised to send email",
-      "ttl": 264,
-      "read_at": "2026-12-22T22:33:17.631Z",
-      "via": [
-       "nab.com.au",
-       "mail1.nab.com.au"
-      ]
-     }
-    ]
+    "answer": "in use now"
    },
    {
     "domain": "auspost.com.au",
-    "answer": "in use now",
-    "records": [
-     {
-      "layer": "incoming mail",
-      "record_type": "MX",
-      "name": "auspost.com.au",
-      "record": "5 auspost-com-au.mail.protection.outlook.com.",
-      "match": "auspost-com-au.mail.protection.outlook.com",
-      "provider": "Microsoft",
-      "service": "Microsoft 365",
-      "strength": "in use now",
-      "ttl": 1702,
-      "read_at": "2026-12-22T22:33:17.629Z"
-     },
-     {
-      "layer": "domain verification",
-      "record_type": "TXT",
-      "name": "auspost.com.au",
-      "record": "MS=ms82491724",
-      "match": "ms=",
-      "provider": "Microsoft",
-      "service": "Microsoft 365",
-      "strength": "verified at some point",
-      "ttl": 900,
-      "read_at": "2026-12-22T22:33:17.632Z"
-     },
-     {
-      "layer": "email sending",
-      "record_type": "SPF",
-      "name": "auspost.com.au",
-      "record": "include:spf.protection.outlook.com",
-      "match": "include:spf.protection.outlook.com",
-      "provider": "Microsoft",
-      "service": "Microsoft 365",
-      "strength": "authorised to send email",
-      "ttl": 900,
-      "read_at": "2026-12-22T22:33:17.632Z"
-     }
-    ]
+    "answer": "in use now"
    }
   ]
  }
@@ -166,7 +82,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached record expires (TTL: 1800 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1749 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -181,38 +97,56 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
 ### Disclosed supplier and customer links
 Inputs: `organisation` (a name or a service), `depth` (1 to 3).
 
+Two lists, never mixed: `relies_on_it` (who buys from the organisation, then who buys from them) and `sells_to_it` (who sells to it, then who sells to them). A path keeps one direction. `sells_to_it` is cut to two entries below.
+
 ```
-GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Inghams
+GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%20Group
 ```
 ```json
 {
- "reason": "Recorded as depending on Inghams directly: Woolworths Group. At two steps: Endeavour Group. What a disruption would do is unknown where no source says.",
- "dependents": [
+ "reason": "Woolworths Group. Relies on it: Endeavour Group (technology systems and other key services). Sells to it: RELEX Solutions (replenishment planning software), Pine Labs (gift card technology platform (Qwikcilver)), KNAPP (warehouse automation), Inghams (poultry). A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
+ "relies_on_it": [
   {
    "order": 1,
-   "organisation": "Woolworths Group",
+   "organisation": "Endeavour Group",
+   "path": [
+    "Endeavour Group relies on Woolworths Group"
+   ],
    "effect": "unknown",
    "proof": {
-    "supplier": "Inghams",
-    "customer": "Woolworths Group",
-    "supplies": "poultry",
-    "quote": "The renewal of our multi-year supply agreement with Woolworths",
-    "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
-    "document_date": "2025-08-22",
+    "supplies": "technology systems and other key services",
+    "source_url": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/6a8b78f8909c47b86b4e4272_8f6de2a6e99043d52befecadd676e820_2026%20Endeavour%20Group%20Appendix%204E%20and%20Pre%20Financial%20Statements%2024%20August%202026.pdf",
+    "document_date": "2026-08-24",
+    "status": "current"
+   }
+  }
+ ],
+ "sells_to_it": [
+  {
+   "order": 1,
+   "organisation": "RELEX Solutions",
+   "path": [
+    "RELEX Solutions sells to Woolworths Group"
+   ],
+   "effect": "unknown",
+   "proof": {
+    "supplies": "replenishment planning software",
+    "source_url": "https://www.relexsolutions.com/news/relex-chosen-by-woolworths-group-to-modernise-replenishment-platform/",
+    "document_date": "2025-04-14",
     "status": "current"
    }
   },
   {
-   "order": 2,
-   "organisation": "Endeavour Group",
+   "order": 1,
+   "organisation": "Pine Labs",
+   "path": [
+    "Pine Labs sells to Woolworths Group"
+   ],
    "effect": "unknown",
    "proof": {
-    "supplier": "Woolworths Group",
-    "customer": "Endeavour Group",
-    "supplies": "technology systems and other key services",
-    "quote": "key dependencies on Woolworths Group and other outsourced providers who operate",
-    "source_url": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/6a8b78f8909c47b86b4e4272_8f6de2a6e99043d52befecadd676e820_2026%20Endeavour%20Group%20Appendix%204E%20and%20Pre%20Financial%20Statements%2024%20August%202026.pdf",
-    "document_date": "2026-08-24",
+    "supplies": "gift card technology platform (Qwikcilver)",
+    "source_url": "https://www.pinelabs.com/media-analyst/pine-labs-extends-five-year-technology-partnership-with-woolworths-group",
+    "document_date": "2026-09-28",
     "status": "current"
    }
   }
@@ -228,6 +162,43 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Inghams
 ```
 
 `map` in every dependency reply is `{"nodes": [{"id","type","name"}], "links": [{"from","to","relation","strength"}]}`, ready to draw. The whole list of links is [`miners/osuwon-footing/src/links.json`](../miners/osuwon-footing/src/links.json).
+
+### Rewind: what could have been seen before an incident
+Inputs: `incident`, `as_of` (a date; only what was published by then is shown). Saved results only; an unknown incident gets "not available".
+
+Scored, with the list and rules fixed before the run. The score is too small to say how well the method works:
+
+```
+GET https://osuwon-footing.ace-won.workers.dev/footing?incident=yotpo-2026-12&as_of=2026-12-10
+```
+```json
+{
+ "reason": "Yotpo, December 2026. As of 2026-12-10, the supplier could be seen at 6 of the 150 shops on the blind list. Of the shops confirmed afterwards that had pages to read, 2 of 2 were found using everything published before 2026-12-10. 2 is too few to say how well this works. A supplier's widget on a page shows the shop used the supplier when the page was captured. It does not show the shop was breached.",
+ "score": {
+  "of": "blind list only; confirmed shops with at least one page read",
+  "confirmed_with_pages": 2,
+  "found": 2,
+  "missed": 0,
+  "confirmed_without_usable_pages": 0,
+  "stated_not_affected": 0,
+  "supplier_seen_across_list": "6 of 102 shops with a page read",
+  "precision": "not scored: too few shops are stated not affected"
+ }
+}
+```
+
+Not scored, because the links were collected after the attack:
+
+```
+GET https://osuwon-footing.ace-won.workers.dev/footing?incident=woolworths-2026-12
+```
+```json
+{
+ "reason": "Woolworths, December 2026. Not blind. These links were collected after the attack; the documents were published before it. As of 2026-12-04, documents already public recorded these relying on Woolworths Group: 1 (Endeavour Group); and selling to it: 4 (RELEX Solutions, Pine Labs, KNAPP, Inghams). Reported afterwards: Endeavour Group (affected systems, 2026-12-10); Inghams (an earnings estimate, 2026-12-15). No later report was found for RELEX Solutions, Pine Labs, KNAPP: unknown. No accuracy score.",
+ "label": "Not blind. These links were collected after the attack; the documents were published before it.",
+ "scored": false
+}
+```
 
 **Limits.** Public DNS shows only part of what an organisation uses. The link list holds 36 links and is far from complete: a missing link does not mean no dependency. A chain of links does not show that a problem passes along it. An effect is `unknown` unless a source states one. Names are matched exactly or by a listed alias. 30 requests a minute.
 

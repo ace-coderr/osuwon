@@ -9,6 +9,7 @@ One endpoint, `/footing`, on the Intent `DNS_RECORD_LOOKUP_GENERAL` (the closest
 | Who depends on provider X? | `domains`, `provider` | per domain: in use now, authorised to send email, verification record only, no record found |
 | What if X is unavailable? | `domains`, `provider`, `duration` (`24h`, `7d`, `30d`) | a **simulation** of name lookup, website and incoming email |
 | Disclosed supplier and customer links | `organisation`, `depth` | see "Disclosed links" below |
+| Who could have been listed before an incident? | `incident`, `as_of` | see "Rewind" below |
 
 ## What is read
 NS, MX and TXT of each domain, and the CNAME chain of `www.` plus the domain (a subdomain is also read as given). No other name is tried. SPF includes that name no known
@@ -32,7 +33,17 @@ RFC 5321 §4.5.4.1 and §5.1 (mail retry and MX order), RFC 9111 §4.2.4 (saved 
 ## Disclosed links
 `src/links.json` holds supplier and customer links from supplier and company statements, annual reports and government contract notices: who supplies what to whom, a short exact quotation, its address, the document date, the date checked and a status. `tools/links/check.mjs` re-opens every source, follows robots.txt, uses only sites whose terms were looked at (`tools/links/sources.json`) and removes any link whose words are no longer there.
 
-`impact` answers `organisation` (a name or listed alias, or a service such as Bank@Post) with direct dependents and those two and three steps on, each with its path and proof. Ended links are listed, not followed. The effect of a disruption is `unknown` unless a source states it, with the question that needs answering. Every answer shows how many links are held.
+`impact` answers `organisation` (a name or listed alias, or a service such as Bank@Post) in two separate lists:
+
+- `relies_on_it`: who buys from it, then who buys from them.
+- `sells_to_it`: who sells to it, then who sells to them. Their orders may be affected; what each one supplies is stated, and nothing says they all lose business.
+
+A path keeps one direction and each step reads it out ("A relies on B", or "A sells to B"). A supplier's other customers and a customer's other suppliers are not followed. Ended links are listed, not followed. The effect of a disruption is `unknown` unless a source states it, with the question that needs answering. Every answer shows how many links are held. For a named service only `relies_on_it` is answered.
+
+## Rewind
+`incident` returns a result saved from one run; nothing is looked up when asked. `tools/rewind/RULES.md` was committed before the run and fixes the cut-off, the pages read, the detection rule, the shop lists (by hash) and the score. `as_of` shows only evidence whose Common Crawl release had been published by that date. Shops confirmed by a public source are named with the page seen and the confirmation; all others are only counted. An unknown incident gets `available: false` and "Not available".
+
+`woolworths-2026-12` is a second case and is **not scored**. It is labelled "Not blind. These links were collected after the attack; the documents were published before it." It lists the recorded links published before the first reported attack (4 December), in both directions, and what each company reported afterwards with a link and date; a link with no later report is `unknown`. The data is `src/cases.json`, with links taken from `src/links.json`. A company's sales figure and another company's earnings estimate are shown apart.
 
 ## Limits
 - A missing link does not mean no dependency; the list is small.

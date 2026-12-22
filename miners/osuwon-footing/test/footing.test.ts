@@ -6,6 +6,7 @@ import worker from "../src/index.ts";
 import { isSubdomain, parseDomain, parseDomains, parseSpf } from "../src/logic.ts";
 import { findProviders, matchRecord } from "../src/providers.ts";
 import { DATASET, impact, type Dataset, type Link } from "../src/impact.ts";
+import { CASES, findCase, findIncident, linkCase, rewind, type Incident } from "../src/rewind.ts";
 
 type Zone = Record<string, string[]>;
 
@@ -250,11 +251,11 @@ const made = (links: Link[]): Dataset => ({ version: "test", links, entities: { 
 test("dependents are followed step by step along recorded links, with the proof of each step", () => {
   const data = made([link("Alpha", "Bravo Group"), link("Bravo Group", "Charlie"), link("Charlie", "Delta"), link("Delta", "Echo")]);
   const r = impact("alpha", 3, data);
-  assert.deepEqual(r.dependents.map((d) => [d.order, d.organisation]), [[1, "Bravo Group"], [2, "Charlie"], [3, "Delta"]]);
-  assert.deepEqual(r.dependents[2].path.map((p) => p.supplier), ["Alpha", "Bravo Group", "Charlie"]);
-  assert.equal(r.dependents[0].effect, "unknown");
-  assert.match(r.dependents[0].question ?? "", /another supplier/);
-  assert.equal(impact("alpha", 1, data).dependents.length, 1);
+  assert.deepEqual(r.relies_on_it.map((d) => [d.order, d.organisation]), [[1, "Bravo Group"], [2, "Charlie"], [3, "Delta"]]);
+  assert.deepEqual(r.relies_on_it[2].path.map((p) => p.supplier), ["Alpha", "Bravo Group", "Charlie"]);
+  assert.equal(r.relies_on_it[0].effect, "unknown");
+  assert.match(r.relies_on_it[0].question ?? "", /another supplier/);
+  assert.equal(impact("alpha", 1, data).relies_on_it.length, 1);
   assert.equal(r.coverage.links_held, 4);
   assert.match(r.coverage.note, /does not mean there is no dependency/);
 });
@@ -262,17 +263,55 @@ test("dependents are followed step by step along recorded links, with the proof 
 test("a loop is walked once", () => {
   const data = made([link("Alpha", "Bravo Group"), link("Bravo Group", "Alpha"), link("Bravo Group", "Charlie"), link("Charlie", "Bravo Group")]);
   const r = impact("Alpha", 3, data);
-  assert.deepEqual(r.dependents.map((d) => d.organisation), ["Bravo Group", "Charlie"]);
-  assert.equal(r.loops_met, 2);
+  assert.deepEqual(r.relies_on_it.map((d) => d.organisation), ["Bravo Group", "Charlie"]);
+  assert.deepEqual(r.sells_to_it.map((d) => d.organisation), ["Bravo Group", "Charlie"]);
+  assert.equal(r.loops_met, 4);
 });
 
 test("an ended link is listed, not followed, and direction is never reversed", () => {
   const data = made([link("Alpha", "Bravo Group", { status: "historical" }), link("Bravo Group", "Charlie")]);
   const r = impact("Alpha", 3, data);
-  assert.equal(r.dependents.length, 0);
+  assert.equal(r.relies_on_it.length, 0);
   assert.equal(r.ended_links_not_followed.length, 1);
-  assert.equal(impact("Charlie", 3, data).dependents.length, 0);
-  assert.equal(impact("Charlie", 3, data).recorded_suppliers[0].supplier, "Bravo Group");
+  const up = impact("Charlie", 3, data);
+  assert.equal(up.relies_on_it.length, 0);
+  assert.deepEqual(up.sells_to_it.map((d) => d.organisation), ["Bravo Group"]);
+});
+
+test("both directions are kept apart and each step says which way it reads", () => {
+  const data = made([link("Mill", "Baker"), link("Farm", "Mill"), link("Baker", "Cafe"), link("Cafe", "Kiosk")]);
+  const r = impact("Baker", 3, data);
+  assert.deepEqual(r.relies_on_it.map((d) => [d.order, d.organisation]), [[1, "Cafe"], [2, "Kiosk"]]);
+  assert.deepEqual(r.sells_to_it.map((d) => [d.order, d.organisation]), [[1, "Mill"], [2, "Farm"]]);
+  assert.deepEqual(r.sells_to_it[1].path.map((p) => p.reads), ["Mill sells to Baker", "Farm sells to Mill"]);
+  assert.deepEqual(r.relies_on_it[1].path.map((p) => p.reads), ["Cafe relies on Baker", "Kiosk relies on Cafe"]);
+  assert.ok(r.sells_to_it.every((d) => d.effect === "unknown" && d.question?.includes("still ordered")));
+  assert.match(r.reason, /Relies on it: Cafe \(.*Sells to it: Mill \(/);
+  assert.doesNotMatch(r.reason, /lose/);
+  assert.equal(r.map.links.filter((l) => l.group === "sells to it").length, 2);
+  assert.equal(r.map.links.filter((l) => l.group === "relies on it").length, 2);
+});
+
+test("a path never turns round: a supplier's other customers and a customer's other suppliers stay out", () => {
+  const data = made([link("Mill", "Baker"), link("Mill", "Rival"), link("Baker", "Cafe"), link("Dairy", "Cafe")]);
+  const r = impact("Baker", 3, data);
+  assert.deepEqual(r.relies_on_it.map((d) => d.organisation), ["Cafe"]);
+  assert.deepEqual(r.sells_to_it.map((d) => d.organisation), ["Mill"]);
+  for (const d of [...r.relies_on_it, ...r.sells_to_it]) assert.ok(!["Rival", "Dairy"].includes(d.organisation));
+});
+
+test("an organisation on both sides is listed in both, each with its own path", () => {
+  const data = made([link("Alpha", "Bravo Group"), link("Bravo Group", "Alpha")]);
+  const r = impact("Alpha", 3, data);
+  assert.equal(r.relies_on_it[0].path[0].reads, "Bravo Group relies on Alpha");
+  assert.equal(r.sells_to_it[0].path[0].reads, "Bravo Group sells to Alpha");
+});
+
+test("Woolworths shows who relies on it and who sells to it", () => {
+  const r = impact("Woolworths Group");
+  assert.deepEqual(r.relies_on_it.map((d) => d.organisation), ["Endeavour Group"]);
+  assert.deepEqual(r.sells_to_it.map((d) => d.organisation).sort(), ["Inghams", "KNAPP", "Pine Labs", "RELEX Solutions"]);
+  assert.match(r.reason, /Inghams \(poultry\)/);
 });
 
 test("an unknown or merely similar name is not matched", () => {
@@ -293,7 +332,7 @@ test("the dataset holds what each link needs, and the endpoint answers from it",
   const body = (await res.json()) as any;
   assert.equal(res.status, 200);
   assert.equal(body.result.query, "impact");
-  assert.equal(body.result.dependents[0].organisation, "Australia Post");
+  assert.equal(body.result.relies_on_it[0].organisation, "Australia Post");
   assert.ok(body.limits.some((l: string) => l.includes("does not mean there is no dependency")));
   assert.match(body.sha256, /^[0-9a-f]{64}$/);
   const bad = await worker.fetch(new Request("https://x/footing?organisation=Telstra&depth=9"), {});
@@ -301,7 +340,7 @@ test("the dataset holds what each link needs, and the endpoint answers from it",
 });
 
 test("a service is matched only when the words belong to one supplier", () => {
-  assert.equal(impact("Bank@Post").dependents[0].organisation, "NAB");
+  assert.equal(impact("Bank@Post").relies_on_it[0].organisation, "NAB");
   const generic = impact("software");
   assert.equal(generic.recognised, false);
   assert.match(generic.reason, /several suppliers/);
@@ -329,4 +368,63 @@ test("AI vendors' verification records are read like any other provider's", () =
     assert.equal(matchRecord("txt", record)?.vendor, vendor);
   }
   assert.ok(findProviders("claude").length === 1 && findProviders("chatgpt").length === 1);
+});
+
+const INCIDENT: Incident = {
+  name: "Acme, May 2026", supplier: "Acme", aliases: ["acme"], cutoff: "2026-05-10T00:00:00Z",
+  crawls: [{ id: "OLD", published: "2026-03-01" }, { id: "NEW", published: "2026-04-20" }], rules: "https://example.org/rules",
+  list_sha256: { blind: "a", trial: "b" }, first_result_sha256: "c", run_finished: "2026-06-01T00:00:00Z",
+  blind: { shops: 10, usable: 8, seen_by_crawl: { NEW: 3, OLD: 1 }, confirmed: 3, found: 1, missed: 1, no_usable_pages: 1, stated_not_affected: 0 },
+  trial: { shops: 2, usable: 2, seen_by_crawl: { NEW: 1 }, confirmed: 1, found: 1, missed: 0, no_usable_pages: 0, stated_not_affected: 0 },
+  confirmed_shops: [{ shop: "shop.example", group: "blind", usable: true, evidence: { crawl: "NEW", captured: "20260401000000", url: "https://shop.example/", host: "cdn.acme.example" }, confirmation: { by: "retailer", url: "https://shop.example/notice", date: "2026-05-12" } }],
+};
+
+test("rewind shows only what had been published by the date asked", () => {
+  const before = rewind("acme-2026-05", INCIDENT, "2026-02-01");
+  assert.match(before.reason, /none of the evidence used had been published/);
+  assert.equal(before.rewind.confirmed_shops[0].evidence, null);
+  const middle = rewind("acme-2026-05", INCIDENT, "2026-03-15");
+  assert.equal(middle.rewind.seen.blind.seen, 1);
+  assert.match(middle.reason, /at least/);
+  const late = rewind("acme-2026-05", INCIDENT, "2026-12-01");
+  assert.equal(late.rewind.as_of, "2026-05-10");
+  assert.equal(late.rewind.seen.blind.seen, 4);
+  assert.equal(late.rewind.confirmed_shops[0].evidence?.host, "cdn.acme.example");
+  assert.equal(late.rewind.score.found, 1);
+  assert.match(late.rewind.score.precision, /not scored/);
+  assert.equal(findIncident("ACME", { incidents: { "acme-2026-05": INCIDENT } })?.[0], "acme-2026-05");
+});
+
+test("an unknown incident is not available, and a bad date is refused", async () => {
+  // its own caller address, so the per-minute limit of the earlier tests does not apply
+  const from = (path: string) => call(path, ZONE, { headers: { "cf-connecting-ip": "203.0.113.77" } });
+  const unknown = await from("/footing?incident=nothing-2020-01");
+  assert.equal(unknown.res.status, 200);
+  assert.equal(unknown.body.result.rewind.available, false);
+  assert.match(unknown.body.result.reason, /^Not available/);
+  assert.equal(unknown.asked.length, 0, "no lookup is made");
+  assert.equal((await from("/footing?incident=x&as_of=2026-13-40")).res.status, 400);
+  assert.equal((await from("/footing?as_of=2026-12-10")).res.status, 400);
+  assert.equal((await from("/footing?incident=x&domains=a.org")).res.status, 400);
+});
+
+test("the Woolworths case is labelled, unscored, and shows the links with no later report", () => {
+  const [id, found] = findCase("woolworths-2026-12")!;
+  const r = linkCase(id, found, "2026-12-31");
+  assert.equal(r.rewind.scored, false);
+  assert.equal("score" in r.rewind, false);
+  assert.match(r.reason, /^Woolworths, December 2026\. Not blind\./);
+  assert.equal(r.rewind.as_of, "2026-12-04");
+  const all = [...r.rewind.relies_on_it, ...r.rewind.sells_to_it];
+  assert.equal(all.length, 5);
+  assert.deepEqual(all.filter((x) => x.reported_later === "unknown").map((x) => x.organisation).sort(), ["KNAPP", "Pine Labs", "RELEX Solutions"]);
+  assert.ok(all.every((x) => x.document_date! < "2026-12-04" && x.quote && x.source_url));
+  assert.equal(r.rewind.relies_on_it[0].document_date, "2026-08-24");
+  assert.equal(r.rewind.sells_to_it.find((x) => x.organisation === "Inghams")!.document_date, "2025-08-22");
+  // Sales and earnings stay apart.
+  assert.equal(found.company_reported.measure, "sales");
+  assert.equal(found.later_reports["ww-inghams"]!.measure, "earnings");
+  for (const later of Object.values(found.later_reports)) assert.ok(later!.date > "2026-12-04" && later!.url.startsWith("https://"));
+  assert.equal(linkCase(id, found, "2025-09-01").rewind.relies_on_it.length, 0, "a document not yet published is not used");
+  assert.equal(Object.keys(CASES).length, 1);
 });

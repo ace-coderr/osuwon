@@ -16,6 +16,8 @@ export interface Link {
   status_reason: string;
   /** What the loss of the supplier does, only where a source says so. */
   effect?: { quote: string; url: string };
+  /** What a disruption of the customer does to the supplier, only where a source says so. */
+  lost_orders?: { quote: string; url: string };
 }
 export interface Dataset {
   version: string;
@@ -65,13 +67,15 @@ const step = (l: Link) => ({
 });
 export type Step = ReturnType<typeof step>;
 
-const question = (l: Link) => `If ${l.supplier} stops supplying ${l.supplies}, what does ${l.customer} lose, and does it have another supplier for it?`;
+/** Which way a list runs: down to those who buy from the disrupted organisation, or up to those who sell to it. */
+type Side = "relies on it" | "sells to it";
 
-export interface Dependent {
+export interface Exposed {
   order: number;
   organisation: string;
-  depends_on: string;
-  path: Step[];
+  /** For each step, how it reads: "A relies on B" down one side, "A sells to B" up the other. A path never turns round. */
+  path: (Step & { reads: string })[];
+  supplies: string;
   effect: string;
   question: string | null;
 }
@@ -88,50 +92,80 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   const matched_as = organisation ? "organisation" : serving.length ? "service" : null;
   const name = organisation ?? (serving.length ? asked.trim() : null);
 
-  const dependents: Dependent[] = [];
-  const seen = new Set<string>(organisation ? [organisation] : []);
-  let frontier: { name: string; path: Link[] }[] = organisation ? [{ name: organisation, path: [] }] : [];
   let loops = 0;
-  const follow = (from: string, l: Link, path: Link[], next: typeof frontier) => {
-    if (l.status === "historical") return;
-    if (seen.has(l.customer)) {
-      if (path.some((p) => p.supplier === l.customer)) loops++;
-      return;
+  const walk = (side: Side): Exposed[] => {
+    const down = side === "relies on it";
+    const near = (l: Link) => (down ? l.supplier : l.customer);
+    const far = (l: Link) => (down ? l.customer : l.supplier);
+    const out: Exposed[] = [];
+    const seen = new Set<string>(organisation ? [organisation] : []);
+    let frontier: { name: string; path: Link[] }[] = organisation ? [{ name: organisation, path: [] }] : [];
+    const follow = (l: Link, path: Link[], next: typeof frontier) => {
+      if (l.status === "historical") return;
+      const to = far(l);
+      if (seen.has(to)) {
+        if (path.some((p) => near(p) === to)) loops++;
+        return;
+      }
+      seen.add(to);
+      const full = [...path, l];
+      const stated = down ? l.effect : l.lost_orders;
+      out.push({
+        order: full.length,
+        organisation: to,
+        path: full.map((p) => ({ ...step(p), reads: down ? `${p.customer} relies on ${p.supplier}` : `${p.supplier} sells to ${p.customer}` })),
+        supplies: l.supplies,
+        effect: stated?.quote ?? "unknown",
+        question: stated ? null : down
+          ? `If ${l.supplier} stops supplying ${l.supplies}, what does ${l.customer} lose, and does it have another supplier for it?`
+          : `While ${l.customer} is disrupted, is what ${l.supplier} supplies (${l.supplies}) still ordered or paid for, and how much of its business is that?`,
+      });
+      next.push({ name: to, path: full });
+    };
+    for (let order = 1; order <= depth && name; order++) {
+      const next: typeof frontier = [];
+      // A named service has customers; nobody is recorded as selling to a service.
+      if (order === 1 && matched_as === "service") { if (down) for (const l of serving) follow(l, [], next); }
+      else for (const at of frontier) for (const l of data.links) if (near(l) === at.name) follow(l, at.path, next);
+      frontier = next;
     }
-    seen.add(l.customer);
-    const full = [...path, l];
-    dependents.push({ order: full.length, organisation: l.customer, depends_on: from, path: full.map(step), effect: l.effect?.quote ?? "unknown", question: l.effect ? null : question(l) });
-    next.push({ name: l.customer, path: full });
+    return out;
   };
-  for (let order = 1; order <= depth && name; order++) {
-    const next: typeof frontier = [];
-    if (order === 1 && matched_as === "service") for (const l of serving) follow(name, l, [], next);
-    else for (const at of frontier) for (const l of data.links) if (l.supplier === at.name) follow(at.name, l, at.path, next);
-    frontier = next;
-  }
+  const relies = walk("relies on it");
+  const sells = walk("sells to it");
 
-  const ended = data.links.filter((l) => l.status === "historical" && (l.supplier === organisation || serving.includes(l))).map(step);
-  const suppliers = organisation ? data.links.filter((l) => l.customer === organisation).map(step) : [];
+  const ended = data.links.filter((l) => l.status === "historical" && (l.supplier === organisation || l.customer === organisation || serving.includes(l))).map(step);
   const close = matched_as || k.length < 3 ? [] : [...new Set([...known].filter(([other]) => other.includes(k) || (other.length > 3 && k.includes(other))).map(([, n]) => n))].slice(0, 5);
-  const perOrder = [1, 2, 3].map((n) => dependents.filter((d) => d.order === n).map((d) => d.organisation));
+  const listed = (list: Exposed[]) => {
+    const names = list.slice(0, 8).map((d) => `${d.organisation} (${d.supplies.length > 60 ? `${d.supplies.slice(0, 57)}...` : d.supplies})`);
+    return `${names.join(", ")}${list.length > 8 ? ` and ${list.length - 8} more` : ""}`;
+  };
+  const words = (side: string, list: Exposed[]) => {
+    const direct = list.filter((d) => d.order === 1);
+    const further = list.filter((d) => d.order > 1);
+    return !list.length ? `${side}: none recorded.` : `${side}: ${listed(direct)}.${further.length ? ` Further along the same direction: ${further.slice(0, 8).map((d) => `${d.organisation} (${d.order} steps)`).join(", ")}${further.length > 8 ? ` and ${further.length - 8} more` : ""}.` : ""}`;
+  };
   const reason = !name
     ? `"${asked.trim()}" is not in the dataset, so nothing can be said about who depends on it.${providers.length > 1 ? ` The words appear in links from several suppliers (${providers.slice(0, 5).join(", ")}): name the supplier.` : ""}${close.length ? ` Names held that look similar, not assumed to be the same: ${close.join(", ")}.` : ""}`
-    : !dependents.length
-      ? `No organisation is recorded as depending on ${name} now.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
-      : `Recorded as depending on ${name} directly: ${perOrder[0].join(", ")}.${perOrder[1].length + perOrder[2].length ? ` Further along the recorded links, which may concern unrelated services: ${perOrder[1].length ? `${perOrder[1].join(", ")} (two steps)` : ""}${perOrder[2].length ? `; ${perOrder[2].join(", ")} (three steps)` : ""}.` : ""} What a disruption would do is unknown where no source says.`;
+    : !relies.length && !sells.length
+      ? `No organisation is recorded as relying on or selling to ${name} now.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
+      : `${name}. ${words("Relies on it", relies)}${matched_as === "service" ? "" : ` ${words("Sells to it", sells)}`} A link does not show that a disruption reaches either side; its effect is unknown where no source says.`;
 
   const ids = new Set<string>();
   const nodes: { id: string; type: "organisation" | "service"; name: string }[] = [];
-  const links: { from: string; to: string; relation: string; strength: string }[] = [];
+  const links: { from: string; to: string; relation: string; strength: string; group: Side }[] = [];
   const node = (n: string, type: "organisation" | "service") => {
     const id = `${type === "service" ? "service" : "org"}:${key(n)}`;
     if (!ids.has(id)) nodes.push({ id, type, name: n }), ids.add(id);
     return id;
   };
   if (name) node(name, matched_as === "service" ? "service" : "organisation");
-  for (const d of dependents) {
-    const last = d.path[d.path.length - 1];
-    links.push({ from: node(last.supplier, "organisation"), to: node(last.customer, "organisation"), relation: `supplies ${last.supplies}`, strength: last.status });
+  for (const [group, list] of [["relies on it", relies], ["sells to it", sells]] as const) {
+    for (const d of list) {
+      const last = d.path[d.path.length - 1];
+      // The arrow always points the way the supply goes.
+      links.push({ from: node(last.supplier, "organisation"), to: node(last.customer, "organisation"), relation: `supplies ${last.supplies}`, strength: last.status, group });
+    }
   }
 
   return {
@@ -142,10 +176,9 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
     name,
     depth,
     reason,
-    summary: reason,
-    dependents,
+    relies_on_it: relies,
+    sells_to_it: sells,
     ended_links_not_followed: ended,
-    recorded_suppliers: suppliers,
     similar_names: close,
     loops_met: loops,
     note: CHAIN_NOTE,

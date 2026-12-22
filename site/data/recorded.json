@@ -2104,7 +2104,7 @@
         "TXT": "found",
         "CNAME": "found"
        },
-       "read_at": "2026-12-22T22:44:01.798Z",
+       "read_at": "2026-12-22T23:25:30.739Z",
        "unrecognised_records": 10,
        "records": [
         {
@@ -2141,7 +2141,7 @@
          "provider": "Akamai",
          "service": "Akamai delivery",
          "strength": "in use now",
-         "ttl": 1800
+         "ttl": 1391
         },
         {
          "record_type": "CNAME",
@@ -2150,7 +2150,7 @@
          "provider": "Akamai",
          "service": "Akamai delivery",
          "strength": "in use now",
-         "ttl": 300
+         "ttl": 226
         },
         {
          "record_type": "TXT",
@@ -2306,7 +2306,7 @@
          "provider": null,
          "service": null,
          "strength": "authorised to send email",
-         "ttl": 3562,
+         "ttl": 4659,
          "via": [
           "nab.com.au",
           "mail2.nab.com.au"
@@ -2320,7 +2320,7 @@
          "provider": null,
          "service": null,
          "strength": "authorised to send email",
-         "ttl": 3562,
+         "ttl": 4659,
          "via": [
           "nab.com.au",
           "mail2.nab.com.au"
@@ -2342,7 +2342,7 @@
         {
          "name": "mail2.nab.com.au",
          "record": "v=spf1 ip4:13.237.54.241/32 ip4:3.105.70.21/32 ip4:3.106.99.10/32 ip4:103.3.196.0/24 ip4:203.32.185.0/24 ip4:203.41.57.145 ip4:203.33.141.90 ip4:164.80.0.140 include:mercury_spf.nab.com.au include:portfolio_spf.nab.com.au ~all",
-         "ttl": 3562
+         "ttl": 4659
         },
         {
          "name": "mercury_spf.nab.com.au",
@@ -2374,7 +2374,7 @@
         "TXT": "found",
         "CNAME": "none"
        },
-       "read_at": "2026-12-22T22:44:01.799Z",
+       "read_at": "2026-12-22T23:25:30.738Z",
        "unrecognised_records": 6,
        "records": [
         {
@@ -2978,8 +2978,8 @@
      "Each domain is read on its own; an organisation may use other domains with other providers.",
      "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher."
     ],
-    "generated_at": "2026-12-22T22:44:01.814Z",
-    "sha256": "0ebbc32898eb7df738bb110d86f6b804488c1323d14689de2deae3dc939ea9d8"
+    "generated_at": "2026-12-22T23:25:30.748Z",
+    "sha256": "930d28dd41b7ee3b6f4634e761d1091b64b13e4febdb953bcbbe768f076fd37d"
    }
   },
   {
@@ -3060,14 +3060,14 @@
             "name": "nab.com.au",
             "record": "ns2.national.com.au.",
             "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.119Z"
+            "read_at": "2026-12-22T23:25:31.014Z"
            },
            {
             "record_type": "NS",
             "name": "nab.com.au",
             "record": "ns1.national.com.au.",
             "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.119Z"
+            "read_at": "2026-12-22T23:25:31.014Z"
            }
           ]
          },
@@ -3076,7 +3076,7 @@
           "relies": "wholly",
           "exposure": "full",
           "simulated": true,
-          "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read).",
+          "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1391 seconds left in the resolver's cache when read).",
           "basis": [
            "rfc1035-3.2.1",
            "rfc9111-4.2.4"
@@ -3086,15 +3086,15 @@
             "record_type": "CNAME",
             "name": "www.nab.com.au",
             "record": "www.nab.com.au.edgekey.net",
-            "ttl": 1800,
-            "read_at": "2026-12-22T22:44:02.117Z"
+            "ttl": 1391,
+            "read_at": "2026-12-22T23:25:31.015Z"
            },
            {
             "record_type": "CNAME",
             "name": "www.nab.com.au.edgekey.net",
             "record": "e191523.a.akamaiedge.net",
-            "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.117Z"
+            "ttl": 226,
+            "read_at": "2026-12-22T23:25:31.015Z"
            }
           ]
          },
@@ -3111,7 +3111,7 @@
             "name": "nab.com.au",
             "record": "10 nabcts.mail.protection.outlook.com.",
             "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.116Z"
+            "read_at": "2026-12-22T23:25:31.014Z"
            }
           ]
          }
@@ -3138,7 +3138,7 @@
             "name": "homeaffairs.gov.au",
             "record": "a1-17.akam.net.",
             "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.119Z"
+            "read_at": "2026-12-22T23:25:31.016Z"
            }
           ]
          },
@@ -3158,14 +3158,14 @@
             "name": "www.homeaffairs.gov.au",
             "record": "main.homeaffairs.gov.au.edgekey.net",
             "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.123Z"
+            "read_at": "2026-12-22T23:25:31.022Z"
            },
            {
             "record_type": "CNAME",
             "name": "main.homeaffairs.gov.au.edgekey.net",
             "record": "e207796.dscb.akamaiedge.net",
             "ttl": 21600,
-            "read_at": "2026-12-22T22:44:02.123Z"
+            "read_at": "2026-12-22T23:25:31.022Z"
            }
           ]
          },
@@ -3185,7 +3185,7 @@
             "name": "homeaffairs.gov.au",
             "record": "a1-17.akam.net.",
             "ttl": 300,
-            "read_at": "2026-12-22T22:44:02.119Z"
+            "read_at": "2026-12-22T23:25:31.016Z"
            }
           ]
          }
@@ -3319,8 +3319,8 @@
      "Each domain is read on its own; an organisation may use other domains with other providers.",
      "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher."
     ],
-    "generated_at": "2026-12-22T22:44:02.130Z",
-    "sha256": "3c97a0d6e0d6d8bae535f6e0123a1d0416702cba568d439233489aec9eb52e29"
+    "generated_at": "2026-12-22T23:25:31.029Z",
+    "sha256": "b9bda57c1eb624fd9b4d5b3b405351ffc3e7f7ca2ed6b7a410135fd0619de404"
    }
   },
   {
@@ -3358,7 +3358,7 @@
       "licence": "a short quotation, credited by its link; the page stays its publisher's"
      }
     ],
-    "method": "Follows recorded supplier to customer links. No name is matched loosely and no effect is inferred. No language model.",
+    "method": "Follows recorded links in two directions, kept apart: down to who relies on the organisation, and up to who sells to it. A path never turns round. No name is matched loosely and no effect is inferred. No language model.",
     "result": {
      "query": "impact",
      "asked": "Inghams",
@@ -3366,13 +3366,11 @@
      "matched_as": "organisation",
      "name": "Inghams",
      "depth": 3,
-     "reason": "Recorded as depending on Inghams directly: Woolworths Group. Further along the recorded links, which may concern unrelated services: Endeavour Group (two steps). What a disruption would do is unknown where no source says.",
-     "summary": "Recorded as depending on Inghams directly: Woolworths Group. Further along the recorded links, which may concern unrelated services: Endeavour Group (two steps). What a disruption would do is unknown where no source says.",
-     "dependents": [
+     "reason": "Inghams. Relies on it: Woolworths Group (poultry). Further along the same direction: Endeavour Group (2 steps). Sells to it: none recorded. A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
+     "relies_on_it": [
       {
        "order": 1,
        "organisation": "Woolworths Group",
-       "depends_on": "Inghams",
        "path": [
         {
          "supplier": "Inghams",
@@ -3384,16 +3382,17 @@
          "source_type": "annual report",
          "document_date": "2025-08-22",
          "checked": "2026-12-22",
-         "status": "current"
+         "status": "current",
+         "reads": "Woolworths Group relies on Inghams"
         }
        ],
+       "supplies": "poultry",
        "effect": "unknown",
        "question": "If Inghams stops supplying poultry, what does Woolworths Group lose, and does it have another supplier for it?"
       },
       {
        "order": 2,
        "organisation": "Endeavour Group",
-       "depends_on": "Woolworths Group",
        "path": [
         {
          "supplier": "Inghams",
@@ -3405,7 +3404,8 @@
          "source_type": "annual report",
          "document_date": "2025-08-22",
          "checked": "2026-12-22",
-         "status": "current"
+         "status": "current",
+         "reads": "Woolworths Group relies on Inghams"
         },
         {
          "supplier": "Woolworths Group",
@@ -3417,15 +3417,17 @@
          "source_type": "annual report",
          "document_date": "2026-08-24",
          "checked": "2026-12-22",
-         "status": "current"
+         "status": "current",
+         "reads": "Endeavour Group relies on Woolworths Group"
         }
        ],
+       "supplies": "technology systems and other key services",
        "effect": "unknown",
        "question": "If Woolworths Group stops supplying technology systems and other key services, what does Endeavour Group lose, and does it have another supplier for it?"
       }
      ],
+     "sells_to_it": [],
      "ended_links_not_followed": [],
-     "recorded_suppliers": [],
      "similar_names": [],
      "loops_met": 0,
      "note": "Each link says only what its source says. A chain of links does not show that a problem passes along it.",
@@ -3462,13 +3464,15 @@
         "from": "org:inghams",
         "to": "org:woolworths group",
         "relation": "supplies poultry",
-        "strength": "current"
+        "strength": "current",
+        "group": "relies on it"
        },
        {
         "from": "org:woolworths group",
         "to": "org:endeavour group",
         "relation": "supplies technology systems and other key services",
-        "strength": "current"
+        "strength": "current",
+        "group": "relies on it"
        }
       ]
      },
@@ -3481,8 +3485,8 @@
      "Status is as of the date each source was checked.",
      "A dependency is possible exposure, not evidence of an attack, outage or loss."
     ],
-    "generated_at": "2026-12-22T22:44:02.392Z",
-    "sha256": "c30d43b21c85e8130da9022e6185b7484b183c5cae3fc1250ee00c20330e6768"
+    "generated_at": "2026-12-22T23:25:31.253Z",
+    "sha256": "6634dabd414e328ff1dbfa64be31a5197b5e95a1d436a25f2400a28f66d344f3"
    }
   },
   {
@@ -3517,9 +3521,9 @@
      "records": [
       "0 ."
      ],
-     "ttl": 103,
+     "ttl": 28,
      "resolver": "cloudflare-dns.com",
-     "read_at": "2026-12-22T22:44:02.622Z",
+     "read_at": "2026-12-22T23:25:31.479Z",
      "reason": "Yes. example.com has 1 MX record(s): 0 ."
     },
     "limits": [
@@ -3527,8 +3531,8 @@
      "Records are shown as published; they are not checked for correctness.",
      "A dependency is possible exposure, not evidence of an attack, outage or loss."
     ],
-    "generated_at": "2026-12-22T22:44:02.622Z",
-    "sha256": "a06055451142dc826a8381603d3df43a2941d35ced3a982075bbd105c9c23d2f"
+    "generated_at": "2026-12-22T23:25:31.479Z",
+    "sha256": "19a89cdd04d9d2474f4118a52aa210f8fc8dc3f04013bfc72abf046cb098014f"
    }
   }
  ]

@@ -1,5 +1,6 @@
 # Writes docs/cascade.md: every Osuwon miner that helps a dependency tool, with real replies read from the live endpoints.
 import json, sys, urllib.request
+from datetime import datetime, timezone
 sys.stdout.reconfigure(encoding="utf8")
 W = "https://osuwon-{}.ace-won.workers.dev{}"
 
@@ -21,19 +22,24 @@ def call(slug, path, payload):
 rec = get("footing", "/footing?name=example.com&record_type=MX")
 prov = get("footing", "/footing?domains=nab.com.au,auspost.com.au&provider=Microsoft")
 out = get("footing", "/footing?domains=nab.com.au,homeaffairs.gov.au&provider=Akamai&duration=7d")
-imp = get("footing", "/footing?organisation=Inghams")
+imp = get("footing", "/footing?organisation=Woolworths%20Group")
+rew = get("footing", "/footing?incident=yotpo-2026-12&as_of=2026-12-10")
+woo = get("footing", "/footing?incident=woolworths-2026-12")
 threat = get("threat", "/threat?indicator=cloudflare.com")
 url = get("url", "/url-scan?url=https://www.iana.org/help/example-domains")
 cert = get("cert", "/cert?host=nab.com.au")
 cve = get("cve", "/cve?cve_id=CVE-2021-44228")
 
 org = out["result"]["outage"]["organisations"][0]
-dep = imp["result"]["dependents"]
+def brief(d):
+    return {"order": d["order"], "organisation": d["organisation"], "path": [p["reads"] for p in d["path"]], "effect": d["effect"], "proof": {k: d["path"][-1][k] for k in ("supplies", "source_url", "document_date", "status")}}
+
+exposed = {"reason": imp["result"]["reason"], "relies_on_it": [brief(d) for d in imp["result"]["relies_on_it"]], "sells_to_it": [brief(d) for d in imp["result"]["sells_to_it"][:2]]}
 cov = imp["result"]["coverage"]
 
 doc = f"""# Osuwon miners for a dependency tool
 
-Written for builders of tools that map who depends on what, and what a disruption could reach. Replies below were read from the live endpoints on 22 December 2026 and are cut to the fields named; each full reply also has `sources`, `limits`, `generated_at` and a `sha256` receipt. Browsers may call Footing directly (CORS).
+Written for builders of tools that map who depends on what, and what a disruption could reach. Replies below were read from the live endpoints on {datetime.now(timezone.utc):%d %B %Y} and are cut to the fields named; each full reply also has `sources`, `limits`, `generated_at` and a `sha256` receipt. Browsers may call Footing directly (CORS).
 
 **A dependency is possible exposure, not evidence of an attack, outage or loss.**
 
@@ -56,9 +62,20 @@ Inputs: `domains`, `provider`, `duration` (`24h`, `7d`, `30d`). Every result is 
 ### Disclosed supplier and customer links
 Inputs: `organisation` (a name or a service), `depth` (1 to 3).
 
-{block("footing", "/footing?organisation=Inghams", {"reason": imp["result"]["reason"], "dependents": [{"order": d["order"], "organisation": d["organisation"], "effect": d["effect"], "proof": {k: d["path"][-1][k] for k in ("supplier", "customer", "supplies", "quote", "source_url", "document_date", "status")}} for d in dep], "coverage": {k: cov[k] for k in ("links_held", "organisations", "current", "unclear", "historical")}})}
+Two lists, never mixed: `relies_on_it` (who buys from the organisation, then who buys from them) and `sells_to_it` (who sells to it, then who sells to them). A path keeps one direction. `sells_to_it` is cut to two entries below.
+
+{block("footing", "/footing?organisation=Woolworths%20Group", {**exposed, "coverage": {k: cov[k] for k in ("links_held", "organisations", "current", "unclear", "historical")}})}
 `map` in every dependency reply is `{{"nodes": [{{"id","type","name"}}], "links": [{{"from","to","relation","strength"}}]}}`, ready to draw. The whole list of links is [`miners/osuwon-footing/src/links.json`](../miners/osuwon-footing/src/links.json).
 
+### Rewind: what could have been seen before an incident
+Inputs: `incident`, `as_of` (a date; only what was published by then is shown). Saved results only; an unknown incident gets "not available".
+
+Scored, with the list and rules fixed before the run. The score is too small to say how well the method works:
+
+{block("footing", "/footing?incident=yotpo-2026-12&as_of=2026-12-10", {"reason": rew["result"]["reason"], "score": rew["result"]["rewind"]["score"]})}
+Not scored, because the links were collected after the attack:
+
+{block("footing", "/footing?incident=woolworths-2026-12", {"reason": woo["result"]["reason"], "label": woo["result"]["rewind"]["label"], "scored": woo["result"]["rewind"]["scored"]})}
 **Limits.** Public DNS shows only part of what an organisation uses. The link list holds {cov["links_held"]} links and is far from complete: a missing link does not mean no dependency. A chain of links does not show that a problem passes along it. An effect is `unknown` unless a source states one. Names are matched exactly or by a listed alias. 30 requests a minute.
 
 ## Threat: is a domain or address listed

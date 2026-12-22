@@ -1,0 +1,35 @@
+{
+ "woolworths-2026-12": {
+  "name": "Woolworths, December 2026",
+  "organisation": "Woolworths Group",
+  "label": "Not blind. These links were collected after the attack; the documents were published before it.",
+  "aliases": ["woolworths"],
+  "cutoff": "2026-12-04T00:00:00Z",
+  "cutoff_basis": "Woolworths' announcement of 14 December refers to the cyber incidents reported on 4 and 8 December.",
+  "company_reported": {
+   "by": "Woolworths Group",
+   "date": "2026-12-14",
+   "measure": "sales",
+   "quote": "Group sales to 13 December have been negatively impacted by approximately $180 million with an impact of approximately $140 million in Australian Food.",
+   "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf"
+  },
+  "later_reports": {
+   "edv-ww": {
+    "by": "Endeavour Group",
+    "date": "2026-12-10",
+    "reported": "affected systems",
+    "quotes": ["some of its systems are impacted as a result of the Woolworths Group Limited (ASX: WOW) cyber security incident", "To date, there has been no material financial impact on the business."],
+    "url": "https://announcements.asx.com.au/asxpdf/20261210/pdf/077phyf9nbjsc8.pdf"
+   },
+   "ww-inghams": {
+    "by": "Inghams",
+    "date": "2026-12-15",
+    "reported": "an earnings estimate",
+    "measure": "earnings",
+    "quotes": ["The estimated financial impact of the supply chain disruptions, on an EBIT post AASB 16 basis, is between $10 million and $20 million for the 1H27 period ending 26 December 2026."],
+    "url": "https://announcements.asx.com.au/asxpdf/20261215/pdf/077vcyp89z1rc9.pdf"
+   }
+  },
+  "later_reports_checked": "2026-12-22"
+ }
+}

@@ -22,7 +22,7 @@
     classify: (r) => [r.category, `${r.reason} Confidence ${r.confidence}.`],
     cert: (r) => [r.certificate_valid ? "Certificate is valid" : "Certificate is not valid", r.reason],
     krona: (r) => [`1 US dollar = ${r.rate} Swedish kronor`, r.reason],
-    footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: "Recorded dependents" }[r.query], r.reason],
+    footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: "Who is exposed" }[r.query], r.reason],
   };
   const BODY = {
     threat: (r) => list("What each source said", r.evidence.map((e) => `${e.source}: ${e.checked ? e.detail : "not checked"}`)),
@@ -40,7 +40,8 @@
       ...list("By domain", (r.organisations || []).map((o) => `${o.domain}: ${o.services ? o.services.map((s) => `${s.service} ${s.exposure}`).join(", ")
         : (r.map.links.filter((l) => l.from === `org:${o.domain}`).map((l) => r.map.nodes.find((n) => n.id === l.to)?.name).join(", ") || "no known provider seen")}`)),
       ...list("Shared by more than one", (r.shared || []).map((s) => `${s.provider}: ${s.domains.join(", ")} (${s.strength})`)),
-      ...list("Recorded dependents", (r.dependents || []).map((d) => `Step ${d.order}: ${d.organisation}, supplied by ${d.depends_on}. Effect ${d.effect}.`)),
+      ...list("Relies on it", (r.relies_on_it || []).map((d) => `Step ${d.order}: ${d.path[d.path.length - 1].reads} (${d.supplies}). Effect ${d.effect}.`)),
+      ...list("Sells to it", (r.sells_to_it || []).map((d) => `Step ${d.order}: ${d.path[d.path.length - 1].reads} (${d.supplies}). Effect ${d.effect}.`)),
       ...list("Records", (r.records || []).map(String)),
     ],
     krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),

@@ -10,6 +10,7 @@ import { CHAIN_NOTE, DATASET, impact, MAX_DEPTH } from "./impact.ts";
 import { askProvider, EXPOSURE, parseDomains, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
 import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
 import { LIST_VERSION } from "./providers.ts";
+import { CASES, findCase, findIncident, linkCase, RELEASE_NOTE, rewind, SAVED, WIDGET_NOTE } from "./rewind.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -141,7 +142,7 @@ function impactAnswer(params: Record<string, string>) {
   const depth = raw ? Number(raw) : MAX_DEPTH;
   if (!Number.isInteger(depth) || depth < 1 || depth > MAX_DEPTH) throw invalidInput(`depth must be a whole number from 1 to ${MAX_DEPTH}`);
   const result = impact(organisation, depth);
-  const used = [...result.dependents.flatMap((d) => d.path), ...result.ended_links_not_followed, ...result.recorded_suppliers];
+  const used = [...result.relies_on_it.flatMap((d) => d.path), ...result.sells_to_it.flatMap((d) => d.path), ...result.ended_links_not_followed];
   const sources: Source[] = [...new Map(used.map((l) => [l.source_url, l])).values()].slice(0, 40).map((l) => ({
     name: l.source_type,
     url: l.source_url,
@@ -151,9 +152,53 @@ function impactAnswer(params: Record<string, string>) {
   return {
     inputs: { organisation, depth: String(depth) },
     sources: [{ name: "Osuwon supplier and customer link list", url: `${REPO}/blob/main/miners/osuwon-footing/src/links.json`, version: DATASET.version, licence: "MIT for the list; quoted words belong to their publishers" }, ...sources],
-    method: "Follows recorded supplier to customer links. No name is matched loosely and no effect is inferred. No language model.",
+    method: "Follows recorded links in two directions, kept apart: down to who relies on the organisation, and up to who sells to it. A path never turns round. No name is matched loosely and no effect is inferred. No language model.",
     result: { ...result, exposure: EXPOSURE },
     limits: [result.coverage.note, CHAIN_NOTE, "An effect is stated only where a source states it; otherwise it is unknown.", "Status is as of the date each source was checked.", EXPOSURE],
+  };
+}
+
+/** Saved results only: nothing is looked up. */
+function rewindAnswer(params: Record<string, string>) {
+  const asked = requireText(params, "incident", 80);
+  const asOf = params.as_of?.trim() || null;
+  if (asOf !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || Number.isNaN(Date.parse(asOf)) || new Date(asOf).toISOString().slice(0, 10) !== asOf)) throw invalidInput("as_of must be a date written YYYY-MM-DD");
+  const found = findIncident(asked);
+  const linked = found ? null : findCase(asked);
+  const inputs = { incident: asked, ...(asOf !== null && { as_of: asOf }) };
+  const method = "Returns a result saved from one run under rules published beforehand. Nothing is looked up now, and no language model is used.";
+  if (linked) {
+    const [id, links] = linked;
+    const result = linkCase(id, links, asOf ?? links.cutoff.slice(0, 10));
+    const rows = [...result.rewind.relies_on_it, ...result.rewind.sells_to_it];
+    const later = rows.flatMap((r) => (r.reported_later === "unknown" ? [] : [r.reported_later]));
+    return {
+      inputs,
+      sources: [
+        ...rows.map((r) => ({ name: `Link: ${r.reads}`, url: r.source_url, date: r.document_date ?? undefined, licence: "a short quotation, credited by its link; the page stays its publisher's" })),
+        ...[...later, links.company_reported].map((r) => ({ name: `Later report: ${r.by}`, url: r.url, date: r.date, licence: "a short quotation from a company announcement, credited by its link" })),
+      ],
+      method: "Lists recorded links whose documents were published by the date and before the cut-off, then what each company reported afterwards. Saved data only, and no language model.",
+      result,
+      limits: [links.label, "No accuracy score is given for this case.", "Sales and earnings figures are different measures and are not added or compared.", DATASET.links.length + " links are held: a missing link does not mean there is no dependency.", EXPOSURE],
+    };
+  }
+  if (!found) {
+    const known = [...Object.keys(SAVED.incidents), ...Object.keys(CASES)];
+    const reason = `Not available: there is no saved Rewind result for "${asked}".${known.length ? ` Available: ${known.join(", ")}.` : " None has been saved yet."}`;
+    return { inputs, sources: [], method, result: { query: "rewind", reason, rewind: { incident: asked, available: false, incidents: known } }, limits: ["Only incidents that have been run are answered."] };
+  }
+  const [id, incident] = found;
+  return {
+    inputs,
+    sources: [
+      { name: "Common Crawl", url: "https://commoncrawl.org/terms-of-use", licence: "Common Crawl terms of use; only facts about each capture are kept, never a page" },
+      { name: "Rewind rules", url: incident.rules, licence: "MIT" },
+      ...incident.confirmed_shops.map((s) => ({ name: `Confirmation: ${s.confirmation.by}`, url: s.confirmation.url, date: s.confirmation.date, licence: "Linked, not copied" })),
+    ],
+    method,
+    result: rewind(id, incident, asOf ?? incident.cutoff.slice(0, 10)),
+    limits: [WIDGET_NOTE, RELEASE_NOTE, "Only shops confirmed by a public source are named; the rest are counted.", "Unknown shops are not counted as right or wrong.", "A shop that loads the supplier without naming it in the page, for example through a tag manager, is missed.", EXPOSURE],
   };
 }
 
@@ -168,12 +213,13 @@ const miner = createMiner<Env>({
   browser: true,
   health: () => ({ provider_list: LIST_VERSION }),
   async answer(params, env) {
-    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null, params.organisation?.trim() ? "organisation" : null].filter(Boolean);
-    if (asks.length > 1) throw invalidInput("send one kind of question: name and record_type, or domains, or organisation");
+    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null, params.organisation?.trim() ? "organisation" : null, params.incident?.trim() || params.as_of?.trim() ? "incident" : null].filter(Boolean);
+    if (asks.length > 1) throw invalidInput("send one kind of question: name and record_type, or domains, or organisation, or incident");
+    if (asks[0] === "incident") return rewindAnswer(params);
     if (asks[0] === "organisation") return impactAnswer(params);
     if (asks[0] === "record") return recordAnswer(params, env);
     if (asks[0] === "domains") return footingAnswer(params, env);
-    throw invalidInput("send name and record_type for a record question, or domains or organisation for a dependency question");
+    throw invalidInput("send name and record_type for a record question, or domains, organisation or incident for a dependency question");
   },
 });
 

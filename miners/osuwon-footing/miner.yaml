@@ -45,6 +45,8 @@ endpoints:
           - {name: duration, type: string, intents: ['*'], description: 'Outage simulation only: 24h, 7d or 30d.'}
           - {name: organisation, type: string, intents: ['*'], description: 'Disclosed dependency questions only: an affected organisation or service.'}
           - {name: depth, type: number, intents: ['*'], description: 'Disclosed dependency questions only: how many steps to follow, 1 to 3.'}
+          - {name: incident, type: string, intents: ['*'], description: 'Rewind questions only: a past supplier incident, for example yotpo-2026-12.'}
+          - {name: as_of, type: string, intents: ['*'], description: 'Rewind questions only: a date, YYYY-MM-DD. Only evidence published by then is shown.'}
 semantics:
   signal_mapping:
     label_field: result.has_record
@@ -70,6 +72,7 @@ input_schema:
     - required: [name, record_type]
     - required: [domains]
     - required: [organisation]
+    - required: [incident]
   properties:
     name:
       type: string
@@ -95,7 +98,13 @@ input_schema:
       type: integer
       minimum: 1
       maximum: 3
-      description: How many steps of dependents to follow.
+      description: How many steps to follow in each direction.
+    incident:
+      type: string
+      description: Rewind question. A past incident with a saved result, yotpo-2026-12 or woolworths-2026-12. Any other gets "not available".
+    as_of:
+      type: string
+      description: Rewind question. A date, YYYY-MM-DD; only evidence published by then is shown. Defaults to the incident's cut-off.
 output_schema:
   type: object
   required:
@@ -121,7 +130,7 @@ output_schema:
       type: object
       required: [query, reason]
       properties:
-        query: {type: string, enum: [record, footing, provider, outage, impact]}
+        query: {type: string, enum: [record, footing, provider, outage, impact, rewind]}
         reason: {type: string, description: The answer in words.}
         has_record: {type: boolean, description: Record question only.}
         name: {type: string}
@@ -141,13 +150,15 @@ output_schema:
           items: {type: object}
         provider_query: {type: object, description: Which of the domains depend on the provider asked about.}
         outage: {type: object, description: 'A simulation, labelled as one: what an outage of the provider would do, with assumptions and the standards it rests on.'}
-        impact: {type: object, description: 'Disclosed dependents of an organisation, step by step, each with its sentence, source, date and status.'}
+        relies_on_it: {type: array, items: {type: object}, description: 'Disclosed question: who buys from the organisation, step by step, each step with its sentence, source, date and status.'}
+        sells_to_it: {type: array, items: {type: object}, description: 'Disclosed question: who sells to the organisation, step by step. What is supplied is stated; the effect is unknown unless a source states it.'}
+        rewind: {type: object, description: 'Saved result for a past incident as of a date. A scored case lists confirmed shops and the score with its misses; an unscored case lists recorded links and what each company later reported. available is false for an unknown incident.'}
         map:
           type: object
           description: Nodes and links that a map can draw.
           properties:
             nodes: {type: array, items: {type: object, required: [id, type, name], properties: {id: {type: string}, type: {type: string}, name: {type: string}}}}
-            links: {type: array, items: {type: object, required: [from, to, relation], properties: {from: {type: string}, to: {type: string}, relation: {type: string}, strength: {type: string}}}}
+            links: {type: array, items: {type: object, required: [from, to, relation], properties: {from: {type: string}, to: {type: string}, relation: {type: string}, strength: {type: string}, group: {type: string}}}}
         exposure: {type: string}
     limits: {type: array, items: {type: string}}
     generated_at: {type: string}

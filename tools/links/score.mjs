@@ -5,7 +5,7 @@ import { impact } from "../../miners/osuwon-footing/src/impact.ts";
 const { cases } = JSON.parse(readFileSync(new URL("./expected-22dec.json", import.meta.url), "utf8"));
 const rows = cases.map((c) => {
   const r = impact(c.ask, 3);
-  const got = [1, 2, 3].map((n) => r.dependents.filter((d) => d.order === n).map((d) => d.organisation));
+  const got = [1, 2, 3].map((n) => r.relies_on_it.filter((d) => d.order === n).map((d) => d.organisation));
   const same = r.recognised === c.recognised && got.every((g, i) => [...g].sort().join("|") === [...c.orders[i]].sort().join("|"));
   return { ask: c.ask, right: same, got: { recognised: r.recognised, orders: got }, similar: r.similar_names };
 });

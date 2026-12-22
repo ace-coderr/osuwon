@@ -1,62 +1,88 @@
 {
  "miners": {
   "6665": {
-   "status": "pending",
-   "reason": null,
+   "slug": "osuwon-cve",
+   "status": "rejected",
+   "reason": "failed validation for CVE_LOOKUP_CVSS: answered 2 of 2; 1 of 2 graded answers matched the reference within tolerance; needs 2. This will NOT be retried: fix the miner and re-submit the registration with updateMiner().",
    "yaml_hash": "cb99bd08632a54818232dce868c5ebefe53f9ddef31751d81a28df2de9b7831a",
-   "updated_at": "2026-12-22T07:16:53Z",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-22T11:27:52Z"
+   "updated_at": "2026-12-22T12:40:51Z",
+   "asked": 2,
+   "passed": 1,
+   "read_at": "2026-12-22T12:43:33Z"
   },
   "6716": {
+   "slug": "osuwon-extract",
    "status": "active",
    "reason": null,
    "yaml_hash": "0947719373539d85c2b7d1171cfaab932dc9181891ffaee45ac2032340e43a35",
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-22T11:27:52Z"
+   "read_at": "2026-12-22T12:43:33Z"
   },
   "6717": {
+   "slug": "osuwon-classify",
    "status": "active",
    "reason": null,
    "yaml_hash": "da47c858ff208945ee1b6732c8f7c741c8c55cc2458e8c7f6877d6be152543fe",
    "updated_at": "2026-12-22T07:47:21Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-22T11:27:52Z"
+   "read_at": "2026-12-22T12:43:33Z"
   },
   "6718": {
+   "slug": "osuwon-covenant",
    "status": "pending",
    "reason": null,
    "yaml_hash": "c886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa",
    "updated_at": "2026-12-22T06:57:41Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T11:27:52Z"
+   "read_at": "2026-12-22T12:43:33Z"
   },
   "6719": {
+   "slug": "osuwon-threat",
    "status": "active",
    "reason": null,
    "yaml_hash": "9b32598a99a1f9bd2e621d51fe5c0247556026eec3ecdebd3fb145689ef0605f",
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-22T11:27:52Z"
+   "read_at": "2026-12-22T12:43:33Z"
   },
   "6720": {
+   "slug": "osuwon-url",
    "status": "active",
    "reason": null,
    "yaml_hash": "b3ac63f2e5f10351d5f7b2ca8c7ef577da3180241390c34f36c84cf6d676ebbd",
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-22T11:27:52Z"
+   "read_at": "2026-12-22T12:43:33Z"
+  },
+  "6896": {
+   "slug": "osuwon-cert",
+   "status": "pending",
+   "reason": null,
+   "yaml_hash": "eb97bb73c6bc059744098594e4968300fd7c5c4c55cb8f08f48c73d20914203b",
+   "updated_at": "2026-12-22T12:43:15Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-22T12:43:33Z"
+  },
+  "6897": {
+   "slug": "osuwon-krona",
+   "status": "pending",
+   "reason": null,
+   "yaml_hash": "466d691420398ccdda1ef78e2bc984104c63c6fb45464939d250e4d210f4a130",
+   "updated_at": "2026-12-22T12:43:16Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-22T12:43:33Z"
   }
  },
  "pool": {
-  "read_at": "2026-12-22T11:27:52Z",
+  "read_at": "2026-12-22T12:43:33Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",

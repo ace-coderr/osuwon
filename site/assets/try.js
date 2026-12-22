@@ -1,4 +1,4 @@
-// The console: asks the three miners that use no model, shows recorded receipts of the others, and recomputes each receipt's hash.
+// The console: asks the miners that use no model, shows recorded receipts of the others, and recomputes each receipt's hash.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ticket = $("[data-ticket]"), empty = $("[data-empty]");
@@ -20,6 +20,8 @@
     covenant: (r) => [r.verdict, r.summary],
     extract: () => ["Fields found", ""],
     classify: (r) => [r.category, `${r.reason} Confidence ${r.confidence}.`],
+    cert: (r) => [r.certificate_valid ? "Certificate is valid" : "Certificate is not valid", r.reason],
+    krona: (r) => [`1 US dollar = ${r.rate} Swedish kronor`, r.reason],
   };
   const BODY = {
     threat: (r) => list("What each source said", r.evidence.map((e) => `${e.source}: ${e.checked ? e.detail : "not checked"}`)),
@@ -28,6 +30,12 @@
     covenant: (r) => [...list("Obligations", r.obligations), ...list("Clauses", r.clauses)],
     extract: (r) => list("Fields", Object.entries(r.fields).map(([k, v]) => `${k}: ${v ?? "not in the document"}`)),
     classify: () => [],
+    cert: (r) => {
+      const c = r.certificate;
+      const facts = c ? [`Issued by ${c.issuer_organisation || c.issuer || "an unnamed issuer"}`, `Valid from ${c.not_before.slice(0, 10)} to ${c.not_after.slice(0, 10)}`, `Days to expiry: ${c.days_to_expiry}`, `Names: ${c.names.slice(0, 5).join(", ")}${c.names_total > 5 ? ` and ${c.names_total - 5} more` : ""}`] : [`Not read: ${r.certificate_note}`];
+      return [...list("Certificate", facts), ...list("Checks", r.checks.map((k) => `${k.check}: ${k.detail}`))];
+    },
+    krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),
   };
 
   /** A SHA-256 drawn as 8 by 8 cells, one per hex digit. Cells that differ from the other hash are outlined. */

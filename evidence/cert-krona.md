@@ -1,6 +1,6 @@
 # osuwon-cert and osuwon-krona: checks before registration (2026-12-22)
 
-Neither is registered. All runs are against the deployed Workers.
+Both were submitted for registration on 22 December (registrations 6896 and 6897; transactions `0x0b9dc75794d8d801816c0f8a573446df83af80b7cc3598b66616505fee63f44c` and `0x6161b09e314a72f575c337dde51ed41bf4d3a9aa03cd4ca073910acdb715fab1`). Everything below was checked before that, against the deployed Workers.
 
 ## Questions
 | Set | File in `tools/node-check` | cert | krona |

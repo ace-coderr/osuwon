@@ -65,6 +65,25 @@ export const MINERS = [
     differs: "In one of our paid probes a plain support-ticket question could not be served: the node replied that it had no compatible miner. Osuwon reads the text twice with the labels in opposite order, so a label is not favoured for coming first, and rejects any label that is not on your list.",
     evidence: ["MCP_EVIDENCE.md", "Every paid probe, with receipts"],
   },
+  // Submitted by us; their registration numbers and status are found on the node (site/snapshot.mjs), never written here.
+  {
+    key: "cert", name: "Cert", submitted: true, intent: "SSL_VERIFICATION_CERT", ai: false, path: "/cert", param: "host",
+    does: "Says whether a host's TLS certificate is valid now, and shows who issued it, when it expires and why it fails.",
+    sources: [["The host's own TLS handshake", "No third-party data: the certificate is what the server presents to anyone"], ["Cloudflare's certificate verification", "A platform check, not a data source"]],
+    limits: ["Revocation is not checked.", "For a host behind Cloudflare, or one that accepts only TLS 1.3, the certificate's details cannot be read; the answer says so.", "A host that does not answer Cloudflare gets an error, not a guess.", "A certificate sent without its intermediate is called invalid, although most browsers accept it."],
+    checks: { title: "The Intent's fixed questions, and our answers", note: "The node publishes the four hosts it can ask about for this Intent.", head: ["Host", "Valid?", "Why"], row: (r) => [r.receipt.result.host, r.receipt.result.certificate_valid ? "Yes" : "No", r.receipt.result.reason] },
+    differs: "Not much in the verdict: an existing miner we asked, <code>0-netwire-ssl</code>, also used Cloudflare's certificate check and was right. Osuwon adds the certificate the server presented (issuer, names, dates, days to expiry) and the reason it fails, read from the handshake rather than from a certificate log.",
+    evidence: ["evidence/cert-krona.md", "Our checks before registration"],
+  },
+  {
+    key: "krona", name: "Krona", submitted: true, intent: "FX_NOW_SEK", ai: false, path: "/krona", param: "currency",
+    does: "Gives the US dollar to Swedish krona rate the Riksbank last published, checked against the European Central Bank.",
+    sources: [["Sveriges Riksbank, SWEA API", "Free to use and adapt; rates are indicative, not for transactions"], ["European Central Bank reference rates", "Free use with the ECB named; free of charge at ecb.europa.eu"]],
+    limits: ["Once-a-day rates from banking days, not a live market price. Not for transactions.", "Only the Swedish krona against the US dollar.", "The two banks fix at different times of day, so a small gap is normal.", "ECB reference rates are free of charge at ecb.europa.eu."],
+    checks: { title: "The Intent's fixed question, and our answer", note: "The node publishes one currency for this Intent, the krona.", head: ["Asked", "Kronor per US dollar", "Why"], row: (r) => [r.params.currency, String(r.receipt.result.rate), r.receipt.result.reason] },
+    differs: "An existing miner we asked, <code>0-verifywire-fx-now</code>, returned the ECB-based figure and was right. Osuwon gives the Riksbank's own fixing, puts the ECB's beside it with both dates, and says whether they agree.",
+    evidence: ["evidence/cert-krona.md", "Our checks before registration"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP on 22 December 2026 (receipts on the Evidence page). */
@@ -85,4 +104,5 @@ export const DECISIONS = [
   ["2026-12-22 05:34", "Covenant", "Rejected", "The YAML lacked input and output schemas, which the node had begun to require. No question was asked"],
   ["2026-12-22 05:47", "CVE", "Rejected", "Same schema rule. No question was asked"],
   ["2026-12-22 07:47", "Classify", "Accepted", "No graded question: the node recorded its test as inconclusive and made it routable"],
+  ["2026-12-22 12:40", "CVE", "Rejected", "1 of 2 graded answers matched the node's reference; 2 needed. This was the file with schemas added"],
 ];

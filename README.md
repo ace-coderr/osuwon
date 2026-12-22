@@ -1,6 +1,6 @@
 # osuwon
 
-Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
+Eight miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
 
 **Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
 
@@ -12,8 +12,10 @@ Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part
 | [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 |
 | [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665 |
 | [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
+| [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
+| [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
 
-Built and deployed, not yet registered: [cert](miners/osuwon-cert/SPEC.md) (SSL_VERIFICATION_CERT) and [krona](miners/osuwon-krona/SPEC.md) (FX_NOW_SEK), with [their checks](evidence/cert-krona.md).
+A registration number is not the same as being live: the status page says which the node has accepted.
 
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
 

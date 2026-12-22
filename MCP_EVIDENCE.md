@@ -452,7 +452,7 @@ Where the tool returned no ranking yet, the previous epoch's row from `GET /api/
 ## 6. Our three live miners, asked through the MCP (2026-12-22, epoch 248)
 
 Tool `telegraph_ask_miner` (MCP server wallet `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE`, escrow payment, Sepolia test USDC), each miner named by slug with its intent and params.
-Six calls at 05:35:01 to 05:35:24 UTC, **$0.06 in all** (the calls reported $0.01 each; `billed_usd` 0.01). "Parse marks" are the node's `field_status` for the intent's answer fields. Outputs are our own miners' text, shortened where marked.
+Client: Claude Code 2.1.353 with the Telegraph MCP server 2.4.3 as its connector. Six calls at 05:35:01 to 05:35:24 UTC, **$0.06 in all** (the calls reported $0.01 each; `billed_usd` 0.01). "Parse marks" are the node's `field_status` for the intent's answer fields. Outputs are our own miners' text, shortened where marked.
 
 | # | Miner (registration) | Intent | Input | Output (answer) | Parse marks (`field_status`) | Cost | receipt_hash | signal_hash | Epoch |
 |---|---|---|---|---|---|---|---|---|---|
@@ -475,3 +475,16 @@ What the six calls show:
 Free calls: `telegraph_find_intents`, `telegraph_intent` for all 136 Intents, `telegraph_ranking`, `telegraph_docs`, `telegraph_account`.
 Eight paid asks, seven billed ($0.07), receipts in [evidence/phase4.md](evidence/phase4.md). The connector had timed out, so the same MCP server
 (2.4.3, stdio) was driven from a script.
+
+## 8. osuwon-classify, asked through the MCP (2026-12-22, epoch 249)
+
+Tool `telegraph_ask_miner`, the same wallet and escrow as section 6, the miner named by slug. Client: **not Claude Code this time**. Its Telegraph connector timed out at start-up, so the same server (2.4.3) was driven over stdio by a small script of our own. Node `devnode.telegraphprotocol.com`, Ethereum Sepolia. Two calls at 12:46 UTC, **$0.02 in all** (`billed_usd` 0.01 each). Escrow spendable before 1.01, after 0.99 test USDC.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Parse marks (`field_status`) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | osuwon-classify (6717) | TEXT_CLASSIFICATION_GENERAL | text: "Since this morning's update the app closes by itself every time I open the Invoices tab. I'm on Android 15 and reinstalling did not help."; categories: `bug report, billing question, feature request, account access` | `bug report`, confidence 0.85. Reason: "The user is reporting an issue with the app closing itself when opening the Invoices tab, which is a bug or technical problem." | category ok, reason ok, confidence ok | $0.01 | `0xe7488571a49b3c977e71235e38487cabaa36fd12620200cbca9781768a1c13ac` | `0x1d14fe6c8fe5167b91b76a9aca11aed412436fc2c6f34653cea596f7a6c973c6` | 249 |
+| C2 | osuwon-classify (6717) | TEXT_CLASSIFICATION_GENERAL | text: "We are a school with 40 staff. Before we sign up, is there a discount if we pay for a full year in advance?"; categories: `sales enquiry, technical support, complaint, cancellation` | `sales enquiry`, confidence 0.85. Reason: "The text is asking about a potential discount for pre-paying for a full year of services, which is a typical sales inquiry question." | category ok, reason ok, confidence ok | $0.01 | `0x0f96896b2f7090e0efb279d8a36b84e04f52680899ceaffe29d16ca1b634d5e5` | `0x25ba6f605fb3e7b360f6e4c1ce0cd8c7bfc7d2f26189d7105deda100303cbb99` | 249 |
+
+- The node parsed all three answer fields as `ok` on both calls, and both labels are the ones a support desk would choose. That is our reading: the node graded no question for this Intent when it accepted 6717, and nothing here is a score.
+- Both answers name `@cf/ibm-granite/granite-4.0-h-micro` on Cloudflare Workers AI as the reader. 0.85 is the miner's fixed level for two readings that agree, not a measured probability.
+- **Not done yet:** the same for osuwon-cert (6896) and osuwon-krona (6897), which the node had queued and not made live when this was written.

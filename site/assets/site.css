@@ -230,7 +230,7 @@ html.arrive body::before{background-image:url(px/veil3.svg);animation-delay:.16s
 #nav a:not(.button){padding:.7rem 0;border-bottom:1px solid var(--edge)}#nav .button{margin:.75rem 0 0}}
 @media (max-width:60rem){.herogrid,.try,.detail,.two,.feature,.foot{grid-template-columns:minmax(0,1fr)}.feature.flip .say{order:0}}
 @media (max-width:40rem){
-.panel li{grid-template-columns:6.4rem minmax(0,1fr);font-size:.97rem}.panel li .meter{grid-column:2}
+.panel li{grid-template-columns:6.4rem minmax(0,1fr);font-size:.97rem}.panel li .meter{grid-column:2}.panel li .status{white-space:normal}
 .tabs button{padding:.5rem;font-size:.95rem}
 .strip .hold{font-size:.78rem;padding:0 .5rem}
 .rcard,.rcard.talk{width:16.5rem}

@@ -1,0 +1,149 @@
+# Submission checklist: Season II Part 2, Miners and Pool tracks
+
+Written 2026-12-22 from [RULES.md](RULES.md), checked against the live [rules page](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules),
+[submission API](https://anjoman.ai/docs/using/hackathon-submission-api) and [Integrations page](https://anjoman.ai/dashboard/integrations) the same day.
+Node figures were read about 12:50 UTC and will move. **Deadline: 1 January 2027, 23:59 UTC.**
+
+**Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
+
+## Fix these first
+1. **Our pool rows and their answers are public.** All 145 question rows, with `truth`, `chosen` and `rejected`, are committed in [pool/](pool).
+   Judges exclude "leaked" items, and the docs say not to publish hidden prompts or expected answers (they name public Issues and pull requests; a public repo
+   is our reading of the same rule). The whole Pool entry is at risk.
+   Deleting the files now does not remove them from git history or from any copy already taken.
+2. **Only 4 of our 8 miners are live**, so only 4 can be counted today.
+3. **Nothing has been submitted**, there is no demo video, and no contact name, email or Discord name is on file.
+4. **Classify scored 0** in the node's epoch 249 ranking. A counted capability needs 24 of 35 on quality.
+
+## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
+
+### What can be counted
+| Miner | Registration | Intent | On the node | Node's test | Network rank and score | Counts today |
+|---|---|---|---|---|---|---|
+| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 2nd, 0.59 (epoch 248) | **yes** |
+| [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 6th, 0.50 (epoch 249) | **yes** |
+| [threat](miners/osuwon-threat/SPEC.md) | 6719 | THREAT_INTELLIGENCE_INDICATOR | live | 1 of 1 | 10th, 0.57 (epoch 249) | **yes** |
+| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 16th, **0** (epoch 249) | **yes, weakest** |
+| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | pending, queued at 183 | not asked | none | no |
+| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | pending, queued at 191 | not asked | none | no |
+| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | pending, queued at 192 | not asked | none | no |
+| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 12:40 UTC (third time on answers) | 1 of 2 | none | no |
+
+Rank and score come from `GET /api/miners` on the node. They are the network's figures, not the hackathon's scorecard.
+Cert's method is close to an existing miner's, so a judge could read it as a near-identical wrapper.
+
+### Each counted miner must show
+| Requirement | State | What we have | What is missing |
+|---|---|---|---|
+| Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
+| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | No direct-call example for Extract, Classify or Covenant; no list of failure cases per miner for a reviewer |
+| Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded evidence at all |
+| Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | No uptime or latency record over time; no availability figure |
+| Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |
+| Actual network, costs, limitations | Partly | Sepolia testnet; $0.01 a call; limits per miner | One short statement of serving cost (Cloudflare free plan, 10,000 neurons a day shared by Extract, Covenant and Classify) |
+| Distinct new work in Part 2 | Have | [commit history](https://github.com/ace-coderr/osuwon/commits/main), all from 20 December | |
+
+### Entry score, at least 70 of 100
+| Criterion | Points | State |
+|---|---|---|
+| Independently tested quality | 35 | Depends on the judges' own tests |
+| Reliability, uptime, capacity | 20 | **Weak**: no monitoring record. [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
+| Coverage and consumer outcomes | 15 | Eight Intents built, four live |
+| Verified consumption through Telegraph | 10 | See below |
+| Cost, latency, serving economics | 10 | **Partly**: price and CPU time, no response-time summary |
+| Integration and documentation | 10 | Have: README, specs, schemas, site |
+
+Consumption points, once per entrant:
+| Point | State |
+|---|---|
+| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6 and 8 |
+| Up to three independent consuming groups (3) | **Missing**: nobody else has used them |
+| Three distinct inputs (1) | Have: eight |
+| Use on two UTC dates (1) | **Missing**: all our calls to our miners are on 22 December |
+| Verified ranked routing (2) | **Missing**: every call named the miner |
+| Matched delivery and cost records (2) | Have: receipts, `billed_usd` and escrow balance |
+
+### MCP evidence (required)
+| Requirement | State | Notes |
+|---|---|---|
+| Installed from a platform on the Integrations page | Have | Claude Code, [section 6](MCP_EVIDENCE.md) |
+| Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract | Classify's calls (section 8) were made by our own script, not a listed client: redo them from Claude Code |
+| The same for cert and krona | Missing | Waiting until they are live. Covenant and CVE have none either |
+
+### The entry form (one entry per registration, signed by the wallet that registered it, `0x935b…431e`)
+| Field | State | Value or gap |
+|---|---|---|
+| `contactName`, `contactEmail`, `discordUsername` | **Missing** | yours to give |
+| Anjoman account that has signed in once | **Unknown** | needed before any entry is accepted |
+| `projectName` | Partly | "Osuwon", if you agree |
+| `githubUrl` (public) | Have | https://github.com/ace-coderr/osuwon |
+| `accessUrl` | Have | `https://osuwon-<name>.ace-won.workers.dev` |
+| `howToRun` | Partly | [README.md](README.md) covers tests, not how a reviewer calls each miner |
+| `evidence` | Partly | links exist; not written per miner |
+| `publicSummary` | **Missing** | |
+| `missions` (at least one) | Partly | suggestion: model-economy (threat, url, cert, cve), legal (covenant), business-commerce (extract, classify), asset-management (krona) |
+| `details.pairs` | Partly | the table above; not written as an answer |
+| `details.mcp` | Partly | see MCP evidence |
+| `demoUrl` | **Missing** | |
+
+Also asked by the rules: a complete contribution inventory (**Partly**: the README table, no single list), consent choices for public showcasing (**Missing**),
+and progress on the mission's GitHub discussion (**Missing**: nothing we know of).
+
+## Pool track (3 awards of $200; ranked by the count of distinct accepted items)
+
+### What we have
+148 rows the node lists as `eligible`: 145 question rows and 3 truth sources, sent by `0xCf2c…71EE`.
+
+| Intent | Rows |
+|---|---|
+| CVE_LOOKUP_CVSS | 50 (47 and 3 truth sources) |
+| CONTRACT_OBLIGATION_AUDIT_GENERAL | 20 |
+| CODE_PATCH_VERIFY_GENERAL | 18 |
+| CONTENT_EXTRACTION_GENERAL | 18 |
+| TEXT_CLASSIFICATION_GENERAL | 16 |
+| REGRESSION_VERIFY_GENERAL | 14 |
+| CODE_REVIEW_GENERAL | 12 |
+
+`eligible` is the node's check, not the judges' acceptance.
+
+### Requirements
+| Requirement | State | What we have | What is missing |
+|---|---|---|---|
+| Valid, distinct, useful | Partly | [evidence/pool.md](evidence/pool.md): highest overlap between prompts 0.32 within an Intent; all 47 CVE prompts are worded differently | Judges may still call 47 CVSS look-ups near-paraphrases |
+| **Not leaked** | **At risk** | | see "Fix these first" |
+| Provenance and reference validity | Partly | NVD snapshot, executed code, self-written text; 29 of 145 re-checked by hand | The re-check was ours, not independent; CVE scores are as of 20 December |
+| Scope, diversity, reproducibility | Have | seven Intents; [tools/pool](tools/pool) rebuilds and checks the rows | |
+| Batch IDs, counts, provenance, review evidence | Partly | [upload log](evidence/pool-submissions.jsonl), `pool/*/upload.jsonl` | no `details.inventory` written |
+| Measurement validity at least 28 of 40 | Partly | each row has a better and a worse answer | no baseline run showing the rows separate good from bad answers |
+| Demonstrated improvement (part of 20 points) | **Missing** | | |
+
+### The entry
+| Requirement | State | Notes |
+|---|---|---|
+| One signed submission **per row**, by the wallet that sent it | **Missing** | 148 submissions; the API takes 30 a minute, and we have no script for it |
+| `contactName`, `contactEmail`, `discordUsername` | **Missing** | |
+| `details.mcp` (required) | Partly | a real mission-related request; reuse section 6 |
+| `details.inventory`, `evidence` | **Missing** | |
+| 2 to 5 minute demo or equivalent | **Missing** | |
+
+## The demo video
+
+**How long:** "A 2–5 minute demo or accessible equivalent showing real functionality, plus evidence for every claimed contribution. Include
+representative inputs, results, relevant error cases, costs and limitations." (rules, "Submit your work")
+
+**One video or one per track:** the rules do not say. They list the demo among what a submission includes, entries are filed one item at a time, and
+each has its own `demoUrl` (optional in the API, asked for by the rules). Our reading: make **one for Miners and one for Pool**, each 2 to 5 minutes,
+and give every entry in a track the same link. One combined video is a risk we would not take.
+
+**It must show** (from that sentence, plus "disclose ... actual network" under "What qualifies"):
+1. Real functionality: live calls, not slides.
+2. Representative inputs and their results.
+3. Relevant error cases.
+4. Costs.
+5. Limitations, and that the network is the Sepolia testnet.
+
+Evidence for every claimed contribution is also required; it can sit in the `evidence` field, and the video should not claim anything it does not show.
+
+A plan that covers it (our suggestion, not a rule), Miners: the status page read from the node (30 s); one call through Claude Code with its receipt,
+paying $0.01 (60 s); one direct call to each other live miner (60 s); two errors, such as `localhost` to URL and `EUR` to Krona (40 s); costs,
+limits and testnet (30 s). Pool: the node's list of our rows, one row per Intent family and how its truth was checked, the rebuild script, limits.

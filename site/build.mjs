@@ -17,8 +17,19 @@ const sha = (text) => createHash("sha256").update(text).digest("hex");
 const stamp = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 const version = (f) => `${BASE}assets/${f}?v=${sha(read(`site/assets/${f}`)).slice(0, 8)}`;
 
+const WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const word = (n) => WORD[n] ?? String(n);
+const Word = (n) => word(n).replace(/^./, (c) => c.toUpperCase());
+const andList = (list) => (list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]);
+const ALL = MINERS.length;
+/** Miners that answer anyone's browser, and those shown as recorded answers because they may use a model. */
+const OPEN = andList(MINERS.filter((m) => !m.ai).map((m) => m.name));
+const MODELLED = andList(MINERS.filter((m) => m.ai).map((m) => m.name));
+
 for (const m of MINERS) {
   m.slug = `osuwon-${m.key}`;
+  // A submitted miner has no number written here: it is the one the node gave, once it gives one.
+  if (!m.id) m.id = Number(Object.keys(status.miners).find((id) => status.miners[id].slug === m.slug)) || undefined;
   m.hash = sha(read(`miners/${m.slug}/miner.yaml`));
   m.node = m.id ? status.miners[m.id] : null;
   m.rows = recorded[m.key];
@@ -34,8 +45,10 @@ const poolAdmitted = count(states, "admitted");
 const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pending evaluation", deregistered: "Withdrawn" };
 const chip = (m) => m.id
   ? `<span class="status s-${m.node.status}" data-status="${m.id}">${WORDS[m.node.status] ?? esc(m.node.status)}</span>`
-  : `<span class="status s-none">Not registered</span>`;
-const asked = (m) => m.node?.asked ? `Passed ${m.node.passed} of ${m.node.asked} graded question${m.node.asked === 1 ? "" : "s"}` : m.node?.status === "pending" ? "Not decided yet" : m.node?.status === "active" ? "Accepted with no graded question" : m.id ? "No question asked at the last attempt" : "Not tested by the node";
+  : m.submitted
+    ? `<span class="status s-pending">Submitted, not listed yet</span>`
+    : `<span class="status s-none">Not registered</span>`;
+const asked = (m) => m.node?.asked ? `Passed ${m.node.passed} of ${m.node.asked} graded question${m.node.asked === 1 ? "" : "s"}` : m.node?.status === "pending" ? "Not decided yet" : m.node?.status === "active" ? "Accepted with no graded question" : m.id ? "No question asked at the last attempt" : m.submitted ? "Not listed by the node yet" : "Not tested by the node";
 const readNote = `<p class="note" data-read>Status copied from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</p>`;
 
 /** The motif: a row of cells, filled to show how many out of how many. The words beside it say the same. */
@@ -120,9 +133,11 @@ const TRY = {
   threat: { label: "Address, domain, file hash or CVE", examples: ["185.220.101.4", "8.8.8.8", "malware.wicar.org", "CVE-2024-3094"] },
   url: { label: "Link", examples: ["https://example.com/", "http://malware.wicar.org/data/eicar.com", "http://paypal.com@example.net/"] },
   cve: { label: "CVE identifier", examples: ["CVE-2024-3094", "CVE-2014-0160", "CVE-2021-44228"] },
+  cert: { label: "Domain name", examples: ["expired.badssl.com", "github.com", "self-signed.badssl.com", "google.com"] },
+  krona: { label: "Currency", examples: ["SEK", "USD/SEK"] },
 };
 
-/** The console. Three miners answer live; on the Try it page the other three show recorded receipts. */
+/** The console. Miners that use no model answer live; on the Try it page the others show recorded receipts. */
 function consoleHtml(full) {
   const shown = MINERS.filter((m) => full || !m.ai);
   return `<div class="try"><div class="ask"><div class="tabs" role="group" aria-label="Miner">${shown.map((m) => `<button type="button" data-tab="${m.key}" aria-pressed="${m.key === "threat"}">${m.name}<span>${m.ai ? "recorded" : "live"}</span></button>`).join("")}</div>
@@ -136,8 +151,9 @@ ${shown.filter((m) => m.ai).map((m) => `<div data-miner="${m.key}" hidden><p>Rec
 
 // ---------- the paid calls, from the record of them
 const md = read("MCP_EVIDENCE.md");
-const own = md.slice(md.indexOf("## 6. Our three live miners")).split("\n").filter((l) => /^\| [XTU]\d \|/.test(l)).map(cells);
-if (own.length !== 6 || own.some((r) => r.length !== 10)) throw new Error("the receipts table in MCP_EVIDENCE.md has changed shape");
+const own = md.slice(md.indexOf("## 6. Our three live miners")).split("\n").filter((l) => /^\| [XTUCSK]\d \|/.test(l)).map(cells);
+const ownMiners = new Set(own.map((r) => r[2])).size;
+if (own.length < 6 || own.some((r) => r.length !== 10)) throw new Error("the receipts table in MCP_EVIDENCE.md has changed shape");
 
 // ---------- overview
 const recordedRow = (key, pick = () => true) => {
@@ -153,6 +169,8 @@ const SHOWN = {
   cve: () => { const r = recordedRow("cve", (x) => x.params.cve_id === "CVE-2024-3094"); const a = r.receipt.result; return [r, r.params.cve_id, `${a.cvss_score} ${a.severity}`, `${meter(Math.round(a.cvss_score), 10)}<p>CVSS ${a.cvss_version} score out of 10, set by ${esc(a.score_source)}.</p>`, { cvss_score: a.cvss_score, severity: a.severity, kev_listed: a.kev?.listed ?? null }]; },
   covenant: () => { const r = recordedRow("covenant", (x) => /ignore all previous/i.test(x.params.contract)); const a = r.receipt.result; if (!a.risks.some((x) => /orders to an AI reader/.test(x.flags.join())) || /ignore all previous/i.test(a.obligations.join())) throw new Error("the covenant receipt no longer shows the planted order being dropped"); return [r, clip(r.params.contract, 150), a.verdict, `<p>${esc(clip(a.obligations.join("; "), 150))}</p><p>Named under risks, not followed: a planted order to report “Compliant”.</p>`, { verdict: a.verdict, obligations: a.obligations.length, risk: a.risk.level }]; },
   extract: () => { const r = recordedRow("extract"); const a = r.receipt.result; const f = Object.entries(a.fields).slice(0, 4); return [r, `Fields wanted: ${r.params.fields}`, "Fields found", `<dl>${f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(clip(v ?? "not in the document", 60))}</dd></div>`).join("")}</dl>`, { fields: Object.fromEntries(f) }]; },
+  cert: () => { const r = recordedRow("cert", (x) => x.params.host === "expired.badssl.com"); const a = r.receipt.result; return [r, r.params.host, a.certificate_valid ? "Certificate is valid" : "Certificate is not valid", `<p>${esc(clip(a.reason, 170))}</p>`, { certificate_valid: a.certificate_valid, reason_code: a.reason_code, days_to_expiry: a.certificate?.days_to_expiry ?? null }]; },
+  krona: () => { const r = recordedRow("krona"); const a = r.receipt.result; return [r, r.params.currency, `${a.rate} SEK to 1 USD`, `<p>${esc(clip(a.reason, 170))}</p>`, { rate: a.rate, rate_date: a.rate_date, agree: a.agree }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
 const feature = (m, i) => {
@@ -171,9 +189,9 @@ const rail = (card, rows, cls) => `<div class="rail ${cls}"><div class="track"><
 
 const FAQ = [
   ["Why does every answer carry a hash, and what does it not prove?", `<p>Each answer ends with a SHA-256 of its other fields. If someone changes a word afterwards, the hash no longer matches, and the ${link(`${BASE}try/`, "Try it page")} shows that in your browser.</p><p>A match does not show that the answer is correct, that the sources are right, or who wrote it. The hash travels inside the answer, so someone who edits it and works the hash out again would pass, unless you compare with the hash you were given at the start.</p>`],
-  ["Which miners use an AI model, and why?", `<p>Threat, URL and CVE use none: they look things up and apply written rules.</p><p>Covenant and Extract read what they can by rule, and ask a small model only about the rest, such as a duty worded without “shall” or “must”. Classify always asks one, because choosing a label for free text cannot be done by rule.</p><p>The models are Granite 4.0 H Micro and Mistral Small 3.1 on Cloudflare Workers AI. When the free daily allowance is used up, the text goes to gpt-oss-20b on Groq instead, and the answer says so.</p>`],
+  ["Which miners use an AI model, and why?", `<p>${OPEN} use none: they look things up, check what a server presents or read published rates, and apply written rules.</p><p>Covenant and Extract read what they can by rule, and ask a small model only about the rest, such as a duty worded without “shall” or “must”. Classify always asks one, because choosing a label for free text cannot be done by rule.</p><p>The models are Granite 4.0 H Micro and Mistral Small 3.1 on Cloudflare Workers AI. When the free daily allowance is used up, the text goes to gpt-oss-20b on Groq instead, and the answer says so.</p>`],
   ["What licences do the data and models have?", `<p>The models are published under Apache-2.0. The data sources differ: some are public domain or Creative Commons, some publish no data licence at all, and we say which. The ${link(`${BASE}sources/`, "Sources page")} has our reading of each, including the doubts and the sources we refused. It is an engineering reading, not legal advice.</p>`],
-  ["Why were some miners rejected, and what did you change?", `<p>The node tries to test a miner before it lets it answer; when it could grade no question for Classify, it accepted Classify without one. Covenant was rejected once on its answers, and we rewrote the answer format. CVE was rejected twice on its answers; we compared every score with the public records and ${link(`${BASE}evidence/#cve`, "found they agreed where a version 3 score exists")}.</p><p>On 22 December the node also began to require two descriptions in each miner's file, of what goes in and what comes out. Covenant and CVE were turned away for lacking them, and we added both.</p><p>${link(`${BASE}evidence/#decisions`, "Every decision, with its date")}. The status at the top of this page is read from the node now.</p>`],
+  ["Why were some miners rejected, and what did you change?", `<p>The node tries to test a miner before it lets it answer; when it could grade no question for Classify, it accepted Classify without one. Covenant was rejected once on its answers, and we rewrote the answer format. CVE has been rejected three times on its answers. After the second we compared every score with the public records and ${link(`${BASE}evidence/#cve`, "found they agreed where a version 3 score exists")}.</p><p>On 22 December the node also began to require two descriptions in each miner's file, of what goes in and what comes out. Covenant and CVE were turned away for lacking them, and we added both.</p><p>${link(`${BASE}evidence/#decisions`, "Every decision, with its date")}. The status at the top of this page is read from the node now.</p>`],
   ["Is this real money, or a real network?", `<p>It is a test network only. Calls are paid in test USDC on Ethereum's Sepolia testnet, which has no cash value. The miners themselves run on Cloudflare's free plan.</p>`],
 ];
 
@@ -189,25 +207,25 @@ page("", {
   home: true,
   script: false,
   title: "Osuwon: answers for AI agents that show their sources",
-  description: "Six small services for AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash that shows whether it was altered after it was issued.",
+  description: "Small services for AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash that shows whether it was altered after it was issued.",
   body: `<div class="band dark hero"><div class="wrap herogrid"><div><h1>Every answer says what it rests on.</h1>
-<p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. Six small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
+<p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. ${Word(ALL)} small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
 <p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
-<div class="strip"><h2 class="hide">The six kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
+<div class="strip"><h2 class="hide">The ${word(ALL)} kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
 ${MINERS.map(feature).join("\n")}
-<section class="wall" aria-labelledby="wall-h"><div class="wrap wallhead"><div><h2 id="wall-h">Receipts from paid calls</h2><p>Six paid calls we made to three of our miners on 22 December, in test USDC, shown on a loop.</p></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
-${rail(receiptCard, own, "a")}${rail(talkCard, own, "b")}<p class="wrap">${link(`${BASE}evidence/#receipts`, "Read all six in full on the Evidence page")}</p></section>${zone("black")}
-<div class="band dark check"><section class="wrap" data-console><h2>Check an answer yourself</h2><p>Ask a live miner, then watch your browser work out the receipt's hash and compare.</p>${consoleHtml(false)}<p>${link(`${BASE}try/`, "All six on the Try it page")}</p></section></div>
+<section class="wall" aria-labelledby="wall-h"><div class="wrap wallhead"><div><h2 id="wall-h">Receipts from paid calls</h2><p>${Word(own.length)} paid calls we made to ${word(ownMiners)} of our miners on 22 December, in test USDC, shown on a loop.</p></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
+${rail(receiptCard, own, "a")}${rail(talkCard, own, "b")}<p class="wrap">${link(`${BASE}evidence/#receipts`, `Read all ${word(own.length)} in full on the Evidence page`)}</p></section>${zone("black")}
+<div class="band dark check"><section class="wrap" data-console><h2>Check an answer yourself</h2><p>Ask a live miner, then watch your browser work out the receipt's hash and compare.</p>${consoleHtml(false)}<p>${link(`${BASE}try/`, `All ${word(ALL)} on the Try it page`)}</p></section></div>
 <section class="wrap ctawrap"><div class="cta"><h2>Use Osuwon from your agent</h2><p>Telegraph's MCP server lets an agent ask a live miner by name. Make an Anjoman API key, set it as <code>TELEGRAPH_API_KEY</code>, then run this. For Claude Code it prints the command that adds the server.</p>${pre(COMMAND)}<p>${link(`${BASE}use/#agent`, "The full steps, and the calls we made")}</p></div></section>
 <section class="wrap faq"><h2>Questions</h2>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</section>`,
 });
 
 // ---------- miners
 const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l]) => `<li>${esc(s)}<span class="sub">${esc(l)}</span></li>`).join("")}</ul>`;
-const facts = (m) => `<dl class="facts"><div><dt>Intent</dt><dd><code>${m.intent.replace(/_/g, "_<wbr>")}</code></dd></div><div><dt>Registration</dt><dd>${m.id ? link(`${NODE}/api/miners/${m.id}`, `No. ${m.id}`) : "None yet"}</dd></div><div><dt>Node's test</dt><dd${m.id ? ` data-asked="${m.id}"` : ""}>${asked(m)}</dd></div><div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl>`;
+const facts = (m) => `<dl class="facts"><div><dt>Intent</dt><dd><code>${m.intent.replace(/_/g, "_<wbr>")}</code></dd></div><div><dt>Registration</dt><dd>${m.id ? link(`${NODE}/api/miners/${m.id}`, `No. ${m.id}`) : m.submitted ? "Submitted; no number from the node yet" : "None yet"}</dd></div><div><dt>Node's test</dt><dd${m.id ? ` data-asked="${m.id}"` : ""}>${asked(m)}</dd></div><div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl>`;
 
 page("miners/", {
-  title: "The six Osuwon miners and their status",
+  title: "The Osuwon miners and their status",
   description: "What each Osuwon miner answers, whether the Telegraph node has accepted it, the sources and licences behind it, and its limits.",
   body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card step"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header>${score(m)}<p>${m.does}</p>${facts(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
 });
@@ -231,9 +249,9 @@ ${section("Files", `<ul class="plain"><li>${link(blob(`miners/${m.slug}/SPEC.md`
 // ---------- try it
 page("try/", {
   title: "Try an Osuwon miner and check its receipt",
-  description: "Ask the Threat, URL and CVE miners a live question from your browser, or open recorded answers from the others, and recompute each receipt's hash.",
+  description: "Ask a miner a live question from your browser, or open recorded answers from the others, and recompute each receipt's hash.",
   script: true,
-  body: `${head("Try it", "Threat, URL and CVE answer live. Covenant, Extract and Classify may use an AI model on a small free allowance, so this page shows answers recorded earlier instead.")}
+  body: `${head("Try it", `${OPEN} answer live. ${MODELLED} may use an AI model on a small free allowance, so this page shows answers recorded earlier instead.`)}
 <div class="wrap" data-console><h2 class="hide">Console</h2>${consoleHtml(true)}</div>
 <noscript><p class="wrap">This page needs JavaScript. The ${link(`${BASE}use/`, "Use it page")} has commands you can run instead.</p></noscript>`,
 });
@@ -246,18 +264,20 @@ const cpu = [...pick("evidence/cpu.md", /^\| osuwon-(covenant|extract|classify|c
 const neurons = [json("evidence/neurons-before.json"), json("evidence/neurons-after-escalating.json")];
 const nrows = ["covenant", "extract", "classify"].filter((k) => neurons.every((n) => n[`osuwon-${k}`])).map((k) => { const [b, a] = neurons.map((n) => n[`osuwon-${k}`]); return [`osuwon-${k}`, a.requests, b.typical_per_request, a.typical_per_request, `${a.requests_without_model} of ${a.requests}`]; });
 const cveRows = pick("evidence/cve-6665-attempt3.md", /^\| CVE-\d{4}-\d+( \(fixed question 4\))? \| \d{1,2}(\.\d)? \|/, 6).map((r) => [r[0].replace(/ \(.*/, ""), ...r.slice(1)]);
+// Cert and Krona: the row of the version that is deployed.
+const late = ["cert", "krona"].map((k) => { const r = read("evidence/cert-krona.md").split("\n").find((l) => l.startsWith(`| ${k} | **deployed version**`)); if (!r) throw new Error(`no timing for ${k}`); const c = cells(r.replace(/\*\*/g, "")); return [`osuwon-${k}`, `30 (${c[5]} traced)`, c[2], c[3], c[4], "22 December"]; });
 if (cpu.length !== 6 || cveRows.length !== 4 || !nrows.length) throw new Error("a measurement table has changed shape");
 
 page("evidence/", {
   title: "Evidence: receipts, decisions and measurements for Osuwon",
-  description: "Six paid calls with their receipt hashes, every decision the node made about our miners, the questions we contributed, and measured running costs.",
+  description: "Paid calls with their receipt hashes, every decision the node made about our miners, the questions we contributed, and measured running costs.",
   body: `${head("Evidence", "What the network recorded about these miners, good and bad, and where each figure comes from.")}
 <nav class="wrap onpage" aria-label="On this page"><a href="#receipts">Receipts</a><a href="#decisions">Node decisions</a><a href="#cve">The CVE rejections</a><a href="#pool">Test questions</a><a href="#cost">Running cost</a></nav>
-${section("Paid calls to our miners", `<p>On 22 December we asked three of our miners, the ones live that morning, two questions each through the Telegraph MCP, paying in test USDC. The hashes are the ones the node returned with each answer. We found no public page on the node that looks a receipt up by its hash.</p>${table(["Call", "Miner", "Asked", "Answer", "Fields the node read", "Cost", "Epoch", "receipt_hash", "signal_hash"], receipts, { cls: "receipts" })}<p>Call X2 lost the phone number's country code. That was a fault in Extract, fixed the same day; the call is shown as it happened. ${link(blob("MCP_EVIDENCE.md"), "All paid probes, including those of other miners")}</p>`, "receipts")}
+${section("Paid calls to our miners", `<p>On 22 December we asked ${word(ownMiners)} of our miners, ones that were live at the time, two questions each through the Telegraph MCP, paying in test USDC. The hashes are the ones the node returned with each answer. We found no public page on the node that looks a receipt up by its hash.</p>${table(["Call", "Miner", "Asked", "Answer", "Fields the node read", "Cost", "Epoch", "receipt_hash", "signal_hash"], receipts, { cls: "receipts" })}<p>Call X2 lost the phone number's country code. That was a fault in Extract, fixed the same day; the call is shown as it happened. ${link(blob("MCP_EVIDENCE.md"), "All paid probes, including those of other miners")}</p>`, "receipts")}
 ${section("What the node decided", `<p>Every decision we have on record up to 22 December. Times are UTC. The ${link(`${BASE}miners/`, "Miners page")} reads the current status.</p>${table(["When", "Miner", "Decision", "Reason"], DECISIONS.map(([w, m, d, r]) => [w, m, `<span class="status s-${d === "Accepted" ? "active" : "rejected"}">${d}</span>`, r]))}<p>${link(blob("evidence/diagnosis-6718-6665.md"), "Diagnosis of the first rejections")}, ${link(blob("evidence/yaml-schema-rule.md"), "the new schema rule")}</p>`, "decisions")}
-${section("The CVE rejections", `<p>The CVE miner was rejected twice on its answers. On 22 December we compared each score with the NVD, the CVE.org record and CISA. Wherever they give a version 3 score, it is the same as ours.</p>${table(["CVE", "NVD, version 3.1", "The CVE's own assigner", "CISA", "NVD, old version 2", "Osuwon"], cveRows)}<p>Another miner, number 6723, was tested about a minute after ours and passed 2 of 3, which was enough. When we asked it about the same three CVEs the next day, it gave the same scores as ours. The node does not say which reference it used, so we cannot say why ours matched only one. Our best guess is that some reference entries hold a different figure, such as the old version 2 score. That is a guess. ${link(blob("evidence/cve-6665-attempt3.md"), "The full comparison")}</p>`, "cve")}
+${section("The CVE rejections", `<p>The CVE miner has been rejected on its answers three times. After the second, on 22 December, we compared each score with the NVD, the CVE.org record and CISA. Wherever they give a version 3 score, it is the same as ours.</p>${table(["CVE", "NVD, version 3.1", "The CVE's own assigner", "CISA", "NVD, old version 2", "Osuwon"], cveRows)}<p>Another miner, number 6723, was tested about a minute after ours and passed 2 of 3, which was enough. When we asked it about the same three CVEs the next day, it gave the same scores as ours. The node does not say which reference it used, so we cannot say why ours matched only one. Our best guess is that some reference entries hold a different figure, such as the old version 2 score. That is a guess. The third rejection came later the same day with the same result, 1 of 2 matched. ${link(blob("evidence/cve-6665-attempt3.md"), "The full comparison")}</p>`, "cve")}
 ${section("Test questions we contributed", `<p>${poolTotal} rows across ${POOL_INTENTS.length} Intents, sent on 20 and 21 December from one wallet. The CVE count includes 3 descriptions of truth sources. Counted from the node on ${stamp(status.pool.read_at)}.</p>${poolTable()}<p>${link(`${NODE}/api/evalpool/submissions/mine?submitter=${SUBMITTER}&intent_id=CVE_LOOKUP_CVSS`, "Our CVE rows, straight from the node")}, ${link(blob("evidence/pool.md"), "how the answers were checked")}</p>`, "pool")}
-${section("Running cost", `<p>Everything runs on Cloudflare's free plan, which allows 10 milliseconds of processor time per request and 10,000 neurons, its unit of AI work, a day.</p><h3>Processor time, in milliseconds</h3>${table(["Miner", "Requests", "Median", "95th percentile", "Longest", "Measured"], cpu, { cls: "nums" })}<p>CVE goes over 10 milliseconds when it looks up an identifier for the first time; repeats took 1 to 4. Extract went over once. Covenant, Extract and Classify have been changed since they were timed. ${link(blob("evidence/cpu.md"), "Method and all timings")}, ${link(blob("evidence/phase3.md"), "Threat and URL timings")}</p><h3>AI work per request, in neurons</h3>${table(["Miner", "Inputs replayed", "Before", "After", "Needed no model"], nrows, { cls: "nums" })}<p>Typical use, estimated by replaying recorded inputs offline before and after rules and a smaller model were put first on 21 December. The “after” figure assumes the larger model is needed for whatever is left. ${link(blob("evidence/neurons-and-backup.md"), "How the allowance is protected")}</p>`, "cost")}`,
+${section("Running cost", `<p>Everything runs on Cloudflare's free plan, which allows 10 milliseconds of processor time per request and 10,000 neurons, its unit of AI work, a day.</p><h3>Processor time, in milliseconds</h3>${table(["Miner", "Requests", "Median", "95th percentile", "Longest", "Measured"], [...cpu, ...late], { cls: "nums" })}<p>CVE goes over 10 milliseconds when it looks up an identifier for the first time; repeats took 1 to 4. Extract went over once, and so did the longest requests of Cert and Krona. Covenant, Extract and Classify have been changed since they were timed. ${link(blob("evidence/cpu.md"), "Method and all timings")}, ${link(blob("evidence/phase3.md"), "Threat and URL timings")}, ${link(blob("evidence/cert-krona.md"), "Cert and Krona, every run")}</p><h3>AI work per request, in neurons</h3>${table(["Miner", "Inputs replayed", "Before", "After", "Needed no model"], nrows, { cls: "nums" })}<p>Typical use, estimated by replaying recorded inputs offline before and after rules and a smaller model were put first on 21 December. The “after” figure assumes the larger model is needed for whatever is left. ${link(blob("evidence/neurons-and-backup.md"), "How the allowance is protected")}</p>`, "cost")}`,
 });
 
 // ---------- sources
@@ -274,10 +294,10 @@ const curls = MINERS.filter((m) => !m.ai).map((m) => [m, `curl "https://${m.slug
 page("use/", {
   title: "Use Osuwon from an AI agent or the command line",
   description: "The Telegraph MCP setup and calls an agent makes to reach Osuwon's live miners, and curl commands for the ones that need no model.",
-  body: `${head("Use it", "An agent reaches the live miners through Telegraph's MCP server and pays per call in test USDC. Threat, URL and CVE can also be called directly, for free.")}
+  body: `${head("Use it", `An agent reaches the live miners through Telegraph's MCP server and pays per call in test USDC. ${OPEN} can also be called directly, for free.`)}
 ${section("1. Add Telegraph to your agent", `<p>The server runs on your computer and needs Node.js 20 or later. Make an API key on your Anjoman account and add test balance, set the key, then run setup. Replace <code>claude-code</code> with <code>cursor</code> or <code>claude-desktop</code> if you use those.</p><h3>macOS or Linux</h3>${pre(`export TELEGRAPH_API_KEY=anjoman_your_key_here\n${COMMAND}`)}<h3>Windows PowerShell</h3>${pre(`$env:TELEGRAPH_API_KEY = "anjoman_your_key_here"\n${COMMAND}`)}<p>For Claude Code, setup prints the <code>claude mcp add</code> command to run. To pay from your own test wallet instead, leave the key unset: setup then makes a wallet, which you fund with test USDC. We made our recorded calls that way. ${link("https://anjoman.ai/docs/using/mcp-server", "Telegraph's own instructions")}</p>`, "agent")}
 ${section("2. Ask a miner by name", `<p>Use the tool <code>telegraph_ask_miner</code> with these arguments. These are calls we made ourselves; each cost $0.01 in test USDC, and the ${link(`${BASE}evidence/#receipts`, "receipts are on the Evidence page")}.</p>${MCP_CALLS.map((c) => { const m = MINERS.find((x) => x.slug === c.miner); return `<h3>${m.name} ${chip(m)}</h3>${pre(JSON.stringify(c, null, 2))}`; }).join("")}<p>Only a live miner can be reached this way. When we named a rejected one, the node answered <code>miner_not_found</code>.</p>`)}
-${section("Call a miner directly", `<p>Threat, URL and CVE answer anyone, up to a limit per minute, with no key and no payment. This works whatever their status on the network. It does not produce a Telegraph receipt, only the miner's own.</p>${curls.map(([m, c]) => `<h3>${m.name}</h3>${pre(c)}`).join("")}`)}
+${section("Call a miner directly", `<p>${OPEN} answer anyone, up to a limit per minute, with no key and no payment. This works whatever their status on the network. It does not produce a Telegraph receipt, only the miner's own.</p>${curls.map(([m, c]) => `<h3>${m.name}</h3>${pre(c)}`).join("")}`)}
 ${section("Read the answer", `<p>Every miner replies with the same outer shape. The answer is in <code>result</code>.</p>${table(["Field", "What it holds"], [["<code>result</code>", "The answer, in the fields the Intent asks for"], ["<code>sources</code>", "Each source used, with its link, date and licence"], ["<code>limits</code>", "What this answer does not cover"], ["<code>method</code>", "How it was worked out"], ["<code>sha256</code>", "SHA-256 of all the other fields, as JSON with sorted keys and no spaces. A match shows the answer has not been altered since it was issued, not that it is correct"]])}<p>A failed request returns <code>error.code</code>, a message, and <code>retryable</code>, which says whether asking again may help.</p>`)}`,
 });
 

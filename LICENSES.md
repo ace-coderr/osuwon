@@ -85,3 +85,13 @@ written. The descriptor cannot be withdrawn by the uploader. If the Shodan terms
 | OSV: CVE records converted from NVD and CVE List data | cve, only when NVD cannot answer | CC-BY-4.0 (OSV data page) | attributed and linked in `sources` |
 | Wikipedia article text, through Wikipedia's API | extract, covenant, only for a link the caller sends | CC BY-SA 4.0 | returned with the article's link |
 | `wrangler`, `typescript`, `js-yaml`, `@types/node` | build and tests only | MIT, Apache-2.0, MIT, MIT | not shipped in the Workers |
+
+## Used by osuwon-cert and osuwon-krona (2026-12-22)
+| Item | Used by | Licence | Condition met |
+|---|---|---|---|
+| Sveriges Riksbank, SWEA API (series SEKUSDPMI) | krona | free of charge; data may be adapted and used without permission; rates are indicative, not for transactions | its figure is passed through unchanged and named; figures calculated here are called ours, as its FAQ says not to name the Riksbank for processed statistics; the answer says not for transactions |
+| European Central Bank, euro reference rates | krona | free use with the source cited; if sold, say it is free at the ECB site; state changes | cited; the answer and the miner's description say it is free at ecb.europa.eu; the krona per dollar figure is called a calculation |
+| The checked host's own TLS handshake | cert | no third-party data | nothing is stored |
+| Cloudflare's certificate verification of outbound requests | cert | a platform feature under Cloudflare's service terms | used as a check; no data is republished |
+| crt.sh (Sectigo) | **not used** | website terms: personal, non-commercial use only, no automated access | refused |
+| SSLMate Cert Spotter, unauthenticated | **not used** | personal or evaluation purposes only | refused |

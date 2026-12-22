@@ -53,10 +53,11 @@
     setTimeout(() => later(next), 300);
   });
 
-  const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/", IDS = [6719, 6720, 6716, 6718, 6665, 6717];
+  const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/";
   const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pending evaluation", deregistered: "Withdrawn" };
   const count = document.querySelector("[data-live]");
-  const wanted = count ? IDS : IDS.filter((id) => document.querySelector(`[data-status="${id}"],[data-asked="${id}"]`));
+  // The numbers to ask about are the ones the page was built with; a miner the node had not listed then has none yet.
+  const wanted = [...new Set($("[data-status],[data-asked]").map((e) => Number(e.dataset.status || e.dataset.asked)))];
   if (!wanted.length) return;
   const time = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
   const cells = (k, n) => Array.from({ length: n }, (_, i) => { const c = document.createElement("i"); if (i < k) { c.className = "on"; c.style.setProperty("--i", i); } return c; });
@@ -94,7 +95,7 @@
     if (count && all.every(Boolean)) {
       const live = all.filter((m) => m.status === "active").length;
       count.textContent = live;
-      for (const e of $("[data-livemeter]")) e.replaceChildren(...cells(live, all.length));
+      for (const e of $("[data-livemeter]")) e.replaceChildren(...cells(live, e.childElementCount));
     }
   })();
 })();

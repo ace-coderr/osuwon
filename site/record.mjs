@@ -8,7 +8,11 @@ const fixed = {
   threat: { path: "/threat", param: "indicator", values: ["8.8.8.8", "1.1.1.1", "185.220.101.4", "malware.wicar.org"] },
   url: { path: "/url-scan", param: "url", values: ["https://www.google.com/", "https://example.com/", "http://malware.wicar.org/data/eicar.com"] },
   cve: { path: "/cve", param: "cve_id", values: ["CVE-2021-44228", "CVE-2024-3094", "CVE-2014-0160", "CVE-2017-0144"] },
+  cert: { path: "/cert", param: "host", values: ["google.com", "github.com", "expired.badssl.com", "self-signed.badssl.com"] },
+  krona: { path: "/krona", param: "currency", values: ["SEK"] },
 };
+// `node site/record.mjs cert krona` records only those and keeps the others as they are.
+const only = process.argv.slice(2);
 const picked = { covenant: [3, 4, 6, 10], extract: [3, 5, 7, 10], classify: [1, 7, 8, 10] };
 
 const jobs = [];
@@ -33,8 +37,8 @@ async function ask(job) {
   }
 }
 
-const byMiner = Object.groupBy(jobs, (j) => j.miner);
-const out = {};
+const byMiner = Object.groupBy(only.length ? jobs.filter((j) => only.includes(j.miner)) : jobs, (j) => j.miner);
+const out = only.length ? JSON.parse(readFileSync(new URL("site/data/recorded.json", root), "utf8")) : {};
 await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
   out[miner] = [];
   for (const job of list) {
@@ -44,6 +48,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m]])), null, 1) + "\n");
-console.log("saved", jobs.length, "answers");
+console.log("saved", Object.values(byMiner).flat().length, "answers");

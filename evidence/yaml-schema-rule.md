@@ -39,3 +39,7 @@ New sha256: `0xc886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa`
 - Classify is registered (6717). An earlier version of this note said it was not.
 - Covenant was submitted again at 06:57 UTC with the file that has both schemas (hash `0xc886701f…`). The node took it: status `pending`, queued for its test.
 - CVE was submitted again at 07:16 UTC with both schemas and is queued. Classify was accepted at 07:47 UTC with no graded question (the node recorded its test as inconclusive); its `miner.yaml` has no schemas, so use `miner.v2.yaml` at its next edit.
+
+## CVE's resubmission, decided 2026-12-22 12:40 UTC
+`GET /api/miners/6665/validation`: `rejected`, `"answered 2 of 2; 1 of 2 graded answers matched the reference within tolerance; needs 2"`.
+This is the third rejection on answers. Nothing was changed or resubmitted.

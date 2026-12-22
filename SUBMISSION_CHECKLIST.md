@@ -90,7 +90,7 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 ## Pool track (3 awards of $200; ranked by the count of distinct accepted items)
 
 ### What we have
-168 rows on the node, sent by `0xCf2c…71EE`: 148 `eligible` (145 question rows and 3 truth sources) and 20 round 2 rows sent on 22 December (4 admitted, 12 held for review, 3 waiting for the material check, 1 rejected). 126 prepared round 2 rows are not sent: the upload is paused, see [evidence/pool.md](evidence/pool.md).
+226 rows on the node, sent by `0xCf2c…71EE`: 152 `eligible` (145 round 1 question rows, 3 truth sources and 4 round 2 rows) and 74 more from round 2 sent on 22 December (33 admitted, 32 held for review, 5 waiting for the material check, 4 rejected). 68 prepared round 2 rows are not sent, see [evidence/pool.md](evidence/pool.md). The table below counts the 148 rows from 20 and 21 December.
 
 The eligible rows, by Intent:
 
@@ -131,7 +131,7 @@ The full wording is at the top of [evidence/pool.md](evidence/pool.md).
 ### The entry
 | Requirement | State | Notes |
 |---|---|---|
-| One signed submission **per row**, by the wallet that sent it | Drafted, not filed | drafted privately for the eligible and admitted rows, with a script; none signed or sent. The API takes 30 a minute. 68 of the drafts (code and contract rows) still need a mission-related MCP request |
+| One signed submission **per row**, by the wallet that sent it | Drafted, not filed | drafted privately for the eligible and admitted rows, with a script; none signed or sent. The API takes 30 a minute. some drafts (code and contract rows) still need a mission-related MCP request |
 | `contactName`, `contactEmail`, `discordUsername` | Set at filing | the script reads them when it sends; they are not stored with the drafts |
 | `details.mcp` (required) | Partly | filled for CVE, extraction and classification rows; code and contract rows still need a request |
 | `details.inventory`, `evidence` | Drafted | one per entry; no demo link yet |

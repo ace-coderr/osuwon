@@ -1,0 +1,20 @@
+{
+  "written": "before the first run of these cases against the real dataset",
+  "cases": [
+    { "ask": "Telstra", "recognised": true, "orders": [["Australia Post"], ["NAB", "Australian Taxation Office", "Australian Securities and Investments Commission", "Department of Industry, Science and Resources", "Department of the Prime Minister and Cabinet", "Services Australia", "Department of Home Affairs"], []] },
+    { "ask": "Microsoft", "recognised": true, "orders": [["Australia Post", "NAB"], ["Australian Taxation Office","Australian Securities and Investments Commission","Department of Industry, Science and Resources","Department of the Prime Minister and Cabinet","Services Australia","Department of Home Affairs"], []] },
+    { "ask": "Inghams", "recognised": true, "orders": [["Woolworths Group"], ["Endeavour Group"], []] },
+    { "ask": "woolworths", "recognised": true, "orders": [["Endeavour Group"], [], []] },
+    { "ask": "Commonwealth Bank", "recognised": true, "orders": [["Department of Home Affairs"], [], []] },
+    { "ask": "Tata Consultancy Services", "recognised": true, "orders": [["Bunnings"], ["Department of Defence", "National Emergency Management Agency"], []] },
+    { "ask": "Bank@Post", "recognised": true, "orders": [["NAB"], [], []] },
+    { "ask": "NAB", "recognised": true, "orders": [[], [], []] },
+    { "ask": "Home Affairs", "recognised": true, "orders": [[], [], []] },
+    { "ask": "Coles", "recognised": false, "orders": [[], [], []] },
+    { "ask": "Woolworths Holdings", "recognised": false, "orders": [[], [], []] },
+    { "ask": "Endeavour Energy", "recognised": false, "orders": [[], [], []] },
+    { "ask": "National Australia Day Council", "recognised": false, "orders": [[], [], []] },
+    { "ask": "Nabisco", "recognised": false, "orders": [[], [], []] },
+    { "ask": "Optus", "recognised": false, "orders": [[], [], []] }
+  ]
+}

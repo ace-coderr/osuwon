@@ -2,7 +2,7 @@
 
 Written 2026-12-22 from [RULES.md](RULES.md), checked against the live [rules page](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules),
 [submission API](https://anjoman.ai/docs/using/hackathon-submission-api) and [Integrations page](https://anjoman.ai/dashboard/integrations) the same day.
-Node figures were read about 12:50 UTC and will move. **Deadline: 1 January 2027, 23:59 UTC.**
+Node figures were read about 12:50 UTC (queue positions a little later) and will move. **Deadline: 1 January 2027, 23:59 UTC.**
 
 **Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
 
@@ -12,7 +12,7 @@ Node figures were read about 12:50 UTC and will move. **Deadline: 1 January 2027
    is our reading of the same rule). The whole Pool entry is at risk.
    Deleting the files now does not remove them from git history or from any copy already taken.
 2. **Only 4 of our 8 miners are live**, so only 4 can be counted today.
-3. **Nothing has been submitted**, there is no demo video, and no contact name, email or Discord name is on file.
+3. **No hackathon entry has been filed** that we know of, there is no demo video, and no contact name, email or Discord name is on file.
 4. **Classify scored 0** in the node's epoch 249 ranking. A counted capability needs 24 of 35 on quality.
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
@@ -24,9 +24,9 @@ Node figures were read about 12:50 UTC and will move. **Deadline: 1 January 2027
 | [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 6th, 0.50 (epoch 249) | **yes** |
 | [threat](miners/osuwon-threat/SPEC.md) | 6719 | THREAT_INTELLIGENCE_INDICATOR | live | 1 of 1 | 10th, 0.57 (epoch 249) | **yes** |
 | [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 16th, **0** (epoch 249) | **yes, weakest** |
-| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | pending, queued at 183 | not asked | none | no |
-| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | pending, queued at 191 | not asked | none | no |
-| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | pending, queued at 192 | not asked | none | no |
+| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | pending, queued at 175 | not asked | none | no |
+| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | pending, queued at 183 | not asked | none | no |
+| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | pending, queued at 184 | not asked | none | no |
 | [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 12:40 UTC (third time on answers) | 1 of 2 | none | no |
 
 Rank and score come from `GET /api/miners` on the node. They are the network's figures, not the hackathon's scorecard.
@@ -67,7 +67,7 @@ Consumption points, once per entrant:
 | Requirement | State | Notes |
 |---|---|---|
 | Installed from a platform on the Integrations page | Have | Claude Code, [section 6](MCP_EVIDENCE.md) |
-| Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract | Classify's calls (section 8) were made by our own script, not a listed client: redo them from Claude Code |
+| Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract | Classify's calls (section 8) came from our own small stdio client. The Integrations page lists "Any MCP client", so they may count; redoing them from Claude Code removes the doubt |
 | The same for cert and krona | Missing | Waiting until they are live. Covenant and CVE have none either |
 
 ### The entry form (one entry per registration, signed by the wallet that registered it, `0x935b…431e`)

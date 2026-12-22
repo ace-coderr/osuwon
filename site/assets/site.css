@@ -41,11 +41,11 @@ code,pre{font-family:var(--mono);font-size:.8em}
 .button:hover{background:#e3ad53}.button:disabled{opacity:.6;cursor:progress}
 .dial svg{display:block;width:100%;height:auto}
 .dial .plate{fill:var(--enamel)}
-.ticks path{stroke:var(--ink);stroke-linecap:butt}.ticks text{font:700 24px Archivo;font-stretch:110%;text-anchor:middle;fill:var(--ink)}
+.ticks path{stroke:var(--ink);stroke-linecap:butt}.ticks .num{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .face{position:relative;overflow:hidden}.needle{position:absolute;inset:0;fill:var(--needle);transform-origin:50% 82%;transform:rotate(var(--a));will-change:transform;transition:transform 1.6s var(--spring);animation:settle 2s var(--spring) .25s backwards}
 @keyframes settle{from{transform:rotate(-75deg)}}
 .hub{fill:var(--ink);stroke:var(--brass);stroke-width:4}
-.dial figcaption{text-align:center;margin-top:1rem}.dial strong{display:block;font-size:1.5rem;font-stretch:108%}.dial figcaption>span{color:#dfe2f5;font-size:.94rem}
+.dialcap{text-align:center;margin-top:1rem}.dialcap .big{display:block;font-size:1.5rem;font-weight:700;font-stretch:108%}.dialcap [data-read]{color:#dfe2f5;font-size:.94rem}
 
 main>section,main>.two,main>.detail{margin-top:clamp(3rem,6vw,4.75rem)}
 section>h2{margin-bottom:1.1rem}section>p{max-width:44rem}section>p+*,section>*+p{margin-top:1.1rem}section>h3{margin:2rem 0 .8rem}

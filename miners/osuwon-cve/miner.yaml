@@ -17,6 +17,70 @@ circuit_cooldown_seconds: 30
 errors:
   message_path: error.message
   code_path: error.code
+input_schema:
+  type: object
+  required:
+    - cve_id
+  properties:
+    cve_id:
+      type: string
+      description: One CVE identifier in the form CVE-YYYY-NNNN, for example CVE-2024-3094.
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required:
+        - cve_id
+        - cvss_score
+        - severity
+        - description
+        - published
+        - references
+      properties:
+        cve_id: {type: string}
+        cvss_score: {type: [number, 'null'], minimum: 0, maximum: 10}
+        severity: {type: [string, 'null'], enum: [NONE, LOW, MEDIUM, HIGH, CRITICAL, null]}
+        cvss_version: {type: [string, 'null']}
+        cvss_vector: {type: [string, 'null']}
+        score_source: {type: [string, 'null']}
+        description: {type: [string, 'null']}
+        published: {type: [string, 'null']}
+        references: {type: array, items: {type: string}}
+        kev: {type: object, required: [listed], properties: {listed: {type: [boolean, 'null']}, date_added: {type: string}, due_date: {type: string}, required_action: {type: string}, checked_against: {type: string}}}
+        epss: {type: [object, 'null'], properties: {probability_30_days: {type: number}, percentile: {type: number}, date: {type: string}}}
+        note: {type: string}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string
 limitations:
   - code: RATE_PER_MINUTE
     message: 60 requests per minute

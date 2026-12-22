@@ -20,8 +20,8 @@
     later(next);
   });
 
-  const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/", IDS = [6719, 6720, 6716, 6718, 6665];
-  const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Waiting for the node", deregistered: "Withdrawn" };
+  const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/", IDS = [6719, 6720, 6716, 6718, 6665, 6717];
+  const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pending evaluation", deregistered: "Withdrawn" };
   const dial = document.querySelector("[data-dial]");
   const wanted = dial ? IDS : IDS.filter((id) => document.querySelector(`[data-status="${id}"],[data-asked="${id}"]`));
   if (!wanted.length) return;
@@ -38,8 +38,12 @@
     for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : "No question asked at the last attempt";
     for (const e of $(`[data-reason="${id}"]`)) {
       e.hidden = m.status !== "rejected";
+      if (e.hidden) continue;
+      // Rejected since the page was built: the block is empty until now.
+      if (!e.firstElementChild) e.innerHTML = "<h2>Why the node rejected it</h2><p>The node's words: <q data-words></q></p>";
       e.querySelector("[data-words]").textContent = m.reason || "none given";
-      e.querySelector("[data-schema]").hidden = !/input_schema is required/.test(m.reason || "");
+      const schema = e.querySelector("[data-schema]");
+      if (schema) schema.hidden = !/input_schema is required/.test(m.reason || "");
     }
   }
 

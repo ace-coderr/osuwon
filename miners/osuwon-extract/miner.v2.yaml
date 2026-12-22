@@ -1,0 +1,129 @@
+version: "1"
+kind: miner
+slug: osuwon-extract
+protocol: generic
+name: Osuwon Extract (fields from any document)
+description: >-
+  Extracts the fields you name from any document: receipts, invoices, emails, CVs, notices or news. Returns title,
+  content, url, named entities and the requested values as "name: value" pairs. A value is returned only if it
+  appears in the document; a missing field stays empty.
+base_url: https://osuwon-extract.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+input_schema:
+  type: object
+  required:
+    - content
+    - fields
+  properties:
+    content:
+      type: string
+      description: The whole document text, or a link to it on an allowed public host.
+    fields:
+      type: string
+      description: 'The wanted field names, comma separated, for example: merchant, date, total.'
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required:
+        - title
+        - content
+        - url
+        - entities
+        - brief
+      properties:
+        title: {type: [string, 'null']}
+        content: {type: string}
+        url: {type: [string, 'null']}
+        entities: {type: array, items: {type: string}}
+        brief: {type: string, description: 'name: value pairs, at most 80 characters in all', maxLength: 80}
+        fields: {type: object, additionalProperties: {type: [string, 'null']}}
+        rates: {type: object, additionalProperties: {type: string}}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string
+limitations:
+  - code: MAX_CONTENT_LENGTH
+    message: content must be at most 8000 characters; text that is mostly figures is limited to about 2700
+    param: content
+    property: length
+    value_num: 8000
+    operator: lte
+  - code: RATE_PER_MINUTE
+    message: 20 requests per minute per caller
+    property: rate
+    value_num: 20
+    window_seconds: 60
+endpoints:
+  - path: /extract
+    external_path: /extract
+    method: POST
+    description: >-
+      Extract named fields from a document's text, or from a page at a link on an allowed public host. Send the
+      document itself as content and the wanted field names, comma separated, as fields.
+    intents: [CONTENT_EXTRACTION_GENERAL]
+    params:
+      body:
+        required:
+          - name: content
+            type: string
+            intents: ["*"]
+            description: "The document text copied word for word, or one https link to it. At most 8000 characters."
+          - name: fields
+            type: string
+            intents: ["*"]
+            description: "Names of the values to extract, comma separated, for example: merchant, date, total."
+semantics:
+  signal_mapping:
+    reason_field: result.brief
+  supported_intents:
+    - CONTENT_EXTRACTION_GENERAL
+intent_mapping:
+  CONTENT_EXTRACTION_GENERAL:
+    endpoint: /extract
+    input:
+      content: { from: content, how: "The whole document text exactly as given, or the link to it." }
+      fields: { from: fields, how: "The field names asked for, comma separated." }
+    output:
+      title: { path: result.title }
+      content: { path: result.content }
+      url: { path: result.url }
+      entities: { path: result.entities }
+      brief: { path: result.brief }

@@ -21,7 +21,7 @@ The node does not publish the schema, and the documentation (YAML Configuration,
 | extract | 6716, live | no | **would fail** |
 | threat | 6719, live | no | **would fail** |
 | url | 6720, live | no | **would fail** |
-| classify | not registered | no | **would fail** |
+| classify | 6717, pending since 21 December | no | **would fail** |
 
 The three live ones stay active; the rule is applied when a YAML is submitted. They were not changed.
 
@@ -31,3 +31,9 @@ The three live ones stay active; the rule is applied when a YAML is submitted. T
 `tools/yaml-check/check.mjs` now applies the rule and checks that the schemas agree with the declared parameters and the mapped paths.
 
 New sha256: `0xc886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa` (was `0x37bf54d4...`).
+
+## Since then (22 December, about 07:00 UTC)
+
+- `miners/osuwon-cve/miner.yaml` now has both schemas. Six live answers, including an unknown and a rejected CVE, fit them. It is ready to be submitted again.
+- Extract, threat, URL and classify keep their `miner.yaml` unchanged, because the node checks that file against the hash registered with it. Each has a `miner.v2.yaml` with both schemas, to be submitted **only at that miner's next edit**.
+- Classify is registered (6717). An earlier version of this note said it was not.

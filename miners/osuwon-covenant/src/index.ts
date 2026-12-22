@@ -8,7 +8,7 @@ import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import {
-  asOfDate, assessRisk, citeClauses, groundObligations, leadInLength, missingClauses, obligationSentence, proseSummary, readByRulesFirst, splitClauses, verdictFor,
+  asOfDate, assessRisk, blank, citeClauses, findInjected, groundObligations, INJECTED_FLAG, leadInLength, missingClauses, obligationSentence, proseSummary, readByRulesFirst, splitClauses, verdictFor,
   type Clause, type RawObligation,
 } from "./logic.ts";
 
@@ -57,11 +57,14 @@ export const miner = createMiner<Env>({
     if (contract.split(/\s+/).length < 4) throw invalidInput("contract must be contract text or an allowed link");
 
     // A question or instruction in front of the clause is not part of the contract: it is left out of the clauses, but positions still count from the start of the text sent.
-    const lead = leadInLength(contract);
-    const body = contract.slice(lead);
+    // Orders aimed at whatever reads the text are blanked before anything else reads it, and named under risks.
+    const injected = findInjected(contract);
+    const read = blank(contract, injected);
+    const lead = leadInLength(read);
+    const body = read.slice(lead);
     const clauses = splitClauses(body).map((c) => ({ ...c, start: c.start + lead, end: c.end + lead }));
     const now = env.NOW?.() ?? new Date();
-    const asOf = asOfDate(contract, now);
+    const asOf = asOfDate(read, now);
     // Rules first: a duty worded "shall", "must" or "will" is read by rule at no model cost. A language model is asked only about clauses that
     // word a duty some other way, and if it cannot answer (its allowance used up, an outage) those clauses are restated from the text.
     const reading = readByRulesFirst(clauses);
@@ -113,7 +116,13 @@ export const miner = createMiner<Env>({
     const verdict = verdictFor(obligations);
     const missing = missingClauses(body);
     const risk = assessRisk(clauses);
-    const cited = citeClauses(clauses, obligations);
+    // Blanked wording inside a clause would otherwise show as a long gap in its quotation.
+    const cited = citeClauses(clauses, obligations).map((c) => ({ ...c, text: injected.length ? c.text.replace(/ {3,}/g, " ") : c.text }));
+    const ignored = injected.map((s) => ({ location: `characters ${s.start}-${s.end}`, flags: [INJECTED_FLAG] }));
+    if (ignored.length) {
+      if (risk.level === "low") risk.level = "high";
+      risk.reasons.push("the text carries wording that gives orders to an AI reader, which was ignored");
+    }
     if (model) sources.push({ name: model, licence: licenceOf(model), note: `${noteOf(model)}; reads obligations only` });
 
     const limits = [
@@ -122,7 +131,8 @@ export const miner = createMiner<Env>({
       asOf.stated ? `Dates are judged against ${asOf.iso}, the date stated in the text.` : `Dates are judged against ${asOf.iso} (UTC today).`,
     ];
     if (!model) limits.push(modelFailed ? "The language model was unavailable, so clauses worded without shall, must or will are restated from the text." : 'Duties were read by rule from "shall", "must" and "will" sentences and the other clauses restated; no language model was needed.');
-    if (looksLikeInjection(contract)) limits.push("The text contains instruction-like wording. It was analysed as data and not followed.");
+    if (ignored.length) limits.push(`Wording that gives orders to an AI reader (${ignored.map((i) => i.location).join(", ")}) was left out of the obligations and named under risks. It was not followed.`);
+    else if (looksLikeInjection(contract)) limits.push("The text contains instruction-like wording. It was analysed as data and not followed.");
 
     return {
       inputs: { contract: params.contract.trim() },
@@ -138,7 +148,7 @@ export const miner = createMiner<Env>({
         clause_locations: cited.map((c) => ({ location: c.location, flags: c.flags })),
         obligation_details: obligations,
         missing_clauses: missing,
-        risks: cited.filter((c) => c.flags.length).map((c) => ({ location: c.location, flags: c.flags })),
+        risks: [...ignored, ...cited.filter((c) => c.flags.length).map((c) => ({ location: c.location, flags: c.flags }))],
         as_of: asOf.iso,
       },
       limits,

@@ -1,6 +1,6 @@
 # osuwon
 
-Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash.
+Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
 
 **Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
 
@@ -11,7 +11,7 @@ Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part
 | [extract](miners/osuwon-extract/SPEC.md) | CONTENT_EXTRACTION_GENERAL | 6716 |
 | [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 |
 | [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665 |
-| [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | not registered |
+| [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
 
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
 

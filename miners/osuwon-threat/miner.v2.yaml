@@ -1,0 +1,112 @@
+version: "1"
+kind: miner
+slug: osuwon-threat
+protocol: generic
+name: Osuwon Threat (indicator check with per-source evidence)
+description: >-
+  Checks one indicator against public threat-intelligence feeds and returns a yes or no with the evidence from each
+  source. An IPv4 address is checked against the IPsum aggregate of more than 30 blocklists (listed on at least 2) and
+  the Tor exit list; a domain or a URL's host against Cloudflare's security resolver; a file hash against CIRCL
+  hashlookup; a CVE against the CISA Known Exploited Vulnerabilities catalog. No language model is used. IPv6 addresses
+  and named actors are refused with a typed error rather than guessed.
+base_url: https://osuwon-threat.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 2
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+input_schema:
+  type: object
+  required:
+    - indicator
+  properties:
+    indicator:
+      type: string
+      description: An IPv4 address, domain, URL, file hash (MD5, SHA-1, SHA-256) or CVE identifier.
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required:
+        - malicious
+        - verdict
+        - indicator
+        - reason
+      properties:
+        malicious: {type: boolean}
+        verdict: {type: string, enum: [malicious, not_listed]}
+        indicator: {type: string}
+        indicator_type: {type: string}
+        reason: {type: string}
+        evidence: {type: array, items: {type: object, required: [source, checked, listed, detail], properties: {source: {type: string}, checked: {type: boolean}, listed: {type: [boolean, 'null']}, detail: {type: string}}}}
+        note: {type: string}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 120 requests per minute
+    property: rate
+    value_num: 120
+    window_seconds: 60
+endpoints:
+  - path: /threat
+    external_path: /threat
+    method: GET
+    description: >-
+      Whether an IPv4 address, domain, URL, file hash (MD5, SHA-1, SHA-256) or CVE identifier is reported as malicious
+      by public feeds, with each source's finding and a one-line reason.
+    intents: [THREAT_INTELLIGENCE_INDICATOR]
+    params:
+      query:
+        required:
+          - name: indicator
+            type: string
+            intents: ["*"]
+            description: "One indicator: an IPv4 address (185.220.101.4), a domain (malware.wicar.org), a URL, a file hash, or a CVE identifier."
+semantics:
+  signal_mapping:
+    label_field: result.verdict
+    reason_field: result.reason
+  supported_intents:
+    - THREAT_INTELLIGENCE_INDICATOR
+intent_mapping:
+  THREAT_INTELLIGENCE_INDICATOR:
+    endpoint: /threat
+    input:
+      indicator: { from: indicator, how: "The indicator exactly as given." }
+    output:
+      malicious: { path: result.malicious }

@@ -7,7 +7,7 @@
    "updated_at": "2026-12-22T05:47:18Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T06:11:45Z"
+   "read_at": "2026-12-22T06:56:48Z"
   },
   "6716": {
    "status": "active",
@@ -16,7 +16,16 @@
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-22T06:11:45Z"
+   "read_at": "2026-12-22T06:56:48Z"
+  },
+  "6717": {
+   "status": "pending",
+   "reason": null,
+   "yaml_hash": "da47c858ff208945ee1b6732c8f7c741c8c55cc2458e8c7f6877d6be152543fe",
+   "updated_at": "2026-12-21T06:19:14Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-22T06:56:48Z"
   },
   "6718": {
    "status": "rejected",
@@ -25,7 +34,7 @@
    "updated_at": "2026-12-22T05:34:29Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T06:11:45Z"
+   "read_at": "2026-12-22T06:56:48Z"
   },
   "6719": {
    "status": "active",
@@ -34,7 +43,7 @@
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-22T06:11:45Z"
+   "read_at": "2026-12-22T06:56:48Z"
   },
   "6720": {
    "status": "active",
@@ -43,11 +52,11 @@
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-22T06:11:45Z"
+   "read_at": "2026-12-22T06:56:48Z"
   }
  },
  "pool": {
-  "read_at": "2026-12-22T06:11:45Z",
+  "read_at": "2026-12-22T06:56:48Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",

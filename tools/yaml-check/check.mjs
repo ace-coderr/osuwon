@@ -24,14 +24,16 @@ const get = async (url, init) => {
 
 let bad = 0;
 for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuwon-covenant", "osuwon-extract", "osuwon-classify", "osuwon-cve", "osuwon-threat", "osuwon-url"]) {
-  const bytes = readFileSync(new URL(`miners/${name}/miner.yaml`, root));
+  // "osuwon-extract:v2" checks that miner's miner.v2.yaml, the file held back for its next updateMiner.
+  const [dir, v2] = name.split(":");
+  const bytes = readFileSync(new URL(`miners/${dir}/miner${v2 ? ".v2" : ""}.yaml`, root));
   const y = yaml.load(bytes.toString("utf8"));
   const problems = [];
   if (bytes.includes(13)) problems.push("file has CR line endings");
   only("root", y, ["version", "kind", "id", "slug", "protocol", "name", "description", "base_url", "docs", "auth", "endpoints", "semantics", "intent_mapping", "errors", "limitations", "input_schema", "output_schema", "polling", "cache_ttl_sec", "rate_limit_per_sec", "circuit_threshold", "circuit_cooldown_seconds", "on_chain"], problems);
   for (const k of ["version", "kind", "slug", "name", "base_url"]) if (!y[k]) problems.push(`missing ${k}`);
   if (y.version !== "1") problems.push("version must be the string 1");
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(y.slug) || y.slug !== name) problems.push("slug");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(y.slug) || y.slug !== dir) problems.push("slug");
   only("semantics", y.semantics, ["signal_mapping", "supported_intents"], problems);
   only("signal_mapping", y.semantics.signal_mapping, ["confidence_field", "label_field", "reason_field"], problems);
   for (const [i, l] of y.limitations.entries()) only(`limitations.${i}`, l, ["code", "message", "param", "property", "value_bytes", "value_num", "operator", "window_seconds"], problems);
@@ -86,7 +88,7 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuw
 
     // Every mapped path must exist in what the live miner answers.
     if (process.env.OFFLINE) continue;
-    const sampleFile = ["cases", "dec21c-fixed"].map((d) => new URL(`tools/node-check/${d}/${name}.json`, root)).find((f) => existsSync(f));
+    const sampleFile = ["cases", "dec21c-fixed"].map((d) => new URL(`tools/node-check/${d}/${dir}.json`, root)).find((f) => existsSync(f));
     const sample = JSON.parse(readFileSync(sampleFile, "utf8")).cases[0].params;
     const url = new URL(y.base_url + endpoint.external_path);
     if (endpoint.method === "GET") url.search = new URLSearchParams(sample);

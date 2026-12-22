@@ -1,5 +1,7 @@
 # Diagnosis of the two rejections (2026-12-21 12:20 UTC). Nothing resubmitted, nothing redeployed.
 
+> **Note added 2026-12-22.** The covenant fix proposed below was built and tested against pool rows we wrote ourselves. That made it look better than it is: see [covenant-blind-run.txt](covenant-blind-run.txt).
+
 Spend: 2 paid asks, $0.02 of the $0.20 cap (escrow spendable $0.19 after).
 
 ## What could not be done as asked

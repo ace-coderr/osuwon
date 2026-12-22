@@ -127,6 +127,7 @@ export const miner = createMiner<Env>({
 
     const limits = [
       "Reads only the text sent. It is not legal advice.",
+      'The risk level comes from a fixed list of wordings and misses others: "low" does not mean the text is safe.',
       "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
       asOf.stated ? `Dates are judged against ${asOf.iso}, the date stated in the text.` : `Dates are judged against ${asOf.iso} (UTC today).`,
     ];

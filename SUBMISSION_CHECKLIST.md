@@ -107,7 +107,7 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 ### Disclosure (send this with the entry)
 - All 145 question rows and their answers were in our public repository from the first push on 20 December (21:02 UTC) until 22 December,
   and **remain in git history**.
-- The 20 contract rows were used to test our covenant miner, and its rules were changed until it passed them.
+- The 20 contract rows were used to test our covenant miner, and its rules were changed until it passed them. Our earlier covenant scores (0.993, 1.000) were partly tuned that way. On 15 unseen contracts it got the risk level right on 5 ([record](evidence/covenant-blind-run.txt)).
 - We added rows to four Intents we also run miners for.
 - We uploaded three CVE truth sources while running a CVE miner; the node checks that miner against truth sources.
 

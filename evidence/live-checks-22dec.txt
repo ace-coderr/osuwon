@@ -1,3 +1,5 @@
+CORRECTION, 2026-12-22, about the covenant lines only (ten contracts, 1.000). Covenant's risk rules had been partly tuned on rows we ourselves submitted to the evaluation pool, and on these ten contracts, so these scores say little about contracts it has not seen. On 15 new contracts, written afterwards and run once, it got the risk level right on 5 and missed all 10 risky ones (evidence/covenant-blind-run.txt).
+
 === classify and extract: full 10-case checks
 osuwon-classify #1 pass 200 2745ms
 osuwon-classify #2 pass 200 1936ms

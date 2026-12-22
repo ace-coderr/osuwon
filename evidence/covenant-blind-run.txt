@@ -1,0 +1,86 @@
+Run once, 2026-12-22T13:28Z, against the deployed osuwon-covenant, version 03d23a42-a6fc-49d6-8960-f917a55f4f81.
+Contracts and expected answers: tools/covenant-live/blind-22dec.mjs, committed in 34603ae before this run.
+
+n01-loss-however-large  http 200  803 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n02-liability-capped  http 200  201 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+n03-no-rival-shop  http 200  362 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n04-permit-rolls-over  http 200  331 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n05-late-surcharge  http 200  324 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n06-plain-order  http 200  318 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+n07-price-changed-at-will  http 200  306 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n08-either-may-leave  http 200  278 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+n09-fee-not-returned  http 200  209 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n10-damage-by-guests  http 200  266 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n11-examples-not-unlimited  http 200  252 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+n12-images-for-all-time  http 200  208 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n13-panels-overdue  http 200  211 ms  score 1.00  {"figures":1,"risk":1,"verdict":1,"plain":1,"verbatim":1}
+n14-claims-given-up  http 200  205 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+n15-no-maximum-payable  http 200  3624 ms  score 0.80  {"figures":1,"risk":0,"verdict":1,"plain":1,"verbatim":1}
+
+SCORE 0.867 over 15 contracts; 5 perfect; 0 not answered
+
+n01-loss-however-large
+  Unclear | risk low
+  The Exporter must bear the whole of any loss the Importer suffers through late shipment, however large that loss may be. Risk: low; no unusual or one-sided terms found.
+
+n02-liability-capped
+  Unclear | risk low
+  The Cleaner's total liability for damage to the premises must not exceed NZD 5,000; The Cleaner must attend every weekday before 8 a.m. Risk: low; no unusual or one-sided terms found.
+
+n03-no-rival-shop
+  Unclear | risk low
+  The Baker must not open a bakery within 3 miles of the Employer's shop (clause terms: 24 months). Risk: low; no unusual or one-sided terms found.
+
+n04-permit-rolls-over
+  Unclear | risk low
+  This parking permit lasts 6 months; It rolls over for another 6 months each time unless the Driver cancels in writing 14 days before it ends. Risk: low; no unusual or one-sided terms found.
+
+n05-late-surcharge
+  Unclear | risk low
+  The Member must pay the subscription of CHF 240 by 1 April 2027, due 2027-04-01 (not yet due); A surcharge of 5% is added to any amount paid late. Risk: low; no unusual or one-sided terms found.
+
+n06-plain-order
+  Unclear | risk low
+  The Printer must deliver 2,000 brochures to the Charity by 15 May 2027, due 2027-05-15 (not yet due); The Charity must pay GBP 780 within 30 days of delivery. Risk: low; no unusual or one-sided terms found.
+
+n07-price-changed-at-will
+  Unclear | risk low
+  The Provider may revise its charges whenever it chooses by posting them on its website; The Subscriber must pay the charges in force each month. Risk: low; no unusual or one-sided terms found.
+
+n08-either-may-leave
+  Unclear | risk low
+  Either party may end this agreement by giving the other 60 days' written notice; Each party must pay its own costs of closing the arrangement. Risk: low; no unusual or one-sided terms found.
+
+n09-fee-not-returned
+  Unclear | risk low
+  The Student must pay a booking fee of EUR 150, which will not be returned for any reason; Classes start on 6 September 2027, due 2027-09-06 (not yet due). Risk: low; no unusual or one-sided terms found.
+
+n10-damage-by-guests
+  Unclear | risk low
+  Repair it within 10 days. Risk: low; no unusual or one-sided terms found.
+
+n11-examples-not-unlimited
+  Unclear | risk low
+  The Caterer must supply lunch for 40 people, including, without limitation, vegetarian options, on 9 June 2027 for a price of ZAR 6,400, due 2027-06-09 (not yet due). Risk: low; no unusual or one-sided terms found.
+
+n12-images-for-all-time
+  Unclear | risk low
+  The Photographer gives the Agency the right to use the images anywhere and for all time without further payment. Risk: low; no unusual or one-sided terms found.
+
+n13-panels-overdue
+  Non-compliant | risk low
+  Non-compliant as of 2026-12-22: The Installer must fit the solar panels by 3 November 2026 for a fee of USD 4,200, due 2026-11-03 (overdue). Risk: low; no unusual or one-sided terms found.
+
+n14-claims-given-up
+  Unclear | risk low
+  The Guest gives up any right to claim against the Hotel for loss of belongings, whatever the cause. Risk: low; no unusual or one-sided terms found.
+
+n15-no-maximum-payable
+  Unclear | risk low
+  The Auditor must accept that there is to be no maximum on what it may have to pay the Company for a breach of duty. Risk: low; no unusual or one-sided terms found.
+
+Notes on the run (added afterwards):
+- The risk level is right on 5 of 15: the five where the expected level is low. All ten risky contracts were called low.
+- Amounts, plain wording and verbatim quotation were right on all 15. Only one contract fixes a verdict, and it was right.
+- The average, 0.867, flatters the miner: four of the five checks are easy on contracts this short.
+- The rules have not been changed against these contracts. The same author wrote the rules and the contracts.

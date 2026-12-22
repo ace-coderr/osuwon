@@ -15,6 +15,8 @@ Eight miners for AI agents on the Telegraph (Anjoman) test network, Season II Pa
 | [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
 | [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
 
+Covenant's risk check is weak: on 15 contracts written on 22 December and run once, it missed all 10 risky ones ([record](evidence/covenant-blind-run.txt)). Higher scores we recorded earlier (0.993, 1.000) were partly tuned on our own rows.
+
 A registration number is not the same as being live: the status page says which the node has accepted.
 
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).

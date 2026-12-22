@@ -105,6 +105,7 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 `eligible` is the node's check, not the judges' acceptance.
 
 ### Disclosure (send this with the entry)
+- All 145 question rows were drafted with AI. They were labelled `executed_code`, `self_written` or `public_record`, not `generated`, and the pool documentation gives no way to change a label after upload. The answers were checked by running code, or by script against the text, NVD and the CISA KEV list.
 - All 145 question rows and their answers were in our public repository from the first push on 20 December (21:02 UTC) until 22 December,
   and **remain in git history**.
 - The 20 contract rows were used to test our covenant miner, and its rules were changed until it passed them. Our earlier covenant scores (0.993, 1.000) were partly tuned that way. That word list got 5 of 15 unseen risk levels right ([record](evidence/covenant-blind-run.txt)). It was replaced by a model judgement: 17 of 20 on a further unseen set, 9 of 10 risky caught ([record](evidence/covenant-risk-run.txt)).
@@ -118,7 +119,7 @@ The full wording is at the top of [evidence/pool.md](evidence/pool.md).
 |---|---|---|---|
 | Valid, distinct, useful | Partly | [evidence/pool.md](evidence/pool.md): highest overlap between prompts 0.32 within an Intent; all 47 CVE prompts are worded differently | Judges may still call 47 CVSS look-ups near-paraphrases |
 | **Not leaked** | **At risk** | rows removed from the current files on 22 December | they stay in git history; see "Disclosure" |
-| Provenance and reference validity | Partly | NVD snapshot, executed code, self-written text; 29 of 145 re-checked by hand | The re-check was ours, not independent; CVE scores are as of 20 December |
+| Provenance and reference validity | Partly | Text drafted with AI; answers checked by running code or by script; 29 of 145 re-checked by the same AI | No person or outside check; the labels sent do not say the text was drafted with AI; CVE scores are as of 20 December |
 | Scope, diversity, reproducibility | Have | seven Intents; [tools/pool](tools/pool) holds the method; rebuilding needs the private case files | |
 | Batch IDs, counts, provenance, review evidence | Partly | [upload log](evidence/pool-submissions.jsonl), [row ids](pool/row-ids.json) | no `details.inventory` written |
 | Measurement validity at least 28 of 40 | Partly | each row has a better and a worse answer | no baseline run showing the rows separate good from bad answers |

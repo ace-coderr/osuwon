@@ -1,4 +1,4 @@
-"""Builds the three model-Intent pools (contract audit, extraction, classification) from hand-written cases.
+"""Builds the three model-Intent pools (contract audit, extraction, classification) from cases drafted with AI.
 
 Each case is checked by script before it is written: figures quoted in the truth and the chosen answer must appear in the
 text they are about (or be listed as computed), extraction values must be verbatim substrings, classification evidence
@@ -12,7 +12,8 @@ import cases_contract, cases_extract, cases_classify, extras
 from build_code import emit, TODAY
 
 NUM = re.compile(r"\d[\d,\.]*\d|\d")
-SELF = "hand-written text; the answer was read off the text and every figure was checked against it by tools/pool/build_text.py"
+# Round 1 was sent with source_kind "self_written". The text was drafted with AI, so the right label was "generated".
+SELF = "text drafted with AI; the answer was read off the text and every figure was checked against it by tools/pool/build_text.py"
 
 
 def fail(case, msg):

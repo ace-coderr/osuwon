@@ -2,12 +2,13 @@
 
 ## Disclosure (added 2026-12-22)
 
+- **The rows were drafted with AI, and the labels sent with them do not say so.** All 145 question rows (question, reference answer, better answer, worse answer) were drafted with AI; the wording of the CVE rows comes from AI-drafted templates filled with NVD and CISA KEV values. They were uploaded as `executed_code` (44), `self_written` (54) and `public_record` (47), and none as `generated`. `executed_code` and `public_record` say how an answer was checked or where its facts come from, not who wrote the text, and `self_written` reads as if a person wrote it. The node classes the `executed_code` and `self_written` rows `unverified`, the class a `generated` row gets; it classes the 47 `public_record` rows `attested`, because they carry an NVD link, which a `generated` row would not have been. The pool documentation gives no way to change this after upload: a row that already has a truth cannot be replaced, the same texts sent again count as a duplicate, and we found no documented way to withdraw a row.
 - **The rows were public.** All 145 question rows, with their reference answer, better answer and worse answer, were in this public repository from the first push on 2026-12-20 (21:02 UTC) until 2026-12-22. So were the files they were written in. They were removed from the current files on 2026-12-22 and **remain in git history**, which we have not rewritten. Anyone could have read or copied them, and still can.
 - **20 rows were used to test one of our miners.** The 20 contract rows were the test set for `osuwon-covenant`, and its rules were changed on 2026-12-21 until it passed them. Scores we reported for it from ten contracts of our own (0.993, then 1.000) overstated it. On 15 contracts written on 2026-12-22 after the last rule change, and run once, it got the risk level right on 5 and missed all 10 risky ones ([covenant-blind-run.txt](covenant-blind-run.txt)). The word list has since been replaced by a model judgement, which got 17 of 20 levels right on a further unseen set, with 9 of 10 risky contracts caught ([covenant-risk-run.txt](covenant-risk-run.txt)). A few sentences of pool rows were also reused in other tests and notes.
 - **We add questions to Intents we mine.** We run miners for contract audit, extraction, classification and CVE look-up, and sent rows to all four pools.
 - **We uploaded CVE truth sources while running a CVE miner.** On 2026-12-21, after `osuwon-cve` (6665) was rejected, we uploaded three truth sources for `CVE_LOOKUP_CVSS`, the Intent that miner serves. The node takes the reference our miner is checked against from truth sources, so this could affect our own result. One of the three reads NVD, the same source our miner reads.
 
-Still public: the counts, the row ids ([pool/row-ids.json](../pool/row-ids.json)), how the rows were made and checked, and the case names listed under the hand re-check. The questions and answers are now kept in a private folder and can be shown to reviewers on request.
+Still public: the counts, the row ids ([pool/row-ids.json](../pool/row-ids.json)), how the rows were made and checked, and the case names listed under the second pass. The questions and answers are now kept in a private folder and can be shown to reviewers on request.
 
 Checked against the node on 2026-12-22 at 13:36 UTC: all 145 ids in that file match a row the node holds as ours, and every one is `eligible`. The node lists 148 under our address; the other 3 are CVE entries that are not in the file.
 
@@ -37,22 +38,26 @@ State of the 145 rows right after the last batch (`node tools/pool/report.mjs --
 - Our rows: `https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE&intent_id=<INTENT>`
 - The pool per Intent: `https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=<INTENT>` (counts by state, `eligible_submitters`, `active_snapshot`)
 
-## How the truths were checked (provenance)
+## How the answers were checked
 
-| Intent | Provenance label | Check |
+The text of every row was drafted with AI. The label column is what was sent with the upload.
+
+| Intent | Label sent | Check |
 |---|---|---|
 | `CVE_LOOKUP_CVSS` | `public_record` with the NVD record URL | NVD API 2.0 snapshot and CISA KEV catalogue 2026.12.18, both fetched 2026-12-20 (the snapshot is kept with the private rows); every score, severity and date is read from the snapshot |
 | `CODE_PATCH_VERIFY_GENERAL`, `REGRESSION_VERIFY_GENERAL`, `CODE_REVIEW_GENERAL` | `executed_code` | both versions run (Python 3.13 `-I`, Node 24); the build stops if a real output differs from the case file (`tools/pool/build_code.py`; the case files are private) |
-| `CONTRACT_OBLIGATION_AUDIT_GENERAL`, `CONTENT_EXTRACTION_GENERAL`, `TEXT_CLASSIFICATION_GENERAL` | `self_written` | original text; figures, extracted values and deciding phrases are script-checked against the text (`tools/pool/build_text.py`) |
+| `CONTRACT_OBLIGATION_AUDIT_GENERAL`, `CONTENT_EXTRACTION_GENERAL`, `TEXT_CLASSIFICATION_GENERAL` | `self_written` | the answer was read off the text by the AI that drafted it; figures, extracted values and deciding phrases are script-checked against the text (`tools/pool/build_text.py`) |
 
 Row quality gates before upload (`tools/pool/stats.py`, `validate.py`): highest prompt trigram-Jaccard 0.32 inside an Intent and 0.23 across Intents (limit 0.33); chosen longer than rejected in 50–60% of rows per Intent; 0 rule violations.
 
-## Audit: 20% re-checked by hand (29 of 145 rows)
+## Second pass: 20% re-checked (29 of 145 rows)
+
+An earlier version of this page called this a check by hand. No person did it: the same AI that drafted the rows re-checked them, so it is not an independent review.
 
 Sample drawn with a fixed seed ([pool/audit-sample.json](../pool/audit-sample.json)). Result: **29 of 29 correct, 0 fixes needed.**
 
 - CVE (9 rows: CVE-2014-0160, 2018-7600, 2019-0708, 2019-11510, 2021-45046, 2022-1388, 2023-22515, 2023-34362, 2023-5217): NVD fetched again from scratch; every NVD-own score, the quoted v2 scores and every KEV date match the rows.
-- Code (9 rows: patch-mutable-default, patch-clamp, patch-join-path, patch-safe-divide, rev-default-list, rev-clamp-ok, reg-normalize-email, reg-format-price, reg-sum-reduce): the functions re-typed and re-run in fresh interpreters outside the build tools; the outputs quoted in the rows are the real ones.
+- Code (9 rows: patch-mutable-default, patch-clamp, patch-join-path, patch-safe-divide, rev-default-list, rev-clamp-ok, reg-normalize-email, reg-format-price, reg-sum-reduce): the functions typed out again and re-run in fresh interpreters outside the build tools; the outputs quoted in the rows are the real ones.
 - Text (11 rows: ext-address-missing-zip, ext-medication, ext-quoted-price, ext-percent-vs-amount, con-two-instalments, con-no-subcontract, con-retention, con-escalation-arbitration, cls-language-none-offered, cls-injection, cls-none-nonsense): read against the source text; each truth is stated by the text and each rejected answer is wrong for the reason the case gives.
 
 Caveat: NVD can re-score a CVE later, so the CVE truths are right as of 2026-12-20.
@@ -96,7 +101,7 @@ The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`
 
 ## Round 2 (prepared 2026-12-22, not uploaded)
 
-146 new rows, kept in a private folder. No question, answer or sample is in this repository. We run no miner on any of these six Intents. A pre-commit and commit-message check compares what is being committed with the private rows and blocks a match.
+146 new rows, kept in a private folder. No question, answer or sample is in this repository. We run no miner on any of these six Intents. The rows were drafted with AI, and all 146 are labelled `generated` in the file to be uploaded, so the node will class them `unverified`. How each answer was checked is recorded beside the row in the private folder (code run: 86; computed by script: 60); the upload format documents no field for it. A pre-commit and commit-message check compares what is being committed with the private rows and blocks a match.
 
 | Intent | Rows | How the truth was checked |
 |---|---|---|
@@ -108,7 +113,7 @@ The intent's `truth_sources` block now shows `admitted: 3` beside `eligible: 34`
 | `RETURN_POLICY_VERIFY_GENERAL` | 16 | dates, amounts and verdict computed by script from the question's inputs |
 | **Total** | **146** | 152 drafted, 6 dropped on review and not replaced |
 
-Code was run with Python 3.13.15 (`-I`) and Node; the build stops at the first result that differs from what the case expects. The sentences explaining a result were read, not machine-checked.
+Code was run with Python 3.13.15 (`-I`) and Node; the build stops at the first result that differs from what the case expects. The sentences explaining a result were read by the AI that drafted them, not by a person, and not machine-checked.
 
 Limits checked: every question is at most 400 characters (the length the judge reads). Highest prompt trigram-Jaccard is 0.32 inside round 2 and 0.31 against the round 1 rows (our limit: 0.33). The node's own duplicate and material checks have not run, because nothing has been uploaded.
 
@@ -119,7 +124,7 @@ Share of the 146 pairs a shortcut guesses right, choosing between the better and
 | Shortcut | Guesses right |
 |---|---|
 | the longer answer | 51% |
-| the one with more numbers | 47% |
+| the one with more numbers | 48% |
 | the one with more hedging words | 50% |
 | the one sharing more words with the question | 53% |
 | the one with longer words on average | 54% |
@@ -130,4 +135,4 @@ These figures are the result of editing, not how the rows first came out: in the
 
 ### Review
 
-30 rows drawn with a fixed seed were read in full: 3 were dropped and 4 corrected, mostly because an answer relied on something the question did not show. The same fault was then looked for elsewhere (the remaining invoice, service-level and return rows were read, question and reference answer): 3 more rows were dropped and several corrected. The other code rows were not re-read in full.
+30 rows drawn with a fixed seed were read in full: 3 were dropped and 4 corrected, mostly because an answer relied on something the question did not show. The same fault was then looked for elsewhere (the remaining invoice, service-level and return rows were read, question and reference answer): 3 more rows were dropped and several corrected. The other 70 code rows were then read in full: none was dropped and 19 were corrected, because an answer relied on an input or earlier code the question does not show, claimed something not quite true, or offered a wrong answer nobody would plausibly give. Both readings were done by the same AI, not by a person.

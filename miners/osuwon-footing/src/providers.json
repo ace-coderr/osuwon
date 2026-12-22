@@ -1,0 +1,1262 @@
+{
+ "version": "2026-12-22.1",
+ "note": "A pattern is a host name suffix (whole labels) or, after re:, a regular expression; txt entries are prefixes of a TXT record. A record that matches nothing is reported as unknown.",
+ "providers": [
+  {
+   "vendor": "Cloudflare",
+   "service": "Cloudflare DNS",
+   "ns": [
+    "ns.cloudflare.com",
+    "foundationdns.com",
+    "foundationdns.net",
+    "foundationdns.org"
+   ]
+  },
+  {
+   "vendor": "Cloudflare",
+   "service": "Cloudflare network",
+   "cname": [
+    "cdn.cloudflare.net"
+   ]
+  },
+  {
+   "vendor": "Cloudflare",
+   "service": "Cloudflare Email Routing",
+   "mx": [
+    "mx.cloudflare.net"
+   ],
+   "spf": [
+    "_spf.mx.cloudflare.net"
+   ]
+  },
+  {
+   "vendor": "Amazon",
+   "service": "Amazon Route 53",
+   "aliases": [
+    "AWS",
+    "Amazon Web Services"
+   ],
+   "ns": [
+    "re:(^|\\.)awsdns-\\d+\\.(com|net|org|co\\.uk)$"
+   ]
+  },
+  {
+   "vendor": "Amazon",
+   "service": "Amazon CloudFront",
+   "aliases": [
+    "AWS",
+    "Amazon Web Services"
+   ],
+   "cname": [
+    "cloudfront.net"
+   ]
+  },
+  {
+   "vendor": "Amazon",
+   "service": "Amazon Web Services hosting",
+   "aliases": [
+    "AWS",
+    "Amazon Web Services"
+   ],
+   "cname": [
+    "elb.amazonaws.com",
+    "amazonaws.com",
+    "elasticbeanstalk.com",
+    "awsglobalaccelerator.com",
+    "amplifyapp.com"
+   ]
+  },
+  {
+   "vendor": "Amazon",
+   "service": "Amazon SES",
+   "aliases": [
+    "AWS",
+    "Amazon Web Services"
+   ],
+   "mx": [
+    "re:^inbound-smtp\\.[a-z0-9-]+\\.amazonaws\\.com$"
+   ],
+   "spf": [
+    "amazonses.com"
+   ],
+   "txt": [
+    "amazonses:"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "service": "Microsoft 365",
+   "aliases": [
+    "M365",
+    "Office 365",
+    "Exchange Online"
+   ],
+   "mx": [
+    "mail.protection.outlook.com",
+    "mx.microsoft"
+   ],
+   "spf": [
+    "spf.protection.outlook.com"
+   ],
+   "txt": [
+    "ms="
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "service": "Microsoft Azure",
+   "aliases": [
+    "Azure"
+   ],
+   "ns": [
+    "azure-dns.com",
+    "azure-dns.net",
+    "azure-dns.org",
+    "azure-dns.info"
+   ],
+   "cname": [
+    "azureedge.net",
+    "azurefd.net",
+    "trafficmanager.net",
+    "azurewebsites.net",
+    "cloudapp.azure.com",
+    "cloudapp.net",
+    "azurestaticapps.net",
+    "windows.net",
+    "azure-api.net"
+   ]
+  },
+  {
+   "vendor": "Google",
+   "service": "Google Workspace",
+   "aliases": [
+    "G Suite",
+    "Gmail"
+   ],
+   "mx": [
+    "l.google.com",
+    "googlemail.com",
+    "smtp.google.com"
+   ],
+   "spf": [
+    "_spf.google.com"
+   ]
+  },
+  {
+   "vendor": "Google",
+   "service": "Google Cloud DNS",
+   "aliases": [
+    "Google Cloud",
+    "GCP"
+   ],
+   "ns": [
+    "googledomains.com"
+   ]
+  },
+  {
+   "vendor": "Google",
+   "service": "Google hosting",
+   "aliases": [
+    "Google Cloud"
+   ],
+   "cname": [
+    "ghs.googlehosted.com",
+    "googlehosted.com",
+    "ghs.google.com"
+   ]
+  },
+  {
+   "vendor": "Google",
+   "service": "Google (domain verification)",
+   "txt": [
+    "google-site-verification=",
+    "google-gws-recovery-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Akamai",
+   "service": "Akamai Edge DNS",
+   "ns": [
+    "akam.net"
+   ]
+  },
+  {
+   "vendor": "Akamai",
+   "service": "Akamai delivery",
+   "cname": [
+    "edgekey.net",
+    "edgesuite.net",
+    "akamaiedge.net",
+    "akamaized.net",
+    "akamai.net",
+    "akadns.net",
+    "akamaihd.net"
+   ]
+  },
+  {
+   "vendor": "Fastly",
+   "service": "Fastly",
+   "cname": [
+    "fastly.net",
+    "fastlylb.net"
+   ]
+  },
+  {
+   "vendor": "Imperva",
+   "service": "Imperva",
+   "aliases": [
+    "Incapsula",
+    "Thales"
+   ],
+   "ns": [
+    "impervadns.net"
+   ],
+   "cname": [
+    "incapdns.net",
+    "impervadns.net"
+   ]
+  },
+  {
+   "vendor": "Sucuri",
+   "service": "Sucuri",
+   "cname": [
+    "sucuri.net"
+   ]
+  },
+  {
+   "vendor": "bunny.net",
+   "service": "bunny.net CDN",
+   "cname": [
+    "b-cdn.net"
+   ]
+  },
+  {
+   "vendor": "Edgio",
+   "service": "Edgio CDN",
+   "aliases": [
+    "Edgecast"
+   ],
+   "cname": [
+    "edgecastcdn.net"
+   ]
+  },
+  {
+   "vendor": "Vercara",
+   "service": "UltraDNS",
+   "aliases": [
+    "Neustar"
+   ],
+   "ns": [
+    "ultradns.com",
+    "ultradns.net",
+    "ultradns.org",
+    "ultradns.biz",
+    "ultradns.info",
+    "ultradns.co.uk"
+   ]
+  },
+  {
+   "vendor": "IBM",
+   "service": "NS1 DNS",
+   "aliases": [
+    "NS1"
+   ],
+   "ns": [
+    "nsone.net"
+   ]
+  },
+  {
+   "vendor": "Oracle",
+   "service": "Oracle Dyn DNS",
+   "aliases": [
+    "Dyn"
+   ],
+   "ns": [
+    "dynect.net"
+   ]
+  },
+  {
+   "vendor": "Oracle",
+   "service": "Oracle mail sending",
+   "spf": [
+    "oraclecloud.com",
+    "oracleemaildelivery.com",
+    "responsys.net"
+   ]
+  },
+  {
+   "vendor": "Verisign",
+   "service": "Verisign DNS",
+   "ns": [
+    "verisigndns.com"
+   ]
+  },
+  {
+   "vendor": "F5",
+   "service": "F5 Distributed Cloud DNS",
+   "ns": [
+    "f5clouddns.com"
+   ]
+  },
+  {
+   "vendor": "GoDaddy",
+   "service": "GoDaddy DNS and mail",
+   "ns": [
+    "domaincontrol.com"
+   ],
+   "mx": [
+    "secureserver.net"
+   ],
+   "spf": [
+    "secureserver.net"
+   ]
+  },
+  {
+   "vendor": "Namecheap",
+   "service": "Namecheap DNS and forwarding",
+   "ns": [
+    "registrar-servers.com"
+   ],
+   "mx": [
+    "registrar-servers.com"
+   ],
+   "spf": [
+    "spf.efwd.registrar-servers.com"
+   ]
+  },
+  {
+   "vendor": "CSC",
+   "service": "CSC DNS",
+   "aliases": [
+    "Corporation Service Company"
+   ],
+   "ns": [
+    "cscdns.net",
+    "cscdns.uk"
+   ]
+  },
+  {
+   "vendor": "MarkMonitor",
+   "service": "MarkMonitor DNS",
+   "ns": [
+    "markmonitor.com",
+    "markmonitor.zone"
+   ]
+  },
+  {
+   "vendor": "DNSimple",
+   "service": "DNSimple",
+   "ns": [
+    "dnsimple.com"
+   ]
+  },
+  {
+   "vendor": "DigiCert",
+   "service": "DNS Made Easy",
+   "ns": [
+    "dnsmadeeasy.com"
+   ]
+  },
+  {
+   "vendor": "Gandi",
+   "service": "Gandi DNS and mail",
+   "ns": [
+    "gandi.net"
+   ],
+   "mx": [
+    "gandi.net"
+   ]
+  },
+  {
+   "vendor": "OVHcloud",
+   "service": "OVHcloud DNS",
+   "aliases": [
+    "OVH"
+   ],
+   "ns": [
+    "ovh.net"
+   ]
+  },
+  {
+   "vendor": "DigitalOcean",
+   "service": "DigitalOcean DNS",
+   "ns": [
+    "digitalocean.com"
+   ]
+  },
+  {
+   "vendor": "Alibaba",
+   "service": "Alibaba Cloud DNS",
+   "ns": [
+    "alidns.com",
+    "hichina.com"
+   ]
+  },
+  {
+   "vendor": "Telstra",
+   "service": "Telstra DNS",
+   "ns": [
+    "telstra.net",
+    "telstra.com.au"
+   ]
+  },
+  {
+   "vendor": "Optus",
+   "service": "Optus DNS",
+   "ns": [
+    "optusnet.com.au",
+    "optus.net.au"
+   ]
+  },
+  {
+   "vendor": "TPG",
+   "service": "AAPT DNS",
+   "aliases": [
+    "AAPT"
+   ],
+   "ns": [
+    "connect.com.au"
+   ]
+  },
+  {
+   "vendor": "Wix",
+   "service": "Wix",
+   "ns": [
+    "wixdns.net"
+   ],
+   "cname": [
+    "wixdns.net"
+   ]
+  },
+  {
+   "vendor": "Proofpoint",
+   "service": "Proofpoint",
+   "mx": [
+    "pphosted.com",
+    "ppe-hosted.com"
+   ],
+   "spf": [
+    "pphosted.com",
+    "ppe-hosted.com"
+   ]
+  },
+  {
+   "vendor": "Mimecast",
+   "service": "Mimecast",
+   "mx": [
+    "mimecast.com",
+    "mimecast.co.za",
+    "mimecast-offshore.com"
+   ],
+   "spf": [
+    "mimecast.com",
+    "mimecast.co.za",
+    "mimecast-offshore.com"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "service": "Cisco Secure Email",
+   "aliases": [
+    "IronPort"
+   ],
+   "mx": [
+    "iphmx.com"
+   ],
+   "spf": [
+    "iphmx.com"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "service": "Cisco Webex",
+   "aliases": [
+    "Webex"
+   ],
+   "txt": [
+    "cisco-ci-domain-verification=",
+    "webexdomainverification.",
+    "ciscocidomainverification="
+   ]
+  },
+  {
+   "vendor": "Barracuda",
+   "service": "Barracuda Email Security",
+   "mx": [
+    "barracudanetworks.com"
+   ],
+   "spf": [
+    "barracudanetworks.com"
+   ]
+  },
+  {
+   "vendor": "Broadcom",
+   "service": "Symantec Email Security.cloud",
+   "aliases": [
+    "Symantec",
+    "MessageLabs"
+   ],
+   "mx": [
+    "messagelabs.com"
+   ],
+   "spf": [
+    "messagelabs.com"
+   ]
+  },
+  {
+   "vendor": "Forcepoint",
+   "service": "Forcepoint Email Security",
+   "mx": [
+    "mailcontrol.com"
+   ],
+   "spf": [
+    "mailcontrol.com"
+   ]
+  },
+  {
+   "vendor": "Trellix",
+   "service": "Trellix Email Security",
+   "aliases": [
+    "FireEye"
+   ],
+   "mx": [
+    "fireeyecloud.com"
+   ],
+   "spf": [
+    "fireeyecloud.com"
+   ]
+  },
+  {
+   "vendor": "Trend Micro",
+   "service": "Trend Micro Email Security",
+   "mx": [
+    "trendmicro.com",
+    "trendmicro.eu"
+   ],
+   "spf": [
+    "trendmicro.com",
+    "trendmicro.eu"
+   ]
+  },
+  {
+   "vendor": "Sophos",
+   "service": "Sophos Email",
+   "mx": [
+    "sophos.com"
+   ],
+   "spf": [
+    "sophos.com"
+   ],
+   "txt": [
+    "sophos-domain-verification="
+   ]
+  },
+  {
+   "vendor": "MailGuard",
+   "service": "MailGuard",
+   "mx": [
+    "mailguard.com.au"
+   ],
+   "spf": [
+    "mailguard.com.au"
+   ]
+  },
+  {
+   "vendor": "Zoho",
+   "service": "Zoho Mail",
+   "mx": [
+    "zoho.com",
+    "zoho.com.au",
+    "zoho.eu"
+   ],
+   "spf": [
+    "zoho.com",
+    "zoho.com.au",
+    "zcsend.net"
+   ]
+  },
+  {
+   "vendor": "Proton",
+   "service": "Proton Mail",
+   "mx": [
+    "protonmail.ch"
+   ],
+   "spf": [
+    "_spf.protonmail.ch"
+   ]
+  },
+  {
+   "vendor": "Fastmail",
+   "service": "Fastmail",
+   "mx": [
+    "messagingengine.com"
+   ],
+   "spf": [
+    "spf.messagingengine.com"
+   ]
+  },
+  {
+   "vendor": "Rackspace",
+   "service": "Rackspace Email",
+   "ns": [
+    "rackspace.com"
+   ],
+   "mx": [
+    "emailsrvr.com"
+   ],
+   "spf": [
+    "emailsrvr.com"
+   ]
+  },
+  {
+   "vendor": "Twilio",
+   "service": "Twilio SendGrid",
+   "aliases": [
+    "SendGrid"
+   ],
+   "spf": [
+    "sendgrid.net"
+   ]
+  },
+  {
+   "vendor": "Twilio",
+   "service": "Twilio",
+   "txt": [
+    "twilio-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Intuit",
+   "service": "Mailchimp",
+   "aliases": [
+    "Mailchimp",
+    "Mandrill"
+   ],
+   "spf": [
+    "spf.mandrillapp.com",
+    "servers.mcsv.net",
+    "rsgsv.net"
+   ],
+   "txt": [
+    "mandrill_verify."
+   ]
+  },
+  {
+   "vendor": "Sinch",
+   "service": "Mailgun",
+   "aliases": [
+    "Mailgun"
+   ],
+   "spf": [
+    "mailgun.org"
+   ]
+  },
+  {
+   "vendor": "Sinch",
+   "service": "Mailjet",
+   "aliases": [
+    "Mailjet"
+   ],
+   "spf": [
+    "spf.mailjet.com"
+   ]
+  },
+  {
+   "vendor": "ActiveCampaign",
+   "service": "Postmark",
+   "aliases": [
+    "Postmark"
+   ],
+   "spf": [
+    "spf.mtasv.net"
+   ]
+  },
+  {
+   "vendor": "SparkPost",
+   "service": "SparkPost",
+   "spf": [
+    "sparkpostmail.com"
+   ]
+  },
+  {
+   "vendor": "SMTP2GO",
+   "service": "SMTP2GO",
+   "spf": [
+    "spf.smtp2go.com"
+   ]
+  },
+  {
+   "vendor": "Brevo",
+   "service": "Brevo",
+   "aliases": [
+    "Sendinblue"
+   ],
+   "spf": [
+    "spf.sendinblue.com",
+    "spf.brevo.com"
+   ]
+  },
+  {
+   "vendor": "Campaign Monitor",
+   "service": "Campaign Monitor",
+   "spf": [
+    "createsend.com"
+   ]
+  },
+  {
+   "vendor": "Salesforce",
+   "service": "Salesforce",
+   "spf": [
+    "_spf.salesforce.com"
+   ],
+   "cname": [
+    "force.com",
+    "siteforce.com",
+    "salesforce.com"
+   ]
+  },
+  {
+   "vendor": "Salesforce",
+   "service": "Salesforce Marketing Cloud",
+   "aliases": [
+    "ExactTarget"
+   ],
+   "spf": [
+    "exacttarget.com"
+   ],
+   "txt": [
+    "sfmc-"
+   ]
+  },
+  {
+   "vendor": "Salesforce",
+   "service": "Salesforce Account Engagement",
+   "aliases": [
+    "Pardot"
+   ],
+   "spf": [
+    "pardot.com"
+   ],
+   "cname": [
+    "pardot.com"
+   ],
+   "txt": [
+    "pardot"
+   ]
+  },
+  {
+   "vendor": "Salesforce",
+   "service": "Slack",
+   "txt": [
+    "slack-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Adobe",
+   "service": "Adobe Marketo Engage",
+   "aliases": [
+    "Marketo"
+   ],
+   "spf": [
+    "mktomail.com"
+   ],
+   "cname": [
+    "mktoweb.com",
+    "mktossl.com"
+   ]
+  },
+  {
+   "vendor": "Adobe",
+   "service": "Adobe Experience Cloud",
+   "cname": [
+    "adobeaemcloud.com",
+    "omtrdc.net"
+   ]
+  },
+  {
+   "vendor": "Adobe",
+   "service": "Adobe (domain verification)",
+   "txt": [
+    "adobe-idp-site-verification=",
+    "adobe-sign-verification="
+   ]
+  },
+  {
+   "vendor": "HubSpot",
+   "service": "HubSpot",
+   "spf": [
+    "hubspotemail.net"
+   ],
+   "cname": [
+    "hubspot.net",
+    "hs-sites.com"
+   ]
+  },
+  {
+   "vendor": "Zendesk",
+   "service": "Zendesk",
+   "spf": [
+    "mail.zendesk.com"
+   ],
+   "cname": [
+    "zendesk.com"
+   ]
+  },
+  {
+   "vendor": "Freshworks",
+   "service": "Freshdesk",
+   "spf": [
+    "freshdesk.com"
+   ],
+   "cname": [
+    "freshdesk.com"
+   ]
+  },
+  {
+   "vendor": "ServiceNow",
+   "service": "ServiceNow",
+   "spf": [
+    "service-now.com"
+   ],
+   "cname": [
+    "service-now.com"
+   ]
+  },
+  {
+   "vendor": "Atlassian",
+   "service": "Atlassian Cloud",
+   "spf": [
+    "_spf.atlassian.net"
+   ],
+   "txt": [
+    "atlassian-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Atlassian",
+   "service": "Atlassian Statuspage",
+   "cname": [
+    "statuspage.io",
+    "stspg-customer.com"
+   ],
+   "txt": [
+    "status-page-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Qualtrics",
+   "service": "Qualtrics",
+   "spf": [
+    "qualtrics.com"
+   ]
+  },
+  {
+   "vendor": "SAP",
+   "service": "SAP SuccessFactors",
+   "spf": [
+    "successfactors.com",
+    "successfactors.eu"
+   ]
+  },
+  {
+   "vendor": "SAP",
+   "service": "SAP Emarsys",
+   "aliases": [
+    "Emarsys"
+   ],
+   "spf": [
+    "emarsys.net"
+   ]
+  },
+  {
+   "vendor": "Cvent",
+   "service": "Cvent",
+   "spf": [
+    "cvent-planner.com"
+   ]
+  },
+  {
+   "vendor": "Meta",
+   "service": "Meta (domain verification)",
+   "aliases": [
+    "Facebook"
+   ],
+   "txt": [
+    "facebook-domain-verification=",
+    "workplace-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Apple",
+   "service": "Apple (domain verification)",
+   "txt": [
+    "apple-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Docusign",
+   "service": "Docusign",
+   "txt": [
+    "docusign="
+   ]
+  },
+  {
+   "vendor": "Stripe",
+   "service": "Stripe",
+   "txt": [
+    "stripe-verification="
+   ]
+  },
+  {
+   "vendor": "Zoom",
+   "service": "Zoom",
+   "txt": [
+    "zoom-domain-verification=",
+    "zoom_verify_"
+   ]
+  },
+  {
+   "vendor": "OneTrust",
+   "service": "OneTrust",
+   "txt": [
+    "onetrust-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Dropbox",
+   "service": "Dropbox",
+   "txt": [
+    "dropbox-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Canva",
+   "service": "Canva",
+   "txt": [
+    "canva-site-verification="
+   ]
+  },
+  {
+   "vendor": "Miro",
+   "service": "Miro",
+   "txt": [
+    "miro-verification="
+   ]
+  },
+  {
+   "vendor": "Notion",
+   "service": "Notion",
+   "txt": [
+    "notion-domain-verification="
+   ]
+  },
+  {
+   "vendor": "GoTo",
+   "service": "GoTo",
+   "aliases": [
+    "LogMeIn"
+   ],
+   "txt": [
+    "logmein-verification-code="
+   ]
+  },
+  {
+   "vendor": "GlobalSign",
+   "service": "GlobalSign",
+   "txt": [
+    "globalsign-domain-verification=",
+    "_globalsign-domain-verification="
+   ]
+  },
+  {
+   "vendor": "TeamViewer",
+   "service": "TeamViewer",
+   "txt": [
+    "teamviewer-sso-verification="
+   ]
+  },
+  {
+   "vendor": "Smartsheet",
+   "service": "Smartsheet",
+   "txt": [
+    "smartsheet-site-validation="
+   ]
+  },
+  {
+   "vendor": "KnowBe4",
+   "service": "KnowBe4",
+   "txt": [
+    "knowbe4-site-verification="
+   ]
+  },
+  {
+   "vendor": "MongoDB",
+   "service": "MongoDB",
+   "txt": [
+    "mongodb-site-verification="
+   ]
+  },
+  {
+   "vendor": "Docker",
+   "service": "Docker",
+   "txt": [
+    "docker-verification="
+   ]
+  },
+  {
+   "vendor": "Autodesk",
+   "service": "Autodesk",
+   "txt": [
+    "autodesk-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Dynatrace",
+   "service": "Dynatrace",
+   "txt": [
+    "dynatrace-site-verification="
+   ]
+  },
+  {
+   "vendor": "Zapier",
+   "service": "Zapier",
+   "txt": [
+    "zapier-domain-verification-challenge="
+   ]
+  },
+  {
+   "vendor": "Have I Been Pwned",
+   "service": "Have I Been Pwned",
+   "aliases": [
+    "HIBP"
+   ],
+   "txt": [
+    "have-i-been-pwned-verification="
+   ]
+  },
+  {
+   "vendor": "Yandex",
+   "service": "Yandex",
+   "txt": [
+    "yandex-verification:"
+   ]
+  },
+  {
+   "vendor": "GitHub",
+   "service": "GitHub Pages",
+   "cname": [
+    "github.io"
+   ]
+  },
+  {
+   "vendor": "Netlify",
+   "service": "Netlify",
+   "cname": [
+    "netlify.app",
+    "netlify.com",
+    "netlifyglobalcdn.com"
+   ]
+  },
+  {
+   "vendor": "Vercel",
+   "service": "Vercel",
+   "ns": [
+    "vercel-dns.com"
+   ],
+   "cname": [
+    "vercel-dns.com",
+    "vercel.app"
+   ]
+  },
+  {
+   "vendor": "WP Engine",
+   "service": "WP Engine",
+   "cname": [
+    "wpengine.com",
+    "wpenginepowered.com"
+   ]
+  },
+  {
+   "vendor": "Automattic",
+   "service": "WordPress VIP",
+   "aliases": [
+    "WordPress"
+   ],
+   "cname": [
+    "go-vip.net",
+    "go-vip.co"
+   ]
+  },
+  {
+   "vendor": "Pantheon",
+   "service": "Pantheon",
+   "cname": [
+    "pantheonsite.io"
+   ]
+  },
+  {
+   "vendor": "Acquia",
+   "service": "Acquia",
+   "cname": [
+    "acquia-sites.com"
+   ]
+  },
+  {
+   "vendor": "Squarespace",
+   "service": "Squarespace",
+   "cname": [
+    "squarespace.com"
+   ]
+  },
+  {
+   "vendor": "Shopify",
+   "service": "Shopify",
+   "cname": [
+    "myshopify.com"
+   ],
+   "txt": [
+    "shopify-verification-code="
+   ]
+  },
+  {
+   "vendor": "Exclaimer",
+   "service": "Exclaimer email signatures",
+   "spf": [
+    "spf.exclaimer.net"
+   ]
+  },
+  {
+   "vendor": "Zoho",
+   "service": "Zoho (domain verification)",
+   "txt": [
+    "zoho-verification="
+   ]
+  },
+  {
+   "vendor": "Confluent",
+   "service": "Confluent",
+   "txt": [
+    "confluent-verification="
+   ]
+  },
+  {
+   "vendor": "DataDome",
+   "service": "DataDome",
+   "txt": [
+    "datadome-domain-verify="
+   ]
+  },
+  {
+   "vendor": "IBM",
+   "service": "IBM",
+   "txt": [
+    "ibmid="
+   ]
+  },
+  {
+   "vendor": "Palo Alto Networks",
+   "service": "Palo Alto Networks",
+   "txt": [
+    "paloaltonetworks-site-verification="
+   ]
+  },
+  {
+   "vendor": "Postman",
+   "service": "Postman",
+   "txt": [
+    "postman-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Mixpanel",
+   "service": "Mixpanel",
+   "txt": [
+    "mixpanel-domain-verify="
+   ]
+  },
+  {
+   "vendor": "Jamf",
+   "service": "Jamf",
+   "txt": [
+    "jamf-site-verification="
+   ]
+  },
+  {
+   "vendor": "BrowserStack",
+   "service": "BrowserStack",
+   "txt": [
+    "browserstack-domain-verification="
+   ]
+  },
+  {
+   "vendor": "monday.com",
+   "service": "monday.com",
+   "txt": [
+    "monday-com-verification="
+   ]
+  },
+  {
+   "vendor": "LiveRamp",
+   "service": "LiveRamp",
+   "txt": [
+    "liveramp-site-verification="
+   ]
+  },
+  {
+   "vendor": "EasyDMARC",
+   "service": "EasyDMARC",
+   "txt": [
+    "easydmarc-verification:"
+   ]
+  },
+  {
+   "vendor": "SafetyCulture",
+   "service": "SafetyCulture",
+   "txt": [
+    "safetyculture-domain-verification="
+   ]
+  },
+  {
+   "vendor": "HPE",
+   "service": "HPE",
+   "txt": [
+    "hpe-greenlake-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Schneider Electric",
+   "service": "Schneider Electric",
+   "txt": [
+    "ecostruxure-it-verification="
+   ]
+  },
+  {
+   "vendor": "HashiCorp",
+   "service": "HashiCorp",
+   "txt": [
+    "hcp-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Extensis",
+   "service": "Extensis",
+   "txt": [
+    "extensis-domain-verification="
+   ]
+  },
+  {
+   "vendor": "Nitro",
+   "service": "Nitro",
+   "txt": [
+    "nitro-verification-code="
+   ]
+  },
+  {
+   "vendor": "Yahoo",
+   "service": "Yahoo",
+   "txt": [
+    "yahoo-verification-key="
+   ]
+  }
+ ]
+}

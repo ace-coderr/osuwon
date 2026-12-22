@@ -1,0 +1,210 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
+import { txtValue, TYPES } from "../src/dns.ts";
+import worker from "../src/index.ts";
+import { isSubdomain, parseDomain, parseDomains, parseSpf } from "../src/logic.ts";
+import { findProviders, matchRecord } from "../src/providers.ts";
+
+type Zone = Record<string, string[]>;
+
+/** A resolver that answers from a table keyed "TYPE name". A key with an array of records; CNAME lines read "cname:owner>target". */
+function resolver(zone: Zone, asked: string[] = [], down = false) {
+  return async (url: string) => {
+    const u = new URL(url);
+    const name = u.searchParams.get("name")!;
+    const type = u.searchParams.get("type")! as keyof typeof TYPES;
+    asked.push(`${type} ${name}`);
+    if (down) return new Response("", { status: 500 });
+    const lines = zone[`${type} ${name}`];
+    const exists = Object.keys(zone).some((k) => k.split(" ")[1] === name);
+    const Answer = (lines ?? []).map((line) => {
+      if (line.startsWith("cname:")) {
+        const [owner, target] = line.slice(6).split(">");
+        return { name: owner, type: 5, data: `${target}.` };
+      }
+      return { name, type: TYPES[type], data: type === "TXT" ? `"${line}"` : line };
+    });
+    return new Response(JSON.stringify({ Status: exists ? 0 : 3, Answer }), { status: 200 });
+  };
+}
+
+const ZONE: Zone = {
+  "NS alpha.org": ["ada.ns.cloudflare.com.", "bob.ns.cloudflare.com."],
+  "MX alpha.org": ["0 alpha-org.mail.protection.outlook.com."],
+  "TXT alpha.org": ["v=spf1 include:_spf.alpha.org ip4:203.0.113.0/24 -include:sendgrid.net ~all", "google-site-verification=abc", "some-token=123"],
+  "TXT _spf.alpha.org": ["v=spf1 include:spf.protection.outlook.com include:amazonses.com include:_spf.alpha.org -all"],
+  "A www.alpha.org": ["cname:www.alpha.org>www.alpha.org.edgekey.net", "cname:www.alpha.org.edgekey.net>e1.a.akamaiedge.net"],
+  "NS beta.com.au": ["ns-12.awsdns-01.com."],
+  "MX beta.com.au": ["10 au-smtp-inbound-1.mimecast.com."],
+  "TXT beta.com.au": ["v=spf1 include:au._netblocks.mimecast.com include:mail.example-sender.net -all", "google-site-verification=def", "MS=ms123"],
+  "TXT mail.example-sender.net": ["v=spf1 ip4:198.51.100.1 -all"],
+  "A www.beta.com.au": ["cname:www.beta.com.au>d1.cloudfront.net"],
+};
+
+const call = async (path: string, zone = ZONE, init?: RequestInit, down = false) => {
+  const asked: string[] = [];
+  const res = await worker.fetch(new Request(`https://osuwon-footing.test${path}`, init), { FETCHER: resolver(zone, asked, down) });
+  return { res, asked, body: (await res.json()) as any };
+};
+
+test("providers are matched on whole labels only", () => {
+  assert.equal(matchRecord("ns", "ada.ns.cloudflare.com")?.vendor, "Cloudflare");
+  assert.equal(matchRecord("ns", "evilns.cloudflare.com.attacker.net"), null);
+  assert.equal(matchRecord("mx", "notpphosted.com"), null);
+  assert.equal(matchRecord("ns", "ns-1.awsdns-22.co.uk")?.service, "Amazon Route 53");
+  assert.equal(matchRecord("mx", "inbound-smtp.us-east-1.amazonaws.com")?.service, "Amazon SES");
+  assert.equal(matchRecord("cname", "x.elb.amazonaws.com")?.service, "Amazon Web Services hosting");
+  assert.equal(matchRecord("txt", "v=spf1 ms=1"), null);
+  assert.ok(findProviders("aws").length > 1);
+  assert.equal(findProviders("amaz").length, 0);
+});
+
+test("domains are cleaned or refused", () => {
+  assert.equal(parseDomain("HTTPS://www.Example.org/a?b"), "example.org");
+  assert.equal(parseDomain("www.com.au.example.org."), "com.au.example.org");
+  assert.deepEqual(parseDomains("a.org, a.org b.org;c.org"), ["a.org", "b.org", "c.org"]);
+  assert.equal(isSubdomain("woolworths.com.au"), false);
+  assert.equal(isSubdomain("health.nsw.gov.au"), false);
+  assert.equal(isSubdomain("shop.woolworths.com.au"), true);
+  for (const bad of ["a@b.org", "localhost", "10.0.0.1", "com.au", "nodot", "x.local", "a b", "http://[::1]/", "_dmarc.a.org"]) assert.throws(() => parseDomains(bad), bad);
+  assert.throws(() => parseDomains("a.org b.org c.org d.org e.org f.org g.org"), /limit is 6/);
+});
+
+test("only SPF terms that permit a sender are read", () => {
+  const spf = parseSpf("v=spf1 +include:a.net -include:b.net ~include:c.net ?include:d.net a:mail.e.net ip4:1.2.3.4 include:%{d}.f.net redirect=g.net");
+  assert.deepEqual(spf.includes, ["a.net"]);
+  assert.deepEqual(spf.hosts, [{ term: "a:mail.e.net", host: "mail.e.net" }]);
+  assert.equal(spf.redirect, "g.net");
+  assert.equal(spf.macros, 1);
+  assert.equal(parseSpf("v=spf1 redirect=g.net -all").redirect, null);
+  assert.equal(txtValue('"abc" "d\\"e"'), 'abcd"e');
+});
+
+test("shared providers carry each record, the time and a strength", async () => {
+  const { res, body, asked } = await call("/footing?domains=alpha.org,beta.com.au");
+  assert.equal(res.status, 200);
+  assert.ok(await verifyEnvelope(body));
+  const r = body.result;
+  const by = (name: string) => r.shared.find((s: any) => s.provider === name);
+  assert.deepEqual(by("Amazon").domains, ["alpha.org", "beta.com.au"]);
+  assert.equal(by("Amazon").strength, "authorised to send email");
+  assert.equal(by("Google").strength, "verified at some point");
+  assert.equal(by("Microsoft").strength, "verified at some point");
+  assert.equal(by("Akamai"), undefined);
+  for (const s of r.shared) for (const e of s.each) for (const f of e.records) assert.ok(f.record && f.read_at && f.strength);
+  const alpha = r.organisations[0];
+  assert.equal(alpha.providers.find((p: any) => p.provider === "Microsoft").strength, "in use now");
+  assert.equal(alpha.providers.find((p: any) => p.provider === "Akamai").strength, "in use now");
+  assert.ok(!alpha.providers.some((p: any) => p.provider === "Twilio"), "a refused sender is not authorised");
+  assert.deepEqual(alpha.records.find((f: any) => f.service === "Amazon SES").via, ["alpha.org", "_spf.alpha.org"]);
+  assert.deepEqual(alpha.unrecognised_txt, ["some-token=123"]);
+  assert.deepEqual(by("Microsoft").in_use_now, ["alpha.org"]);
+  assert.deepEqual(by("Microsoft").verification_record_only, ["beta.com.au"]);
+  assert.match(r.summary, /not evidence of an attack, outage or loss/);
+  assert.ok(body.limits.includes("A dependency is possible exposure, not evidence of an attack, outage or loss."));
+  assert.ok(r.map.links.every((l: any) => r.map.nodes.some((n: any) => n.id === l.from) && r.map.nodes.some((n: any) => n.id === l.to)));
+  assert.ok(asked.length < 45);
+});
+
+test("the provider query separates use, permission and verification", async () => {
+  const { body } = await call("/footing?domains=alpha.org,beta.com.au&provider=microsoft");
+  const q = body.result.provider_query;
+  assert.deepEqual(q.in_use_now, ["alpha.org"]);
+  assert.deepEqual(q.verification_record_only, ["beta.com.au"]);
+  const service = (await call("/footing?domains=alpha.org,beta.com.au&provider=Amazon%20SES")).body.result.provider_query;
+  assert.deepEqual(service.authorised_to_send_email_only, ["alpha.org"]);
+  assert.deepEqual(service.no_record_found, ["beta.com.au"]);
+  const byHost = (await call("/footing?domains=beta.com.au&provider=cloudfront.net")).body.result.provider_query;
+  assert.deepEqual(byHost.in_use_now, ["beta.com.au"]);
+  const unknown = (await call("/footing?domains=alpha.org&provider=Acme%20Hosting")).body.result.provider_query;
+  assert.equal(unknown.recognised, false);
+  assert.deepEqual(unknown.not_answered, ["alpha.org"]);
+  assert.deepEqual(unknown.no_record_found, []);
+});
+
+test("a missing domain and a silent resolver are not read as 'no dependency'", async () => {
+  const gone = await call("/footing?domains=nothing-here.org,alpha.org");
+  assert.equal(gone.body.result.organisations[0].state, "no such domain");
+  assert.match(gone.body.result.summary, /nothing-here.org: no such domain/);
+  const down = await call("/footing?domains=alpha.org", ZONE, undefined, true);
+  assert.equal(down.res.status, 503);
+  assert.equal(down.body.error.code, "unavailable");
+});
+
+test("bad requests get typed errors, and a browser may ask", async () => {
+  for (const [path, status, code] of [["/footing", 400, "invalid_input"], ["/footing?domains=10.0.0.1", 400, "invalid_input"], ["/footing?domains=a.org&provider=" + "x".repeat(200), 413, "input_too_large"], ["/nope", 404, "not_found"], ["/footing?name=alpha.org&record_type=ANY", 400, "invalid_input"]] as const) {
+    const { res, body } = await call(path);
+    assert.equal(res.status, status, path);
+    assert.equal(body.error.code, code, path);
+  }
+  const pre = await worker.fetch(new Request("https://osuwon-footing.test/footing", { method: "OPTIONS" }), {});
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get("access-control-allow-methods"), "GET, POST, OPTIONS");
+  const post = await call("/footing", ZONE, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ domains: ["alpha.org", "beta.com.au"] }) });
+  assert.equal(post.res.status, 200);
+  assert.equal(post.res.headers.get("access-control-allow-origin"), "*");
+});
+
+test("the record question says whether the record exists", async () => {
+  const yes = await call("/footing?name=alpha.org&record_type=mx");
+  assert.equal(yes.body.result.has_record, true);
+  const no = await call("/footing?name=alpha.org&record_type=CAA");
+  assert.equal(no.body.result.has_record, false);
+  assert.match(no.body.result.reason, /exists but has no CAA/);
+  const gone = await call("/footing?name=nothing-here.org&record_type=A");
+  assert.match(gone.body.result.reason, /does not exist/);
+});
+
+const OUT: Zone = {
+  "NS solo.org": ["ada.ns.cloudflare.com."],
+  "MX solo.org": ["0 solo-org.mail.protection.outlook.com."],
+  "TXT solo.org": ["v=spf1 include:spf.protection.outlook.com -all"],
+  "A www.solo.org": ["cname:www.solo.org>www.solo.org.cdn.cloudflare.net"],
+  "NS two.org": ["ada.ns.cloudflare.com.", "ns-1.awsdns-01.org."],
+  "MX two.org": ["10 two-org.mail.protection.outlook.com.", "20 eu-smtp-inbound-1.mimecast.com."],
+  "TXT two.org": ["MS=ms1"],
+  "NS other.org": ["ns-2.awsdns-02.com."],
+  "MX other.org": ["10 other-org.mail.protection.outlook.com."],
+  "TXT other.org": ["v=spf1 -all"],
+};
+const outage = async (provider: string, duration: string, domains = "solo.org,two.org,other.org") =>
+  (await call(`/footing?domains=${domains}&provider=${provider}&duration=${duration}`, OUT)).body.result;
+const service = (r: any, domain: string, name: string) => r.outage.organisations.find((o: any) => o.domain === domain).services.find((s: any) => s.service === name);
+
+test("a lone DNS host takes the name, the site and the mail with it", async () => {
+  const r = await outage("cloudflare", "7d");
+  assert.equal(r.outage.label, "simulated");
+  assert.equal(service(r, "solo.org", "name lookup").relies, "wholly");
+  assert.equal(service(r, "solo.org", "website").relies, "wholly");
+  assert.equal(service(r, "solo.org", "incoming email").relies, "through name lookup");
+  assert.equal(service(r, "two.org", "name lookup").relies, "partly");
+  assert.equal(service(r, "two.org", "name lookup").exposure, "reduced");
+  assert.equal(service(r, "other.org", "name lookup").relies, "no record of reliance");
+  for (const o of r.outage.organisations) for (const s of o.services) {
+    assert.ok(s.simulated && s.effect.startsWith("Simulated: "));
+    for (const b of s.basis) assert.ok(r.outage.standards[b]?.url.startsWith("https://www.rfc-editor.org/"), b);
+  }
+  assert.doesNotMatch(JSON.stringify(r.outage), /\d\s?%|probab|likely|\$\d/);
+  assert.ok(r.map.links.some((l: any) => l.from === "provider:cloudflare" && l.to === "service:solo.org:website"));
+});
+
+test("mail is delayed in a day and returned over a week; a second provider reduces exposure", async () => {
+  const day = await outage("microsoft", "24h");
+  assert.match(service(day, "other.org", "incoming email").effect, /delayed, not returned/);
+  assert.equal(service(day, "two.org", "incoming email").relies, "partly");
+  const week = await outage("microsoft", "7d");
+  assert.match(service(week, "other.org", "incoming email").effect, /longer than the 4 to 5 days/);
+  assert.match(day.outage.organisations[0].open_questions.join(" "), /send email/);
+  const verified = await outage("microsoft", "24h", "two.org");
+  assert.equal(verified.outage.organisations[0].affected, "yes");
+});
+
+test("an outage needs a known provider and a listed duration", async () => {
+  const unknown = await outage("Acme%20Cloud", "24h");
+  assert.equal(unknown.outage.recognised, false);
+  assert.ok(unknown.outage.organisations.every((o: any) => o.affected === "unknown" && o.services.length === 0));
+  for (const path of ["/footing?domains=solo.org&provider=cloudflare&duration=2d", "/footing?domains=solo.org&duration=24h", "/footing?domains=solo.org&name=solo.org&record_type=A"]) {
+    assert.equal((await call(path, OUT)).res.status, 400, path);
+  }
+});

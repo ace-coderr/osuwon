@@ -1,0 +1,156 @@
+import { invalidInput, unavailable } from "../../../packages/core/src/errors.ts";
+import { requireText } from "../../../packages/core/src/input.ts";
+import type { Source } from "../../../packages/core/src/receipt.ts";
+import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
+import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
+import { isDnsName } from "../../../packages/feeds/src/doh.ts";
+import { parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
+import { host, lookup, RESOLVER, TYPES, type RecordType } from "./dns.ts";
+import { askProvider, EXPOSURE, parseDomains, providersOf, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
+import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
+import { LIST_VERSION } from "./providers.ts";
+
+export interface Env extends CoreEnv {
+  FETCHER?: Fetcher;
+}
+
+const REPO = "https://github.com/ace-coderr/osuwon";
+const DNS_SOURCE: Source = {
+  name: "Public DNS, read through Cloudflare's 1.1.1.1 resolver over HTTPS",
+  url: "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+  licence: "DNS records as their owners publish them; no data licence published by the resolver; Cloudflare website and online services terms",
+};
+const LIST_SOURCE: Source = {
+  name: "Osuwon provider list",
+  url: `${REPO}/blob/main/miners/osuwon-footing/src/providers.json`,
+  version: LIST_VERSION,
+  licence: "MIT",
+};
+
+const RECORD_TYPES = Object.keys(TYPES) as RecordType[];
+const CACHE_NOTE = "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher.";
+
+/** The network's DNS record question: does this name have a record of this type? */
+async function recordAnswer(params: Record<string, string>, env: Env) {
+  const type = requireText(params, "record_type", 10).toUpperCase() as RecordType;
+  if (!RECORD_TYPES.includes(type)) throw invalidInput(`record_type must be one of ${RECORD_TYPES.join(", ")}`);
+  let name = host(requireText(params, "name", 300).replace(/^[a-z]+:\/\//i, "").split("/")[0]);
+  if (type === "PTR" && parseIpv4(name) !== null) name = `${name.split(".").reverse().join(".")}.in-addr.arpa`;
+  if (!isDnsName(name)) throw invalidInput("name must be a domain name such as example.org");
+  const found = await lookup(name, type, env.FETCHER);
+  if (found.state === "failed") throw unavailable("the DNS resolver did not answer this lookup; try again shortly");
+  const records = found.records.slice(0, 20).map((r) => r.slice(0, 600));
+  const has = records.length > 0;
+  return {
+    inputs: { name, record_type: type },
+    sources: [DNS_SOURCE],
+    method: "One public DNS lookup. No language model.",
+    result: {
+      query: "record",
+      has_record: has,
+      name,
+      record_type: type,
+      records,
+      ttl: found.ttl,
+      resolver: RESOLVER,
+      read_at: found.read_at,
+      reason: has
+        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${records.slice(0, 3).join(", ").slice(0, 300)}.`
+        : found.state === "no such name" ? `No. ${name} does not exist in DNS, so it has no ${type} record.` : `No. ${name} exists but has no ${type} record.`,
+    },
+    limits: [CACHE_NOTE, "Records are shown as published; they are not checked for correctness.", EXPOSURE],
+  };
+}
+
+/** What the domains share, who depends on a named provider, and what its outage would do. */
+async function footingAnswer(params: Record<string, string>, env: Env) {
+  const domains = parseDomains(requireText(params, "domains", 600));
+  const query = params.provider?.trim() ? requireText(params, "provider", 100) : null;
+  const duration = params.duration?.trim() ? (requireText(params, "duration", 10).toLowerCase() as Duration) : null;
+  if (duration !== null && !(duration in DURATIONS)) throw invalidInput(`duration must be one of ${Object.keys(DURATIONS).join(", ")}`);
+  if (duration !== null && query === null) throw invalidInput("an outage needs a provider as well as a duration");
+
+  const orgs = await readDomains(domains, env.FETCHER);
+  if (orgs.every((o) => o.state === "could not be read")) throw unavailable("the DNS resolver did not answer; try again shortly");
+  const inputs = { domains: domains.join(", "), ...(query !== null && { provider: query }), ...(duration !== null && { duration }) };
+  const common = {
+    inputs,
+    sources: [DNS_SOURCE, LIST_SOURCE],
+    method: "Reads each domain's NS, MX and TXT records and the CNAME chain of its www name from public DNS (no other name is guessed), follows SPF includes that name no known provider, and matches host names against a versioned list. Nothing is scanned or probed, and no language model is used.",
+  };
+  const limits = [
+    EXPOSURE,
+    "Only public DNS is read. A provider that leaves no trace there (a payment processor, a database, a warehouse system) does not appear, so an empty result does not mean there is no dependency.",
+    "\"Verified at some point\" means a verification record is present; it does not show the service is still used.",
+    "\"Authorised to send email\" means SPF permits the sender, not that it sends.",
+    "NS, MX and CNAME records show where a name points when read; a company behind that provider is not visible.",
+    "Each domain is read on its own; an organisation may use other domains with other providers.",
+    CACHE_NOTE,
+  ];
+
+  if (duration !== null) {
+    const outage = simulate(query!, duration, orgs);
+    return {
+      ...common,
+      method: `${common.method} The outage is a simulation: fixed rules apply the cited standards to those records.`,
+      result: { query: "outage", summary: `${outage.summary} ${EXPOSURE}`, reason: `${outage.summary} ${EXPOSURE}`, outage, map: outageMap(outage), exposure: EXPOSURE },
+      limits: ["Simulated: what follows from the records and the standards under the stated assumptions, not a report of an outage or a forecast.", ...limits],
+    };
+  }
+
+  const shared = sharedProviders(orgs);
+  const asked = query === null ? null : askProvider(query, orgs);
+  const summary = summarise(orgs, shared, asked);
+  return {
+    ...common,
+    result: {
+      query: asked ? "provider" : "footing",
+      summary,
+      reason: summary,
+      ...(asked && { provider_query: asked }),
+      shared,
+      shared_unrecognised: sharedTargets(orgs),
+      organisations: orgs.map((o) => ({
+        domain: o.domain,
+        state: o.state,
+        lookups: o.lookups,
+        providers: providersOf(o).map(({ provider, services, strength }) => ({ provider, services, strength })),
+        unrecognised_records: o.records.filter((r) => !r.provider).length + o.unrecognised_txt.length,
+        records: o.records,
+        unrecognised_txt: o.unrecognised_txt,
+        notes: o.notes,
+      })),
+      map: toMap(orgs),
+      exposure: EXPOSURE,
+    },
+    limits,
+  };
+}
+
+const miner = createMiner<Env>({
+  miner: "osuwon-footing",
+  version: "1.0.0",
+  intent: "DNS_RECORD_LOOKUP_GENERAL",
+  path: "/footing",
+  maxBodyBytes: 4_000,
+  perMinute: 30,
+  deadlineMs: 12_000,
+  browser: true,
+  health: () => ({ provider_list: LIST_VERSION }),
+  async answer(params, env) {
+    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null].filter(Boolean);
+    if (asks.length > 1) throw invalidInput("send either name and record_type, or domains, not both");
+    if (asks[0] === "record") return recordAnswer(params, env);
+    if (asks[0] === "domains") return footingAnswer(params, env);
+    throw invalidInput("send name and record_type for a record question, or domains for a dependency question");
+  },
+});
+
+const PREFLIGHT = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type, x-reviewer-key", "access-control-max-age": "86400" };
+
+export default {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: PREFLIGHT });
+    return miner.fetch(request, env, ctx);
+  },
+};

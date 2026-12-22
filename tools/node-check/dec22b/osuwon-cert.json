@@ -1,0 +1,182 @@
+{
+ "path": "/cert",
+ "note": "Second unseen set, written after the missing-intermediate fix. The first set (../dec22) scored 8/10. Expected values set from OpenSSL s_client on 2026-12-22, before the miner was asked about these hosts.",
+ "cases": [
+  {
+   "q": "Is the certificate of www.sqlite.org valid?",
+   "params": {
+    "host": "www.sqlite.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of www.openssl.org valid?",
+   "params": {
+    "host": "www.openssl.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of www.freebsd.org valid?",
+   "params": {
+    "host": "www.freebsd.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of lwn.net valid?",
+   "params": {
+    "host": "lwn.net"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of httpd.apache.org valid?",
+   "params": {
+    "host": "httpd.apache.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of valid.x2.test-certs.letsencrypt.org valid?",
+   "params": {
+    "host": "valid.x2.test-certs.letsencrypt.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of expired.x2.test-certs.letsencrypt.org valid?",
+   "params": {
+    "host": "expired.x2.test-certs.letsencrypt.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "expired"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of expired-ecc-dv.ssl.com valid?",
+   "params": {
+    "host": "expired-ecc-dv.ssl.com"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "expired"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of expired-rsa-ev.ssl.com valid?",
+   "params": {
+    "host": "expired-rsa-ev.ssl.com"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "expired"
+    ]
+   ]
+  },
+  {
+   "q": "A host that does not exist",
+   "params": {
+    "host": "no-such-host-r8m4.example.com"
+   },
+   "expect": [
+    [
+     "error.code",
+     "eq",
+     "host_unreachable"
+    ]
+   ],
+   "status": 422
+  }
+ ]
+}

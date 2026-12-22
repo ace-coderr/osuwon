@@ -1,0 +1,177 @@
+{
+ "path": "/krona",
+ "note": "Expected rate 10.5039 taken from api.frankfurter.dev (ECB data, 2026-12-21) before the run; near means within 0.5%. Only the krona is served, so the cases vary the wording and check refusals.",
+ "cases": [
+  {
+   "q": "lower case",
+   "params": {
+    "currency": "sek"
+   },
+   "expect": [
+    [
+     "result.rate",
+     "near",
+     10.5039
+    ],
+    [
+     "result.pair",
+     "eq",
+     "USD/SEK"
+    ]
+   ]
+  },
+  {
+   "q": "pair form",
+   "params": {
+    "currency": "USD/SEK"
+   },
+   "expect": [
+    [
+     "result.rate",
+     "near",
+     10.5039
+    ],
+    [
+     "result.pair",
+     "eq",
+     "USD/SEK"
+    ]
+   ]
+  },
+  {
+   "q": "reversed pair",
+   "params": {
+    "currency": "SEK/USD"
+   },
+   "expect": [
+    [
+     "result.rate",
+     "near",
+     10.5039
+    ],
+    [
+     "result.pair",
+     "eq",
+     "USD/SEK"
+    ],
+    [
+     "result.inverse_rate",
+     "near",
+     0.0952
+    ]
+   ]
+  },
+  {
+   "q": "hyphenated",
+   "params": {
+    "currency": "usd-sek"
+   },
+   "expect": [
+    [
+     "result.rate",
+     "near",
+     10.5039
+    ],
+    [
+     "result.ecb.rate",
+     "near",
+     10.5039
+    ]
+   ]
+  },
+  {
+   "q": "joined",
+   "params": {
+    "currency": "USDSEK"
+   },
+   "expect": [
+    [
+     "result.agree",
+     "eq",
+     true
+    ],
+    [
+     "result.verdict",
+     "eq",
+     "agree"
+    ]
+   ]
+  },
+  {
+   "q": "by name",
+   "params": {
+    "currency": "Swedish krona"
+   },
+   "expect": [
+    [
+     "result.rate",
+     "near",
+     10.5039
+    ],
+    [
+     "result.primary",
+     "eq",
+     "riksbank"
+    ]
+   ]
+  },
+  {
+   "q": "padded",
+   "params": {
+    "currency": " SEK "
+   },
+   "expect": [
+    [
+     "result.riksbank.rate",
+     "near",
+     10.5039
+    ],
+    [
+     "result.ecb.usd_per_eur",
+     "near",
+     1.0707
+    ]
+   ]
+  },
+  {
+   "q": "another currency",
+   "params": {
+    "currency": "EUR"
+   },
+   "expect": [
+    [
+     "error.code",
+     "eq",
+     "invalid_input"
+    ]
+   ],
+   "status": 400
+  },
+  {
+   "q": "a neighbouring krone",
+   "params": {
+    "currency": "NOK"
+   },
+   "expect": [
+    [
+     "error.code",
+     "eq",
+     "invalid_input"
+    ]
+   ],
+   "status": 400
+  },
+  {
+   "q": "no currency",
+   "params": {},
+   "expect": [
+    [
+     "error.code",
+     "eq",
+     "invalid_input"
+    ]
+   ],
+   "status": 400
+  }
+ ]
+}

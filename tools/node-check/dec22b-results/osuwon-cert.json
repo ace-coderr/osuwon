@@ -1,0 +1,492 @@
+{
+ "ran_at": "2026-12-22T12:21:22.728Z",
+ "passed": 10,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Is the certificate of www.sqlite.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 1294,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "www.sqlite.org",
+    "reason_code": "valid",
+    "reason": "www.sqlite.org presents a certificate from Let's Encrypt, valid until 2027-01-27, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "a1.sqlite.org",
+     "issuer": "YE1",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-10-29T14:56:25.000Z",
+     "not_after": "2027-01-27T14:56:24.000Z",
+     "days_to_expiry": 36,
+     "names": [
+      "3dcanvas.tcl-lang.org",
+      "a1.sqlite.org",
+      "androwish.org",
+      "cvstrac.org",
+      "eskil.tcl-lang.org",
+      "fossil-scm.org",
+      "gingerwyrick.com",
+      "jim.tcl-lang.org",
+      "lua.sqlite.org",
+      "mirror1.tcl-lang.org",
+      "pikchr.org",
+      "sqlite.com",
+      "sqlite.org",
+      "system.data.sqlite.org",
+      "tdbc.tcl-lang.org",
+      "wapp.tcl-lang.org",
+      "www.androwish.org",
+      "www.cvstrac.org",
+      "www.fossil-scm.org",
+      "www.gingerwyrick.com"
+     ],
+     "names_total": 23,
+     "chain_length": 4
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 4 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of www.sqlite.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "Is the certificate of www.openssl.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 358,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "www.openssl.org",
+    "reason_code": "valid",
+    "reason": "www.openssl.org presents a certificate from Google Trust Services, valid until 2027-02-23, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "openssl.org",
+     "issuer": "WR3",
+     "issuer_organisation": "Google Trust Services",
+     "not_before": "2026-11-25T14:15:05.000Z",
+     "not_after": "2027-02-23T15:10:59.000Z",
+     "days_to_expiry": 63,
+     "names": [
+      "openssl.org",
+      "www.openssl.org"
+     ],
+     "names_total": 2,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of www.openssl.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 3,
+   "q": "Is the certificate of www.freebsd.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 942,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "www.freebsd.org",
+    "reason_code": "valid",
+    "reason": "www.freebsd.org presents a certificate from Let's Encrypt, valid until 2027-02-08, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "www.freebsd.org",
+     "issuer": "YE1",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-11-10T20:54:00.000Z",
+     "not_after": "2027-02-08T20:53:59.000Z",
+     "days_to_expiry": 48,
+     "names": [
+      "docs.freebsd.org",
+      "freebsd.org",
+      "lists.freebsd.org",
+      "people.freebsd.org",
+      "www.freebsd.org"
+     ],
+     "names_total": 5,
+     "chain_length": 4
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 4 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of www.freebsd.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "Is the certificate of lwn.net valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 555,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "lwn.net",
+    "reason_code": "valid",
+    "reason": "lwn.net presents a certificate from Let's Encrypt, valid until 2027-01-26, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "lwn.net",
+     "issuer": "YE2",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-10-28T00:40:51.000Z",
+     "not_after": "2027-01-26T00:40:50.000Z",
+     "days_to_expiry": 34,
+     "names": [
+      "linuxcalendar.com",
+      "linuxweek.net",
+      "linuxweeklynews.com",
+      "lwn.net",
+      "old.lwn.net",
+      "www.linuxcalendar.com",
+      "www.linuxweek.net",
+      "www.linuxweeklynews.com",
+      "www.lwn.net"
+     ],
+     "names_total": 9,
+     "chain_length": 4
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 4 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of lwn.net itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Is the certificate of httpd.apache.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 229,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "httpd.apache.org",
+    "reason_code": "valid",
+    "reason": "httpd.apache.org presents a certificate from Let's Encrypt, valid until 2027-02-20, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "*.apache.org",
+     "issuer": "YR2",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-11-22T20:48:07.000Z",
+     "not_after": "2027-02-20T20:48:06.000Z",
+     "days_to_expiry": 60,
+     "names": [
+      "*.apache.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of httpd.apache.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Is the certificate of valid.x2.test-certs.letsencrypt.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 936,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "valid.x2.test-certs.letsencrypt.org",
+    "reason_code": "valid",
+    "reason": "valid.x2.test-certs.letsencrypt.org presents a certificate from Let's Encrypt, valid until 2026-12-26, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": null,
+     "issuer": "YE1",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-12-19T11:04:22.000Z",
+     "not_after": "2026-12-26T03:04:21.000Z",
+     "days_to_expiry": 3,
+     "names": [
+      "valid.x2.test-certs.letsencrypt.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 404)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of valid.x2.test-certs.letsencrypt.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "Is the certificate of expired.x2.test-certs.letsencrypt.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 1282,
+   "failed": [],
+   "result": {
+    "certificate_valid": false,
+    "verdict": "invalid",
+    "host": "expired.x2.test-certs.letsencrypt.org",
+    "reason_code": "expired",
+    "reason": "The certificate of expired.x2.test-certs.letsencrypt.org is not valid: the certificate expired on 2026-12-18.",
+    "problems": [
+     "expired"
+    ],
+    "certificate": {
+     "subject": null,
+     "issuer": "YE1",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-12-11T12:55:34.000Z",
+     "not_after": "2026-12-18T04:55:33.000Z",
+     "days_to_expiry": -5,
+     "names": [
+      "expired.x2.test-certs.letsencrypt.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": false,
+      "detail": "Cloudflare rejected the certificate (status 526)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": false,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of expired.x2.test-certs.letsencrypt.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "Is the certificate of expired-ecc-dv.ssl.com valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 503,
+   "failed": [],
+   "result": {
+    "certificate_valid": false,
+    "verdict": "invalid",
+    "host": "expired-ecc-dv.ssl.com",
+    "reason_code": "expired",
+    "reason": "The certificate of expired-ecc-dv.ssl.com is not valid: the certificate expired on 2019-08-16.",
+    "problems": [
+     "expired"
+    ],
+    "certificate": {
+     "subject": "expired-ecc-dv.ssl.com",
+     "issuer": "SSL.com SSL Intermediate CA ECC R2",
+     "issuer_organisation": "SSL Corp",
+     "not_before": "2019-08-15T15:20:44.000Z",
+     "not_after": "2019-08-16T15:20:44.000Z",
+     "days_to_expiry": -2685,
+     "names": [
+      "expired-ecc-dv.ssl.com",
+      "www.expired-ecc-dv.ssl.com"
+     ],
+     "names_total": 2,
+     "chain_length": 2
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": false,
+      "detail": "Cloudflare rejected the certificate (status 526)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": false,
+      "detail": "read 2 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of expired-ecc-dv.ssl.com itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "Is the certificate of expired-rsa-ev.ssl.com valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 790,
+   "failed": [],
+   "result": {
+    "certificate_valid": false,
+    "verdict": "invalid",
+    "host": "expired-rsa-ev.ssl.com",
+    "reason_code": "expired",
+    "reason": "The certificate of expired-rsa-ev.ssl.com is not valid: the certificate expired on 2019-08-17.",
+    "problems": [
+     "expired"
+    ],
+    "certificate": {
+     "subject": "expired-rsa-ev.ssl.com",
+     "issuer": "SSL.com EV SSL Intermediate CA RSA R3",
+     "issuer_organisation": "SSL Corp",
+     "not_before": "2019-08-16T22:56:48.000Z",
+     "not_after": "2019-08-17T22:56:48.000Z",
+     "days_to_expiry": -2684,
+     "names": [
+      "expired-rsa-ev.ssl.com",
+      "www.expired-rsa-ev.ssl.com"
+     ],
+     "names_total": 2,
+     "chain_length": 2
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": false,
+      "detail": "Cloudflare rejected the certificate (status 526)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": false,
+      "detail": "read 2 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of expired-rsa-ev.ssl.com itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "A host that does not exist",
+   "pass": true,
+   "status": 422,
+   "ms": 206,
+   "failed": [],
+   "result": {
+    "code": "host_unreachable",
+    "message": "no TLS verdict for no-such-host-r8m4.example.com: it did not answer, its name does not resolve or the handshake failed. Nothing is guessed",
+    "retryable": true
+   }
+  }
+ ]
+}

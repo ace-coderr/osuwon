@@ -1,0 +1,467 @@
+{
+ "ran_at": "2026-12-22T11:56:57.543Z",
+ "passed": 8,
+ "total": 10,
+ "rows": [
+  {
+   "n": 1,
+   "q": "Is the certificate of www.kernel.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 647,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "www.kernel.org",
+    "reason_code": "valid",
+    "reason": "www.kernel.org presents a certificate from GlobalSign nv-sa, valid until 2027-04-29, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "cdn.kernel.org",
+     "issuer": "GlobalSign Atlas R46 DV TLS CA 2026 Q3",
+     "issuer_organisation": "GlobalSign nv-sa",
+     "not_before": "2026-10-13T00:27:12.000Z",
+     "not_after": "2027-04-29T23:27:12.000Z",
+     "days_to_expiry": 128,
+     "names": [
+      "cdn.kernel.org",
+      "kernel.org",
+      "www.kernel.org"
+     ],
+     "names_total": 3,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of www.kernel.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 2,
+   "q": "Is the certificate of www.gnu.org valid?",
+   "pass": false,
+   "status": 422,
+   "ms": 6170,
+   "failed": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ],
+   "result": {
+    "code": "host_unreachable",
+    "message": "no TLS verdict for www.gnu.org: it did not answer, its name does not resolve or the handshake failed. Nothing is guessed",
+    "retryable": true
+   }
+  },
+  {
+   "n": 3,
+   "q": "Is the certificate of www.debian.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 993,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "www.debian.org",
+    "reason_code": "valid",
+    "reason": "www.debian.org presents a certificate from Let's Encrypt, valid until 2027-02-28, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "www.debian.org",
+     "issuer": "YR1",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-11-30T00:16:07.000Z",
+     "not_after": "2027-02-28T00:16:06.000Z",
+     "days_to_expiry": 67,
+     "names": [
+      "www.debian.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of www.debian.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 4,
+   "q": "Is the certificate of www.mozilla.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 361,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "www.mozilla.org",
+    "reason_code": "valid",
+    "reason": "www.mozilla.org presents a certificate from Let's Encrypt, valid until 2027-03-20, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "www.mozilla.org",
+     "issuer": "YR1",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-12-20T00:58:12.000Z",
+     "not_after": "2027-03-20T00:58:11.000Z",
+     "days_to_expiry": 87,
+     "names": [
+      "www.mozilla.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of www.mozilla.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 5,
+   "q": "Is the certificate of valid.x1.test-certs.letsencrypt.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 932,
+   "failed": [],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "valid.x1.test-certs.letsencrypt.org",
+    "reason_code": "valid",
+    "reason": "valid.x1.test-certs.letsencrypt.org presents a certificate from Let's Encrypt, valid until 2026-12-25, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": null,
+     "issuer": "YR2",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-12-19T05:01:52.000Z",
+     "not_after": "2026-12-25T21:01:51.000Z",
+     "days_to_expiry": 3,
+     "names": [
+      "valid.x1.test-certs.letsencrypt.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 404)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of valid.x1.test-certs.letsencrypt.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 6,
+   "q": "Is the certificate of expired.x1.test-certs.letsencrypt.org valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 1188,
+   "failed": [],
+   "result": {
+    "certificate_valid": false,
+    "verdict": "invalid",
+    "host": "expired.x1.test-certs.letsencrypt.org",
+    "reason_code": "expired",
+    "reason": "The certificate of expired.x1.test-certs.letsencrypt.org is not valid: the certificate expired on 2026-12-18.",
+    "problems": [
+     "expired"
+    ],
+    "certificate": {
+     "subject": null,
+     "issuer": "YR2",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-12-11T12:55:10.000Z",
+     "not_after": "2026-12-18T04:55:09.000Z",
+     "days_to_expiry": -5,
+     "names": [
+      "expired.x1.test-certs.letsencrypt.org"
+     ],
+     "names_total": 1,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": false,
+      "detail": "Cloudflare rejected the certificate (status 526)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": false,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of expired.x1.test-certs.letsencrypt.org itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 7,
+   "q": "Is the certificate of expired-rsa-dv.ssl.com valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 803,
+   "failed": [],
+   "result": {
+    "certificate_valid": false,
+    "verdict": "invalid",
+    "host": "expired-rsa-dv.ssl.com",
+    "reason_code": "expired",
+    "reason": "The certificate of expired-rsa-dv.ssl.com is not valid: the certificate expired on 2016-08-02.",
+    "problems": [
+     "expired"
+    ],
+    "certificate": {
+     "subject": "expired-rsa-dv.ssl.com",
+     "issuer": "SSL.com RSA SSL subCA",
+     "issuer_organisation": "SSL Corporation",
+     "not_before": "2016-08-01T20:48:30.000Z",
+     "not_after": "2016-08-02T20:48:30.000Z",
+     "days_to_expiry": -3794,
+     "names": [
+      "expired-rsa-dv.ssl.com"
+     ],
+     "names_total": 1,
+     "chain_length": 2
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": false,
+      "detail": "Cloudflare rejected the certificate (status 526)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": false,
+      "detail": "read 2 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of expired-rsa-dv.ssl.com itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 8,
+   "q": "Is the certificate of incomplete-chain.badssl.com valid?",
+   "pass": false,
+   "status": 200,
+   "ms": 809,
+   "failed": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "untrusted"
+    ]
+   ],
+   "result": {
+    "certificate_valid": true,
+    "verdict": "valid",
+    "host": "incomplete-chain.badssl.com",
+    "reason_code": "valid",
+    "reason": "incomplete-chain.badssl.com presents a certificate from Let's Encrypt, valid until 2027-03-01, and Cloudflare accepted it.",
+    "problems": [],
+    "certificate": {
+     "subject": "*.badssl.com",
+     "issuer": "YR2",
+     "issuer_organisation": "Let's Encrypt",
+     "not_before": "2026-12-01T20:02:53.000Z",
+     "not_after": "2027-03-01T20:02:52.000Z",
+     "days_to_expiry": 69,
+     "names": [
+      "*.badssl.com",
+      "badssl.com"
+     ],
+     "names_total": 2,
+     "chain_length": 1
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": true,
+      "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": true,
+      "detail": "read 1 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of incomplete-chain.badssl.com itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 9,
+   "q": "Is the certificate of expired.r1demo.pki.goog valid?",
+   "pass": true,
+   "status": 200,
+   "ms": 300,
+   "failed": [],
+   "result": {
+    "certificate_valid": false,
+    "verdict": "invalid",
+    "host": "expired.r1demo.pki.goog",
+    "reason_code": "wrong_host",
+    "reason": "The certificate of expired.r1demo.pki.goog is not valid: the certificate does not cover expired.r1demo.pki.goog; it names *.google.com, *.admin.google.com, *.appengine.google.com.",
+    "problems": [
+     "wrong_host"
+    ],
+    "certificate": {
+     "subject": "*.google.com",
+     "issuer": "WR2",
+     "issuer_organisation": "Google Trust Services",
+     "not_before": "2026-11-30T08:34:09.000Z",
+     "not_after": "2027-02-22T08:34:08.000Z",
+     "days_to_expiry": 61,
+     "names": [
+      "*.google.com",
+      "*.admin.google.com",
+      "*.appengine.google.com",
+      "*.bdn.dev",
+      "*.origin-test.bdn.dev",
+      "*.cloud.google.com",
+      "*.crowdsource.google.com",
+      "*.datacompute.google.com",
+      "*.google.ca",
+      "*.google.cl",
+      "*.google.co.in",
+      "*.google.co.jp",
+      "*.google.co.uk",
+      "*.google.com.ar",
+      "*.google.com.au",
+      "*.google.com.br",
+      "*.google.com.co",
+      "*.google.com.mx",
+      "*.google.com.tr",
+      "*.google.com.vn"
+     ],
+     "names_total": 67,
+     "chain_length": 3
+    },
+    "certificate_note": null,
+    "checks": [
+     {
+      "check": "Cloudflare verification",
+      "ran": true,
+      "passed": false,
+      "detail": "Cloudflare rejected the certificate (status 526)"
+     },
+     {
+      "check": "certificate read from the handshake",
+      "ran": true,
+      "passed": false,
+      "detail": "read 3 certificate(s) the server presented"
+     }
+    ]
+   },
+   "models": [
+    "The TLS handshake of expired.r1demo.pki.goog itself",
+    "Cloudflare's certificate verification of outbound requests"
+   ]
+  },
+  {
+   "n": 10,
+   "q": "A host that does not exist",
+   "pass": true,
+   "status": 422,
+   "ms": 182,
+   "failed": [],
+   "result": {
+    "code": "host_unreachable",
+    "message": "no TLS verdict for no-such-host-q7x2.example.com: it did not answer, its name does not resolve or the handshake failed. Nothing is guessed",
+    "retryable": true
+   }
+  }
+ ]
+}

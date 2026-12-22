@@ -1,0 +1,115 @@
+version: '1'
+kind: miner
+slug: osuwon-cert
+protocol: generic
+name: Osuwon Cert (TLS certificate verdict with the served certificate)
+description: >-
+  Says whether a host's TLS certificate is valid now, and shows the certificate it served: issuer, names, validity dates
+  and days to expiry, read live from the handshake. Cloudflare's verification decides trust; when it refuses, the answer
+  says why where that can be read (expired, not yet valid, wrong host, self-signed, missing intermediate, untrusted
+  chain) and says plainly when it cannot. No third-party database and no language model.
+base_url: https://osuwon-cert.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 60 requests per minute
+    property: rate
+    value_num: 60
+    window_seconds: 60
+endpoints:
+  - path: /cert
+    external_path: /cert
+    method: GET
+    description: >-
+      Whether the TLS certificate of a host on port 443 is valid and trusted, with its issuer, dates and names and the
+      reason when it is not.
+    intents:
+      - SSL_VERIFICATION_CERT
+    params:
+      query:
+        required:
+          - {name: host, type: string, intents: ['*'], description: 'The domain name to check, for example example.com (a link to it is accepted too).'}
+semantics:
+  signal_mapping:
+    label_field: result.verdict
+    reason_field: result.reason
+  supported_intents:
+    - SSL_VERIFICATION_CERT
+intent_mapping:
+  SSL_VERIFICATION_CERT:
+    endpoint: /cert
+    input:
+      host:
+        from: host
+        how: The domain name exactly as given.
+    output:
+      certificate_valid:
+        path: result.certificate_valid
+input_schema:
+  type: object
+  required:
+    - host
+  properties:
+    host:
+      type: string
+      description: A public domain name, for example example.com.
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required:
+        - certificate_valid
+        - verdict
+        - host
+        - reason_code
+        - reason
+      properties:
+        certificate_valid: {type: boolean}
+        verdict: {type: string, enum: [valid, invalid]}
+        host: {type: string}
+        reason_code: {type: string, enum: [valid, expired, not_yet_valid, wrong_host, self_signed, incomplete_chain, chain_expired, untrusted, unknown]}
+        reason: {type: string}
+        problems: {type: array, items: {type: string}}
+        certificate: {type: [object, 'null'], properties: {subject: {type: [string, 'null']}, issuer: {type: [string, 'null']}, issuer_organisation: {type: [string, 'null']}, not_before: {type: string}, not_after: {type: string}, days_to_expiry: {type: number}, names: {type: array, items: {type: string}}, names_total: {type: number}, chain_length: {type: number}}}
+        certificate_note: {type: [string, 'null']}
+        checks: {type: array, items: {type: object, required: [check, ran, passed, detail], properties: {check: {type: string}, ran: {type: boolean}, passed: {type: [boolean, 'null']}, detail: {type: string}}}}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

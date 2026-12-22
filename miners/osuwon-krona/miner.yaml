@@ -1,0 +1,119 @@
+version: '1'
+kind: miner
+slug: osuwon-krona
+protocol: generic
+name: Osuwon Krona (USD/SEK from the Riksbank, checked against the ECB)
+description: >-
+  Gives the US dollar to Swedish krona rate as Sveriges Riksbank last published it, beside the rate computed from the
+  European Central Bank's euro reference rates, with both dates, the gap between them and whether they agree within
+  0.5%. These are once-a-day reference rates, not live trading prices, and not for transactions. ECB reference rates are
+  free of charge at ecb.europa.eu. No language model.
+base_url: https://osuwon-krona.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 120 requests per minute
+    property: rate
+    value_num: 120
+    window_seconds: 60
+endpoints:
+  - path: /krona
+    external_path: /krona
+    method: GET
+    description: >-
+      The USD/SEK rate (Swedish kronor per US dollar) from the Riksbank's latest daily fixing, cross-checked against the
+      ECB reference rates.
+    intents:
+      - FX_NOW_SEK
+    params:
+      query:
+        required:
+          - {name: currency, type: string, intents: ['*'], description: 'The currency against the US dollar. Only SEK is served (SEK, USD/SEK and SEK/USD are accepted).'}
+semantics:
+  signal_mapping:
+    label_field: result.verdict
+    reason_field: result.reason
+  supported_intents:
+    - FX_NOW_SEK
+intent_mapping:
+  FX_NOW_SEK:
+    endpoint: /krona
+    input:
+      currency:
+        from: currency
+        how: SEK.
+    output:
+      rate:
+        path: result.rate
+input_schema:
+  type: object
+  required:
+    - currency
+  properties:
+    currency:
+      type: string
+      description: SEK, USD/SEK or SEK/USD. The rate returned is always Swedish kronor per US dollar.
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required:
+        - rate
+        - pair
+        - rate_date
+        - primary
+        - agree
+        - verdict
+        - reason
+      properties:
+        rate: {type: number}
+        pair: {type: string, enum: [USD/SEK]}
+        inverse_rate: {type: number}
+        rate_date: {type: string}
+        primary: {type: string, enum: [riksbank, ecb]}
+        riksbank: {type: [object, 'null'], properties: {rate: {type: number}, date: {type: string}}}
+        ecb: {type: [object, 'null'], properties: {rate: {type: number}, date: {type: string}, usd_per_eur: {type: number}, sek_per_eur: {type: number}}}
+        difference_percent: {type: [number, 'null']}
+        agree: {type: [boolean, 'null']}
+        verdict: {type: string, enum: [agree, differ, unchecked]}
+        reason: {type: string}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

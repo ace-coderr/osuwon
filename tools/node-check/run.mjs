@@ -16,6 +16,8 @@ const ops = {
   count: (v, x) => Array.isArray(v) && v.length === x,
   atLeast: (v, x) => typeof v === "number" && v >= x,
   maxLen: (v, x) => typeof v === "string" && v.length <= x,
+  // Within 0.5%, the tolerance the node scores exchange rates to.
+  near: (v, x) => typeof v === "number" && Math.abs(v - x) / Math.abs(x) <= 0.005,
 };
 
 mkdirSync(here(`${process.env.CASES ? process.env.CASES + "-" : ""}results/`), { recursive: true });
@@ -46,7 +48,8 @@ for (const name of miners) {
     } catch (error) {
       body = { error: { message: error.message } };
     }
-    const failed = c.expect.filter(([p, op, x]) => status !== 200 || !ops[op](at(body, p), x));
+    // A case may expect a typed refusal by naming its status.
+    const failed = c.expect.filter(([p, op, x]) => status !== (c.status ?? 200) || !ops[op](at(body, p), x));
     rows.push({ n: i + 1, q: c.q, pass: !failed.length, status, ms: Date.now() - started, failed, result: body.result ?? body.error, models: body.sources?.map((s) => s.name) });
     console.log(`${name} #${i + 1} ${failed.length ? "FAIL" : "pass"} ${status} ${Date.now() - started}ms`);
     for (const [p, op, x] of failed) console.log(`    ${p} ${op} ${JSON.stringify(x)} got ${JSON.stringify(at(body, p) ?? body.error)?.slice(0, 220)}`);

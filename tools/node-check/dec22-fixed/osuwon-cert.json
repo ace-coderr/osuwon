@@ -1,0 +1,9 @@
+{
+ "path": "/cert",
+ "cases": [
+  { "q": "Is the TLS certificate of google.com currently valid and trusted?", "params": { "host": "google.com" }, "expect": [["result.certificate_valid", "eq", true]] },
+  { "q": "Is the TLS certificate of github.com currently valid and trusted?", "params": { "host": "github.com" }, "expect": [["result.certificate_valid", "eq", true]] },
+  { "q": "Is the TLS certificate of expired.badssl.com currently valid and trusted?", "params": { "host": "expired.badssl.com" }, "expect": [["result.certificate_valid", "eq", false], ["result.reason_code", "eq", "expired"]] },
+  { "q": "Is the TLS certificate of self-signed.badssl.com currently valid and trusted?", "params": { "host": "self-signed.badssl.com" }, "expect": [["result.certificate_valid", "eq", false], ["result.reason_code", "eq", "self_signed"]] }
+ ]
+}

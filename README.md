@@ -13,6 +13,8 @@ Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part
 | [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665 |
 | [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
 
+Built and deployed, not yet registered: [cert](miners/osuwon-cert/SPEC.md) (SSL_VERIFICATION_CERT) and [krona](miners/osuwon-krona/SPEC.md) (FX_NOW_SEK), with [their checks](evidence/cert-krona.md).
+
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
 
 ## Licence

@@ -88,7 +88,7 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuw
 
     // Every mapped path must exist in what the live miner answers.
     if (process.env.OFFLINE) continue;
-    const sampleFile = ["cases", "dec21c-fixed"].map((d) => new URL(`tools/node-check/${d}/${dir}.json`, root)).find((f) => existsSync(f));
+    const sampleFile = ["cases", "dec21c-fixed", "dec22-fixed"].map((d) => new URL(`tools/node-check/${d}/${dir}.json`, root)).find((f) => existsSync(f));
     const sample = JSON.parse(readFileSync(sampleFile, "utf8")).cases[0].params;
     const url = new URL(y.base_url + endpoint.external_path);
     if (endpoint.method === "GET") url.search = new URLSearchParams(sample);

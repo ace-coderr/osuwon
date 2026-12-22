@@ -1,0 +1,6 @@
+{
+ "path": "/krona",
+ "cases": [
+  { "q": "What is the current USD/SEK mid-market exchange rate?", "params": { "currency": "SEK" }, "expect": [["result.pair", "eq", "USD/SEK"], ["result.rate", "near", 10.50388], ["result.agree", "eq", true]] }
+ ]
+}

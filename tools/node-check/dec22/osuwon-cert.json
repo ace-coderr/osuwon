@@ -1,0 +1,182 @@
+{
+ "path": "/cert",
+ "note": "Expected values set from OpenSSL s_client on 2026-12-22 11:55 UTC, before the miner was asked about these hosts.",
+ "cases": [
+  {
+   "q": "Is the certificate of www.kernel.org valid?",
+   "params": {
+    "host": "www.kernel.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of www.gnu.org valid?",
+   "params": {
+    "host": "www.gnu.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of www.debian.org valid?",
+   "params": {
+    "host": "www.debian.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of www.mozilla.org valid?",
+   "params": {
+    "host": "www.mozilla.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of valid.x1.test-certs.letsencrypt.org valid?",
+   "params": {
+    "host": "valid.x1.test-certs.letsencrypt.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     true
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "valid"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of expired.x1.test-certs.letsencrypt.org valid?",
+   "params": {
+    "host": "expired.x1.test-certs.letsencrypt.org"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "expired"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of expired-rsa-dv.ssl.com valid?",
+   "params": {
+    "host": "expired-rsa-dv.ssl.com"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "expired"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of incomplete-chain.badssl.com valid?",
+   "params": {
+    "host": "incomplete-chain.badssl.com"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "untrusted"
+    ]
+   ]
+  },
+  {
+   "q": "Is the certificate of expired.r1demo.pki.goog valid?",
+   "params": {
+    "host": "expired.r1demo.pki.goog"
+   },
+   "expect": [
+    [
+     "result.certificate_valid",
+     "eq",
+     false
+    ],
+    [
+     "result.reason_code",
+     "eq",
+     "wrong_host"
+    ]
+   ]
+  },
+  {
+   "q": "A host that does not exist",
+   "params": {
+    "host": "no-such-host-q7x2.example.com"
+   },
+   "expect": [
+    [
+     "error.code",
+     "eq",
+     "host_unreachable"
+    ]
+   ],
+   "status": 422
+  }
+ ]
+}

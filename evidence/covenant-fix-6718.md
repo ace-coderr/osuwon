@@ -14,14 +14,14 @@ Deployed versions: covenant `e7317e1c-16a4-4853-a8ea-4ef0fab75622`, cve `32241f1
 The four mapped fields keep their paths (`result.verdict`, `result.obligations`, `result.clauses`, `result.summary`), so the YAML is untouched.
 
 - `summary`: one or two plain sentences. The duties with who, amount, deadline and status, then `Risk: low|high|unlimited; <reasons>.` No clause numbers, no character positions, no "Not found" list. A term of a clause that no duty sentence carries (a period, a rate) is added as `(clause terms: 12 months)`.
-- `obligations`: plain sentences, "The Client must pay USD 7,000 within 10 days of signature and USD 5,000 within 10 days of delivery of the final report". No semicolon records, no capitals for status, no clause labels.
+- `obligations`: plain sentences naming who must do what, the amount and the deadline. No semicolon records, no capitals for status, no clause labels.
 - `clauses`: the contract's own wording only. Where each quotation sits and what it exposes moved to the extra fields `clause_locations` and `risks`; `risk` (level and reasons) is new.
 
 ## Defects fixed
 
 1. A comma in an amount ended the timing phrase ("USD 5,000" was read as "USD 5"). Timing phrases now read through `5,000`, and two amounts with their own timing split into two parts.
 2. The question put in front of a clause was read as clause 1. `leadInLength` removes a first line, a first instruction sentence, or an instruction ending in `?` or `:`. Character positions still count from the start of the text as sent.
-3. "Nothing in this Agreement limits that indemnity" is now unlimited liability, as are carve-outs from a cap. One-sided termination ("may not terminate", "may terminate ... at any time"), non-competes and interest on late payment are high risk.
+3. A sentence saying that nothing else in the contract limits an indemnity is now read as unlimited liability, as are carve-outs from a cap. One-sided termination ("may not terminate", "may terminate ... at any time"), non-competes and interest on late payment are high risk.
 4. Found while rehearsing on ten new contracts: a stated "Today is ..." / "As of ..." date was taken as a payment's deadline, a bare label ("Contract:") was read as a duty, and a reported past-tense payment ("The Client paid ...") was not read as a report.
 
 ## Tests

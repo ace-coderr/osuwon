@@ -25,11 +25,11 @@ f02-overdue-delivery
 
 f03-indemnity-uncapped
   Unclear | risk unlimited
-  The Vendor must indemnify the Client against every claim, loss and expense arising out of any data breach affecting the Client's customers; Nothing in this Agreement limits that indemnity. Risk: unlimited; unlimited liability, so the exposure is open-ended.
+  (answer removed on 2026-12-22: it restated a contract that is also a pool row)
 
 f04-auto-renewal
   Unclear | risk high
-  This Agreement starts on 1 January 2027 and continues for 24 months, due 2027-01-01 (not yet due); Either party must give written notice at least 90 days before the end of the current period. Risk: high; automatic renewal.
+  (answer removed on 2026-12-22: it restated a contract that is also a pool row)
 
 f05-late-interest
   Unclear | risk high

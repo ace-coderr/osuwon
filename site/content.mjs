@@ -49,6 +49,7 @@ export const MINERS = [
   },
   {
     key: "cve", name: "CVE", id: 6665, intent: "CVE_LOOKUP_CVSS", ai: false, path: "/cve", param: "cve_id",
+    parked: "Parked on 22 December: the node rejected it three times on its answers and we will not submit it again. It is not part of the network. The service itself still answers direct calls.",
     does: "Gives a vulnerability's published severity score, who set it, and whether it is known to be exploited.",
     sources: [["NVD CVE API 2.0", "NVD API terms. This product uses the NVD API but is not endorsed or certified by the NVD."], ["CISA Known Exploited Vulnerabilities", "CC0-1.0"], ["FIRST EPSS", "Free to use with attribution"], ["OSV, GitHub Advisory records", "CC-BY-4.0"]],
     limits: ["A CVE with no published score returns nothing, never an estimate.", "One identifier per request.", "Complete answers are kept for 6 hours, so a very recent change may lag."],

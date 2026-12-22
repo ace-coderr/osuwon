@@ -10,7 +10,7 @@ Eight miners for AI agents on the Telegraph (Anjoman) test network, Season II Pa
 | [url](miners/osuwon-url/SPEC.md) | URL_SCAN_VERDICT | 6720 |
 | [extract](miners/osuwon-extract/SPEC.md) | CONTENT_EXTRACTION_GENERAL | 6716 |
 | [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 |
-| [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665 |
+| [cve](miners/osuwon-cve/SPEC.md) (parked: rejected, not being resubmitted) | CVE_LOOKUP_CVSS | 6665 |
 | [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
 | [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
 | [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
@@ -30,6 +30,8 @@ Our own code is under the [MIT licence](LICENSE). The data the miners read, the 
 - [MINER_GAPS.md](MINER_GAPS.md): weak Intents, with proof and feasibility
 - [ADAPTERS.md](ADAPTERS.md): CODE_PATCH_VERIFY and SECURITY_REVIEW adapters
 - [POOL.md](POOL.md): evaluation-pool rules and current contributor counts
+- [evidence/pool.md](evidence/pool.md): what we added to the pool, and a disclosure; the questions and answers are no longer in this repository
+- [Uptime log](https://github.com/ace-coderr/osuwon/tree/uptime-log): a `/health` reading of each live miner about every 30 minutes, from 22 December
 - [INTENT_PROPOSALS.md](INTENT_PROPOSALS.md): how new Intents work, with two drafts
 - [SECURITY.md](SECURITY.md): notes on the contracts challenge (not this repo's security policy)
 - [MCP_EVIDENCE.md](MCP_EVIDENCE.md): every MCP call, with receipts for the paid ones

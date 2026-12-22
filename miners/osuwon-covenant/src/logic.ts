@@ -35,8 +35,8 @@ export function splitClauses(contract: string): Clause[] {
 }
 
 /**
- * Callers often put their question in front of the contract ("Which obligations does this clause create, for whom, and by when?
- * Flag the risks." / "Obligation audit please. Wording:"). That sentence is not a clause. Returns how many characters at the start
+ * Callers often put their question in front of the contract ("Who has to do what under the wording below?
+ * List any exposure." / "Terms to check:"). That sentence is not a clause. Returns how many characters at the start
  * are such a lead-in, 0 when there is none. Only a first line (or the first sentences of it, up to a question or a colon) that
  * reads as an instruction counts, and only when something follows it.
  */
@@ -93,7 +93,7 @@ const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?
 const DUTY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:[Tt]he\s{1,4})?[A-Z][\w&'-]{0,30}(?:\s{1,4}[A-Z][\w&'-]{0,30}){0,3}\s{1,4})?(?:shall|must|will)\b)/;
 /** Where an instalment starts under the same verb: "... on signature and the balance ... after delivery". */
 const INSTALMENT_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:the|a|an)\s{1,4})?(?:balance|remainder|remaining|rest|further|final)\b)/;
-/** Where a second amount with its own timing begins: "... USD 7,000 within 10 days of signature and USD 5,000 within 10 days of delivery". */
+/** Where a second amount with its own timing begins: "... EUR 900 within 5 days of booking and EUR 300 within 5 days of completion". */
 const MONEY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:[A-Z]{3}\s{0,2}|[$€£₦])\d[\d,.]{0,15}\s{1,4}(?:within|by|no later|on|upon|after)\b)/;
 const PART_BREAK = new RegExp(`${DUTY_BREAK.source}|${INSTALMENT_BREAK.source}|${MONEY_BREAK.source}`);
 const MODAL = /\b(?:shall|must|will|agrees to|undertakes to|is required to)\s+/i;
@@ -496,7 +496,7 @@ export function plainVerb(action: string): string {
   return base + (m[2] ?? "");
 }
 
-/** "The Client must pay USD 7,000 within 10 days of signature, due 2026-11-03 (overdue)": one plain sentence, no codes or clause numbers. */
+/** "The Hirer must pay EUR 900 within 5 days of booking, due 2026-11-03 (overdue)": one plain sentence, no codes or clause numbers. */
 export function obligationSentence(o: Obligation): string {
   let act = tidy(o.action).replace(numbering, "");
   // A reading that is the clause quoted back already names the party and the duty.

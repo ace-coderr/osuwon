@@ -69,7 +69,7 @@
   }
 
   function show(id, m) {
-    for (const e of $(`[data-status="${id}"]`)) { e.className = `status s-${/^[a-z]+$/.test(m.status) ? m.status : "none"}`; e.textContent = WORDS[m.status] || m.status; }
+    for (const e of $(`[data-status="${id}"]`)) { e.className = `status s-${/^[a-z]+$/.test(m.status) ? m.status : "none"}`; e.textContent = "parked" in e.dataset && m.status === "rejected" ? "Rejected, parked" : WORDS[m.status] || m.status; }
     for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : m.status === "active" ? "Accepted with no graded question" : "No question asked at the last attempt";
     for (const e of $(`[data-meter="${id}"]`)) e.replaceChildren(...cells(m.passed || 0, Math.min(m.asked || 0, 20)));
     for (const e of $(`[data-reason="${id}"]`)) {

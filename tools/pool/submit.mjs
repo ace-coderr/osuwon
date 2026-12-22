@@ -2,7 +2,7 @@
 //   node tools/pool/submit.mjs <INTENT> [--batch 20] [--from 0] [--count 20] [--file upload.jsonl] [--send]
 // Without --send nothing leaves the machine: it prints each batch's size and body hash.
 // The signing key is read from the wallet file at run time and is never printed or written anywhere.
-import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash, randomBytes } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,10 @@ const send = args.includes("--send");
 const file = args.includes("--file") ? args[args.indexOf("--file") + 1] : "upload.jsonl";
 const batchSize = opt("--batch", 20);
 const from = opt("--from", 0);
-const lines = readFileSync(join(root, "pool", intent, file), "utf8").split("\n").filter(Boolean);
+// Question rows live in a private folder outside the repository; truth-source descriptors stay in it.
+const privateDir = process.env.OSUWON_PRIVATE ?? join(root, "..", "osuwon-private");
+const own = join(root, "pool", intent, file);
+const lines = readFileSync(existsSync(own) ? own : join(privateDir, "pool", intent, file), "utf8").split("\n").filter(Boolean);
 const to = Math.min(lines.length, from + opt("--count", lines.length));
 const wallet = loadWallet();
 if (addressOf(wallet.privateKey).toLowerCase() !== wallet.address.toLowerCase()) throw new Error("wallet file: key does not match its address");

@@ -6,7 +6,10 @@ row under 64 KiB; no repeated normalised prompt; the chosen answer states a numb
 """
 import glob, json, os, re, sys, unicodedata
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.dirname(__file__))
+import paths
+
+ROOT = paths.PRIVATE
 CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 NUMERIC = {"CVE_LOOKUP_CVSS"}
 bad = 0

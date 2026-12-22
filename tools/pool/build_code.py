@@ -1,14 +1,14 @@
 """Builds the three code-Intent pools by running every case's code and checking the written expectations.
 
 Usage: python -X utf8 tools/pool/build_code.py
-Writes pool/<INTENT>/rows.jsonl (full rows with the check recorded under provenance.check) and pool/<INTENT>/upload.jsonl
+Reads the cases from the private folder (paths.py) and writes pool/<INTENT>/rows.jsonl there (full rows with the check recorded under provenance.check) and pool/<INTENT>/upload.jsonl
 (only the documented fields). Stops on the first case whose real output differs from what the case file says.
 """
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
-import runner, cases_patch, cases_regression, cases_review, extras
-
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+import paths, runner
+sys.path.insert(0, paths.CASES)
+import cases_patch, cases_regression, cases_review, extras
 TODAY = datetime.date.today().isoformat()
 PY = sys.version.split()[0]
 try:
@@ -28,7 +28,7 @@ def need(cond, case, what):
 
 
 def emit(intent, rows):
-    folder = os.path.join(ROOT, "pool", intent)
+    folder = os.path.join(paths.POOL, intent)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, "rows.jsonl"), "w", encoding="utf8", newline="\n") as full, \
          open(os.path.join(folder, "upload.jsonl"), "w", encoding="utf8", newline="\n") as up:

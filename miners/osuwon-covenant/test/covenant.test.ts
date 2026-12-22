@@ -140,7 +140,7 @@ test("no payment made means every amount is unpaid, unless it is only a conditio
 });
 
 test("an indemnity with no cap is flagged", () => {
-  const cited = citeClauses(splitClauses("The Contractor shall indemnify the Owner against all losses without limit."), []);
+  const cited = citeClauses(splitClauses("The Carrier shall make good any damage to the cargo without limit."), []);
   assert.deepEqual(cited.map((c) => c.flags), [["unlimited liability"]]);
 });
 

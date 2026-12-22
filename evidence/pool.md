@@ -1,5 +1,14 @@
 # Evaluation pool submission (2026-12-20)
 
+## Disclosure (added 2026-12-22)
+
+- **The rows were public.** All 145 question rows, with their reference answer, better answer and worse answer, were in this public repository from the first push on 2026-12-20 (21:02 UTC) until 2026-12-22. So were the files they were written in. They were removed from the current files on 2026-12-22 and **remain in git history**, which we have not rewritten. Anyone could have read or copied them, and still can.
+- **20 rows were used to test one of our miners.** The 20 contract rows were the test set for `osuwon-covenant`, and its rules were changed on 2026-12-21 until it passed them. It does not do as well on wording it has not seen: on 12 newly written contracts it gets the risk level wrong on 3 ([contracts.test.ts](../miners/osuwon-covenant/test/contracts.test.ts)). A few sentences of pool rows were also reused in other tests and notes.
+- **We add questions to Intents we mine.** We run miners for contract audit, extraction, classification and CVE look-up, and sent rows to all four pools.
+- **We uploaded CVE truth sources while running a CVE miner.** On 2026-12-21, after `osuwon-cve` (6665) was rejected, we uploaded three truth sources for `CVE_LOOKUP_CVSS`, the Intent that miner serves. The node takes the reference our miner is checked against from truth sources, so this could affect our own result. One of the three reads NVD, the same source our miner reads.
+
+Still public: the counts, the row ids ([pool/row-ids.json](../pool/row-ids.json)), how the rows were made and checked, and the case names listed under the hand re-check. The questions and answers are now kept in a private folder and can be shown to reviewers on request.
+
 Submitter: `0xCf2c5ecc9EDDA7215B1a527Ee13558cEa55B71EE` (the MCP wallet, signed locally on Sepolia, chain id 11155111; the key is read at run time and never stored in the repository). No fee or bond for uploads.
 
 Uploaded 21:00–21:01 UTC in epoch 237 with `tools/pool/submit.mjs`, batches of 20, one batch per call and a status check after each. Every batch returned `received = accepted`, with 0 duplicates, 0 rejected and no errors. The upload log is `evidence/pool-submissions.jsonl` (body hash, HTTP status and node reply per batch).
@@ -30,15 +39,15 @@ State of the 145 rows right after the last batch (`node tools/pool/report.mjs --
 
 | Intent | Provenance label | Check |
 |---|---|---|
-| `CVE_LOOKUP_CVSS` | `public_record` with the NVD record URL | NVD API 2.0 snapshot and CISA KEV catalogue 2026.12.18, both fetched 2026-12-20 (`pool/CVE_LOOKUP_CVSS/nvd-snapshot.json`); every score, severity and date is read from the snapshot |
-| `CODE_PATCH_VERIFY_GENERAL`, `REGRESSION_VERIFY_GENERAL`, `CODE_REVIEW_GENERAL` | `executed_code` | both versions run (Python 3.13 `-I`, Node 24); the build stops if a real output differs from the case file (`tools/pool/build_code.py`) |
+| `CVE_LOOKUP_CVSS` | `public_record` with the NVD record URL | NVD API 2.0 snapshot and CISA KEV catalogue 2026.12.18, both fetched 2026-12-20 (the snapshot is kept with the private rows); every score, severity and date is read from the snapshot |
+| `CODE_PATCH_VERIFY_GENERAL`, `REGRESSION_VERIFY_GENERAL`, `CODE_REVIEW_GENERAL` | `executed_code` | both versions run (Python 3.13 `-I`, Node 24); the build stops if a real output differs from the case file (`tools/pool/build_code.py`; the case files are private) |
 | `CONTRACT_OBLIGATION_AUDIT_GENERAL`, `CONTENT_EXTRACTION_GENERAL`, `TEXT_CLASSIFICATION_GENERAL` | `self_written` | original text; figures, extracted values and deciding phrases are script-checked against the text (`tools/pool/build_text.py`) |
 
 Row quality gates before upload (`tools/pool/stats.py`, `validate.py`): highest prompt trigram-Jaccard 0.32 inside an Intent and 0.23 across Intents (limit 0.33); chosen longer than rejected in 50–60% of rows per Intent; 0 rule violations.
 
 ## Audit: 20% re-checked by hand (29 of 145 rows)
 
-Sample drawn with a fixed seed (`pool/audit-sample.json`). Result: **29 of 29 correct, 0 fixes needed.**
+Sample drawn with a fixed seed ([pool/audit-sample.json](../pool/audit-sample.json)). Result: **29 of 29 correct, 0 fixes needed.**
 
 - CVE (9 rows: CVE-2014-0160, 2018-7600, 2019-0708, 2019-11510, 2021-45046, 2022-1388, 2023-22515, 2023-34362, 2023-5217): NVD fetched again from scratch; every NVD-own score, the quoted v2 scores and every KEV date match the rows.
 - Code (9 rows: patch-mutable-default, patch-clamp, patch-join-path, patch-safe-divide, rev-default-list, rev-clamp-ok, reg-normalize-email, reg-format-price, reg-sum-reduce): the functions re-typed and re-run in fresh interpreters outside the build tools; the outputs quoted in the rows are the real ones.

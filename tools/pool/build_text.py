@@ -2,10 +2,12 @@
 
 Each case is checked by script before it is written: figures quoted in the truth and the chosen answer must appear in the
 text they are about (or be listed as computed), extraction values must be verbatim substrings, classification evidence
-must be in the text and the answer must be an offered category. Output goes to pool/<INTENT>/{rows,upload}.jsonl.
+must be in the text and the answer must be an offered category. Cases are read from, and pool/<INTENT>/{rows,upload}.jsonl written to, the private folder (paths.py).
 """
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
+import paths
+sys.path.insert(0, paths.CASES)
 import cases_contract, cases_extract, cases_classify, extras
 from build_code import emit, TODAY
 

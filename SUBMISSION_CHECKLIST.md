@@ -7,10 +7,8 @@ Node figures were read about 12:50 UTC (queue positions a little later) and will
 **Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
 
 ## Fix these first
-1. **Our pool rows and their answers are public.** All 145 question rows, with `truth`, `chosen` and `rejected`, are committed in [pool/](pool).
-   Judges exclude "leaked" items, and the docs say not to publish hidden prompts or expected answers (they name public Issues and pull requests; a public repo
-   is our reading of the same rule). The whole Pool entry is at risk.
-   Deleting the files now does not remove them from git history or from any copy already taken.
+1. **Our pool rows and their answers were public** from 20 to 22 December and remain in git history. See "Disclosure" below. Judges exclude
+   "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
 2. **Only 4 of our 8 miners are live**, so only 4 can be counted today.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and no contact name, email or Discord name is on file.
 4. **Classify scored 0** in the node's epoch 249 ranking. A counted capability needs 24 of 35 on quality.
@@ -27,7 +25,7 @@ Node figures were read about 12:50 UTC (queue positions a little later) and will
 | [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | pending, queued at 175 | not asked | none | no |
 | [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | pending, queued at 183 | not asked | none | no |
 | [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | pending, queued at 184 | not asked | none | no |
-| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 12:40 UTC (third time on answers) | 1 of 2 | none | no |
+| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 12:40 UTC (third time on answers); **parked**, no resubmission | 1 of 2 | none | no |
 
 Rank and score come from `GET /api/miners` on the node. They are the network's figures, not the hackathon's scorecard.
 Cert's method is close to an existing miner's, so a judge could read it as a near-identical wrapper.
@@ -38,7 +36,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 | Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
 | Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | No direct-call example for Extract, Classify or Covenant; no list of failure cases per miner for a reviewer |
 | Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded evidence at all |
-| Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | No uptime or latency record over time; no availability figure |
+| Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | Only `/health` since 22 December; no availability figure for real answers |
 | Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |
 | Actual network, costs, limitations | Partly | Sepolia testnet; $0.01 a call; limits per miner | One short statement of serving cost (Cloudflare free plan, 10,000 neurons a day shared by Extract, Covenant and Classify) |
 | Distinct new work in Part 2 | Have | [commit history](https://github.com/ace-coderr/osuwon/commits/main), all from 20 December | |
@@ -47,7 +45,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 | Criterion | Points | State |
 |---|---|---|
 | Independently tested quality | 35 | Depends on the judges' own tests |
-| Reliability, uptime, capacity | 20 | **Weak**: no monitoring record. [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
+| Reliability, uptime, capacity | 20 | **Weak**: an uptime log of `/health` starts on 22 December (branch [uptime-log](https://github.com/ace-coderr/osuwon/tree/uptime-log)). [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
 | Coverage and consumer outcomes | 15 | Eight Intents built, four live |
 | Verified consumption through Telegraph | 10 | See below |
 | Cost, latency, serving economics | 10 | **Partly**: price and CPU time, no response-time summary |
@@ -106,14 +104,23 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 
 `eligible` is the node's check, not the judges' acceptance.
 
+### Disclosure (send this with the entry)
+- All 145 question rows and their answers were in our public repository from the first push on 20 December (21:02 UTC) until 22 December,
+  and **remain in git history**.
+- The 20 contract rows were used to test our covenant miner, and its rules were changed until it passed them.
+- We added rows to four Intents we also run miners for.
+- We uploaded three CVE truth sources while running a CVE miner; the node checks that miner against truth sources.
+
+The full wording is at the top of [evidence/pool.md](evidence/pool.md).
+
 ### Requirements
 | Requirement | State | What we have | What is missing |
 |---|---|---|---|
 | Valid, distinct, useful | Partly | [evidence/pool.md](evidence/pool.md): highest overlap between prompts 0.32 within an Intent; all 47 CVE prompts are worded differently | Judges may still call 47 CVSS look-ups near-paraphrases |
-| **Not leaked** | **At risk** | | see "Fix these first" |
+| **Not leaked** | **At risk** | rows removed from the current files on 22 December | they stay in git history; see "Disclosure" |
 | Provenance and reference validity | Partly | NVD snapshot, executed code, self-written text; 29 of 145 re-checked by hand | The re-check was ours, not independent; CVE scores are as of 20 December |
-| Scope, diversity, reproducibility | Have | seven Intents; [tools/pool](tools/pool) rebuilds and checks the rows | |
-| Batch IDs, counts, provenance, review evidence | Partly | [upload log](evidence/pool-submissions.jsonl), `pool/*/upload.jsonl` | no `details.inventory` written |
+| Scope, diversity, reproducibility | Have | seven Intents; [tools/pool](tools/pool) holds the method; rebuilding needs the private case files | |
+| Batch IDs, counts, provenance, review evidence | Partly | [upload log](evidence/pool-submissions.jsonl), [row ids](pool/row-ids.json) | no `details.inventory` written |
 | Measurement validity at least 28 of 40 | Partly | each row has a better and a worse answer | no baseline run showing the rows separate good from bad answers |
 | Demonstrated improvement (part of 20 points) | **Missing** | | |
 

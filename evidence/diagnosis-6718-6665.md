@@ -32,7 +32,7 @@ Ours, from the stored run, for "Is anything late?":
 ### (c) Scoring config and the 20 pool rows as reference
 The intent is `judgment` ("a trained model scores the answers"; `via: generic`, no bootstrap evaluator, no adapter detail published). Only `verdict` is a processed enum;
 `obligations`, `clauses` and `summary` are `off_chain` free text. The model compares the answer with a known-good and a known-bad answer. The known-good answers in our own pool
-rows (`chosen`) are one or two plain sentences that restate the facts and say whether the risk is low, high or unlimited, for example "Client owes two payments: first instalment USD 7,000 within 10 days of signature; second instalment USD 5,000 within 10 days of delivery of the final report (total fee USD 12,000). Risk is low, though the second deadline is tied to delivery."
+rows (`chosen`) are one or two plain sentences that restate the facts and say whether the risk is low, high or unlimited. (The example that was quoted here is a pool row and was removed on 2026-12-22.)
 
 Our by-rule reader run over those 20 prompts (script in the scratchpad, logic imported from `miners/osuwon-covenant/src/logic.ts`):
 | Measure | Result |
@@ -45,14 +45,14 @@ Our by-rule reader run over those 20 prompts (script in the scratchpad, logic im
 
 So the facts are in our answer but not in the one free-text field written as a summary; the summary is a count ("1 obligation (1 open)") plus "Not found: governing law, termination, limitation of liability and 5 more", which
 is boilerplate on every answer. Three defects showed up in the same run:
-1. A comma inside an amount is read as the end of the timing: the obligation for "USD 7,000 within 10 days of signature and USD 5,000 within 10 days of delivery" gets `timing: within 10 days of signature and USD 5`.
-2. The question sentence in front of the clause ("Which obligations does this clause create, for whom, and by when? Flag the risks.") is read as clause 1, so every location and clause number is shifted.
-3. "Nothing in this Agreement limits that indemnity" is not flagged as unlimited liability: the risk pattern only knows "unlimited" and "without limit".
+1. A comma inside an amount is read as the end of the timing, so where one clause holds two instalments the first obligation's timing runs on into the second amount and is cut at its comma.
+2. The question sentence a caller puts in front of the clause is read as clause 1, so every location and clause number is shifted.
+3. A sentence saying nothing limits an indemnity is not flagged as unlimited liability: the risk pattern only knows "unlimited" and "without limit".
 I have not seen the judge, so the link between these and the 0 of 4 is a strong inference, not a proof.
 
 ### (d) Proposed fix (response shape in the Worker; no YAML change)
 1. `summary`: one or two plain sentences naming who owes what, the amount and the deadline for up to three obligations, the status in words, then one risk sentence (low, or what is unlimited or one-sided). Take the "Not found: ..." text out of it; it stays in `missing_clauses`.
-2. `obligations`: plain sentences ("The Client must pay USD 7,000 within 10 days of signature."), status in words after a dash, no capitals, no clause numbers.
+2. `obligations`: plain sentences, status in words after a dash, no capitals, no clause numbers.
 3. `clauses`: the verbatim quotation only. Move location and risk tags to extra fields (`clause_locations`, `risks`), which the mapping does not read.
 4. Fix the three defects above, and add tests with the 20 pool prompts (figures present in the summary, a risk sentence where the known-good has one).
 5. The verdict logic stays as it is.

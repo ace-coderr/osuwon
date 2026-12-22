@@ -124,18 +124,18 @@ test("a reply cut off in its entity list still yields the fields", async () => {
 
 test("fields that rules and labelled lines find cost no model call, and the model is asked only for the rest", async () => {
   const sent: any[] = [];
-  const spy = { AI: { run: async (_m: string, body: any) => { sent.push(body); return { response: JSON.stringify({ fields: { buyer: "Lagos Fresh Ltd" } }) }; } } };
-  const doc = "Vendor: NORTHGATE PRINT LTD\nInvoice No: INV-20418\nBill to Lagos Fresh Ltd\nTotal due: 1,488.00 GBP";
+  const spy = { AI: { run: async (_m: string, body: any) => { sent.push(body); return { response: JSON.stringify({ fields: { buyer: "Tema Catering Ltd" } }) }; } } };
+  const doc = "Vendor: HARBOURSIDE SIGNS LTD\nInvoice No: INV-55730\nBill to Tema Catering Ltd\nTotal due: 912.00 GBP";
   const none = { AI: { run: async () => { throw new Error("must not be called"); } } };
   const done = await post(doc, "vendor, invoice number, total due", none);
   assert.equal(done.status, 200);
-  assert.deepEqual(((await done.json()) as any).result.fields, { vendor: "NORTHGATE PRINT LTD", "invoice number": "INV-20418", "total due": "1,488.00" });
+  assert.deepEqual(((await done.json()) as any).result.fields, { vendor: "HARBOURSIDE SIGNS LTD", "invoice number": "INV-55730", "total due": "912.00" });
   const some = (await (await post(doc, "vendor, buyer, total due", spy)).json()) as any;
   assert.equal(sent.length, 1);
   assert.match(sent[0].messages[1].content, /requested_fields">\n\["buyer"\]/);
   assert.ok(sent[0].max_tokens <= 100, `reply cap ${sent[0].max_tokens}`);
-  assert.equal(some.result.fields.buyer, "Lagos Fresh Ltd");
-  assert.equal(some.result.fields.vendor, "NORTHGATE PRINT LTD");
+  assert.equal(some.result.fields.buyer, "Tema Catering Ltd");
+  assert.equal(some.result.fields.vendor, "HARBOURSIDE SIGNS LTD");
 });
 
 test("a Wikipedia link is read as plain text from Wikipedia's API, even when cut off", async () => {

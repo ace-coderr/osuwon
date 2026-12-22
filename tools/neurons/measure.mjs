@@ -5,6 +5,8 @@
 //   typical  = neurons(model, input, tokens of the stand-in reply): what a normal reply costs.
 // Usage: node measure.mjs [label]      writes evidence/neurons-<label>.json
 import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ROOT = new URL("../../", import.meta.url);
 const imp = (p) => import(new URL(p, ROOT).href);
@@ -12,7 +14,9 @@ const { estimateTokens, neurons } = await imp("packages/core/src/budget.ts");
 const label = process.argv[2] ?? "run";
 
 const cases = (name) => JSON.parse(readFileSync(new URL(`tools/node-check/cases/${name}.json`, ROOT), "utf8")).cases.map((c) => ({ from: "node-check", ...c.params, _label: c.expect?.find((e) => e[0] === "result.category" && e[1] === "eq")?.[2] }));
-const pool = readFileSync(new URL("pool/CONTRACT_OBLIGATION_AUDIT_GENERAL/rows.jsonl", ROOT), "utf8").trim().split("\n").map((l) => ({ from: "pool", contract: JSON.parse(l).prompt }));
+// The pool rows are private: a folder outside the repository (tools/pool/paths.py says where).
+const privateDir = process.env.OSUWON_PRIVATE ?? join(fileURLToPath(ROOT), "..", "osuwon-private");
+const pool = readFileSync(join(privateDir, "pool", "CONTRACT_OBLIGATION_AUDIT_GENERAL", "rows.jsonl"), "utf8").trim().split("\n").map((l) => ({ from: "pool", contract: JSON.parse(l).prompt }));
 const { CONTRACTS } = await imp("tools/covenant-live/contracts.mjs");
 const SETS = {
   "osuwon-covenant": { path: "/audit", inputs: [...cases("osuwon-covenant"), ...pool, ...CONTRACTS.map((c) => ({ from: "fresh", contract: c.text }))] },

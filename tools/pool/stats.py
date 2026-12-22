@@ -6,7 +6,10 @@ where chosen is longer than rejected, and the same for the truth, with the media
 """
 import glob, json, os, re, statistics as st, sys, unicodedata
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.dirname(__file__))
+import paths
+
+ROOT = paths.PRIVATE
 LIMIT = 0.33
 
 

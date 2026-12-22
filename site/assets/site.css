@@ -19,7 +19,7 @@ code,pre{font-family:var(--mono);font-size:.8em}
 .wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
 .skip{position:absolute;left:1rem;top:-5rem;background:var(--plate);padding:.6rem 1rem;z-index:9}.skip:focus{top:1rem}
 .note,.sub{color:var(--soft);font-size:.94rem}.sub{display:block}
-.lead{font-size:clamp(1.12rem,1rem + .5vw,1.32rem);line-height:1.5;max-width:40rem;text-wrap:pretty}
+.lead{font-size:clamp(1.12rem,1rem + .5vw,1.32rem);line-height:1.5;max-width:40rem}
 
 /* header, with a ruler's graduations along its lower edge */
 .top{background:var(--indigo);color:#fff;padding-bottom:9px;background-image:repeating-linear-gradient(90deg,var(--brass) 0 1.5px,transparent 1.5px 12px);background-size:100% 6px;background-repeat:no-repeat;background-position:0 100%}
@@ -42,13 +42,14 @@ code,pre{font-family:var(--mono);font-size:.8em}
 .dial svg{display:block;width:100%;height:auto}
 .dial .plate{fill:var(--enamel)}
 .ticks path{stroke:var(--ink);stroke-linecap:butt}.ticks text{font:700 24px Archivo;font-stretch:110%;text-anchor:middle;fill:var(--ink)}
-.needle{fill:var(--needle);transform-origin:200px 205px;transform:rotate(var(--a));transition:transform 1.6s var(--spring);animation:settle 2s var(--spring) .25s backwards}
+.face{position:relative;overflow:hidden}.needle{position:absolute;inset:0;fill:var(--needle);transform-origin:50% 82%;transform:rotate(var(--a));will-change:transform;transition:transform 1.6s var(--spring);animation:settle 2s var(--spring) .25s backwards}
 @keyframes settle{from{transform:rotate(-75deg)}}
 .hub{fill:var(--ink);stroke:var(--brass);stroke-width:4}
 .dial figcaption{text-align:center;margin-top:1rem}.dial strong{display:block;font-size:1.5rem;font-stretch:108%}.dial figcaption>span{color:#dfe2f5;font-size:.94rem}
 
 main>section,main>.two,main>.detail{margin-top:clamp(3rem,6vw,4.75rem)}
 section>h2{margin-bottom:1.1rem}section>p{max-width:44rem}section>p+*,section>*+p{margin-top:1.1rem}section>h3{margin:2rem 0 .8rem}
+.hero~section{content-visibility:auto;contain-intrinsic-size:auto 40rem}
 .tray{list-style:none;padding:0;border-top:2px solid var(--ink)}
 .tray li{display:grid;grid-template-columns:9.5rem 1fr 16rem;gap:.5rem 1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .weight{font-size:1.32rem;font-weight:700;font-stretch:108%}

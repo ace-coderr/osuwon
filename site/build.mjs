@@ -104,7 +104,7 @@ const ticks = Array.from({ length: N * 5 + 1 }, (_, i) => {
   return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke-width="${big ? 4 : 1.6}"/>${big ? `<text x="${tx}" y="${(+ty + 8).toFixed(1)}">${i / 5}</text>` : ""}`;
 }).join("");
 const dial = `<figure class="dial" data-dial="${N}" style="--a:${angle(live)}deg">
-<svg viewBox="0 0 400 250" role="img" aria-labelledby="dialcap"><path class="plate" d="M8 205a192 192 0 0 1 384 0v24a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z"/><g class="ticks">${ticks}</g><g class="needle"><path d="M195.5 214 199 104h2l3.5 110z"/></g><circle class="hub" cx="200" cy="205" r="13"/></svg>
+<div class="face"><svg viewBox="0 0 400 250" role="img" aria-labelledby="dialcap"><path class="plate" d="M8 205a192 192 0 0 1 384 0v24a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z"/><g class="ticks">${ticks}</g></svg><svg class="needle" viewBox="0 0 400 250" aria-hidden="true"><path d="M195.5 214 199 104h2l3.5 110z"/><circle class="hub" cx="200" cy="205" r="13"/></svg></div>
 <figcaption id="dialcap"><strong><span data-live>${live}</span> of ${N} miners live</strong><span data-read>Read from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}</span></figcaption></figure>`;
 
 // ---------- overview

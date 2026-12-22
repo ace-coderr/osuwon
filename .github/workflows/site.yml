@@ -1,0 +1,43 @@
+# Builds the public status page from this repository and publishes it on GitHub Pages.
+# Every three hours it also takes a fresh copy of the node's public status, which the page shows when the node cannot be reached. No key is used.
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "miners/*/miner.yaml", "evidence/**", "MCP_EVIDENCE.md", "LICENSES.md", ".github/workflows/site.yml"]
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Copy the node's public status
+        run: node site/snapshot.mjs
+      - name: Build
+        run: node site/build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

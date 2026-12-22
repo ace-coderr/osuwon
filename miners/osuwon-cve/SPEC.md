@@ -38,7 +38,7 @@ CVSS 3.x formula.
 - NVD allows few anonymous requests (5 per 30 seconds per address) and Workers share addresses. A complete answer is
   cached for 6 hours (10 minutes if a supporting source failed) and kept 7 days. If NVD refuses, the kept answer is
   served and says so; failing that, OSV's record or a GitHub advisory answers; failing that, a labelled 503.
-- A free NVD API key, set as the secret `NVD_API_KEY`, raises that limit. None is set.
+- A free NVD API key, set as the secret `NVD_API_KEY`, raises that limit. It is set in production (`nvd_key: true` in `/health`).
 - Answers within 15 s or returns a labelled 504; each upstream has 5 s.
 - A CVE with no published score returns null, never an estimate.
 - Exploitation status comes from the NVD record, which may lag CISA's list; the built-in snapshot is used only when

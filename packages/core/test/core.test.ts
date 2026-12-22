@@ -160,6 +160,17 @@ test("a request that takes too long ends with a labelled 504, never a hang", asy
   assert.equal(((await res.json()) as any).error.code, "deadline_exceeded");
 });
 
+test("only a miner marked for the browser lets another site read its answers, errors included", async () => {
+  const make = (browser?: boolean) => createMiner({
+    miner: "t", version: "1", intent: "I", path: "/do", maxBodyBytes: 200, perMinute: 9, deadlineMs: 5000, browser, health: () => ({}),
+    answer: async (p) => ({ inputs: p, sources: [], method: "m", result: {}, limits: [] }),
+  });
+  for (const path of ["/do?q=1", "/health", "/nope"]) {
+    assert.equal((await make(true).fetch(new Request(`https://m.test${path}`), {})).headers.get("access-control-allow-origin"), "*");
+    assert.equal((await make().fetch(new Request(`https://m.test${path}`), {})).headers.get("access-control-allow-origin"), null);
+  }
+});
+
 test("a long page can be kept up to the cap instead of refused", async () => {
   const fetcher = async () => new Response("x".repeat(500));
   const res = await safeFetch("https://ok.test/a", { allow: ["ok.test"], timeoutMs: 1000, maxBytes: 100, truncate: true, fetcher });

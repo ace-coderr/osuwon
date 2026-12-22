@@ -1,0 +1,49 @@
+// Asks our live Workers a fixed set of questions and keeps the whole receipt of each answer in site/data/recorded.json.
+// Run by hand (node site/record.mjs), never by the site or a workflow: the covenant, extract and classify calls use the shared model allowance.
+import { readFileSync, writeFileSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const cases = (miner) => JSON.parse(readFileSync(new URL(`tools/node-check/cases/osuwon-${miner}.json`, root), "utf8"));
+const fixed = {
+  threat: { path: "/threat", param: "indicator", values: ["8.8.8.8", "1.1.1.1", "185.220.101.4", "malware.wicar.org"] },
+  url: { path: "/url-scan", param: "url", values: ["https://www.google.com/", "https://example.com/", "http://malware.wicar.org/data/eicar.com"] },
+  cve: { path: "/cve", param: "cve_id", values: ["CVE-2021-44228", "CVE-2024-3094", "CVE-2014-0160", "CVE-2017-0144"] },
+};
+const picked = { covenant: [3, 4, 6, 10], extract: [3, 5, 7, 10], classify: [1, 7, 8, 10] };
+
+const jobs = [];
+for (const [miner, f] of Object.entries(fixed)) for (const v of f.values) jobs.push({ miner, path: f.path, params: { [f.param]: v }, method: "GET" });
+for (const [miner, list] of Object.entries(picked)) {
+  const c = cases(miner);
+  for (const n of list) jobs.push({ miner, path: c.path, params: c.cases[n - 1].params, question: c.cases[n - 1].q, method: "POST" });
+}
+
+async function ask(job) {
+  const base = `https://osuwon-${job.miner}.ace-won.workers.dev${job.path}`;
+  for (let i = 0; ; i++) {
+    try {
+      const res = job.method === "GET"
+        ? await fetch(`${base}?${new URLSearchParams(job.params)}`, { signal: AbortSignal.timeout(30_000) })
+        : await fetch(base, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(job.params), signal: AbortSignal.timeout(60_000) });
+      return { ...job, status: res.status, receipt: await res.json() };
+    } catch (error) {
+      if (i === 3) throw error;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+}
+
+const byMiner = Object.groupBy(jobs, (j) => j.miner);
+const out = {};
+await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
+  out[miner] = [];
+  for (const job of list) {
+    const { miner: _, ...row } = await ask(job);
+    out[miner].push(row);
+  }
+}));
+const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
+if (bad.length) { console.error("not saved:", bad); process.exit(1); }
+const order = ["threat", "url", "cve", "covenant", "extract", "classify"];
+writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m]])), null, 1) + "\n");
+console.log("saved", jobs.length, "answers");

@@ -42,6 +42,7 @@ export const miner = createMiner<Env>({
   maxBodyBytes: 6_000,
   perMinute: 120,
   deadlineMs: 12_000,
+  browser: true,
   async health(env) {
     const meta = await readMeta(env.LISTS);
     return { lists: { ipsum: meta.ipsum ? { entries: meta.ipsum.entries, age_hours: ageHours(meta.ipsum) } : null } };

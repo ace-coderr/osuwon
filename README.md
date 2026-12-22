@@ -1,8 +1,21 @@
 # osuwon
 
-Research for Telegraph (Anjoman) Season II Part 2: miners, evaluator adapters, evaluation-pool material and the contracts challenge.
+Six miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash.
 
-**Status: research only.** Nothing is built, trained or registered, and nothing has been proposed or submitted.
+**Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
+
+| Miner | Intent | Registration |
+|---|---|---|
+| [threat](miners/osuwon-threat/SPEC.md) | THREAT_INTELLIGENCE_INDICATOR | 6719 |
+| [url](miners/osuwon-url/SPEC.md) | URL_SCAN_VERDICT | 6720 |
+| [extract](miners/osuwon-extract/SPEC.md) | CONTENT_EXTRACTION_GENERAL | 6716 |
+| [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 |
+| [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665 |
+| [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | not registered |
+
+Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
+
+## Research
 
 - [GO_NO_GO.md](GO_NO_GO.md): what to do, ranked by chance of an award per day of work
 - [RULES.md](RULES.md): prizes, judging, MCP evidence and submission fields

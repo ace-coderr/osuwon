@@ -13,3 +13,6 @@ tools/node-check/final3-results/
 tools/node-check/final4-results/
 tools/node-check/final5-results/
 tools/node-check/final6-results/
+
+# built by the Pages workflow
+site/dist/

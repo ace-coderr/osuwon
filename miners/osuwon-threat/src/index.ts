@@ -47,6 +47,7 @@ export const miner = createMiner<Env>({
   maxBodyBytes: 4_000,
   perMinute: 120,
   deadlineMs: 12_000,
+  browser: true,
   async health(env) {
     const meta = await readMeta(env.LISTS);
     return {

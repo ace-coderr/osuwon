@@ -1,0 +1,117 @@
+{
+ "miners": {
+  "6665": {
+   "status": "rejected",
+   "reason": "YAML schema validation failed: [(root): Must validate \"then\" as \"if\" was valid (root): input_schema is required (root): output_schema is required]. This will NOT be retried: fix the YAML and re-submit the registration with updateMiner().",
+   "yaml_hash": "7958070b8fe96a876598e74ccbac52b035c5eeffa778df7c33d62c2ca8551afc",
+   "updated_at": "2026-12-22T05:47:18Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-22T06:11:45Z"
+  },
+  "6716": {
+   "status": "active",
+   "reason": null,
+   "yaml_hash": "0947719373539d85c2b7d1171cfaab932dc9181891ffaee45ac2032340e43a35",
+   "updated_at": "2026-12-21T07:11:31Z",
+   "asked": 5,
+   "passed": 4,
+   "read_at": "2026-12-22T06:11:45Z"
+  },
+  "6718": {
+   "status": "rejected",
+   "reason": "YAML schema validation failed: [(root): Must validate \"then\" as \"if\" was valid (root): input_schema is required (root): output_schema is required]. This will NOT be retried: fix the YAML and re-submit the registration with updateMiner().",
+   "yaml_hash": "37bf54d46d1d413ae51e442e77e5354da3e26c835defa98c580b55ac2e48a1d7",
+   "updated_at": "2026-12-22T05:34:29Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-22T06:11:45Z"
+  },
+  "6719": {
+   "status": "active",
+   "reason": null,
+   "yaml_hash": "9b32598a99a1f9bd2e621d51fe5c0247556026eec3ecdebd3fb145689ef0605f",
+   "updated_at": "2026-12-21T16:32:19Z",
+   "asked": 1,
+   "passed": 1,
+   "read_at": "2026-12-22T06:11:45Z"
+  },
+  "6720": {
+   "status": "active",
+   "reason": null,
+   "yaml_hash": "b3ac63f2e5f10351d5f7b2ca8c7ef577da3180241390c34f36c84cf6d676ebbd",
+   "updated_at": "2026-12-21T13:40:07Z",
+   "asked": 3,
+   "passed": 3,
+   "read_at": "2026-12-22T06:11:45Z"
+  }
+ },
+ "pool": {
+  "read_at": "2026-12-22T06:11:45Z",
+  "intents": [
+   {
+    "intent": "CVE_LOOKUP_CVSS",
+    "states": [
+     [
+      "eligible",
+      50
+     ]
+    ]
+   },
+   {
+    "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+    "states": [
+     [
+      "eligible",
+      20
+     ]
+    ]
+   },
+   {
+    "intent": "CODE_PATCH_VERIFY_GENERAL",
+    "states": [
+     [
+      "eligible",
+      18
+     ]
+    ]
+   },
+   {
+    "intent": "CONTENT_EXTRACTION_GENERAL",
+    "states": [
+     [
+      "eligible",
+      18
+     ]
+    ]
+   },
+   {
+    "intent": "TEXT_CLASSIFICATION_GENERAL",
+    "states": [
+     [
+      "eligible",
+      16
+     ]
+    ]
+   },
+   {
+    "intent": "REGRESSION_VERIFY_GENERAL",
+    "states": [
+     [
+      "eligible",
+      14
+     ]
+    ]
+   },
+   {
+    "intent": "CODE_REVIEW_GENERAL",
+    "states": [
+     [
+      "eligible",
+      12
+     ]
+    ]
+   }
+  ]
+ }
+}

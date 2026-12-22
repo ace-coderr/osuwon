@@ -42,6 +42,7 @@ export const miner = createMiner<Env>({
   maxBodyBytes: 4_000,
   perMinute: 60,
   deadlineMs: 15_000,
+  browser: true,
   health: (env) => ({ upstreams: HOSTS, nvd_key: Boolean(env.NVD_API_KEY), nvd_cache: Boolean(env.CACHE), kev_snapshot: KEV_VERSION }),
   async answer(params, env) {
     const asked = requireText(params, "cve_id", 500);

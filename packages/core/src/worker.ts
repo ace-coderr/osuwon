@@ -28,6 +28,8 @@ export interface MinerConfig<Env> {
   perMinute: number;
   /** Longest a request may take. Past it the caller gets a labelled 504 instead of waiting. */
   deadlineMs: number;
+  /** Lets a web page on another site read the answers (the public status page's console). Only for miners that spend no model allowance. */
+  browser?: boolean;
   health: (env: Env) => Record<string, unknown> | Promise<Record<string, unknown>>;
   answer: (params: Record<string, string>, env: Env) => Promise<Answer>;
 }
@@ -136,6 +138,7 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
       };
 
       const response = await respond();
+      if (config.browser) response.headers.set("access-control-allow-origin", "*");
       // Every caller is written down; a flood from one address only up to its first refusal, to spare the database.
       if (env.BUDGET && !repeatRefusal) {
         const path = pathname === config.path || pathname === "/health" ? pathname : "other";

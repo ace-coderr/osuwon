@@ -118,7 +118,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
     ? `"${asked.trim()}" is not in the dataset, so nothing can be said about who depends on it.${providers.length > 1 ? ` The words appear in links from several suppliers (${providers.slice(0, 5).join(", ")}): name the supplier.` : ""}${close.length ? ` Names held that look similar, not assumed to be the same: ${close.join(", ")}.` : ""}`
     : !dependents.length
       ? `No organisation is recorded as depending on ${name} now.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
-      : `Recorded as depending on ${name} directly: ${perOrder[0].join(", ")}.${perOrder[1].length ? ` At two steps: ${perOrder[1].join(", ")}.` : ""}${perOrder[2].length ? ` At three steps: ${perOrder[2].join(", ")}.` : ""} What a disruption would do is unknown where no source says.`;
+      : `Recorded as depending on ${name} directly: ${perOrder[0].join(", ")}.${perOrder[1].length + perOrder[2].length ? ` Further along the recorded links, which may concern unrelated services: ${perOrder[1].length ? `${perOrder[1].join(", ")} (two steps)` : ""}${perOrder[2].length ? `; ${perOrder[2].join(", ")} (three steps)` : ""}.` : ""} What a disruption would do is unknown where no source says.`;
 
   const ids = new Set<string>();
   const nodes: { id: string; type: "organisation" | "service"; name: string }[] = [];

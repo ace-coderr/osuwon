@@ -423,7 +423,7 @@ const EXPECTED: [name: string, present: RegExp][] = [
 
 export const missingClauses = (contract: string) => EXPECTED.filter(([, re]) => !re.test(contract)).map(([name]) => name);
 
-export type RiskLevel = "low" | "high" | "unlimited";
+export type RiskLevel = "low" | "high" | "unlimited" | "not assessed";
 
 /*
  * The three broad exposures below are built from word classes (what is bounded, how a bound is denied, how a party is held back,
@@ -458,7 +458,7 @@ const FOR_OTHERS = [
 ].join("|");
 
 /** Each pattern names a term that exposes someone; `level` is "unlimited" when the exposure has no cap. */
-const RISKS: [risk: string, re: RegExp, level: Exclude<RiskLevel, "low">][] = [
+const RISKS: [risk: string, re: RegExp, level: "high" | "unlimited"][] = [
   ["unlimited liability", new RegExp(NO_LIMIT, "i"), "unlimited"],
   ["liability is unlimited outside the cap, because the cap does not apply to its carve-outs", /\b(?:cap|limit(?:ation)?)(?: of liability)? (?:does|shall) not apply (?:to|in)\b/i, "unlimited"],
   ["automatic renewal", /auto(?:matic(?:ally)?)?[- ]renew|renews?(?:\s+\w+){0,2}\s+automatically|renews? for (?:another|a further|successive)/i, "high"],
@@ -483,20 +483,21 @@ export interface Risk {
 /** One judgement for the whole text: unlimited if any term has no cap, high if any other exposing term is found, else low. */
 export function assessRisk(clauses: Clause[]): Risk {
   const reasons: string[] = [];
-  let level: RiskLevel = "low";
+  // No listed wording matched says nothing about whether the text is safe.
+  let level: RiskLevel = "not assessed";
   for (const [risk, re, lvl] of RISKS) {
     if (!clauses.some((c) => re.test(c.text))) continue;
     reasons.push(risk);
     if (lvl === "unlimited") level = "unlimited";
-    else if (level === "low") level = "high";
+    else if (level === "not assessed") level = "high";
   }
   // The same fact is not reported twice: a plain "unlimited liability" makes the carve-out wording redundant.
   return { level, reasons: reasons.length > 1 && reasons.includes("unlimited liability") ? reasons.filter((r) => !r.startsWith("liability is unlimited outside")) : reasons };
 }
 
 export const riskSentence = (risk: Risk): string =>
-  risk.level === "low"
-    ? "Risk: low; no unusual or one-sided terms found."
+  risk.level === "not assessed"
+    ? "Risk: not assessed."
     : risk.level === "unlimited"
       ? `Risk: unlimited; ${risk.reasons.join("; ")}, so the exposure is open-ended.`
       : `Risk: high; ${risk.reasons.join("; ")}.`;

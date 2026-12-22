@@ -120,14 +120,14 @@ export const miner = createMiner<Env>({
     const cited = citeClauses(clauses, obligations).map((c) => ({ ...c, text: injected.length ? c.text.replace(/ {3,}/g, " ") : c.text }));
     const ignored = injected.map((s) => ({ location: `characters ${s.start}-${s.end}`, flags: [INJECTED_FLAG] }));
     if (ignored.length) {
-      if (risk.level === "low") risk.level = "high";
+      if (risk.level === "not assessed") risk.level = "high";
       risk.reasons.push("the text carries wording that gives orders to an AI reader, which was ignored");
     }
     if (model) sources.push({ name: model, licence: licenceOf(model), note: `${noteOf(model)}; reads obligations only` });
 
     const limits = [
       "Reads only the text sent. It is not legal advice.",
-      'The risk level comes from a fixed list of wordings and misses others: "low" does not mean the text is safe.',
+      "A risk level is given only when a listed wording is matched, and the list misses many risky terms. \"Not assessed\" does not mean the text is safe.",
       "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
       asOf.stated ? `Dates are judged against ${asOf.iso}, the date stated in the text.` : `Dates are judged against ${asOf.iso} (UTC today).`,
     ];
@@ -145,7 +145,7 @@ export const miner = createMiner<Env>({
         // Verbatim wording only. Where each quotation sits and what it exposes are in clause_locations and risks.
         clauses: cited.map((c) => c.text),
         summary: proseSummary(verdict, obligations, clauses, risk, asOf.iso),
-        risk: { level: risk.level, reasons: risk.reasons },
+        ...(risk.level !== "not assessed" && { risk: { level: risk.level, reasons: risk.reasons } }),
         clause_locations: cited.map((c) => ({ location: c.location, flags: c.flags })),
         obligation_details: obligations,
         missing_clauses: missing,

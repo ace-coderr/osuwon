@@ -37,7 +37,7 @@ test("golden: the trap gets two milestones, only the first overdue", async () =>
     "Vendor must deliver the design document, due 2026-11-01, payment USD 5,000 (overdue)",
     "Vendor must deliver the software, due 2027-02-15, payment USD 20,000 (not yet due)",
   ]);
-  assert.match(body.result.summary, /^Non-compliant as of 2026-12-20: Vendor must deliver the design document, due 2026-11-01, payment USD 5,000 \(overdue\); Vendor must deliver the software.*\. Risk: low;/);
+  assert.match(body.result.summary, /^Non-compliant as of 2026-12-20: Vendor must deliver the design document, due 2026-11-01, payment USD 5,000 \(overdue\); Vendor must deliver the software.*\. Risk: not assessed\./);
   // Clauses are the contract's own wording, nothing added; where they sit is in clause_locations.
   assert.match(body.result.clauses[0], /^\(1\) Vendor delivers the design document/);
   assert.ok(body.result.clauses.every((c: string) => TRAP.includes(c)), "every cited clause is a verbatim quotation");

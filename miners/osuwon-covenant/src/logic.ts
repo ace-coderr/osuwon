@@ -1,5 +1,6 @@
 import { findDates, findMoney, isGrounded, normalise, type FoundDate } from "../../../packages/core/src/text.ts";
 import { riskSentence, type Risk } from "./risk.ts";
+import { factSentences, settle, weigh, type Duty } from "./facts.ts";
 
 export interface Clause {
   id: number;
@@ -224,7 +225,7 @@ export function blank(text: string, spans: Span[]): string {
 
 export const INJECTED_FLAG = "wording that gives orders to an AI reader; it is not a contract term and was ignored";
 
-export type Status = "met" | "met late" | "overdue" | "not yet due" | "past due date, performance not stated" | "open";
+export type Status = "met" | "met late" | "partly met" | "overdue" | "not yet due" | "disputed" | "done, timing not stated" | "past due date, performance not stated" | "open";
 
 export interface Obligation {
   clause: number;
@@ -236,6 +237,12 @@ export interface Obligation {
   payment: string | null;
   penalty: string | null;
   status: Status;
+  /** When the record says it was done. */
+  performed_on?: string;
+  /** The event whose date would be needed to say whether it was on time. */
+  timing_needs?: string;
+  /** A right, a prohibition or boilerplate: nothing has to be reported for it. */
+  term_only?: true;
 }
 
 export interface RawObligation {
@@ -281,6 +288,29 @@ function missingDuties(given: RawObligation[], clauses: Clause[]): RawObligation
   return added;
 }
 
+/** The clauses with the record of what happened taken out; a clause that was only record is dropped. */
+export function withoutRecord(clauses: Clause[], contract: string): Clause[] {
+  const record = factSentences(contract).map((f) => f.text.trim());
+  if (!record.length) return clauses;
+  return clauses.flatMap((c) => {
+    const whole = c.text.trim();
+    if (record.some((f) => f.includes(whole))) return [];
+    const left = record.reduce((t, f) => t.split(f).join(" "), whole).replace(/\s+/g, " ").trim();
+    return left && !isFiller(left) ? [left === whole ? c : { ...c, text: left }] : [];
+  });
+}
+
+const RIGHT = /\bmay\b(?!\s+not\b)/i;
+const PROHIBITION = /\b(?:shall|must|will|may|should) not\b|\bcannot\b|^\W*neither\b|\bno party\b/i;
+const BOILERPLATE = /\bgoverned by\b|\bgoverning law\b|\bliabilit\w+\b.{0,60}\b(?:limited|capped|excluded|not exceed)|\bnot (?:be )?liable\b|\brenews?\b|\bentire agreement\b|\bbears? interest\b|\b(?:late fee|penalt)|\bindemnif|\bwarrants?\b|^\W*(?:this|the) (?:agreement|contract|lease|licen[cs]e|subscription|term)\b.{0,30}\b(?:starts|commences|begins|runs|continues|expires|ends|lasts)\b/i;
+
+/** Whether the words set something a party has to get done, so that a record about it can be looked for. */
+function setsATask(wording: string, deadline: string | null, payment: string | null): boolean {
+  if (PROHIBITION.test(wording) || BOILERPLATE.test(wording)) return false;
+  if (RIGHT.test(wording) && !MODAL.test(wording)) return false;
+  return Boolean(deadline || payment || MODAL.test(wording) || DUTY_CUE.test(wording) || /\bdue\b/i.test(wording));
+}
+
 /**
  * Turn the model's reading into obligations that are anchored in the text: every one points at a real clause,
  * dates and money come from that clause by rule, and anything not found in the contract is dropped.
@@ -292,12 +322,8 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   const quoted = new Set<Obligation>();
   const sentences = contract.split(/(?<=[.!?;])\s+|\n+/);
   const unpaid = sentences.some((s) => UNPAID.test(s) && !isDutyWording(s));
-  // "The audit report was delivered on 20 May but the remediation plan has not been delivered": two reports, one of each kind.
-  const reports = sentences
-    .flatMap((s) => s.split(/,?\s+(?:but|whereas|while)\s+/i))
-    .filter((s) => (REPORTED.test(s) || REPORTED_PAST.test(s)) && !isDutyWording(s))
-    .slice(0, 40)
-    .map((s) => ({ stems: new Set(stems(s)), done: !NEGATED.test(s), on: reportDate(s) }));
+  const record = factSentences(contract).map((f) => f.text.trim());
+  const terms = new Map(withoutRecord(clauses, contract).map((c) => [c.id, c]));
   // Each clause, and the whole contract, is read once however many obligations point at it.
   const contractStems = new Set(stems(contract));
   type Facts = { stems: Set<string>; dates: FoundDate[]; relative: string | null; payment: string | null };
@@ -309,25 +335,32 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   };
   const partsOf = new Map<Clause, string[]>();
   /** A clause can set several duties ("... and shall ..."); each keeps the date and amount of its own part. */
-  const partFor = (clause: Clause, action: string) => {
+  const partFor = (clause: Clause, action: string): { wording: string; facts: Facts } => {
     let parts = partsOf.get(clause);
     if (!parts) partsOf.set(clause, (parts = clause.text.split(PART_BREAK).slice(0, 150)));
-    if (parts.length < 2) return factsOf(clause.text);
+    const of = (wording: string) => ({ wording, facts: factsOf(wording) });
+    if (parts.length < 2) return of(clause.text);
     const quoted = parts.find((p) => p.includes(action));
-    if (quoted !== undefined) return factsOf(quoted);
+    if (quoted !== undefined) return of(quoted);
     const mine = stems(action);
-    const score = (part: Facts) => mine.reduce((n, w) => n + (part.stems.has(w) ? 1 : 0), 0);
-    return parts.map(factsOf).reduce((best, part) => (score(part) > score(best) ? part : best));
+    const score = (part: string) => mine.reduce((n, w) => n + (factsOf(part).stems.has(w) ? 1 : 0), 0);
+    return of(parts.reduce((best, part) => (score(part) > score(best) ? part : best)));
   };
+  const duties: Duty[] = [];
+  const evidenced: ("yes" | "no" | "unknown")[] = [];
   // A model can put anything in the list; only objects are readings.
   for (const item of raw.slice(0, 150).filter((x) => x && typeof x === "object")) {
-    const clause = clauses.find((c) => c.id === Number(item.clause));
     let action = str(item.action);
-    if (!clause || !action || isLabel(clause.text)) continue;
+    if (!action) continue;
+    // A duty put against a sentence of the record belongs to the clause whose words it shares.
+    const clause = terms.get(Number(item.clause)) ?? (clauses.some((c) => c.id === Number(item.clause)) ? [...terms.values()].find((c) => overlap(action!, factsOf(c.text).stems) >= 0.6) : undefined);
+    if (!clause || isLabel(clause.text)) continue;
+    // A sentence of the record is never a duty, whoever proposed it.
+    if (record.some((f) => f.includes(action!.replace(/[.;\s]+$/, "")) && !clause.text.includes(action!.replace(/[.;\s]+$/, "")))) continue;
     const { stems: clauseStems, dates: clauseDates } = factsOf(clause.text);
     const unworded = overlap(action, clauseStems) < 0.4;
     if (unworded) action = clause.text.slice(0, 300);
-    const part = partFor(clause, action);
+    const { wording, facts: part } = partFor(clause, action);
     const { relative, payment } = part;
     const party = str(item.party);
     if (party && !MODAL.test(clause.text)) action = asTheClauseSaysIt(action, party, clause.text);
@@ -337,16 +370,9 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     const evidence = str(item.evidence);
     let performed: "yes" | "no" | "unknown" = "unknown";
     let doneOn: string | null = null;
-    if (nothing || (unpaid && payment)) performed = "no";
-    else if (evidence && isGrounded(evidence, contract) && (item.performed === "yes" || item.performed === "no")) {
+    if (evidence && isGrounded(evidence, contract) && (item.performed === "yes" || item.performed === "no")) {
       performed = item.performed;
       doneOn = reportDate(evidence);
-    } else {
-      const report = reports.find((r) => overlap(action, r.stems) >= 0.6);
-      if (report) {
-        performed = report.done ? "yes" : "no";
-        doneOn = report.on;
-      }
     }
 
     // With several dates in the clause, the model may point at one; it counts only if the clause really holds it.
@@ -370,10 +396,40 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
       payment,
       penalty: penalty && overlap(penalty, contractStems) >= 0.6 ? penalty : null,
       status,
+      ...(!setsATask(wording, due, payment) && { term_only: true as const }),
     });
+    duties.push({ party: out[out.length - 1].party, action, wording, deadline: due, relative, payment });
+    evidenced.push(performed);
     if (unworded || overlap(action, clauseStems) === 1 && action.length > clause.text.length * 0.8) quoted.add(out[out.length - 1]);
   }
-  return withoutRestatements(out, quoted);
+  const kept = withoutRestatements(out, quoted);
+  // What the record says is weighed once, over the duties that stand.
+  const at = kept.map((o) => out.indexOf(o));
+  const found = weigh(at.map((i) => duties[i]), record, Number((findDates(contract)[0]?.iso ?? asOf).slice(0, 4)));
+  kept.forEach((o, k) => {
+    // "Nothing has been delivered" and "no payment has been made" speak for every such duty at once.
+    if (nothing || (unpaid && o.payment)) {
+      o.status = o.deadline && o.deadline < asOf ? "overdue" : o.deadline ? "not yet due" : o.trigger ? "open" : "overdue";
+      delete o.term_only;
+      return;
+    }
+    if (evidenced[at[k]] !== "unknown") return;
+    const f = found[k];
+    const deadline = o.deadline ?? f.deadline;
+    let status: Status | null = settle(f, deadline, asOf);
+    if (!status) {
+      if (deadline && !o.deadline) Object.assign(o, { deadline, status: deadline < asOf ? "past due date, performance not stated" : "not yet due" });
+      return;
+    }
+    delete o.term_only;
+    o.deadline = deadline;
+    // Not done, but the date it was due from is not given: nobody can say it is overdue yet.
+    if (status === "overdue" && !deadline && duties[at[k]].relative) status = "open";
+    o.status = status;
+    if (f.doneOn) o.performed_on = f.doneOn;
+    if (status === "done, timing not stated" && f.needs) o.timing_needs = f.needs;
+  });
+  return kept;
 }
 
 /**
@@ -402,25 +458,38 @@ function withoutRestatements(all: Obligation[], quoted: Set<Obligation>): Obliga
 export type Verdict = "Compliant" | "Partially compliant" | "Non-compliant" | "Unclear";
 
 export function verdictFor(obligations: Obligation[]): Verdict {
-  if (!obligations.length) return "Unclear";
-  const count = (s: Status) => obligations.filter((o) => o.status === s).length;
+  const counted = obligations.filter((o) => !o.term_only);
+  const count = (x: Status) => counted.filter((o) => o.status === x).length;
+  const good = count("met") + count("partly met");
   // Done after the deadline is not compliance, so a late duty counts against the contract like an overdue one.
-  if (count("overdue") || count("met late")) return count("met") ? "Partially compliant" : "Non-compliant";
-  if (count("met") === obligations.length) return "Compliant";
-  if (count("met") && !count("past due date, performance not stated") && !count("open")) return "Compliant";
+  if (count("overdue") || count("met late") || count("partly met")) return good ? "Partially compliant" : "Non-compliant";
+  if (good && counted.every((o) => o.status === "met" || o.status === "not yet due")) return "Compliant";
   return "Unclear";
 }
 
+/** For an "Unclear" verdict: which facts the text does not give. */
+export function missingFacts(obligations: Obligation[]): string[] {
+  const counted = obligations.filter((o) => !o.term_only);
+  if (!counted.length) return ["the text sets no duty that a record could be checked against"];
+  const what = (o: Obligation) => `${o.party ? `${o.party}: ` : ""}${tidy(o.action).replace(CLAUSE_NUMBER, "").slice(0, 90)}`;
+  const gaps = counted.flatMap((o) =>
+    o.status === "disputed" ? [`which account is right, as the text conflicts on “${what(o)}”`]
+    : o.status === "done, timing not stated" ? [`the date of the ${o.timing_needs ?? "event"}, to tell whether “${what(o)}” was on time`]
+    : o.status === "open" || o.status === "past due date, performance not stated" ? [`whether “${what(o)}” was done`]
+    : []);
+  return gaps.length ? gaps : ["nothing is due yet, and the text reports no performance"];
+}
+
 const EXPECTED: [name: string, present: RegExp][] = [
-  ["governing law", /governing law|governed by|laws of/i],
-  ["termination", /terminat/i],
-  ["limitation of liability", /limitation of liability|liability (?:is |shall be )?(?:limited|capped)|aggregate liability|liability cap/i],
-  ["confidentiality", /confidential|non-disclosure/i],
-  ["dispute resolution", /dispute|arbitrat|jurisdiction|courts? of/i],
-  ["payment terms", /\bpay(?:s|ment|able)?\b|invoice|\bfees?\b|price/i],
-  ["intellectual property", /intellectual property|\bIP\b|copyright|ownership of/i],
-  ["indemnity", /indemnif|indemnit|hold harmless/i],
-  ["force majeure", /force majeure|beyond (?:its|their) reasonable control/i],
+  ["governing law", /governing law|governed by|applicable law|\blaws? of\b|\bunder [A-Z][\w ]{2,30} law\b/i],
+  ["termination", /terminat|\b(?:may|can|right to|entitled to)\b[^.]{0,40}\b(?:end|cancel|exit|quit|withdraw)\b|\b(?:end|cancel)(?:s|led|ling|ed|ing)? (?:this|the|its) (?:\w+ )?(?:agreement|contract|lease|subscription|membership|arrangement|deal|booking|licen[cs]e|order|engagement)|\bnotice to (?:end|cancel|quit|leave|vacate)|\bbreak clause\b/i],
+  ["limitation of liability", /limitation of liability|\bliabilit\w+\b[^.]{0,80}\b(?:limited|capped|excluded|not exceed|no more than|is unlimited|without limit)|\b(?:not|never) (?:be )?(?:liable|responsible) for\b|\bliability cap\b|aggregate liability|\bmaximum liability\b|\bno liability\b|\blimits? (?:its|their|the) liability/i],
+  ["confidentiality", /confidential|non-disclosure|\b(?:not|never) (?:disclose|reveal|share)\b|\bin confidence\b|\bsecre(?:t|cy)\b|\bto (?:itself|themselves) (?:any|all)\b/i],
+  ["dispute resolution", /dispute|arbitrat|jurisdiction|courts? (?:of|in|at)\b|mediat|tribunal|small claims|\bdisagreements?\b[^.]{0,60}\b(?:decided|settled|resolved|referred)/i],
+  ["payment terms", /\bpa(?:y|ys|id|yment|yable)\b|invoice|\bfees?\b|price|\brent\b|\bcharges?\b|deposit|salary|\bwages?\b|instalment|\b(?:USD|EUR|GBP|AUD|NGN)\s?\d|[$€£₦]\s?\d/i],
+  ["intellectual property", /intellectual property|\bIP\b|copyright|ownership of|trade ?marks?|\bpatents?\b|licen[cs]e(?:s|d)? to (?:use|copy)|\b(?:owns?|belongs? to|vests? in)\b[^.]{0,60}\b(?:work|design|code|software|material|content|drawing|photo|recipe|data|logo)|\b(?:work|design|code|software|material|content|drawing|photo|recipe|data|logo)s?\b[^.]{0,40}\b(?:belongs? to|owned by|vests? in)/i],
+  ["indemnity", /indemnif|indemnit|hold (?:\w+ )?harmless|\bmake good\b[^.]{0,40}\bloss|\b(?:reimburse|cover|pay)s?\b[^.]{0,30}\b(?:claims?|damages) (?:brought|made) (?:against|by)/i],
+  ["force majeure", /force majeure|beyond (?:its|their|the party's|a party's|reasonable) (?:reasonable )?control|act of god|\b(?:flood|fire|storm|strike|war|epidemic|pandemic|earthquake)s?\b[^.]{0,100}\b(?:excused|not liable|not in breach|suspended|extended)|\b(?:excused|not liable|not in breach)\b[^.]{0,80}\b(?:flood|fire|storm|strike|war|epidemic|pandemic|earthquake)/i],
 ];
 
 export const missingClauses = (contract: string) => EXPECTED.filter(([, re]) => !re.test(contract)).map(([name]) => name);
@@ -498,6 +567,7 @@ export function obligationSentence(o: Obligation): string {
   if (o.condition) text += `, if ${tidy(o.condition)}`;
   if (o.penalty) text += `; on failure: ${tidy(o.penalty)}`;
   text = text.charAt(0).toUpperCase() + text.slice(1);
+  if (o.status === "met late" && o.performed_on) return `${text} (met late, done ${o.performed_on})`;
   return o.status === "open" ? text : `${text} (${o.status})`;
 }
 
@@ -516,12 +586,12 @@ const plainFigure = (t: string) => t.replace(/[\s,]/g, "").toLowerCase();
  * risk sentence. Clauses that carry an amount, a time or a risky term but no obligation are restated, so a term such as an
  * interest rate or a cap is not lost.
  */
-export function proseSummary(verdict: Verdict, obligations: Obligation[], clauses: Clause[], risk: Risk, asOf: string): string {
+export function proseSummary(verdict: Verdict, obligations: Obligation[], clauses: Clause[], risk: Risk, asOf: string, all: Clause[] = clauses): string {
   const items: { text: string; urgent: boolean; clause: number }[] = [];
   for (const c of clauses) {
     const mine = obligations.filter((o) => o.clause === c.id);
     const sentences = mine.map(obligationSentence);
-    mine.forEach((o, k) => items.push({ text: sentences[k], urgent: o.status === "overdue" || o.status === "met late", clause: c.id }));
+    mine.forEach((o, k) => items.push({ text: sentences[k], urgent: ["overdue", "met late", "partly met", "disputed"].includes(o.status), clause: c.id }));
     // An amount or period in the clause that the duty sentences do not carry (a term of the clause, not of one duty) is added once.
     if (mine.length) {
       const have = plainFigure(sentences.join(" "));
@@ -531,9 +601,19 @@ export function proseSummary(verdict: Verdict, obligations: Obligation[], clause
     if (isFiller(c.text)) continue;
     if (!mine.length && (/\d/.test(c.text) || risk.findings.some((f) => f.clause === c.id) || clauses.length === 1)) items.push({ text: restate(c), urgent: false, clause: c.id });
   }
+  // A figure that only the record carries, such as a sum already paid, is said as a report, not as a duty.
+  const said = plainFigure(items.map((i) => i.text).join(" "));
+  const kept = new Set(clauses.map((c) => c.id));
+  for (const c of all.filter((c) => !kept.has(c.id))) {
+    if ((c.text.match(TERM) ?? []).some((t) => !said.includes(plainFigure(t)))) items.push({ text: `Reported: ${restate(c)}`, urgent: false, clause: c.id });
+  }
   const shown = [...items.filter((i) => i.urgent), ...items.filter((i) => !i.urgent)].slice(0, 3).sort((a, b) => a.clause - b.clause);
   const more = items.length - shown.length;
-  const lead = verdict === "Unclear" ? "" : `${verdict} as of ${asOf}: `;
+  const reported = obligations.some((o) => o.performed_on || ["met", "met late", "partly met", "overdue", "disputed", "done, timing not stated"].includes(o.status));
+  const gaps = verdict === "Unclear" && obligations.length ? missingFacts(obligations) : [];
+  const lead = verdict !== "Unclear" ? `${verdict} as of ${asOf}: `
+    : !gaps.length ? ""
+    : `Unclear as of ${asOf}: ${reported ? `the text does not settle ${gaps.slice(0, 2).join("; ")}${gaps.length > 2 ? "; and more" : ""}` : "the text reports no performance"}. `;
   const body = shown.length ? shown.map((i) => i.text).join("; ") : "No obligations were identified in the text";
   return `${lead}${body}${more > 0 ? `; and ${more} more` : ""}. ${riskSentence(risk)}`;
 }

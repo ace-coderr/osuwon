@@ -8,7 +8,7 @@ import { wikiApiUrl, wikiArticle } from "../../../packages/core/src/wiki.ts";
 import { DOCUMENT_HOSTS, htmlToText, soleUrl } from "../../../packages/core/src/text.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import {
-  asOfDate, blank, citeClauses, findInjected, groundObligations, INJECTED_FLAG, leadInLength, missingClauses, obligationSentence, proseSummary, readByRulesFirst, splitClauses, verdictFor,
+  asOfDate, blank, citeClauses, findInjected, groundObligations, INJECTED_FLAG, leadInLength, missingClauses, obligationSentence, missingFacts, proseSummary, readByRulesFirst, splitClauses, verdictFor, withoutRecord,
   type Clause, type RawObligation,
 } from "./logic.ts";
 import { assessRisk } from "./risk.ts";
@@ -68,7 +68,9 @@ export const miner = createMiner<Env>({
     const asOf = asOfDate(read, now);
     // Rules first: a duty worded "shall", "must" or "will" is read by rule at no model cost. A language model is asked only about clauses that
     // word a duty some other way, and if it cannot answer (its allowance used up, an outage) those clauses are restated from the text.
-    const reading = readByRulesFirst(clauses);
+    // The record of what happened is kept out of the reading: it says how duties went, and is not one.
+    const terms = withoutRecord(clauses, body);
+    const reading = readByRulesFirst(terms);
     // The risk judgement is its own model call, made alongside.
     const judging = assessRisk(env.AI, body.trim(), clauses);
     let value: RawObligation[] = [...reading.ruled];
@@ -114,10 +116,10 @@ export const miner = createMiner<Env>({
     }
     // Clauses with substance that no duty was read from, by rule or by the model, stand for themselves.
     const named = new Set(value.map((o) => Number(o.clause)));
-    value.push(...reading.restated(clauses).filter((o) => !named.has(Number(o.clause))));
+    value.push(...reading.restated(terms).filter((o) => !named.has(Number(o.clause))));
     const obligations = groundObligations(value, clauses, body, asOf.iso);
     const verdict = verdictFor(obligations);
-    const missing = missingClauses(body);
+    const missing = missingClauses(terms.map((c) => c.text).join(" "));
     const { risk, model: judge } = await judging;
     // Blanked wording inside a clause would otherwise show as a long gap in its quotation.
     const cited = citeClauses(clauses, obligations, risk).map((c) => ({ ...c, text: injected.length ? c.text.replace(/ {3,}/g, " ") : c.text }));
@@ -142,13 +144,14 @@ export const miner = createMiner<Env>({
     return {
       inputs: { contract: params.contract.trim() },
       sources,
-      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
+      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
       result: {
         verdict,
         obligations: obligations.map(obligationSentence),
         // Verbatim wording only. Where each quotation sits and what it exposes are in clause_locations and risks.
         clauses: cited.map((c) => c.text),
-        summary: proseSummary(verdict, obligations, clauses, risk, asOf.iso),
+        summary: proseSummary(verdict, obligations, terms, risk, asOf.iso, clauses),
+        ...(verdict === "Unclear" && { missing_facts: missingFacts(obligations).slice(0, 8) }),
         ...(risk.level !== "not assessed" && { risk: { level: risk.level, reasons: risk.reasons } }),
         clause_locations: cited.map((c) => ({ location: c.location, flags: c.flags })),
         obligation_details: obligations,

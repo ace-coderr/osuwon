@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 51,
- "read_at": "2026-12-23T09:12:20.279Z"
+ "ttl": 183,
+ "read_at": "2026-12-23T10:17:08.028Z"
 }
 ```
 
@@ -82,12 +82,12 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "unknown",
-    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.21.23.232 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.226 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
    },
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 59 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -117,11 +117,11 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
   {
    "hostname": "www.bunnings.com.au",
    "record_type": "A",
-   "record": "104.18.38.239",
+   "record": "172.64.149.17",
    "provider": "Cloudflare",
    "region": "edge",
    "range": {
-    "prefix": "104.16.0.0/13",
+    "prefix": "172.64.0.0/13",
     "service": "CLOUDFLARE",
     "region": null
    }
@@ -182,7 +182,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%2
 ```
 ```json
 {
- "reason": "Woolworths Group. Relies on it: Endeavour Group (technology systems and other key services). Sells to it: RELEX Solutions (replenishment planning software), Pine Labs (gift card technology platform (Qwikcilver)), KNAPP (warehouse automation), Inghams (poultry). A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
+ "reason": "Woolworths Group. Relies on it: Endeavour Group (technology systems and other key services). Sells to it: RELEX Solutions (replenishment planning software), Pine Labs (gift card technology platform (Qwikcilver)), KNAPP (warehouse automation), Inghams (poultry), Google Cloud (agentic AI shopping platform (Gemini Enterprise for Custo...). A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
  "relies_on_it": [
   {
    "order": 1,
@@ -230,10 +230,10 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%2
   }
  ],
  "coverage": {
-  "links_held": 36,
-  "organisations": 38,
-  "current": 31,
-  "unclear": 4,
+  "links_held": 40,
+  "organisations": 40,
+  "current": 34,
+  "unclear": 5,
   "historical": 1
  }
 }
@@ -265,6 +265,25 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?incident=yotpo-2026-12&as
 }
 ```
 
+```
+GET https://osuwon-footing.ace-won.workers.dev/footing?incident=bazaarvoice-2026-11&as_of=2026-11-24
+```
+```json
+{
+ "reason": "Bazaarvoice, November 2026. As of 2026-11-24, the supplier could be seen at 20 of the 300 shops on the blind list. Of the shops confirmed afterwards that had pages to read, 1 of 2 were found using everything published before 2026-11-24. 2 is too few to say how well this works. A supplier's widget on a page shows the shop used the supplier when the page was captured. It does not show the shop was breached.",
+ "score": {
+  "of": "blind list only; confirmed shops with at least one page read",
+  "confirmed_with_pages": 2,
+  "found": 1,
+  "missed": 1,
+  "confirmed_without_usable_pages": 0,
+  "stated_not_affected": 0,
+  "supplier_seen_across_list": "20 of 215 shops with a page read",
+  "precision": "not scored: too few shops are stated not affected"
+ }
+}
+```
+
 Not scored, because the links were collected after the attack:
 
 ```
@@ -272,13 +291,13 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?incident=woolworths-2026-
 ```
 ```json
 {
- "reason": "Woolworths, December 2026. Not blind. These links were collected after the attack; the documents were published before it. As of 2026-12-04, documents already public recorded these relying on Woolworths Group: 1 (Endeavour Group); and selling to it: 4 (RELEX Solutions, Pine Labs, KNAPP, Inghams). Reported afterwards: Endeavour Group (affected systems, 2026-12-10); Inghams (an earnings estimate, 2026-12-15). No later report was found for RELEX Solutions, Pine Labs, KNAPP: unknown. No accuracy score.",
+ "reason": "Woolworths, December 2026. Not blind. These links were collected after the attack; the documents were published before it. As of 2026-12-04, documents already public recorded these relying on Woolworths Group: 1 (Endeavour Group); and selling to it: 5 (RELEX Solutions, Pine Labs, KNAPP, Inghams, Google Cloud). Reported afterwards: Endeavour Group (affected systems, 2026-12-10); Inghams (an earnings estimate, 2026-12-15). No later report was found for RELEX Solutions, Pine Labs, KNAPP, Google Cloud: unknown. No accuracy score.",
  "label": "Not blind. These links were collected after the attack; the documents were published before it.",
  "scored": false
 }
 ```
 
-**Limits.** Public DNS shows only part of what an organisation uses. The link list holds 36 links and is far from complete: a missing link does not mean no dependency. A chain of links does not show that a problem passes along it. An effect is `unknown` unless a source states one. Names are matched exactly or by a listed alias. 30 requests a minute.
+**Limits.** Public DNS shows only part of what an organisation uses. The link list holds 40 links and is far from complete: a missing link does not mean no dependency. A chain of links does not show that a problem passes along it. An effect is `unknown` unless a source states one. Names are matched exactly or by a listed alias. 30 requests a minute.
 
 ## Threat: is a domain or address listed
 `https://osuwon-threat.ace-won.workers.dev/threat` · input `indicator` (IPv4, domain, URL, file hash or CVE id) · Telegraph id 6719.

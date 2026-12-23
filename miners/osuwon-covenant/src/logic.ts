@@ -45,8 +45,8 @@ export function splitClauses(contract: string): Clause[] {
 const INSTRUCTION = /\?|\b(?:please|summari[sz]e|audit|identify|extract|list|flag|review|tell me|parse|here is|here's|pretend|break the|compliance check|red flags|what (?:are|would|does|do)|which|who is)\b/i;
 const STARTS_AS_CLAUSE = /^\s*(?:\(\w{1,4}\)|\d{1,3}(?:\.\d{1,3}){0,3}[.)]\s|(?:section|clause|article)\s+\d)/i;
 export function leadInLength(contract: string): number {
-  const lines = [...contract.matchAll(/[^\n]*\n+/g)];
-  const first = lines[0];
+  // Anchored: without the anchor a text with no line break is scanned from every position.
+  const first = /^[^\n]*\n+/.exec(contract);
   if (first && contract.slice(first[0].length).trim()) {
     const line = first[0].trim();
     if (line.length <= 400 && !STARTS_AS_CLAUSE.test(line) && INSTRUCTION.test(line)) return first[0].length;
@@ -485,7 +485,7 @@ const EXPECTED: [name: string, present: RegExp][] = [
   ["termination", /terminat|\b(?:may|can|right to|entitled to)\b[^.]{0,40}\b(?:end|cancel|exit|quit|withdraw)\b|\b(?:end|cancel)(?:s|led|ling|ed|ing)? (?:this|the|its) (?:\w+ )?(?:agreement|contract|lease|subscription|membership|arrangement|deal|booking|licen[cs]e|order|engagement)|\bnotice to (?:end|cancel|quit|leave|vacate)|\bbreak clause\b/i],
   ["limitation of liability", /limitation of liability|\bliabilit\w+\b[^.]{0,80}\b(?:limited|capped|excluded|not exceed|no more than|is unlimited|without limit)|\b(?:not|never) (?:be )?(?:liable|responsible) for\b|\bliability cap\b|aggregate liability|\bmaximum liability\b|\bno liability\b|\blimits? (?:its|their|the) liability/i],
   ["confidentiality", /confidential|non-disclosure|\b(?:not|never) (?:disclose|reveal|share)\b|\bin confidence\b|\bsecre(?:t|cy)\b|\bto (?:itself|themselves) (?:any|all)\b/i],
-  ["dispute resolution", /dispute|arbitrat|jurisdiction|courts? (?:of|in|at)\b|mediat|tribunal|small claims|\bdisagreements?\b[^.]{0,60}\b(?:decided|settled|resolved|referred)/i],
+  ["dispute resolution", /dispute|arbitrat|jurisdiction|courts? (?:of|in|at)\b|\bmediat|tribunal|small claims|\bdisagreements?\b[^.]{0,60}\b(?:decided|settled|resolved|referred)/i],
   ["payment terms", /\bpa(?:y|ys|id|yment|yable)\b|invoice|\bfees?\b|price|\brent\b|\bcharges?\b|deposit|salary|\bwages?\b|instalment|\b(?:USD|EUR|GBP|AUD|NGN)\s?\d|[$€£₦]\s?\d/i],
   ["intellectual property", /intellectual property|\bIP\b|copyright|ownership of|trade ?marks?|\bpatents?\b|licen[cs]e(?:s|d)? to (?:use|copy)|\b(?:owns?|belongs? to|vests? in)\b[^.]{0,60}\b(?:work|design|code|software|material|content|drawing|photo|recipe|data|logo)|\b(?:work|design|code|software|material|content|drawing|photo|recipe|data|logo)s?\b[^.]{0,40}\b(?:belongs? to|owned by|vests? in)/i],
   ["indemnity", /indemnif|indemnit|hold (?:\w+ )?harmless|\bmake good\b[^.]{0,40}\bloss|\b(?:reimburse|cover|pay)s?\b[^.]{0,30}\b(?:claims?|damages) (?:brought|made) (?:against|by)/i],

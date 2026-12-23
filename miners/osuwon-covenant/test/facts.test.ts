@@ -61,6 +61,16 @@ test("times of day and general statements are read", async () => {
   assert.equal((await audit("The Guard shall submit a patrol report each Monday. No report has been late so far.")).verdict, "Compliant");
 });
 
+test("two reports joined by \"and\" date two duties", async () => {
+  const r = await audit("1. The Provider shall deploy the portal by 1 March 2026. 2. The Provider shall train staff by 1 April 2026. As of 1 May 2026, the portal was deployed on 25 February 2026 and staff training was completed on 30 March 2026.");
+  assert.equal(r.verdict, "Compliant");
+});
+
+test("a term with a past participle in it is not a record", () => {
+  assert.equal(factSentences("The Distributor is tied to this arrangement for a fixed term of five years and has no right to end it early for any reason.").length, 0);
+  assert.ok(missingClauses("Acme shall deliver the remediation plan by 1 August 2026.").includes("dispute resolution"));
+});
+
 test("a kind of clause is found however it is worded", () => {
   const worded: [string, string][] = [
     ["termination", "Either party may end this agreement with 30 days written notice."],

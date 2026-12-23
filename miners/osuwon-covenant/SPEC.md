@@ -23,6 +23,18 @@ The text is split into numbered clauses with character positions. The model list
 keeps only those tied to a real clause, with a party, penalty and trigger that appear in the text. Dates and amounts
 are read from the clause by rule. The verdict, overdue flags and missing-clause checklist are rules.
 
+**Terms and record** (`src/facts.ts`, rules, no model). A sentence that reports what happened ("Quay Cafe paid the 2 November
+invoice on 25 November") is not a term and is never listed as an obligation. Each is matched to the duty it reports on by the
+kind of act, the parties, the thing, any number and the amount. A period counted from an event ("within 14 days of each
+invoice") becomes a date when the record gives the event's date. A duty is then met, met late, partly met, overdue, disputed
+(the accounts contradict each other), done with timing not stated, or not reported. The verdict follows: a late, missed or
+part-done duty is a breach; `Unclear` is said only when something needed is not in the text, and `missing_facts` names it.
+Rights, prohibitions and boilerplate need no report. These are English wording patterns: a record worded unusually can be read
+as a term, or matched to the wrong duty.
+
+Checked 2026-12-23 on 20 contracts with expected verdicts committed first: 12 right on the first run (the earlier code: 9),
+20 after general fixes, on contracts no longer unseen ([record](../../evidence/covenant-verdict-run.txt)).
+
 Risk is judged by a model against a short checklist: liability, indemnity, termination, renewal, payment, restrictions and
 one-sided duties. It must quote the words behind each risk; a quotation that is not in the text is dropped. The level is
 `unlimited`, `high` or `low`. `low` is said only when the model named nothing. If the model cannot answer, or nothing it
@@ -73,9 +85,10 @@ rows we submitted to the evaluation pool.
 - Answers within 55 s or returns a labelled 504; each model attempt has 25 s.
 - The model sometimes lists only one of two instalments written under one verb.
 - A sentence with two "shall" duties ("shall collect ... and shall pay ... by ...") is read by rule as well, so a duty the
-  model left out still gets its own amount and date. A duty reported done after its deadline is `MET LATE` and counts
+  model left out still gets its own amount and date. A duty reported done after its deadline is `met late` and counts
   against the contract like an overdue one. A completion is only found if the contract says so in a sentence about it.
 - Without statements about what was delivered, the verdict is `Unclear`: the miner does not assume performance.
+- A record that speaks of "it" or "this" is tied to the duty spoken of just before, which may not be the one meant.
 - The missing-clause check is a fixed wording checklist, and the risk level a model's judgement. Neither is legal review or
   legal advice.
 - English. Dates written as "1 November 2026" or ISO form.

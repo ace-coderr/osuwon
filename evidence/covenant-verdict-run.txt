@@ -1,0 +1,33 @@
+Covenant verdict check, 2026-12-23. The rules, the contracts and the expected verdicts were drafted with AI, by the same author, so this
+is not independent testing.
+
+20 contracts (tools/covenant-live/verdicts-23dec.json) with expected verdicts, committed (3bb2976) after the new rules were committed
+(c6e5270) and before any run of them. None shares an 8-word run with a row we sent to the evaluation pool. Run once through a local
+harness with the real models (Workers AI).
+
+First run, unchanged: new rules 12 of 20; the code then live 9 of 20.
+The new rules' 8 misses included two that answered "Compliant" where the accounts contradict each other. The causes were fixed by
+general rules, and the same 20 then gave 20 of 20. Those 20 no longer count as unseen.
+
+| Case | Kind | Expected | Old code | New, first run | New, after fixes |
+|---|---|---|---|---|---|
+| v01 | on time | Compliant | Unclear | Unclear | Compliant |
+| v02 | on time | Compliant | Unclear | Unclear | Compliant |
+| v03 | on time | Compliant | Unclear | Unclear | Compliant |
+| v04 | on time | Compliant | Partially compliant | Unclear | Compliant |
+| v05 | late | Non-compliant | Unclear | Unclear | Non-compliant |
+| v06 | late | Partially compliant | Unclear | Partially compliant | Partially compliant |
+| v07 | late | Partially compliant | Unclear | Unclear | Partially compliant |
+| v08 | late | Non-compliant | Unclear | Non-compliant | Non-compliant |
+| v09 | partly | Partially compliant | Unclear | Partially compliant | Partially compliant |
+| v10 | partly | Partially compliant | Unclear | Partially compliant | Partially compliant |
+| v11 | partly | Partially compliant | Partially compliant | Partially compliant | Partially compliant |
+| v12 | partly | Partially compliant | Partially compliant | Partially compliant | Partially compliant |
+| v13 | no facts | Unclear | Unclear | Unclear | Unclear |
+| v14 | no facts | Unclear | Unclear | Unclear | Unclear |
+| v15 | no facts | Unclear | Unclear | Unclear | Unclear |
+| v16 | no facts | Unclear | Unclear | Unclear | Unclear |
+| v17 | conflicting | Unclear | Partially compliant | Compliant | Unclear |
+| v18 | conflicting | Unclear | Unclear | Unclear | Unclear |
+| v19 | conflicting | Unclear | Unclear | Compliant | Unclear |
+| v20 | conflicting | Unclear | Unclear | Unclear | Unclear |

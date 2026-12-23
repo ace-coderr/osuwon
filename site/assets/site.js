@@ -70,6 +70,18 @@
 
   const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/";
   const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for evaluation", deregistered: "Withdrawn" };
+  // The rank, from the node's table of the epoch now running. An Intent not yet ranked in it keeps the reading the page was
+  // built with, which says its epoch and date.
+  const ranks = $("[data-rank]");
+  const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th"}`;
+  if (ranks.length) (async () => {
+    const board = await (await fetch(NODE.replace("/api/miners/", "/leaderboard/miners?limit=50"), { signal: AbortSignal.timeout(9000) })).json();
+    for (const e of ranks) {
+      const rows = board.intents[e.dataset.intent] || [], own = rows.find((r) => r.miner_slug === e.dataset.rank);
+      if (own) e.textContent = `${ordinal(own.rank)}, score ${own.score.toFixed(4)} where the best is ${Math.max(...rows.map((r) => r.score)).toFixed(4)}; epoch ${board.epoch}, read from the node just now.`;
+    }
+  })().catch(() => { for (const e of ranks) e.append(" The node did not answer just now; this is the last reading."); });
+
   const count = document.querySelector("[data-live]");
   // The numbers to ask about are the ones the page was built with; a miner the node had not listed then has none yet.
   const wanted = [...new Set($("[data-status],[data-asked]").map((e) => Number(e.dataset.status || e.dataset.asked)))];

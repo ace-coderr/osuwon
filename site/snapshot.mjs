@@ -2,6 +2,7 @@
 // Run by the Pages workflow. No key. What cannot be read keeps its older copy with its older time.
 import { readFileSync, writeFileSync } from "node:fs";
 import { MINERS, NODE, POOL_INTENTS, SUBMITTER, UPTIME } from "./content.mjs";
+import { later, rankFrom } from "./rank.mjs";
 
 const file = new URL("data/status.json", import.meta.url);
 let old = {};
@@ -65,14 +66,10 @@ const [miners, pool] = await Promise.all([
 ]);
 
 // The ranking is only in the node's list of all miners. It is kept with the time it was read, since it changes every epoch.
+// What the site last published can be newer than the committed copy, so a rank the node does not give now is kept from the later of the two.
 const list = await get("/api/miners");
-const rankOf = (m) => {
-  if (!Array.isArray(list)) return undefined;
-  const all = list.flatMap((r) => (r.scores ?? []).filter((s) => s.intent_id === m.intent).map((s) => ({ ...s, slug: r.slug })));
-  const own = all.find((s) => s.slug === `osuwon-${m.key}`);
-  if (!own) return null;
-  return { rank: own.rank, score: own.score, epoch: own.epoch_id, leader: Math.max(...all.filter((s) => s.epoch_id === own.epoch_id).map((s) => s.score)), read_at: now };
-};
+const published = await fetch("https://ace-coderr.github.io/osuwon/data/status.json", { signal: AbortSignal.timeout(15_000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const rankOf = (m) => rankFrom(list, m.intent, `osuwon-${m.key}`, now) ?? later(old.miners?.[m.id]?.ranking, published?.miners?.[m.id]?.ranking);
 
 const uptime = await fetch(UPTIME, { signal: AbortSignal.timeout(15_000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -81,7 +78,7 @@ registered.forEach((m, i) => {
   const r = miners[i]?.miner;
   if (!r || r.slug !== `osuwon-${m.key}`) return;
   const v = r.validation?.[0] ?? {};
-  out.miners[m.id] = { slug: r.slug, status: r.activation_status, reason: r.rejection_reason ?? null, yaml_hash: r.yaml_hash, updated_at: r.updated_at, asked: v.asked ?? null, passed: v.passed ?? null, read_at: now, ranking: rankOf(m) === undefined ? (old.miners?.[m.id]?.ranking ?? null) : rankOf(m) };
+  out.miners[m.id] = { slug: r.slug, status: r.activation_status, reason: r.rejection_reason ?? null, yaml_hash: r.yaml_hash, updated_at: r.updated_at, asked: v.asked ?? null, passed: v.passed ?? null, read_at: now, ranking: rankOf(m) };
 });
 if (pool.every((p) => Array.isArray(p?.rows))) {
   out.pool = { read_at: now, intents: POOL_INTENTS.map((intent, i) => ({ intent, states: Object.entries(Object.groupBy(pool[i].rows, (r) => r.status)).map(([s, rows]) => [s, rows.length]) })) };

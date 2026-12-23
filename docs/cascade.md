@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 183,
- "read_at": "2026-12-23T10:17:08.028Z"
+ "ttl": 275,
+ "read_at": "2026-12-23T20:11:51.760Z"
 }
 ```
 
@@ -82,12 +82,12 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "unknown",
-    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.226 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.219 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
    },
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 555 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -129,7 +129,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
   {
    "hostname": "www.bunnings.com.au",
    "record_type": "AAAA",
-   "record": "2a06:98c1:3100::ac40:9511",
+   "record": "2a06:98c1:3101::6812:26ef",
    "provider": "Cloudflare",
    "region": "edge",
    "range": {
@@ -141,6 +141,9 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
  ]
 }
 ```
+
+### Legal Entity Identifiers
+An organisation carries `lei` where one was checked against GLEIF's API (CC0): Woolworths Group, Endeavour Group and Inghams Group, whose registration is listed as lapsed. **Anthony** (Countersign) suggested the three identifiers.
 
 ### One AWS region, such as Sydney
 `provider=AWS Sydney` counts only addresses AWS itself lists in `ap-southeast-2`. A site behind a CDN may still run on AWS Sydney unseen, so "none found" is not "safe". Addresses are matched to the ranges AWS and Cloudflare publish; CDN and global ranges are `edge`, never a city.

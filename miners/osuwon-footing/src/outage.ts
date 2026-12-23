@@ -1,4 +1,4 @@
-import { providerMatcher, type Finding, type Organisation } from "./logic.ts";
+import { providerMatcher, UNSEEN, type Finding, type Organisation } from "./logic.ts";
 
 export const DURATIONS = { "24h": "24 hours", "7d": "7 days", "30d": "30 days" } as const;
 export type Duration = keyof typeof DURATIONS;
@@ -20,12 +20,14 @@ export type Relies = "wholly" | "partly" | "through name lookup" | "no record of
 
 export interface Effect {
   service: Service;
+  /** The web name or domain the effect is about. */
+  hostname: string;
   relies: Relies;
   exposure: "full" | "reduced" | "none found" | "unknown";
   simulated: true;
   effect: string;
   basis: Basis[];
-  records: { record_type: string; name: string; record: string; ttl: number | null; read_at: string }[];
+  records: { record_type: string; hostname: string; name: string; record: string; ttl: number | null; read_at: string }[];
 }
 
 const seen = (records: Finding[]) => {
@@ -43,7 +45,7 @@ function headOf(record: Finding, chain: Finding[]): Finding {
   return head;
 }
 const evidence = (records: Finding[]) =>
-  records.slice(0, 3).map((r) => ({ record_type: r.record_type, name: r.name, record: r.record, ttl: r.ttl, read_at: r.read_at }));
+  records.slice(0, 3).map((r) => ({ record_type: r.record_type, hostname: r.hostname, name: r.name, record: r.record, ttl: r.ttl, read_at: r.read_at }));
 
 function nameLookup(domain: string, records: Finding[], duration: Duration): Pick<Effect, "effect" | "basis"> {
   if (duration === "24h") {
@@ -66,40 +68,74 @@ function mailWaits(duration: Duration): string {
   return `This is longer than the 4 to 5 days a sender is expected to keep trying. ${tail}`;
 }
 
-function services(org: Organisation, hit: (f: Finding) => boolean, provider: string, duration: Duration): Effect[] {
+/** Providers whose published address ranges are read, so an address outside them is not theirs. */
+const LISTED = new Set(["Amazon", "Cloudflare"]);
+/** Mail providers that run on their own networks, so an outage of one AWS region does not reach them. */
+const OWN_MAIL = new Set(["Microsoft", "Google"]);
+
+interface Asked { hit: (f: Finding) => boolean; provider: string; vendors: string[]; region: string | null }
+
+function services(org: Organisation, asked: Asked, duration: Duration): Effect[] {
+  const { hit, provider, vendors, region } = asked;
   const of = (type: Finding["record_type"]) => org.records.filter((r) => r.record_type === type);
   const ns = of("NS");
-  const cname = of("CNAME");
   const mx = of("MX");
   const nsHit = ns.filter(hit);
-  const cnameHit = cname.filter(hit);
   const mxHit = mx.filter(hit);
   const dnsAll = ns.length > 0 && nsHit.length === ns.length;
   const out: Effect[] = [];
-  const add = (service: Service, relies: Relies, exposure: Effect["exposure"], text: string, basis: Basis[], records: Finding[]) =>
-    out.push({ service, relies, exposure, simulated: true, effect: `Simulated: ${text}`, basis, records: evidence(records) });
+  const add = (service: Service, relies: Relies, exposure: Effect["exposure"], text: string, basis: Basis[], records: Finding[], hostname = org.domain) =>
+    out.push({ service, hostname, relies, exposure, simulated: true, effect: `Simulated: ${text}`, basis, records: evidence(records) });
 
   // Name lookup: the NS records.
   if (org.lookups.NS === "lookup failed") add("name lookup", "could not be read", "unknown", "the NS lookup failed, so nothing is said about it.", [], []);
   else if (ns.length === 0) add("name lookup", "could not be read", "unknown", `there are no NS records at this name; the provider running its parent zone was not read.`, [], []);
   else if (dnsAll) {
-    const e = nameLookup(org.domain, [...mx, ...cname.filter((c) => c.name === `www.${org.domain}` || c.name === org.domain), ...ns], duration);
+    const e = nameLookup(org.domain, [...mx, ...of("CNAME").filter((c) => c.hostname === c.name), ...ns], duration);
     add("name lookup", "wholly", "full", e.effect, e.basis, nsHit);
   } else if (nsHit.length) {
     add("name lookup", "partly", "reduced", `resolvers move to the name servers that are not ${provider}'s, so names still resolve, some more slowly. This assumes those servers hold the same records.`, ["rfc1034-5.3.3"], nsHit);
   } else add("name lookup", "no record of reliance", "none found", `no NS record points at ${provider}.`, [], ns);
 
-  // Website: the CNAME chain of the www name, or the name itself failing.
-  const head = cnameHit.length ? headOf(cnameHit[0], cname) : null;
-  if (head) {
-    add("website", "wholly", "full",
-      `${head.name} points through ${provider}, so it cannot be reached for the ${DURATIONS[duration]}. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, ${head.name} to ${head.record}, expires (TTL: ${seen([head])}).`,
-      ["rfc1035-3.2.1", "rfc9111-4.2.4"], [head, ...cnameHit.filter((r) => r !== head)]);
-  } else if (dnsAll) {
-    const e = nameLookup(org.domain, cname.length ? [cname[0]] : ns, duration);
-    add("website", "through name lookup", "full", `the site may be running elsewhere, but its name depends on ${provider}. ${e.effect}`, e.basis, nsHit);
-  } else if (org.lookups.CNAME === "lookup failed" || org.lookups.NS === "lookup failed") add("website", "could not be read", "unknown", "a lookup needed to say so failed.", [], []);
-  else add("website", "no record of reliance", "none found", cname.length ? `the www name's CNAME records do not point at ${provider}.` : `the www name has no CNAME record; an address record does not say who hosts the site.`, [], cname);
+  // Website, at each web name apart: the CNAME chain, the ranges its addresses fall in, or the name itself failing.
+  const served = org.web.map(({ hostname, failed }) => {
+    const of_ = org.records.filter((r) => r.hostname === hostname);
+    return { hostname, failed, chain: of_.filter((r) => r.record_type === "CNAME"), addresses: of_.filter((r) => r.record_type === "A" || r.record_type === "AAAA") };
+  });
+  const any = served.some((w) => w.chain.length || w.addresses.length);
+  for (const { hostname, failed, chain, addresses } of served) {
+    // A name with no record of its own is left out when the other one has a site.
+    if (any && !failed && !chain.length && !addresses.length) continue;
+    const web = (relies: Relies, exposure: Effect["exposure"], text: string, basis: Basis[], records: Finding[]) => add("website", relies, exposure, text, basis, records, hostname);
+    const cnameHit = chain.filter(hit);
+    const addressHit = addresses.filter(hit);
+    const unlisted = addresses.filter((r) => !r.provider);
+    const edge = addresses.filter((r) => r.region === "edge");
+    const shown = (list: Finding[]) => list.slice(0, 3).map((r) => r.record).join(", ");
+    if (cnameHit.length) {
+      const head = headOf(cnameHit[0], chain);
+      web("wholly", "full",
+        `${head.name} points through ${provider}, so it cannot be reached for the ${DURATIONS[duration]}. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, ${head.name} to ${head.record}, expires (TTL: ${seen([head])}).`,
+        ["rfc1035-3.2.1", "rfc9111-4.2.4"], [head, ...cnameHit.filter((r) => r !== head)]);
+    } else if (addresses.length && addressHit.length === addresses.length) {
+      web("wholly", "full",
+        `the addresses of ${hostname} (${shown(addressHit)}) are in ranges ${vendors[0]} lists${region ? ` for ${region}` : ""}, so it cannot be reached for the ${DURATIONS[duration]}. If the organisation points the name elsewhere, resolvers follow once their cached copy of the address expires (TTL: ${seen(addressHit)}).`,
+        ["rfc1035-3.2.1", "rfc9111-4.2.4"], addressHit);
+    } else if (addressHit.length) {
+      web("partly", "reduced", `some addresses of ${hostname} are ${provider}'s (${shown(addressHit)}) and some are not; a visitor's software may reach the others.`, [], addressHit);
+    } else if (dnsAll) {
+      const e = nameLookup(org.domain, chain.length ? [chain[0]] : ns, duration);
+      web("through name lookup", "full", `the site may be running elsewhere, but its name depends on ${provider}. ${e.effect}`, e.basis, nsHit);
+    } else if (failed || org.lookups.NS === "lookup failed") web("could not be read", "unknown", `a lookup needed to say so about ${hostname} failed.`, [], []);
+    else if (!chain.length && !addresses.length) web("no record of reliance", "none found", `${hostname} publishes no address.`, [], []);
+    else if (region && (unlisted.length || edge.length)) {
+      web("no record of reliance", "unknown", `${hostname} answers ${edge.length ? "from a CDN or global edge" : "at an address in no list read"} (${shown(edge.length ? edge : unlisted)}). The server behind it may run in ${provider} unseen, so this is not "safe".`, [], edge.length ? edge : unlisted);
+    } else if (unlisted.length && !vendors.some((v) => LISTED.has(v))) {
+      web("no record of reliance", "unknown", `no CNAME of ${hostname} points at ${provider}, and ${shown(unlisted)} is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told.`, [], unlisted);
+    } else {
+      web("no record of reliance", "none found", `no address or CNAME of ${hostname} is ${provider}'s.${edge.length ? " It answers from a CDN, and what stands behind that does not show." : ""}`, [], [...chain, ...addresses]);
+    }
+  }
 
   // Incoming email: the MX records.
   if (org.lookups.MX === "lookup failed") add("incoming email", "could not be read", "unknown", "the MX lookup failed.", [], []);
@@ -108,6 +144,7 @@ function services(org: Organisation, hit: (f: Finding) => boolean, provider: str
   else if (dnsAll) add("incoming email", "through name lookup", "full", `once cached records expire, senders cannot look up where to deliver mail for ${org.domain}. ${mailWaits(duration)}`, ["rfc5321-5.1", "rfc5321-4.5.4.1"], nsHit);
   else if (mxHit.length) add("incoming email", "partly", "reduced", `senders try the MX hosts that are not ${provider}'s, so mail can still arrive there. DNS does not show whether that route holds the same mailboxes.`, ["rfc5321-5.1"], mx);
   else if (org.lookups.NS === "lookup failed") add("incoming email", "could not be read", "unknown", "the NS lookup failed, so it is not known whether the address could still be looked up.", [], mx);
+  else if (region && mx.some((r) => !r.provider || !OWN_MAIL.has(r.provider))) add("incoming email", "no record of reliance", "unknown", `the region of the mail hosts is not read (their addresses are not looked up), so whether they run in ${provider} is unknown.`, [], mx);
   else add("incoming email", "no record of reliance", "none found", `no MX record points at ${provider}.`, [], mx);
 
   return out;
@@ -117,21 +154,25 @@ const andList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).j
 const RELIES: Relies[] = ["wholly", "partly", "through name lookup"];
 
 export function simulate(query: string, duration: Duration, orgs: Organisation[]) {
-  const { recognised, matched_as, hint, hit } = providerMatcher(query);
+  const { recognised, matched_as, hint, hit, vendors, region } = providerMatcher(query);
   const organisations = orgs.map((org) => {
     if (!recognised || org.state !== "read") return { domain: org.domain, affected: "unknown" as const, services: [] as Effect[], open_questions: [org.state !== "read" ? `The records of ${org.domain}: ${org.state}.` : `Which records would be ${query}'s?`] };
-    const list = services(org, hit, query, duration);
+    const list = services(org, { hit, provider: query, vendors, region }, duration);
     const open: string[] = [];
     const relies = list.some((s) => RELIES.includes(s.relies));
     const sends = org.records.filter((r) => r.record_type === "SPF" && hit(r));
     const verified = org.records.filter((r) => r.record_type === "TXT" && hit(r));
     if (sends.length) open.push(`SPF permits ${query} to send email for ${org.domain}. Does it send that way? If so, that outgoing mail would not be sent during the outage.`);
     if (verified.length) open.push(`A verification record for ${query} is present at ${org.domain}. Is the service still used, and for what?`);
-    const affected = relies ? ("yes" as const) : open.length || list.some((s) => s.relies === "could not be read") ? ("unknown" as const) : ("no record found" as const);
+    // A host name that carries the region's code says where it is, but regions are taken only from the provider's lists.
+    for (const r of region ? org.records.filter((r) => (r.record_type === "MX" || r.record_type === "NS") && r.record.includes(region)) : []) {
+      open.push(`${r.record} has ${region} in its name. Regions are taken only from AWS's address lists, so it is not counted: does it run there?`);
+    }
+    const affected = relies ? ("yes" as const) : open.length || list.some((s) => s.exposure === "unknown") ? ("unknown" as const) : ("no record found" as const);
     return { domain: org.domain, affected, services: list, open_questions: open };
   });
 
-  const where = (service: Service, test: (e: Effect) => boolean) => organisations.filter((o) => o.services.some((s) => s.service === service && test(s))).map((o) => o.domain);
+  const where = (service: Service, test: (e: Effect) => boolean) => organisations.flatMap((o) => o.services.filter((s) => s.service === service && test(s)).map((s) => s.hostname));
   const full = (s: Effect) => s.exposure === "full";
   const lost = { names: where("name lookup", full), web: where("website", full), mail: where("incoming email", full) };
   const reduced = organisations.filter((o) => o.services.some((s) => s.exposure === "reduced")).map((o) => o.domain);
@@ -141,11 +182,17 @@ export function simulate(query: string, duration: Duration, orgs: Organisation[]
   else {
     parts.push(`Simulated outage of ${query} lasting ${DURATIONS[duration]}, on the stated assumptions.`);
     if (lost.names.length) parts.push(`In the simulation, name lookup would fail for ${andList(lost.names)}.`);
-    if (lost.web.length) parts.push(`The website would be unreachable for ${andList(lost.web)}.`);
+    if (lost.web.length) parts.push(`The website would be unreachable at ${andList(lost.web)}.`);
     if (lost.mail.length) parts.push(`Incoming email would not be delivered for ${andList(lost.mail)}${duration === "24h" ? " until the provider returns" : ""}.`);
     if (reduced.length) parts.push(`Another provider appears in DNS, so exposure is reduced, for ${andList(reduced)}.`);
     if (!lost.names.length && !lost.web.length && !lost.mail.length && !reduced.length) parts.push("No name lookup, website or incoming email of these domains was found to rely on it in DNS.");
-    if (unknown.length) parts.push(`Unknown: ${andList(unknown)}.`);
+    const webReduced = where("website", (s) => s.exposure === "reduced");
+    if (webReduced.length) parts.push(`Some addresses, not all, would fail at ${andList(webReduced)}.`);
+    const unseen = region ? where("website", (s) => s.exposure === "unknown") : [];
+    if (unseen.length) parts.push(`Where these run is not visible: ${andList(unseen)}.`);
+    // A domain already named by one of its web addresses above is not named again.
+    const others = unknown.filter((d) => !unseen.includes(d) && !unseen.includes(`www.${d}`));
+    if (others.length) parts.push(`Unknown: ${andList(others)}.`);
     if (hint) parts.push(hint);
   }
 
@@ -157,7 +204,8 @@ export function simulate(query: string, duration: Duration, orgs: Organisation[]
     matched_as,
     summary: parts.join(" "),
     assumptions: [
-      `Every system of ${matched_as.length ? andList(matched_as) : query} is unavailable for the whole ${DURATIONS[duration]}.`,
+      region ? `Everything in AWS's ${region} region is unavailable for the whole ${DURATIONS[duration]}; its global services and edge network keep working.`
+        : `Every system of ${matched_as.length ? andList(matched_as) : query} is unavailable for the whole ${DURATIONS[duration]}.`,
       "Nobody changes a record or switches provider during that time.",
       "The records stay as they were when read.",
       "Resolvers, mail senders and browsers behave as the cited standards describe.",
@@ -165,6 +213,7 @@ export function simulate(query: string, duration: Duration, orgs: Organisation[]
     ],
     what_would_change_it: [
       "A standby provider or failover that DNS does not show.",
+      UNSEEN(query),
       "The organisation pointing its names elsewhere, which needs its own name servers to be up.",
       "An outage of one region or one product only.",
       "Resolvers that keep expired records longer or shorter, or mail senders that queue longer or shorter, than the standards suggest.",
@@ -179,14 +228,14 @@ export function simulate(query: string, duration: Duration, orgs: Organisation[]
 export function outageMap(result: ReturnType<typeof simulate>) {
   const id = `provider:${result.provider.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const nodes: { id: string; type: "provider" | "service" | "organisation"; name: string }[] = [{ id, type: "provider", name: result.provider }];
-  const links: { from: string; to: string; relation: string }[] = [];
+  const links: { from: string; to: string; relation: string; hostname: string }[] = [];
   for (const o of result.organisations) {
     nodes.push({ id: `org:${o.domain}`, type: "organisation", name: o.domain });
     for (const s of o.services) {
       if (!RELIES.includes(s.relies)) continue;
-      const node = `service:${o.domain}:${s.service.replace(/ /g, "-")}`;
-      nodes.push({ id: node, type: "service", name: s.service });
-      links.push({ from: id, to: node, relation: `relies ${s.relies} (simulated)` }, { from: node, to: `org:${o.domain}`, relation: "service of" });
+      const node = `service:${o.domain}:${s.service.replace(/ /g, "-")}:${s.hostname}`;
+      nodes.push({ id: node, type: "service", name: s.service === "website" ? `website (${s.hostname})` : s.service });
+      links.push({ from: id, to: node, relation: `relies ${s.relies} (simulated)`, hostname: s.hostname }, { from: node, to: `org:${o.domain}`, relation: "service of", hostname: s.hostname });
     }
   }
   return { nodes, links };

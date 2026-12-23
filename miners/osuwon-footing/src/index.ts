@@ -7,13 +7,31 @@ import { isDnsName } from "../../../packages/feeds/src/doh.ts";
 import { parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
 import { host, lookup, RESOLVER, TYPES, type RecordType } from "./dns.ts";
 import { CHAIN_NOTE, DATASET, impact, MAX_DEPTH } from "./impact.ts";
-import { askProvider, EXPOSURE, parseDomains, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
+import { AAAA_DOMAINS, askProvider, EXPOSURE, parseDomains, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
 import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
 import { LIST_VERSION } from "./providers.ts";
+import { RANGE_KEY, readRanges, type Ranges } from "./ranges.ts";
 import { CASES, findCase, findIncident, linkCase, RELEASE_NOTE, rewind, SAVED, WIDGET_NOTE } from "./rewind.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
+  /** The published address ranges, written by the scheduled job. */
+  RANGES?: { get(key: string, options: { type: "arrayBuffer"; cacheTtl: number }): Promise<ArrayBuffer | null> };
+}
+
+let held: { from: object; at: number; ranges: Ranges } | null = null;
+/** Read once and kept for ten minutes. Without them the miner still answers, and says the operator of an address is unknown. */
+async function loadRanges(env: Env): Promise<Ranges | null> {
+  if (!env.RANGES) return null;
+  if (held && held.from === env.RANGES && Date.now() - held.at < 600_000) return held.ranges;
+  try {
+    const bytes = await env.RANGES.get(RANGE_KEY, { type: "arrayBuffer", cacheTtl: 3600 });
+    const ranges = bytes && readRanges(bytes);
+    if (ranges) held = { from: env.RANGES, at: Date.now(), ranges };
+    return ranges || null;
+  } catch {
+    return null;
+  }
 }
 
 const REPO = "https://github.com/ace-coderr/osuwon";
@@ -75,20 +93,25 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
   if (duration !== null && !(duration in DURATIONS)) throw invalidInput(`duration must be one of ${Object.keys(DURATIONS).join(", ")}`);
   if (duration !== null && query === null) throw invalidInput("an outage needs a provider as well as a duration");
 
-  const orgs = await readDomains(domains, env.FETCHER);
+  const ranges = await loadRanges(env);
+  const orgs = await readDomains(domains, env.FETCHER, ranges);
   if (orgs.every((o) => o.state === "could not be read")) throw unavailable("the DNS resolver did not answer; try again shortly");
   const inputs = { domains: domains.join(", "), ...(query !== null && { provider: query }), ...(duration !== null && { duration }) };
   const common = {
     inputs,
-    sources: [DNS_SOURCE, LIST_SOURCE],
-    method: "Reads each domain's NS, MX and TXT records and the CNAME chain of its www name from public DNS (no other name is guessed), follows SPF includes that name no known provider, and matches host names against a versioned list. Nothing is scanned or probed, and no language model is used.",
+    sources: [DNS_SOURCE, LIST_SOURCE, ...(ranges?.header.sources.map((r) => ({ ...r, licence: "published by the provider for identifying its addresses; only a compact copy is kept" })) ?? [])],
+    method: `Reads each domain's NS, MX and TXT records, and the CNAME chain and ${domains.length <= AAAA_DOMAINS ? "A and AAAA addresses" : "A addresses"} of the domain and of its www name, from public DNS (no other name is guessed). Follows SPF includes that name no known provider, matches host names against a versioned list, and matches addresses against the ranges AWS and Cloudflare publish. Nothing is scanned or probed, and no language model is used.`,
   };
   const limits = [
     EXPOSURE,
     "Only public DNS is read. A provider that leaves no trace there (a payment processor, a database, a warehouse system) does not appear, so an empty result does not mean there is no dependency.",
     "\"Verified at some point\" means a verification record is present; it does not show the service is still used.",
     "\"Authorised to send email\" means SPF permits the sender, not that it sends.",
-    "NS, MX and CNAME records show where a name points when read; a company behind that provider is not visible.",
+    "NS, MX, CNAME and address records show where a name points when read; a company behind that provider is not visible.",
+    "A region is given only where the provider's own list gives one. CDN and global ranges are \"edge\": the server behind them can be anywhere, so \"none found\" is not \"safe\".",
+    "An address in no list read is \"unknown\". Azure's and Google's lists are not used: their publishers' terms do not clearly allow it.",
+    ...(domains.length > AAAA_DOMAINS ? [`IPv6 addresses are read for up to ${AAAA_DOMAINS} domains, not ${domains.length}.`] : []),
+    ...(ranges ? [] : ["The address range lists could not be loaded, so no address is attributed."]),
     "Each domain is read on its own; an organisation may use other domains with other providers.",
     CACHE_NOTE,
   ];
@@ -112,7 +135,7 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
       query: asked ? "provider" : "footing",
       reason: summary,
       // The records behind these two are listed once, under each domain in "organisations".
-      ...(asked && { provider_query: { ...asked, domains: asked.domains.map(({ domain, answer }) => ({ domain, answer })) } }),
+      ...(asked && { provider_query: { ...asked, domains: asked.domains.map(({ domain, answer, hostnames, unseen }) => ({ domain, answer, ...(hostnames.length && { web_addresses: hostnames }), ...(unseen.length && { not_visible: unseen }) })) } }),
       shared,
       shared_unrecognised: sharedTargets(orgs),
       organisations: orgs.map((o) => ({

@@ -3,12 +3,15 @@ import { isDnsName } from "../../../packages/feeds/src/doh.ts";
 import { host, lookup, type Lookup, type RecordType } from "./dns.ts";
 import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { findProviders, forwards, matchRecord, vendorNamed, type Kind } from "./providers.ts";
+import { findRange, type Ranges } from "./ranges.ts";
 
 export const MAX_DOMAINS = 6;
 /** Cloudflare's free plan allows 50 outgoing calls a request. What the domains' own lookups leave under 46 is shared between them for SPF includes. */
 export const MAX_CALLS = 46;
 const MAX_FOLLOWED_EACH = 12;
 const MAX_DEPTH = 3;
+/** AAAA records are read as well as A records up to this many domains; beyond it the calls would leave none for SPF includes. */
+export const AAAA_DOMAINS = 4;
 
 export const EXPOSURE = "A dependency is possible exposure, not evidence of an attack, outage or loss.";
 
@@ -18,9 +21,11 @@ export type Layer = "dns hosting" | "incoming mail" | "email sending" | "web del
 
 export interface Finding {
   layer: Layer;
-  record_type: "NS" | "MX" | "SPF" | "CNAME" | "TXT";
-  /** The name that was looked up. */
+  record_type: "NS" | "MX" | "SPF" | "CNAME" | "TXT" | "A" | "AAAA";
+  /** The name that was looked up, or the owner of the record. */
   name: string;
+  /** The organisation's own name the record was read for: the domain, or its www name. */
+  hostname: string;
   /** The record as the resolver gave it. For SPF it is the term; the whole record is in spf_records under the same name. */
   record: string;
   /** Further records of the same kind at the same name that point at the same service. */
@@ -30,6 +35,10 @@ export interface Finding {
   provider: string | null;
   service: string | null;
   strength: Strength;
+  /** For an address in a published range: "edge" for CDN and global ranges, else the region the list gives. */
+  region?: string;
+  /** The range the address falls in, as the provider lists it. */
+  range?: { prefix: string; service: string; region: string | null };
   /** Seconds left in the resolver's cache when read; the published TTL is this or higher. */
   ttl: number | null;
   read_at: string;
@@ -135,7 +144,9 @@ type State = "found" | "none" | "lookup failed" | "not looked up";
 export interface Organisation {
   domain: string;
   state: "read" | "no such domain" | "could not be read";
-  lookups: Record<"NS" | "MX" | "TXT" | "CNAME", State>;
+  lookups: Record<"NS" | "MX" | "TXT" | "CNAME" | "A", State>;
+  /** The two web names read, and whether an address lookup of either failed. */
+  web: { hostname: string; failed: boolean }[];
   /** When the domain's records were read. */
   read_at: string;
   records: Finding[];
@@ -152,9 +163,21 @@ function finding(layer: Layer, type: Finding["record_type"], name: string, recor
   const p = matchRecord(kind, value);
   const own = !p && kind !== "txt" && (value === domain || value.endsWith(`.${domain}`));
   return {
-    layer, record_type: type, name, record: record.slice(0, 600), match: match.slice(0, 200),
+    layer, record_type: type, name, hostname: domain, record: record.slice(0, 600), match: match.slice(0, 200),
     provider: p?.vendor ?? null, service: p?.service ?? null, strength, ttl: from.ttl, read_at: from.read_at,
     ...(via && { via }), ...(own && { note: "a name under the domain itself; DNS does not say who runs it" }),
+  };
+}
+
+/** An address, and the published range it falls in. No match means the operator is unknown, not that there is none. */
+function addressed(type: "A" | "AAAA", name: string, hostname: string, address: string, from: { ttl: number | null; read_at: string }, ranges: Ranges | null): Finding {
+  const m = ranges ? findRange(ranges, address) : null;
+  const service = m && (m.provider === "Cloudflare" ? "Cloudflare network" : m.listed_service.startsWith("CLOUDFRONT") ? "Amazon CloudFront" : "Amazon Web Services hosting");
+  return {
+    layer: "web delivery", record_type: type, name, hostname, record: address, match: m?.prefix ?? address,
+    provider: m?.provider ?? null, service, strength: "in use now", ttl: from.ttl, read_at: from.read_at,
+    ...(m ? { region: m.region, range: { prefix: m.prefix, service: m.listed_service, region: m.listed_region } }
+      : { note: ranges ? "unknown: the address is in none of the range lists read" : "unknown: the range lists could not be loaded" }),
   };
 }
 
@@ -163,20 +186,22 @@ function grouped(records: Finding[]): Finding[] {
   const by = new Map<string, Finding>();
   const out: Finding[] = [];
   for (const f of records) {
-    const key = `${f.record_type} ${f.name} ${f.service} ${f.strength}`;
-    const first = f.provider ? by.get(key) : undefined;
+    // Several addresses of one name from one place are one finding, whether or not the place is known.
+    const address = f.record_type === "A" || f.record_type === "AAAA";
+    const key = `${f.record_type} ${f.hostname} ${f.name} ${f.service} ${f.strength} ${f.region ?? ""}`;
+    const first = f.provider || address ? by.get(key) : undefined;
     if (first) (first.also ??= []).push(f.record.slice(0, 120));
     else {
       out.push(f);
-      if (f.provider) by.set(key, f);
+      if (f.provider || address) by.set(key, f);
     }
   }
   return out;
 }
 
-async function readDomain(domain: string, ask: (name: string, type: RecordType) => Promise<Lookup>, follow: { left: number }): Promise<Organisation> {
-  const webNames = isSubdomain(domain) ? [domain, `www.${domain}`] : [`www.${domain}`];
-  const [ns, mx, txt, ...web] = await Promise.all([ask(domain, "NS"), ask(domain, "MX"), ask(domain, "TXT"), ...webNames.map((n) => ask(n, "A"))]);
+async function readDomain(domain: string, ask: (name: string, type: RecordType) => Promise<Lookup>, follow: { left: number }, types: ("A" | "AAAA")[], ranges: Ranges | null): Promise<Organisation> {
+  const webNames = [domain, `www.${domain}`];
+  const [ns, mx, txt, ...web] = await Promise.all([ask(domain, "NS"), ask(domain, "MX"), ask(domain, "TXT"), ...webNames.flatMap((n) => types.map((t) => ask(n, t)))]);
   const records: Finding[] = [];
   const notes: string[] = [];
 
@@ -189,14 +214,23 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
     if (!target) notes.push("The MX record is null: the domain says it accepts no email.");
     else records.push(finding("incoming mail", "MX", domain, data, target, "mx", target, "in use now", mx, domain));
   }
+  // The apex and the www name are read apart: they can sit with different providers.
   const seen = new Set<string>();
-  for (const l of web) {
-    for (const c of l.cnames.slice(0, 8)) {
-      if (seen.has(`${c.name} ${c.target}`)) continue;
-      seen.add(`${c.name} ${c.target}`);
-      records.push(finding("web delivery", "CNAME", c.name, c.target, c.target, "cname", c.target, "in use now", { ttl: c.ttl, read_at: l.read_at }, domain));
+  const webRead = webNames.map((hostname, i) => {
+    const answers = web.slice(i * types.length, (i + 1) * types.length);
+    for (const l of answers) {
+      for (const c of l.cnames.slice(0, 8)) {
+        if (seen.has(`${hostname} ${c.name} ${c.target}`)) continue;
+        seen.add(`${hostname} ${c.name} ${c.target}`);
+        records.push({ ...finding("web delivery", "CNAME", c.name, c.target, c.target, "cname", c.target, "in use now", { ttl: c.ttl, read_at: l.read_at }, domain), hostname });
+      }
+      const owner = l.cnames.at(-1)?.target ?? hostname;
+      for (const address of l.records.slice(0, 8)) records.push(addressed(l.type as "A" | "AAAA", owner, hostname, address, l, ranges));
     }
-  }
+    const failed = answers.some((l) => l.state === "failed");
+    if (failed) notes.push(`An address lookup of ${hostname} failed.`);
+    return { hostname, failed };
+  });
 
   const texts = txt.records.slice(0, 60);
   const spfs = texts.filter(isSpf);
@@ -261,12 +295,13 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
   const lookups = {
     NS: state(ns), MX: state(mx), TXT: state(txt),
     CNAME: web.every((l) => l.state === "failed") ? "lookup failed" as State : seen.size ? "found" as State : "none" as State,
+    A: webRead.some((w) => w.failed) ? "lookup failed" as State : web.some((l) => l.records.length) ? "found" as State : "none" as State,
   };
   if (ns.state === "ok" && ns.records.length === 0 && isSubdomain(domain)) notes.push("No NS records at this name: it sits inside a parent zone, so its DNS host is the parent's.");
-  return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, read_at: ns.read_at, records: grouped(records), spf_records: spfRead, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
+  return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, web: webRead, read_at: ns.read_at, records: grouped(records), spf_records: spfRead, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
 }
 
-export async function readDomains(domains: string[], fetcher?: Fetcher): Promise<Organisation[]> {
+export async function readDomains(domains: string[], fetcher?: Fetcher, ranges: Ranges | null = null): Promise<Organisation[]> {
   const cache = new Map<string, Promise<Lookup>>();
   const ask = (name: string, type: RecordType) => {
     const key = `${type} ${name}`;
@@ -275,9 +310,10 @@ export async function readDomains(domains: string[], fetcher?: Fetcher): Promise
     return found;
   };
   // The include allowance is split between the domains, so the first cannot use it all.
-  const own = domains.reduce((n, d) => n + (isSubdomain(d) ? 5 : 4), 0);
+  const types: ("A" | "AAAA")[] = domains.length <= AAAA_DOMAINS ? ["A", "AAAA"] : ["A"];
+  const own = domains.length * (3 + 2 * types.length);
   const each = Math.min(MAX_FOLLOWED_EACH, Math.floor((MAX_CALLS - own) / domains.length));
-  return Promise.all(domains.map((d) => readDomain(d, ask, { left: each })));
+  return Promise.all(domains.map((d) => readDomain(d, ask, { left: each }, types, ranges)));
 }
 
 // ---------- putting domains side by side
@@ -346,8 +382,31 @@ export function sharedTargets(orgs: Organisation[]) {
 
 // ---------- the provider query
 
+const AWS_CITIES: Record<string, string> = { sydney: "ap-southeast-2", melbourne: "ap-southeast-4", singapore: "ap-southeast-1", auckland: "ap-southeast-6" };
+
+/** "AWS Sydney" or "AWS ap-southeast-2": one region of AWS, matched only on addresses AWS itself lists there. */
+export function awsRegion(query: string): string | null {
+  const m = /^(?:aws|amazon web services|amazon)[\s,:-]+([a-z0-9 -]+)$/i.exec(query.trim());
+  if (!m) return null;
+  const place = m[1].trim().toLowerCase();
+  return AWS_CITIES[place] ?? (/^[a-z]{2}(-gov)?-[a-z]+-\d$/.test(place) ? place : null);
+}
+
+export const UNSEEN = (who: string) => `A site behind a CDN may still run on ${who} unseen, so "none found" is not "safe".`;
+
 /** What a provider name stands for: the records that count as its, or nothing if the list does not know it. */
 export function providerMatcher(query: string) {
+  const region = awsRegion(query);
+  if (region) {
+    return {
+      recognised: true,
+      hint: UNSEEN(query.trim()),
+      matched_as: [`addresses AWS lists in ${region}`],
+      vendors: ["Amazon"],
+      region: region as string | null,
+      hit: (f: Finding) => f.provider === "Amazon" && f.region === region,
+    };
+  }
   const named = findProviders(query);
   const suffix = !named.length && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(query) ? host(query) : null;
   const vendors = new Set(named.map((p) => p.vendor));
@@ -362,18 +421,27 @@ export function providerMatcher(query: string) {
     recognised: named.length > 0 || suffix !== null,
     hint: suffix && vendorNamed(suffix) ? `Only records pointing at ${suffix} are counted; ask for "${vendorNamed(suffix)}" to include all of its services.` : null,
     matched_as: suffix ? [`records pointing at ${suffix}`] : wholeVendor ? [...vendors] : [...services],
+    vendors: [...vendors],
+    region: null as string | null,
     hit,
   };
 }
 
+export const isWeb = (f: Finding) => f.record_type === "CNAME" || f.record_type === "A" || f.record_type === "AAAA";
+/** Web names whose server cannot be told from public DNS: behind a CDN's edge, or at an address in no list. */
+export const unseenBehind = (org: Organisation) => org.web.map((w) => w.hostname).filter((h) => org.records.some((r) => r.hostname === h && (r.record_type === "A" || r.record_type === "AAAA") && (!r.provider || r.region === "edge")));
+
 export function askProvider(query: string, orgs: Organisation[]) {
-  const { recognised, matched_as, hint, hit } = providerMatcher(query);
+  const { recognised, matched_as, hint, hit, region } = providerMatcher(query);
   const domains = orgs.map((org) => {
     const records = recognised ? org.records.filter(hit) : [];
     const partial = Object.values(org.lookups).includes("lookup failed");
     const answer: Strength | "no record found" | "not answered" =
       !recognised || org.state !== "read" ? "not answered" : records.length ? strongest(records) : partial ? "not answered" : "no record found";
-    return { domain: org.domain, answer, records };
+    // The web names among the matches, and for a region the ones that could be running there without showing it.
+    const hostnames = [...new Set(records.filter(isWeb).map((r) => r.hostname))];
+    const unseen = region && org.state === "read" ? unseenBehind(org).filter((h) => !hostnames.includes(h)) : [];
+    return { domain: org.domain, answer, records, hostnames, unseen };
   });
   const list = (a: string) => domains.filter((d) => d.answer === a).map((d) => d.domain);
   return {
@@ -401,7 +469,11 @@ export function summarise(orgs: Organisation[], shared: ReturnType<typeof shared
     if (!asked.recognised) parts.push(`"${asked.asked}" is not in the provider list, so no answer about it can be given. Ask with a name from the list, or with a host name such as pphosted.com.`);
     else {
       const who = asked.asked;
-      if (asked.in_use_now.length) parts.push(`${who}: in use now at ${andList(asked.in_use_now)}.`);
+      const at = (d: string) => {
+        const names = asked.domains.find((x) => x.domain === d)?.hostnames ?? [];
+        return names.length ? `${d} (web address of ${andList(names)})` : d;
+      };
+      if (asked.in_use_now.length) parts.push(`${who}: in use now at ${andList(asked.in_use_now.map(at))}.`);
       if (asked.authorised_to_send_email_only.length) parts.push(`${who} is authorised to send email for ${andList(asked.authorised_to_send_email_only)}, with no record of use beyond that.`);
       if (asked.verification_record_only.length) parts.push(`${andList(asked.verification_record_only)}: only a verification record for ${who}, which does not show current use.`);
       if (asked.no_record_found.length) parts.push(`No public DNS record of ${who} at ${andList(asked.no_record_found)}, which does not show that it is not used.`);
@@ -422,6 +494,19 @@ export function summarise(orgs: Organisation[], shared: ReturnType<typeof shared
     parts.push(now.length ? `${orgs[0].domain}: in use now, ${andList(now)}.` : `${orgs[0].domain}: no known provider was found in an NS, MX or CNAME record.`);
     if (may.length) parts.push(`Authorised to send email: ${andList(may)}.`);
   }
+  // Which provider answers at each web name: the apex and www can differ.
+  if (!asked && !unread.length && orgs.length <= 5) {
+    const where = orgs.flatMap((o) => o.web.flatMap(({ hostname }) => {
+      const found = o.records.filter((r) => r.hostname === hostname && (r.record_type === "A" || r.record_type === "AAAA"));
+      const names = [...new Set(found.map((r) => (!r.provider ? `unknown (${r.record})` : `${r.provider} ${r.region === "edge" ? "edge" : r.region}`)))];
+      return found.length ? [`${hostname} ${names.join(" and ")}`] : [];
+    }));
+    if (where.length) parts.push(`Web addresses: ${where.join("; ")}.`);
+  }
+  if (asked) {
+    const unseen = asked.domains.flatMap((d) => d.unseen);
+    if (unseen.length) parts.push(`Behind a CDN or at an address in no list, so where they run is not visible: ${andList(unseen)}.`);
+  }
   if (asked?.hint) parts.push(asked.hint);
   if (asked && asked.not_answered.length && asked.recognised) parts.push(`Not answered for ${andList(asked.not_answered)}.`);
   for (const o of unread) parts.push(`${o.domain}: ${o.state}.`);
@@ -431,14 +516,17 @@ export function summarise(orgs: Organisation[], shared: ReturnType<typeof shared
 /** Nodes and links a map can draw: organisations, the providers found for them, and how strong each link is. */
 export function toMap(orgs: Organisation[]) {
   const nodes: { id: string; type: "organisation" | "provider"; name: string }[] = orgs.map((o) => ({ id: `org:${o.domain}`, type: "organisation", name: o.domain }));
-  const links: { from: string; to: string; relation: string; strength: Strength }[] = [];
+  const links: { from: string; to: string; relation: string; strength: Strength; hostname: string }[] = [];
   const known = new Set<string>();
   for (const org of orgs) {
     for (const p of providersOf(org)) {
       const id = `provider:${p.provider.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       if (!known.has(id)) nodes.push({ id, type: "provider", name: p.provider });
       known.add(id);
-      links.push({ from: `org:${org.domain}`, to: id, relation: [...new Set(p.records.map((r) => r.layer))].join(", "), strength: p.strength });
+      for (const hostname of [...new Set(p.records.map((r) => r.hostname))]) {
+        const here = p.records.filter((r) => r.hostname === hostname);
+        links.push({ from: `org:${org.domain}`, to: id, relation: [...new Set(here.map((r) => r.layer))].join(", "), strength: strongest(here), hostname });
+      }
     }
   }
   return { nodes, links };

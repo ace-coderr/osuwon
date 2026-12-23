@@ -14,6 +14,11 @@ period = 60
 [observability]
 enabled = true
 
+# The address ranges AWS and Cloudflare publish, in a compact dated copy written by tools/feeds/refresh.mjs.
+[[kv_namespaces]]
+binding = "RANGES"
+id = "d4fd8900df2c4c24bd9b88725d38b8fe"
+
 # Who called, so the node's address can be read; no body or query string is kept (packages/core/src/calls.ts).
 [[d1_databases]]
 binding = "BUDGET"

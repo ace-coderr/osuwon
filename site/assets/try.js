@@ -37,8 +37,8 @@
       return [...list("Certificate", facts), ...list("Checks", r.checks.map((k) => `${k.check}: ${k.detail}`))];
     },
     footing: (r) => [
-      ...list("By domain", (r.organisations || []).map((o) => `${o.domain}: ${o.services ? o.services.map((s) => `${s.service} ${s.exposure}`).join(", ")
-        : (r.map.links.filter((l) => l.from === `org:${o.domain}`).map((l) => r.map.nodes.find((n) => n.id === l.to)?.name).join(", ") || "no known provider seen")}`)),
+      ...list("By domain", (r.organisations || []).map((o) => `${o.domain}: ${o.services ? o.services.map((s) => `${s.service}${s.hostname && s.hostname !== o.domain ? ` at ${s.hostname}` : ""} ${s.exposure}`).join(", ")
+        : ([...new Set(r.map.links.filter((l) => l.from === `org:${o.domain}`).map((l) => r.map.nodes.find((n) => n.id === l.to)?.name))].join(", ") || "no known provider seen")}`)),
       ...list("Shared by more than one", (r.shared || []).map((s) => `${s.provider}: ${s.domains.join(", ")} (${s.strength})`)),
       ...list("Relies on it", (r.relies_on_it || []).map((d) => `Step ${d.order}: ${d.path[d.path.length - 1].reads} (${d.supplies}). Effect ${d.effect}.`)),
       ...list("Sells to it", (r.sells_to_it || []).map((d) => `Step ${d.order}: ${d.path[d.path.length - 1].reads} (${d.supplies}). Effect ${d.effect}.`)),

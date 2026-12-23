@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 import { txtValue, TYPES } from "../src/dns.ts";
 import worker from "../src/index.ts";
+import { awsRegion } from "../src/logic.ts";
+import { buildRanges, findRange, readRanges } from "../src/ranges.ts";
 import { isSubdomain, parseDomain, parseDomains, parseSpf } from "../src/logic.ts";
 import { findProviders, matchRecord } from "../src/providers.ts";
 import { DATASET, impact, type Dataset, type Link } from "../src/impact.ts";
@@ -193,7 +195,7 @@ test("a lone DNS host takes the name, the site and the mail with it", async () =
     for (const b of s.basis) assert.ok(r.outage.standards[b]?.url.startsWith("https://www.rfc-editor.org/"), b);
   }
   assert.doesNotMatch(JSON.stringify(r.outage), /\d\s?%|probab|likely|\$\d/);
-  assert.ok(r.map.links.some((l: any) => l.from === "provider:cloudflare" && l.to === "service:solo.org:website"));
+  assert.ok(r.map.links.some((l: any) => l.from === "provider:cloudflare" && l.to === "service:solo.org:website:www.solo.org" && l.hostname === "www.solo.org"));
 });
 
 test("mail is delayed in a day and returned over a week; a second provider reduces exposure", async () => {
@@ -429,4 +431,111 @@ test("the Woolworths case is labelled, unscored, and shows the links with no lat
   for (const later of Object.values(found.later_reports)) assert.ok(later!.date > "2026-12-04" && later!.url.startsWith("https://"));
   assert.equal(linkCase(id, found, "2025-09-01").rewind.relies_on_it.length, 0, "a document not yet published is not used");
   assert.equal(Object.keys(CASES).length, 1);
+});
+
+// ---------- apex and www apart, and the providers' own address ranges
+
+const AWS = {
+  createDate: "2026-12-23-05-07-06",
+  prefixes: [
+    { ip_prefix: "3.166.0.0/15", region: "GLOBAL", service: "AMAZON" },
+    { ip_prefix: "3.166.0.0/15", region: "GLOBAL", service: "CLOUDFRONT" },
+    { ip_prefix: "13.236.0.0/14", region: "ap-southeast-2", service: "AMAZON" },
+    { ip_prefix: "13.236.0.0/14", region: "ap-southeast-2", service: "EC2" },
+    { ip_prefix: "13.237.0.0/24", region: "ap-southeast-2", service: "CLOUDFRONT" },
+    { ip_prefix: "52.0.0.0/11", region: "us-east-1", service: "EC2" },
+  ],
+  ipv6_prefixes: [{ ipv6_prefix: "2406:da1c::/35", region: "ap-southeast-2", service: "EC2" }],
+};
+const bytes = buildRanges(AWS, "172.64.0.0/13\n2606:4700::/32", "2026-12-23");
+const RANGES = { get: async () => bytes.buffer as ArrayBuffer };
+
+test("an address is matched to the published range it falls in, and only then", () => {
+  const r = readRanges(bytes.buffer as ArrayBuffer)!;
+  assert.deepEqual(findRange(r, "3.167.99.72"), { provider: "Amazon", listed_service: "CLOUDFRONT", listed_region: "GLOBAL", region: "edge", prefix: "3.166.0.0/15" });
+  assert.equal(findRange(r, "13.236.1.1")?.region, "ap-southeast-2");
+  assert.equal(findRange(r, "13.237.0.9")?.region, "edge", "a CDN range inside a regional one is edge");
+  assert.equal(findRange(r, "13.237.1.9")?.region, "ap-southeast-2");
+  assert.equal(findRange(r, "172.64.149.17")?.provider, "Cloudflare");
+  assert.equal(findRange(r, "172.64.149.17")?.region, "edge");
+  assert.equal(findRange(r, "2406:da1c:0:1::5")?.prefix, "2406:da1c::/35");
+  assert.equal(findRange(r, "2606:4700::6812:951")?.region, "edge");
+  assert.equal(findRange(r, "20.53.194.10"), null);
+  assert.equal(findRange(r, "13.240.0.0"), null);
+  assert.equal(findRange(r, "not an address"), null);
+});
+
+const SHOP: Zone = {
+  "NS split.com.au": ["ns1.example-dns.net."],
+  "A split.com.au": ["20.53.194.10"],
+  "A www.split.com.au": ["cname:www.split.com.au>www.split.com.au.cdn.cloudflare.net", "172.64.149.17"],
+  "NS sydney.com.au": ["ns-12.awsdns-01.com."],
+  "A sydney.com.au": ["13.236.1.1"],
+  "AAAA sydney.com.au": ["2406:da1c::1"],
+  "A www.sydney.com.au": ["cname:www.sydney.com.au>d1.cloudfront.net", "3.167.99.72"],
+  "NS virginia.com.au": ["ns1.example-dns.net."],
+  "A virginia.com.au": ["52.1.2.3"],
+};
+// Its own caller address, so these calls do not use up the other tests' per-minute allowance.
+let callers = 0;
+const from = () => ({ headers: { "cf-connecting-ip": `198.51.100.${++callers}` } });
+const ranged = async (query: string, zone = SHOP, ranges: unknown = RANGES) => {
+  const res = await worker.fetch(new Request(`https://x.test/footing?${query}`, from()), { FETCHER: resolver(zone), ...(ranges ? { RANGES: ranges as typeof RANGES } : {}) });
+  return ((await res.json()) as any).result;
+};
+
+test("apex and www are read apart, and every record and map link names its web address", async () => {
+  const r = await ranged("domains=split.com.au");
+  const records = r.organisations[0].records;
+  assert.ok(records.every((f: any) => f.hostname), "every record has a hostname");
+  assert.ok(r.map.links.every((l: any) => l.hostname));
+  const apex = records.find((f: any) => f.record_type === "A" && f.hostname === "split.com.au");
+  assert.equal(apex.provider, null);
+  assert.match(apex.note, /^unknown/);
+  assert.equal(records.find((f: any) => f.record_type === "A" && f.hostname === "www.split.com.au").region, "edge");
+  assert.match(r.reason, /split\.com\.au unknown \(20\.53\.194\.10\); www\.split\.com\.au Cloudflare edge/);
+  const out = await ranged("domains=split.com.au&provider=Cloudflare&duration=24h");
+  const sites = out.outage.organisations[0].services.filter((s: any) => s.service === "website");
+  assert.deepEqual(sites.map((s: any) => [s.hostname, s.exposure]), [["split.com.au", "none found"], ["www.split.com.au", "full"]]);
+  assert.match(out.reason, /unreachable at www\.split\.com\.au\./);
+});
+
+test("an AWS region is matched only on addresses listed there, and a CDN is never called safe", async () => {
+  assert.equal(awsRegion("AWS Sydney"), "ap-southeast-2");
+  assert.equal(awsRegion("amazon web services ap-southeast-4"), "ap-southeast-4");
+  assert.equal(awsRegion("AWS"), null);
+  assert.equal(awsRegion("Cloudflare Sydney"), null);
+  const q = "domains=sydney.com.au,split.com.au,virginia.com.au&provider=AWS%20Sydney";
+  const asked = await ranged(q);
+  assert.deepEqual(asked.provider_query.in_use_now, ["sydney.com.au"]);
+  assert.match(asked.reason, /sydney\.com\.au \(web address of sydney\.com\.au\)/);
+  assert.match(asked.reason, /"none found" is not "safe"/);
+  const out = await ranged(`${q}&duration=24h`);
+  const site = (d: string, h: string) => out.outage.organisations.find((o: any) => o.domain === d).services.find((s: any) => s.service === "website" && s.hostname === h);
+  assert.equal(site("sydney.com.au", "sydney.com.au").exposure, "full");
+  assert.equal(site("sydney.com.au", "www.sydney.com.au").exposure, "unknown", "CloudFront: the origin is not visible");
+  assert.equal(site("split.com.au", "www.split.com.au").exposure, "unknown");
+  assert.equal(site("virginia.com.au", "virginia.com.au").exposure, "none found");
+  assert.match(out.reason, /unreachable at sydney\.com\.au\./);
+  assert.match(out.reason, /"none found" is not "safe"/);
+  assert.ok(out.outage.what_would_change_it.some((x: string) => x.includes('not "safe"')));
+});
+
+test("without the range lists the miner still answers, and attributes no address", async () => {
+  const r = await ranged("domains=sydney.com.au", SHOP, null);
+  assert.ok(r.organisations[0].records.filter((f: any) => f.record_type === "A").every((f: any) => f.provider === null && /could not be loaded/.test(f.note)));
+  const out = await ranged("domains=sydney.com.au&provider=AWS%20Sydney&duration=24h", SHOP, null);
+  assert.ok(out.outage.organisations[0].services.filter((s: any) => s.service === "website").every((s: any) => s.exposure !== "full"));
+});
+
+test("AAAA is read for up to four domains, and the calls stay within the allowance", async () => {
+  for (const n of [1, 4, 5, 6]) {
+    const asked: string[] = [];
+    const domains = Array.from({ length: n }, (_, i) => `d${i}.com.au`);
+    const zone: Zone = Object.fromEntries(domains.map((d) => [`TXT ${d}`, [`v=spf1 ${Array.from({ length: 12 }, (_, i) => `include:s${i}.${d}`).join(" ")} -all`]]));
+    for (const d of domains) for (let i = 0; i < 12; i++) zone[`TXT s${i}.${d}`] = ["v=spf1 -all"];
+    await worker.fetch(new Request(`https://x.test/footing?domains=${domains.join(",")}`, from()), { FETCHER: resolver(zone, asked) });
+    assert.equal(asked.some((a) => a.startsWith("AAAA ")), n <= 4, `${n} domains`);
+    assert.ok(asked.length <= 46, `${n} domains made ${asked.length} calls`);
+  }
 });

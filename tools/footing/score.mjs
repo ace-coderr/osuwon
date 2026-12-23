@@ -41,7 +41,9 @@ for (let i = 0; i < domains.length; i += 5) {
   for (const o of r.outage.organisations) {
     ["name lookup", "website", "incoming email"].forEach((service, k) => {
       outage.cases++;
-      const relies = o.services.find((s) => s.service === service)?.relies;
+      // Since 23 December the website is answered for the apex and the www name apart; these answers were written about www.
+      const found = o.services.filter((s) => s.service === service);
+      const relies = (found.find((s) => s.hostname === `www.${o.domain}`) ?? found[0])?.relies;
       if (relies === expected.akamai_7d[o.domain][k]) outage.right++;
       else misses.push(`${o.domain} outage ${service}: ${relies}, expected ${expected.akamai_7d[o.domain][k]}`);
     });

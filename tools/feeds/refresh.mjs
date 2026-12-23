@@ -1,5 +1,6 @@
 // Downloads the public lists (IPsum, Tor exit list, CISA KEV), builds the indexed forms with the same code the Workers read,
 // and writes them to the Workers KV namespaces of osuwon-threat and osuwon-url through the Cloudflare API.
+// It also keeps a compact copy of the address ranges AWS and Cloudflare publish for osuwon-footing.
 // It runs hourly in GitHub Actions (.github/workflows/refresh-feeds.yml). The Workers only read KV.
 //
 // Environment (both are GitHub Actions secrets; neither is ever printed):
@@ -8,6 +9,7 @@
 // Run by hand:  node tools/feeds/refresh.mjs        DRY_RUN=1 downloads and builds but writes nothing.
 import { readFileSync } from "node:fs";
 import { refreshFeed } from "../../packages/feeds/src/lists.ts";
+import { AWS_URL, buildRanges, CLOUDFLARE_URLS, RANGE_KEY } from "../../miners/osuwon-footing/src/ranges.ts";
 
 const token = process.env.CLOUDFLARE_API_TOKEN;
 const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -17,14 +19,15 @@ if (!dry && (!token || !account)) {
   process.exit(2);
 }
 
-const namespace = (miner) => {
+const namespace = (miner, binding = "LISTS") => {
   const toml = readFileSync(new URL(`../../miners/${miner}/wrangler.toml`, import.meta.url), "utf8");
-  const id = /binding = "LISTS"\s*\r?\nid = "([0-9a-f]{32})"/.exec(toml)?.[1];
-  if (!id) throw new Error(`no LISTS namespace id in miners/${miner}/wrangler.toml`);
+  const id = new RegExp(`binding = "${binding}"\\s*\\r?\\nid = "([0-9a-f]{32})"`).exec(toml)?.[1];
+  if (!id) throw new Error(`no ${binding} namespace id in miners/${miner}/wrangler.toml`);
   return id;
 };
 const THREAT = namespace("osuwon-threat");
 const URL_NS = namespace("osuwon-url");
+const FOOTING = namespace("osuwon-footing", "RANGES");
 // Which keys each namespace holds: the threat Worker reads all three lists, the url Worker only IPsum. Both read the metadata.
 const KEYS_IN = { [THREAT]: ["ipsum:v2", "tor:v2", "kev:v1", "meta:v1"], [URL_NS]: ["ipsum:v2", "meta:v1"] };
 
@@ -102,6 +105,30 @@ if (pendingMeta !== null && !dry) {
   const bytes = toBytes(pendingMeta);
   for (const [ns, keys] of Object.entries(KEYS_IN)) if (keys.includes("meta:v1")) await writeKey(ns, "meta:v1", bytes);
   writes.written++;
+}
+// The address ranges. Written when a list changes, and once a day for the date.
+try {
+  const get = (url) =>
+    withRetry(new URL(url).host, async () => {
+      const res = await fetch(url, { headers: { "user-agent": "osuwon-refresh/1.0" }, signal: AbortSignal.timeout(60_000) });
+      if (!res.ok) throw new Error(`answered ${res.status}`);
+      return res.text();
+    });
+  const aws = JSON.parse(await get(AWS_URL));
+  const cloudflare = (await Promise.all(CLOUDFLARE_URLS.map(get))).join("\n");
+  if (!(aws.prefixes?.length > 1000 && aws.ipv6_prefixes?.length > 500 && cloudflare.split(/\s+/).filter(Boolean).length > 10)) throw new Error("a list is far shorter than it should be");
+  const bytes = buildRanges(aws, cloudflare, new Date().toISOString().slice(0, 10));
+  if (!dry) {
+    if (same(await readKey(FOOTING, RANGE_KEY), bytes)) writes.unchanged++;
+    else {
+      await writeKey(FOOTING, RANGE_KEY, bytes);
+      writes.written++;
+    }
+  }
+  console.log(`ranges: ok, ${aws.prefixes.length + aws.ipv6_prefixes.length} AWS entries, ${bytes.length} bytes`);
+} catch (error) {
+  console.log(`ranges: FAILED, ${error.message}`);
+  failed++;
 }
 console.log(`kv writes: ${writes.written} changed or written, ${writes.unchanged} unchanged${dry ? " (dry run: nothing written)" : ""}`);
 // A failed feed keeps its old copy in KV; the run is marked failed so GitHub Actions says so.

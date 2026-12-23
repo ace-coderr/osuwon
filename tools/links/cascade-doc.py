@@ -20,6 +20,8 @@ def call(slug, path, payload):
     return "```json\ntelegraph_ask_miner " + json.dumps({"miner": f"osuwon-{slug}", "endpoint": path, "method": "GET", "payload": payload}) + "\n```\n"
 
 rec = get("footing", "/footing?name=example.com&record_type=MX")
+split = get("footing", "/footing?domains=bunnings.com.au")
+syd = get("footing", "/footing?domains=seek.com.au,bunnings.com.au&provider=AWS%20Sydney&duration=24h")
 prov = get("footing", "/footing?domains=nab.com.au,auspost.com.au&provider=Microsoft")
 out = get("footing", "/footing?domains=nab.com.au,homeaffairs.gov.au&provider=Akamai&duration=7d")
 imp = get("footing", "/footing?organisation=Woolworths%20Group")
@@ -59,6 +61,14 @@ Inputs: `domains` (1 to 6), `provider`.
 Inputs: `domains`, `provider`, `duration` (`24h`, `7d`, `30d`). Every result is marked `simulated`.
 
 {block("footing", "/footing?domains=nab.com.au,homeaffairs.gov.au&provider=Akamai&duration=7d", {"label": out["result"]["outage"]["label"], "summary": out["result"]["outage"]["summary"], "first_organisation": {"domain": org["domain"], "services": [{k: s[k] for k in ("service", "exposure", "effect")} for s in org["services"]]}})}
+### Apex and www, apart
+A domain and its `www` name can sit with different providers, so each is read and every record and map link carries its `hostname`. Builder **onchaindc** pointed this out on `bunnings.com.au`: the apex answers at an address they report as Azure, while `www` goes to Cloudflare. The miner now shows both. It reports the apex as `unknown`, because Azure's address list is not used (Microsoft's terms do not clearly allow it); the Azure reading is onchaindc's, not this miner's.
+
+{block("footing", "/footing?domains=bunnings.com.au", {"web_addresses": [{k: r.get(k) for k in ("hostname", "record_type", "record", "provider", "region", "range", "note") if r.get(k) is not None} for r in split["result"]["organisations"][0]["records"] if r["record_type"] in ("A", "AAAA")]})}
+### One AWS region, such as Sydney
+`provider=AWS Sydney` counts only addresses AWS itself lists in `ap-southeast-2`. A site behind a CDN may still run on AWS Sydney unseen, so "none found" is not "safe". Addresses are matched to the ranges AWS and Cloudflare publish; CDN and global ranges are `edge`, never a city.
+
+{block("footing", "/footing?domains=seek.com.au,bunnings.com.au&provider=AWS%20Sydney&duration=24h", {"summary": syd["result"]["outage"]["summary"], "web": [{k: s[k] for k in ("hostname", "exposure")} for o in syd["result"]["outage"]["organisations"] for s in o["services"] if s["service"] == "website"]})}
 ### Disclosed supplier and customer links
 Inputs: `organisation` (a name or a service), `depth` (1 to 3).
 

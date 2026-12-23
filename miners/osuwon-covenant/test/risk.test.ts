@@ -15,7 +15,9 @@ test("a risk is kept only if the words it quotes are in the contract", () => {
   assert.equal(risk.findings[0].clause, clauses[1].id);
   assert.match(riskSentence(risk), /^Risk: high; the Landlord can end the lease\.$/);
   // Curly quotation marks, case and spacing are not a difference.
-  assert.equal(judge([named("\u201CMay end this  lease at any time on seven days\u2019 notice.\u201D", "unlimited")], clauses, TEXT).level, "unlimited");
+  assert.equal(judge([named("\u201CMay end this  lease at any time on seven days\u2019 notice.\u201D")], clauses, TEXT).findings.length, 1);
+  // A right to end the lease leaves no one paying without a maximum, so "unlimited" is not borne out.
+  assert.equal(judge([named("may end this lease at any time", "unlimited")], clauses, TEXT).level, "high");
 });
 
 test('"low" is said only when the model named nothing', () => {

@@ -36,7 +36,7 @@ Checked 2026-12-23 on 20 contracts with expected verdicts committed first: 12 ri
 20 after general fixes, on contracts no longer unseen ([record](../../evidence/covenant-verdict-run.txt)).
 
 Risk is judged by a model against a short checklist: liability, indemnity, termination, renewal, payment, restrictions and
-one-sided duties. It must quote the words behind each risk; a quotation that is not in the text is dropped. The level is
+one-sided duties. It must quote the words behind each risk; a quotation that is not in the text is dropped, and since 2026-12-23 so is one that does not state a risk (`src/stated.ts`, rules: a late charge needs a fee, interest or penalty in the quoted words, a right both sides share is not one-sided, a capped liability is not open, and `unlimited` needs words that leave a payment open). If nothing is left, the level is `low`. The level is
 `unlimited`, `high` or `low`. `low` is said only when the model named nothing. If the model cannot answer, or nothing it
 quoted can be found, the summary says `Risk: not assessed` and the `risk` field is left out.
 

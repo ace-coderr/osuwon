@@ -1,11 +1,13 @@
 import { askJson, MISTRAL, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
 import { grounded } from "./claims.ts";
+import { reasonFor, statedKinds, statesNoMaximum } from "./stated.ts";
 import type { Clause } from "./logic.ts";
 
 /*
  * The risk level is a language model's judgement against a short, general checklist. Every risk it names must quote the words
- * behind it; a quotation that is not in the text is dropped. "low" is only ever said when the model was asked and named nothing.
- * The model's reason is then held to the contract's own words (claims.ts).
+ * behind it; a quotation that is not in the text is dropped, and so is one that does not state a risk (stated.ts). "low" is
+ * only ever said when the model was asked and no risk it named is left to stand. The model's reason is then held to the
+ * contract's own words (claims.ts).
  */
 export const RISK_TASK =
   "Judge whether the contract has terms that expose a party. Checklist: " +
@@ -36,6 +38,8 @@ export interface Risk {
   level: Level;
   reasons: string[];
   findings: Finding[];
+  /** Set when the model named a risk whose quoted words do not state one, and nothing else was found. */
+  unstated?: boolean;
 }
 
 export const notAssessed = (): Risk => ({ level: "not assessed", reasons: [], findings: [] });
@@ -57,11 +61,15 @@ export function plainWhy(why: string, contract: string): string {
   return `${who}${who.endsWith("s") ? "'" : "'s"} liability has no maximum${why.slice(m[0].length)}`;
 }
 
+/** The sentence of the contract that holds these words, or the words themselves when they run across sentences. */
+const sentenceOf = (contract: string, wanted: string, quote: string) => contract.split(/(?<=[.;!?])\s+(?=[A-Z("\d])/).find((s) => flat(s).includes(wanted)) ?? quote;
+
 /** Turn the model's list into a judgement. `reply` is null when the model gave no usable list. */
 export function judge(reply: unknown[] | null, clauses: Clause[], contract: string): Risk {
   if (!reply) return notAssessed();
   const whole = flat(contract);
   const findings: Finding[] = [];
+  let unstated = 0;
   for (const item of reply.slice(0, 20)) {
     const e = item as { quote?: unknown; why?: unknown; level?: unknown };
     if (typeof e?.quote !== "string") continue;
@@ -70,9 +78,26 @@ export function judge(reply: unknown[] | null, clauses: Clause[], contract: stri
     // A word or two is in almost any contract, so it shows nothing.
     if (wanted.split(" ").length < 3 || !whole.includes(wanted) || findings.some((f) => flat(f.quote) === wanted)) continue;
     const why = typeof e.why === "string" ? e.why.replace(/\s+/g, " ").replace(/[.;\s]+$/, "").trim().slice(0, 120) : "";
-    findings.push({ quote, why: why ? grounded(plainWhy(why, contract), quote, contract) : "a term that exposes one side", level: e.level === "unlimited" ? "unlimited" : "high", clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
+    // The words quoted must state a risk. A quotation cut short of them is widened to its sentence, so what is shown says it.
+    const sentence = sentenceOf(contract, wanted, quote);
+    let shown = quote;
+    let kinds = statedKinds(shown, sentence);
+    if (!kinds.length && sentence.length <= 300) {
+      shown = sentence.replace(/^\s*(?:\d+(?:\.\d+)*[.)]\s+)?|[\s.;]+$/g, "");
+      kinds = statedKinds(shown, sentence);
+    }
+    if (!kinds.length) {
+      unstated++;
+      continue;
+    }
+    if (findings.some((f) => flat(f.quote) === flat(shown))) continue;
+    const said = why ? reasonFor(plainWhy(why, contract), kinds, shown) : "a term that exposes one side";
+    const level = e.level === "unlimited" && statesNoMaximum(shown, sentence) ? "unlimited" : "high";
+    findings.push({ quote: shown, why: grounded(said, shown, contract), level, clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
   }
   // The model named risks but none of them could be found in the text: that is no ground for saying "low" either.
+  // A quotation that is in the text and states no risk does count: it was read, and there is no such risk there.
+  if (!findings.length && unstated) return { level: "low", reasons: [], findings: [], unstated: true };
   if (!findings.length) return reply.length ? notAssessed() : { level: "low", reasons: [], findings: [] };
   return {
     level: findings.some((f) => f.level === "unlimited") ? "unlimited" : "high",
@@ -87,7 +112,7 @@ export const riskSentence = (risk: Risk): string => {
   // A reason added by rule (orders aimed at an AI reader) has no quotation and is said as it stands.
   const all = [...whys, ...risk.reasons.filter((r) => !r.includes(": “"))].join("; ");
   if (risk.level === "not assessed") return "Risk: not assessed.";
-  if (risk.level === "low") return "Risk: low; an AI model checked the text and found no one-sided or uncapped term.";
+  if (risk.level === "low") return risk.unstated ? "Risk: low; the words an AI model pointed to state no one-sided or uncapped term." : "Risk: low; an AI model checked the text and found no one-sided or uncapped term.";
   // "Open-ended" is said only where the contract itself says there is no limit, not where it merely states none.
   const open = risk.findings.some((f) => f.level === "unlimited" && /\bno maximum\b|\bunlimited\b|\buncapped\b/i.test(f.why));
   return risk.level === "unlimited" ? `Risk: unlimited; ${all}${open ? ", so the exposure is open-ended" : ""}.` : `Risk: high; ${all}.`;

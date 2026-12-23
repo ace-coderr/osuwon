@@ -133,7 +133,7 @@ export const miner = createMiner<Env>({
 
     const limits = [
       "Reads only the text sent. It is not legal advice.",
-      risk.level === "not assessed" ? "The risk was not assessed: that does not mean the text is safe." : "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
+      risk.level === "not assessed" ? "The risk was not assessed: that does not mean the text is safe." : "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text and state it.",
       "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
       asOf.stated ? `Dates are judged against ${asOf.iso}, the date stated in the text.` : `Dates are judged against ${asOf.iso} (UTC today).`,
     ];

@@ -8,8 +8,15 @@ const slider = (id, first, last) => {
   return `<div data-rewind data-start="${first}" hidden><p><label for="${id}">As of</label> <strong><output for="${id}"></output></strong></p><input id="${id}" class="slider" type="range" min="0" max="${range}" value="${range}" step="1"></div>`;
 };
 
+/** What a later reading of the home page and public DNS shows. A supplier not listed is unknown, never "removed". */
+function stillNow(r) {
+  if (!r) return "Unknown: not read";
+  if (r.state === "seen") return r.signal === "html_resource" ? `Home page loads it (${r.strength} evidence)` : r.signal === "html_text" ? `Named in the home page's text (${r.strength} evidence)` : `Seen in public records (${r.strength} evidence)`;
+  return r.state === "not seen on the home page" ? "Unknown: not on the home page" : "Unknown: the home page could not be read";
+}
+
 /** The scored case: which shops' pages loaded the supplier before the cut-off, against what was confirmed afterwards. */
-function scored(id, incident, { esc, link, table, section }) {
+function scored(id, incident, { esc, link, table, section }, still) {
   const cutoff = incident.cutoff.slice(0, 10);
   const slug = incident.supplier.toLowerCase();
   const first = "2026-10-01";
@@ -31,7 +38,7 @@ function scored(id, incident, { esc, link, table, section }) {
     const shown = !s.usable ? "No page captured before the cut-off"
       : !e ? "Not seen on the pages read (missed)"
         : `<span data-before="${day}" hidden>Not published yet</span><span data-since="${day}">${link(e.url, "Page")} captured ${long(`${e.captured.slice(0, 4)}-${e.captured.slice(4, 6)}-${e.captured.slice(6, 8)}`)}, loading <code>${esc(e.host)}</code></span>`;
-    return [esc(s.shop), s.group === "trial" ? "Trial, not blind" : "Blind", shown, `${link(s.confirmation.url, esc(s.confirmation.by))}, ${long(s.confirmation.date)}`];
+    return [esc(s.shop), s.group === "trial" ? "Trial, not blind" : "Blind", shown, `${link(s.confirmation.url, esc(s.confirmation.by))}, ${long(s.confirmation.date)}`, esc(stillNow(still?.shops[id]?.[s.shop]))];
   });
   const seen = Object.values(b.seen_by_crawl).reduce((n, x) => n + x, 0);
   const t = incident.trial;
@@ -42,7 +49,7 @@ ${section("Score", `${table(["Blind list", "Shops"], [
     ["On the list", b.shops], ["With at least one page read", b.usable], [`${esc(incident.supplier)} seen on a page`, seen],
     ["Seen but not confirmed: unknown", seen - b.found], ["Confirmed affected afterwards", b.confirmed], ["Of those, found", b.found], ["Of those, missed", b.missed], ["Of those, no usable page", b.no_usable_pages], ["Stated not affected", b.stated_not_affected],
   ], { cls: "nums count" })}<p>${b.found + b.missed ? `Of the ${b.found + b.missed} confirmed shops with pages to read, ${b.found} ${b.found === 1 ? "was" : "were"} found.` : "No confirmed shop on the blind list had a page to read, so there is nothing to score."}${b.found + b.missed && b.found + b.missed < 10 ? ` <strong>${b.found + b.missed} is too few to say how well this works.</strong>` : ""} Unknown shops are not counted as right or wrong.${b.stated_not_affected >= 20 ? "" : " No precision score is given: too few shops are stated not affected."}</p><p class="note">The trial list of ${t.shops} shops had been looked at before the rules were fixed, so it is not blind and not in the score: ${trialSeen} showed ${esc(incident.supplier)}, ${t.confirmed} were confirmed, of which ${t.found} were found.</p>`, `${slug}-score`)}
-${section("Shops confirmed afterwards", `${rows.length ? table(["Shop", "List", "What could be seen", "Confirmed later"], rows) : "<p>No shop on either list has been confirmed by a public source.</p>"}<p class="note">Only confirmed shops are named. The ${b.shops + t.shops - rows.length} others on the two lists are not: using a supplier is not being breached.</p>`)}
+${section("Shops confirmed afterwards", `${rows.length ? table(["Shop", "List", "What could be seen", "Confirmed later", "Still there now"], rows) : "<p>No shop on either list has been confirmed by a public source.</p>"}${rows.length && still ? `<p class="note">“Still there now” was read on ${long(still.read)} by the ${link(`${still.url}${incident.confirmed_shops[0].shop}`, "Truvian lookup")} of MrNetwork, from each shop's home page and public DNS. It is not part of the score above. A review widget often loads only on product pages, so unknown does not mean removed.</p>` : ""}<p class="note">Only confirmed shops are named. The ${b.shops + t.shops - rows.length} others on the two lists are not: using a supplier is not being breached.</p>`)}
 ${section("How to check it", `<ul class="plain"><li>${link(incident.rules, "Rules, committed before the run")}</li><li>Crawl lookups that failed during the run: ${b.lookup_failures ?? 0} on the blind list, ${t.lookup_failures ?? 0} on the trial list. A shop could have been missed because of one.</li><li>SHA-256 of the blind list<code class="hash">${incident.list_sha256.blind}</code></li><li>SHA-256 of the first result<code class="hash">${incident.first_result_sha256}</code></li><li>Ask the miner<code class="hash">/footing?incident=${id}&amp;as_of=${cutoff}</code></li></ul>`)}
 </div>`;
 }
@@ -75,7 +82,7 @@ function together(incidents, { esc, section }) {
   return section("The blind tests together", `<p><strong>${found} of ${confirmed} confirmed shops found across ${incidents.length === 2 ? "two" : incidents.length} incidents${confirmed < 10 ? "; still too few to judge" : ""}.</strong></p>${misses.length ? `<ul class="plain">${misses.join("")}</ul>` : ""}`, "together");
 }
 
-export function rewindPage({ incidents, cases }, helpers) {
+export function rewindPage({ incidents, cases, still }, helpers) {
   const { head, link } = helpers;
   return {
     title: "Rewind: what could have been seen before an incident",
@@ -84,7 +91,7 @@ export function rewindPage({ incidents, cases }, helpers) {
     body: `${head("Rewind", "Go back to before an incident, list who relied on the affected company using only what was public then, and compare that with what was reported afterwards.")}
 <nav class="wrap onpage" aria-label="On this page">${incidents.map(([, i]) => `<a href="#${i.supplier.toLowerCase()}">${helpers.esc(i.supplier)}, scored</a>`).join("")}<a href="#woolworths">Woolworths, not scored</a></nav>
 ${together(incidents, helpers)}
-${incidents.map(([id, incident]) => scored(id, incident, helpers)).join("\n")}
+${incidents.map(([id, incident]) => scored(id, incident, helpers, still)).join("\n")}
 ${cases.map(([id, found, result]) => linked(id, found, result, helpers)).join("\n")}`,
   };
 }

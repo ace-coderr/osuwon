@@ -1,0 +1,185 @@
+{
+ "source": "MrNetwork (Truvian)",
+ "url": "https://truth.truvian.xyz/intel/deps/lookup?domain=",
+ "read": "2026-12-23",
+ "shops": {
+  "yotpo-2026-12": {
+   "beaconlighting.com.au": {
+    "observed_at": "2026-12-23T20:03:53.416Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "beginningboutique.com.au": {
+    "observed_at": "2026-12-23T20:03:56.626Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "aje.com": {
+    "observed_at": "2026-12-23T20:03:59.598Z",
+    "state": "seen",
+    "strength": "medium",
+    "signal": "html_text"
+   },
+   "alpha-h.com": {
+    "observed_at": "2026-12-23T20:04:02.558Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "billini.com": {
+    "observed_at": "2026-12-23T20:04:05.647Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "bonds.com.au": {
+    "observed_at": "2026-12-23T20:04:09.126Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "brasnthings.com": {
+    "observed_at": "2026-12-23T20:04:11.807Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "davidjones.com": {
+    "observed_at": "2026-12-23T20:04:16.067Z",
+    "state": "not observable",
+    "strength": null,
+    "signal": null
+   },
+   "decjuba.com.au": {
+    "observed_at": "2026-12-23T20:04:18.686Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "independenceaustralia.com.au": {
+    "observed_at": "2026-12-23T20:04:21.994Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "jag.com.au": {
+    "observed_at": "2026-12-23T20:04:26.179Z",
+    "state": "seen",
+    "strength": "medium",
+    "signal": "html_text"
+   },
+   "kathmandu.com.au": {
+    "observed_at": "2026-12-23T20:04:29.675Z",
+    "state": "seen",
+    "strength": "medium",
+    "signal": "html_text"
+   },
+   "kmart.com.au": {
+    "observed_at": "2026-12-23T20:04:32.598Z",
+    "state": "not observable",
+    "strength": null,
+    "signal": null
+   },
+   "lskd.co": {
+    "observed_at": "2026-12-23T20:04:36.029Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "meshki.com.au": {
+    "observed_at": "2026-12-23T20:04:39.258Z",
+    "state": "not observable",
+    "strength": null,
+    "signal": null
+   },
+   "musclenation.org": {
+    "observed_at": "2026-12-23T20:04:42.026Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "mxstore.com.au": {
+    "observed_at": "2026-12-23T20:04:46.346Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "purebaby.com.au": {
+    "observed_at": "2026-12-23T20:04:53.696Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   },
+   "pushys.com.au": {
+    "observed_at": "2026-12-23T20:04:57.014Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "ripcurl.com": {
+    "observed_at": "2026-12-23T20:05:00.486Z",
+    "state": "seen",
+    "strength": "medium",
+    "signal": "html_text"
+   },
+   "saba.com.au": {
+    "observed_at": "2026-12-23T20:05:03.956Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "sportscraft.com.au": {
+    "observed_at": "2026-12-23T20:05:07.489Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "volcom.com.au": {
+    "observed_at": "2026-12-23T20:05:10.569Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   }
+  },
+  "bazaarvoice-2026-11": {
+   "briscoes.co.nz": {
+    "observed_at": "2026-12-23T20:03:36.616Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "noelleeming.co.nz": {
+    "observed_at": "2026-12-23T20:05:16.539Z",
+    "state": "not observable",
+    "strength": null,
+    "signal": null
+   },
+   "babybunting.com.au": {
+    "observed_at": "2026-12-23T20:05:19.578Z",
+    "state": "not observable",
+    "strength": null,
+    "signal": null
+   },
+   "bondisands.com": {
+    "observed_at": "2026-12-23T20:05:32.868Z",
+    "state": "not seen on the home page",
+    "strength": null,
+    "signal": null
+   },
+   "officeworks.com.au": {
+    "observed_at": "2026-12-23T20:05:36.588Z",
+    "state": "not observable",
+    "strength": null,
+    "signal": null
+   },
+   "sparkydirect.com.au": {
+    "observed_at": "2026-12-23T20:05:39.558Z",
+    "state": "seen",
+    "strength": "strong",
+    "signal": "html_resource"
+   }
+  }
+ }
+}

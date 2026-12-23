@@ -516,3 +516,16 @@ What these show, by our own reading; nothing here is a score:
 - E3 and E4 are right. E5 is right that the two do not reconcile; its `-2` is the difference per unit, and the difference on the invoice is EUR 24.00.
 - E1's `Partially compliant` is a model's opinion: the clause states no facts about performance.
 - E6 and E7 did not answer the question. E6 said so plainly; E7 misread the retailer's name.
+
+## 10. Service level and return policy, asked again on real cases (2026-12-23, epoch 253)
+
+E6 and E7 in section 9 did not answer: E6 used a made-up service and E7 sent no `retailer` field. One more call each, with the Intent's required fields set (`service` and `period`; `retailer`) and a real public case. Same tool, client, wallet and network as section 9, at 00:23 and 00:24 UTC, $0.02 in all.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Parse marks (`field_status`) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|---|
+| E8 | moneyowed-sla (6198) | SLA_COMPLIANCE_GENERAL | service: `GitHub Actions`; period: `November 2026`; question: "Did GitHub Actions meet its published uptime SLA in November 2026?" | `compliant: false`: uptime 99.5713% against a 99.9% target; 185.2 minutes of outage counted from GitHub's own status history (6 incidents) | service, uptime_pct, sla_target_pct, compliant, period `ok` | $0.01 | `0x27d87dc7dba5da85ac5e65a963cc5774c0b47831b3251d766745957648a54496` | `0x863adee8b88be8d9c6d5e4f8dd5ec4247f3e596e6d91d1800852686bf1890a0d` | 253 |
+| E9 | txlens (6121) | RETURN_POLICY_VERIFY_GENERAL | retailer: `Best Buy`; question: "What is Best Buy's return policy?" | `return_window_days: 15`, `verified: false`: stated from the model's own knowledge because live search was unavailable; it echoes the retailer as "What is Best Buy" | retailer, return_window_days, conditions, verified `ok`; sources `missing` | $0.01 | `0xbed6edf8e03217b12d5f4c86126918f3bd706455ad47eae2863dff0afb98923d` | `0xe9a7353a06bf410e2033f61e6d74c02866fe5d9df3401c59ee4b6cb486fab355` | 253 |
+
+Checked the same day:
+- E8: [GitHub's status history](https://www.githubstatus.com/history) shows several Actions incidents in November 2026. We did not recompute the percentage. GitHub's SLA is measured by quarter, so one month is not the period a credit would be claimed on.
+- E9 is only partly right against [Best Buy's policy page](https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014). 15 days is the usual window, but the page extends purchases made from 30 October to 31 December 2026 to 15 January 2027, which the answer misses. The answer gives My Best Buy Plus members 30 days (the page: 60) and a 15% restocking fee on phones (the page: $45).

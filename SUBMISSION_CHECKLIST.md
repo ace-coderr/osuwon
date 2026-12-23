@@ -11,10 +11,11 @@ Node states, queue positions, ranks and pool counts below were read on 23 Decemb
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
 2. **6 of our 9 registrations are live.** Krona and Footing are registered, waiting for evaluation; CVE was rejected.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and contact details are kept outside this repository.
-4. **Classify and Covenant have no graded question** (accepted as inconclusive). Covenant's first ranking score is 0 (epoch 256), cause not established;
-   [Classify](evidence/classify-score.md) also scored 0 in its first epoch (249) and 0.9964 in epoch 255. A counted capability needs 24 of 35 on quality.
-5. **One Telegraph MCP call each is still needed** for the Covenant and Cert drafts (both live now), and for Krona and Footing once they are live.
-   Not made: waiting for the owner's go-ahead.
+4. **Classify and Covenant have no graded question** (accepted as inconclusive). In epoch 256, 17 miners were ranked on Covenant's Intent and 15 scored 0,
+   ours among them; cause not established. [Classify](evidence/classify-score.md) also scored 0 in its first epoch (249) and 0.9964 in epoch 255.
+   A counted capability needs 24 of 35 on quality.
+5. **One Telegraph MCP call each is still needed** for the Krona and Footing drafts once they are live. Covenant and Cert have theirs
+   ([MCP_EVIDENCE.md](MCP_EVIDENCE.md) section 11).
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
 
@@ -25,7 +26,7 @@ Node states, queue positions, ranks and pool counts below were read on 23 Decemb
 | [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 3rd, 0.57 (epoch 255) | **yes** |
 | [threat](miners/osuwon-threat/SPEC.md) | 6719 | THREAT_INTELLIGENCE_INDICATOR | live | 1 of 1 | 10th, 0.57 (epoch 249) | **yes** |
 | [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 4th, 0.996 (epoch 255) | **yes, no graded question** |
-| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | live | **no question graded** (accepted as inconclusive) | 6th, **0** (epoch 256) | **yes, no graded question** |
+| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | live | **no question graded** (accepted as inconclusive) | **0** (epoch 256: 15 of 17 ranked miners scored 0) | **yes, no graded question** |
 | [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | live | 1 of 1 | not ranked yet | **yes** |
 | [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | registered, waiting for evaluation (queued at 361) | not asked | none | no |
 | [footing](miners/osuwon-footing/SPEC.md) | 7039 | DNS_RECORD_LOOKUP_GENERAL | registered, waiting for evaluation (queued at 293) | not asked | none | no |
@@ -58,7 +59,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 Consumption points, once per entrant:
 | Point | State |
 |---|---|
-| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6, 8 and 9 |
+| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6, 8, 9 and 11 |
 | Up to three independent consuming groups (3) | **Missing**: nobody else has used them |
 | Three distinct inputs (1) | Have: eight |
 | Use on two UTC dates (1) | Have for url, threat, extract and classify: 22 and 23 December (section 9) |
@@ -70,7 +71,7 @@ Consumption points, once per entrant:
 |---|---|---|
 | Installed from a platform on the Integrations page | Have | Claude Code, [section 6](MCP_EVIDENCE.md) |
 | Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract, classify | Classify's calls of 22 December (section 8) came from our own small stdio client; section 9 repeats them from Claude Code |
-| The same for covenant, cert, krona and footing | **Missing**, one call each | Covenant and Cert are live: waiting for the owner's go-ahead. Krona and Footing: once live. CVE has none |
+| The same for covenant, cert, krona and footing | Have for covenant and cert; **Missing** for krona and footing | Covenant and Cert: section 11. Krona and Footing: once live. CVE has none |
 
 ### The entry form (one entry per registration, signed by the wallet that registered it, `0x935b…431e`)
 | Field | State | Value or gap |

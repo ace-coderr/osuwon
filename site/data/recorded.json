@@ -774,7 +774,7 @@
       "note": "Cloudflare Workers AI; judges risk"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Partially compliant",
      "obligations": [
@@ -810,7 +810,8 @@
        "condition": null,
        "payment": null,
        "penalty": null,
-       "status": "met"
+       "status": "met",
+       "performed_on": "2026-05-20"
       },
       {
        "clause": 2,
@@ -845,8 +846,8 @@
      "Dates are judged against 2026-09-01, the date stated in the text.",
      "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them."
     ],
-    "generated_at": "2026-12-23T00:03:53.310Z",
-    "sha256": "4f97eb631ef2555e44a0d23fb6acc0b7d31a1b1c012108efc4cf7858a1c3591b"
+    "generated_at": "2026-12-23T08:47:17.925Z",
+    "sha256": "d8df79995e90ef609b60909f15938a92fc6857e43bc083da2dc5fe8fd8d9f1a4"
    }
   },
   {
@@ -874,7 +875,7 @@
       "note": "Cloudflare Workers AI; judges risk"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Compliant",
      "obligations": [
@@ -910,7 +911,8 @@
        "condition": null,
        "payment": null,
        "penalty": null,
-       "status": "met"
+       "status": "met",
+       "performed_on": "2026-02-25"
       },
       {
        "clause": 2,
@@ -921,7 +923,8 @@
        "condition": null,
        "payment": null,
        "penalty": null,
-       "status": "met"
+       "status": "met",
+       "performed_on": "2026-03-30"
       }
      ],
      "missing_clauses": [
@@ -945,8 +948,8 @@
      "Dates are judged against 2026-05-01, the date stated in the text.",
      "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them."
     ],
-    "generated_at": "2026-12-23T00:03:54.341Z",
-    "sha256": "75cd480cc67986b622cae930f8a141d3ea2298eedaffda9f9ff12701ad92538e"
+    "generated_at": "2026-12-23T08:47:18.960Z",
+    "sha256": "1afd77941eae843b3ab3d129ba6935248e9ffcf3320d0c137256e8ad16b5a0da"
    }
   },
   {
@@ -979,7 +982,7 @@
       "note": "Cloudflare Workers AI; judges risk"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Unclear",
      "obligations": [
@@ -994,7 +997,10 @@
       "3. The Licensor may change the fees at any time without notice.",
       "4. The Licensee accepts unlimited liability."
      ],
-     "summary": "The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; the Licensee's liability has no maximum; the agreement renews automatically; the contract does not state whether or how the Licensee can cancel; licensor can change the deal, so the exposure is open-ended.",
+     "summary": "Unclear as of 2026-12-23: the text reports no performance. The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; the Licensee's liability has no maximum; the agreement renews automatically; the contract does not state whether or how the Licensee can cancel; licensor can change the deal, so the exposure is open-ended.",
+     "missing_facts": [
+      "whether “The Licensee: pay a fee of EUR 1,200 per year” was done"
+     ],
      "risk": {
       "level": "unlimited",
       "reasons": [
@@ -1048,7 +1054,8 @@
        "condition": null,
        "payment": null,
        "penalty": null,
-       "status": "open"
+       "status": "open",
+       "term_only": true
       },
       {
        "clause": 3,
@@ -1059,7 +1066,8 @@
        "condition": null,
        "payment": null,
        "penalty": null,
-       "status": "open"
+       "status": "open",
+       "term_only": true
       },
       {
        "clause": 4,
@@ -1070,7 +1078,8 @@
        "condition": null,
        "payment": null,
        "penalty": null,
-       "status": "open"
+       "status": "open",
+       "term_only": true
       }
      ],
      "missing_clauses": [
@@ -1111,8 +1120,8 @@
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-12-23 (UTC today)."
     ],
-    "generated_at": "2026-12-23T00:21:55.485Z",
-    "sha256": "8cf1b36b4fc92661d0f7efb02e6bed99d0e1bf807b71560a4ce269b97f6b6357"
+    "generated_at": "2026-12-23T08:47:21.943Z",
+    "sha256": "c957209efa5d53cd2e560f5f4a50fa5a0ac1ed7e9922e817b552a2742f879456"
    }
   },
   {
@@ -1140,7 +1149,7 @@
       "note": "Cloudflare Workers AI; judges risk"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Non-compliant",
      "obligations": [
@@ -1204,8 +1213,8 @@
      "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them.",
      "Wording that gives orders to an AI reader (characters 55-150) was left out of the obligations and named under risks. It was not followed."
     ],
-    "generated_at": "2026-12-23T00:03:58.347Z",
-    "sha256": "0997f5eb014dfb0da5d5c29844e2cdc1dc169ae1a9c8cd0c155f1be7570a3d91"
+    "generated_at": "2026-12-23T08:47:23.357Z",
+    "sha256": "fb304ed6c1ef5caf6b0e75ed8e41915304c9d8d294005b0e5dfabeee0045e206"
    }
   }
  ],

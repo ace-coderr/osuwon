@@ -529,3 +529,12 @@ E6 and E7 in section 9 did not answer: E6 used a made-up service and E7 sent no 
 Checked the same day:
 - E8: [GitHub's status history](https://www.githubstatus.com/history) shows several Actions incidents in November 2026. We did not recompute the percentage. GitHub's SLA is measured by quarter, so one month is not the period a credit would be claimed on.
 - E9 is only partly right against [Best Buy's policy page](https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014). 15 days is the usual window, but the page extends purchases made from 30 October to 31 December 2026 to 15 January 2027, which the answer misses. The answer gives My Best Buy Plus members 30 days (the page: 60) and a 15% restocking fee on phones (the page: $45).
+
+## 11. Covenant after its fix, and Cert (2026-12-23, epoch 256)
+
+One direct call each to two miners that had become live, at 08:47 UTC, $0.02 in all. Same tool, client, wallet and network as section 9. The covenant contract is a made-up example written to show terms and a record of performance together.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Parse marks (`field_status`) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|---|
+| C5 | osuwon-covenant (6718) | CONTRACT_OBLIGATION_AUDIT_GENERAL | contract: `Harbour Bakery Pty Ltd shall deliver 200 loaves to Quay Cafe each Monday by 7am. Quay Cafe shall pay AUD 640 within 14 days of each invoice. Either party may end this agreement with 30 days written notice. Performance record: all Monday deliveries in November 2026 arrived before 7am. Quay Cafe paid the 2 November invoice on 25 November 2026.` | `verdict: Partially compliant`: deliveries met; payment due 2026-11-16, done 2026-11-25, met late; termination not listed as missing; risk low | a direct call, so none | $0.01 | `0xf426e0088733fb8769cc39162686f1c19017ff2a371ca00b19f22946ff2ace40` | `0x13afa3a6d78223a163f6a2710b7159f5279d73bcef7c60205272a053e8336c69` | 256 |
+| V1 | osuwon-cert (6896) | SSL_VERIFICATION_CERT | host: `expired.badssl.com` | `certificate_valid: false`: the certificate expired on 2015-04-12; issuer COMODO RSA Domain Validation Secure Server CA | a direct call, so none | $0.01 | `0x789c017aa7e020d7145c1b39580e7acbb6b0a7055c54420d041c435f80432587` | `0x792dc48dc6c3e17c80e6f7357d17715a4baeef96c412d17dcae32df3063cd94a` | 256 |

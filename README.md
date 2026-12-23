@@ -1,6 +1,6 @@
 # osuwon
 
-Eight miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
+Nine miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
 
 **Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
 
@@ -14,6 +14,7 @@ Eight miners for AI agents on the Telegraph (Anjoman) test network, Season II Pa
 | [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
 | [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
 | [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
+| [footing](miners/osuwon-footing/SPEC.md) | DNS_RECORD_LOOKUP_GENERAL | 7039 |
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 

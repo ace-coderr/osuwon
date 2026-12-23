@@ -8,7 +8,7 @@
    "updated_at": "2026-12-22T12:40:51Z",
    "asked": 2,
    "passed": 1,
-   "read_at": "2026-12-22T23:43:55Z",
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": null
   },
   "6716": {
@@ -19,13 +19,13 @@
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-22T23:43:55Z",
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": {
-    "rank": 1,
-    "score": 0.8911,
-    "epoch": 252,
-    "leader": 0.8911,
-    "read_at": "2026-12-22T23:43:55Z"
+    "rank": 3,
+    "score": 0.5746,
+    "epoch": 255,
+    "leader": 0.8426,
+    "read_at": "2026-12-23T08:22:57Z"
    }
   },
   "6717": {
@@ -36,25 +36,31 @@
    "updated_at": "2026-12-22T07:47:21Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-22T23:43:55Z",
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": {
     "rank": 4,
-    "score": 0.5,
-    "epoch": 252,
-    "leader": 0.5,
-    "read_at": "2026-12-22T23:43:55Z"
+    "score": 0.9964,
+    "epoch": 255,
+    "leader": 0.9964,
+    "read_at": "2026-12-23T08:22:57Z"
    }
   },
   "6718": {
    "slug": "osuwon-covenant",
-   "status": "pending",
+   "status": "active",
    "reason": null,
    "yaml_hash": "c886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa",
-   "updated_at": "2026-12-22T06:57:41Z",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-22T23:43:55Z",
-   "ranking": null
+   "updated_at": "2026-12-23T07:11:48Z",
+   "asked": 0,
+   "passed": 0,
+   "read_at": "2026-12-23T08:22:57Z",
+   "ranking": {
+    "rank": 6,
+    "score": 0,
+    "epoch": 256,
+    "leader": 0.9907,
+    "read_at": "2026-12-23T08:22:57Z"
+   }
   },
   "6719": {
    "slug": "osuwon-threat",
@@ -64,13 +70,13 @@
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-22T23:43:55Z",
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": {
     "rank": 10,
     "score": 0.5651,
     "epoch": 249,
     "leader": 0.5959,
-    "read_at": "2026-12-22T23:43:55Z"
+    "read_at": "2026-12-23T08:22:57Z"
    }
   },
   "6720": {
@@ -81,24 +87,24 @@
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-22T23:43:55Z",
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": {
-    "rank": 4,
-    "score": 0.5922,
-    "epoch": 252,
-    "leader": 0.5994,
-    "read_at": "2026-12-22T23:43:55Z"
+    "rank": 3,
+    "score": 0.5929,
+    "epoch": 255,
+    "leader": 0.599333,
+    "read_at": "2026-12-23T08:22:57Z"
    }
   },
   "6896": {
    "slug": "osuwon-cert",
-   "status": "pending",
+   "status": "active",
    "reason": null,
    "yaml_hash": "eb97bb73c6bc059744098594e4968300fd7c5c4c55cb8f08f48c73d20914203b",
-   "updated_at": "2026-12-22T12:43:15Z",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-22T23:43:55Z",
+   "updated_at": "2026-12-23T07:52:37Z",
+   "asked": 1,
+   "passed": 1,
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": null
   },
   "6897": {
@@ -109,12 +115,23 @@
    "updated_at": "2026-12-22T12:43:16Z",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-22T23:43:55Z",
+   "read_at": "2026-12-23T08:22:57Z",
+   "ranking": null
+  },
+  "7039": {
+   "slug": "osuwon-footing",
+   "status": "pending",
+   "reason": null,
+   "yaml_hash": "9d3f01531a11e5655c38dcb04d4a83743fc0aaa04167340fec7dc48de91b9270",
+   "updated_at": "2026-12-23T00:01:37Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-23T08:22:57Z",
    "ranking": null
   }
  },
  "pool": {
-  "read_at": "2026-12-22T23:43:55Z",
+  "read_at": "2026-12-23T08:22:57Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",
@@ -177,16 +194,12 @@
       11
      ],
      [
-      "admitted",
-      12
+      "eligible",
+      26
      ],
      [
       "rejected",
       5
-     ],
-     [
-      "eligible",
-      14
      ]
     ]
    },
@@ -207,16 +220,12 @@
     "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
     "states": [
      [
-      "admitted",
-      2
+      "eligible",
+      3
      ],
      [
       "quarantine",
       7
-     ],
-     [
-      "eligible",
-      1
      ]
     ]
    },
@@ -224,7 +233,7 @@
     "intent": "SLA_COMPLIANCE_GENERAL",
     "states": [
      [
-      "admitted",
+      "eligible",
       9
      ],
      [
@@ -241,7 +250,7 @@
     "intent": "RETURN_POLICY_VERIFY_GENERAL",
     "states": [
      [
-      "admitted",
+      "eligible",
       9
      ],
      [
@@ -253,61 +262,68 @@
   ]
  },
  "uptime": {
-  "read_at": "2026-12-22T23:44:24.513Z",
+  "read_at": "2026-12-23T08:23:35.424Z",
   "since": "2026-12-22T15:30:04.000Z",
-  "last": "2026-12-22T23:30:04.000Z",
-  "readings": 17,
-  "readings_due": 17,
+  "last": "2026-12-23T08:00:04.000Z",
+  "readings": 34,
+  "readings_due": 34,
   "every_minutes": 30,
   "miners": [
    {
     "miner": "osuwon-cert",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 332,
-    "p95_ms": 679
+    "median_ms": 244,
+    "p95_ms": 554
    },
    {
     "miner": "osuwon-classify",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 200,
-    "p95_ms": 371
+    "median_ms": 162,
+    "p95_ms": 350
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 190,
-    "p95_ms": 388
+    "median_ms": 173,
+    "p95_ms": 326
    },
    {
     "miner": "osuwon-extract",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 218,
-    "p95_ms": 459
+    "median_ms": 175,
+    "p95_ms": 361
+   },
+   {
+    "miner": "osuwon-footing",
+    "checks": 16,
+    "failed": 0,
+    "median_ms": 151,
+    "p95_ms": 294
    },
    {
     "miner": "osuwon-krona",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 312,
+    "median_ms": 237,
     "p95_ms": 526
    },
    {
     "miner": "osuwon-threat",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 293,
-    "p95_ms": 620
+    "median_ms": 261,
+    "p95_ms": 550
    },
    {
     "miner": "osuwon-url",
-    "checks": 17,
+    "checks": 34,
     "failed": 0,
-    "median_ms": 278,
-    "p95_ms": 633
+    "median_ms": 273,
+    "p95_ms": 508
    }
   ]
  }

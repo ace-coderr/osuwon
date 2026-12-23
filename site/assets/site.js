@@ -69,7 +69,7 @@
   });
 
   const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/";
-  const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pending evaluation", deregistered: "Withdrawn" };
+  const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for evaluation", deregistered: "Withdrawn" };
   const count = document.querySelector("[data-live]");
   // The numbers to ask about are the ones the page was built with; a miner the node had not listed then has none yet.
   const wanted = [...new Set($("[data-status],[data-asked]").map((e) => Number(e.dataset.status || e.dataset.asked)))];

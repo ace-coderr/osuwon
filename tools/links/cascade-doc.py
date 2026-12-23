@@ -45,7 +45,7 @@ Written for builders of tools that map who depends on what, and what a disruptio
 
 ## Footing: shared providers, simulated outage, disclosed links
 
-`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Not registered on Telegraph yet**, so there is no Telegraph call for it. When registered, its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
+`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039), waiting for evaluation**, so there is no Telegraph call for it yet. Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
 
 ### A DNS record
 Inputs: `name`, `record_type`.

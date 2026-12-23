@@ -2,29 +2,33 @@
 
 Written 2026-12-22 from [RULES.md](RULES.md), checked against the live [rules page](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules),
 [submission API](https://anjoman.ai/docs/using/hackathon-submission-api) and [Integrations page](https://anjoman.ai/dashboard/integrations) the same day.
-Node figures were read about 12:50 UTC (queue positions a little later, ranks again at 14:58 UTC) and will move. **Deadline: 1 January 2027, 23:59 UTC.**
+Node states, queue positions, ranks and pool counts below were read on 23 December about 08:24 UTC and will move. **Deadline: 1 January 2027, 23:59 UTC.**
 
 **Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
 
 ## Fix these first
 1. **Our pool rows and their answers were public** from 20 to 22 December and remain in git history. See "Disclosure" below. Judges exclude
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
-2. **Only 4 of our 8 miners are live**, so only 4 can be counted today.
-3. **No hackathon entry has been filed** that we know of, there is no demo video, and no contact name, email or Discord name is on file.
-4. **Classify has no graded question.** It scored 0 in the node's epoch 249 ranking, cause [not established](evidence/classify-score.md), and 0.9944 (5th) in epoch 250. A counted capability needs 24 of 35 on quality.
+2. **6 of our 9 registrations are live.** Krona and Footing are registered, waiting for evaluation; CVE was rejected.
+3. **No hackathon entry has been filed** that we know of, there is no demo video, and contact details are kept outside this repository.
+4. **Classify and Covenant have no graded question** (accepted as inconclusive). Covenant's first ranking score is 0 (epoch 256), cause not established;
+   [Classify](evidence/classify-score.md) also scored 0 in its first epoch (249) and 0.9964 in epoch 255. A counted capability needs 24 of 35 on quality.
+5. **One Telegraph MCP call each is still needed** for the Covenant and Cert drafts (both live now), and for Krona and Footing once they are live.
+   Not made: waiting for the owner's go-ahead.
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
 
 ### What can be counted
 | Miner | Registration | Intent | On the node | Node's test | Network rank and score | Counts today |
 |---|---|---|---|---|---|---|
-| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 5th, 0.59 (epoch 249) | **yes** |
-| [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 6th, 0.50 (epoch 249) | **yes** |
+| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 3rd, 0.59 (epoch 255) | **yes** |
+| [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 3rd, 0.57 (epoch 255) | **yes** |
 | [threat](miners/osuwon-threat/SPEC.md) | 6719 | THREAT_INTELLIGENCE_INDICATOR | live | 1 of 1 | 10th, 0.57 (epoch 249) | **yes** |
-| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 5th, 0.99 (epoch 250); 0 in epoch 249 | **yes, no graded question** |
-| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | pending, queued at 175 | not asked | none | no |
-| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | pending, queued at 183 | not asked | none | no |
-| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | pending, queued at 184 | not asked | none | no |
+| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 4th, 0.996 (epoch 255) | **yes, no graded question** |
+| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | live | **no question graded** (accepted as inconclusive) | 6th, **0** (epoch 256) | **yes, no graded question** |
+| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | live | 1 of 1 | not ranked yet | **yes** |
+| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | registered, waiting for evaluation (queued at 361) | not asked | none | no |
+| [footing](miners/osuwon-footing/SPEC.md) | 7039 | DNS_RECORD_LOOKUP_GENERAL | registered, waiting for evaluation (queued at 293) | not asked | none | no |
 | [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 12:40 UTC (third time on answers); **parked**, no resubmission | 1 of 2 | none | no |
 
 Rank and score come from `GET /api/miners` on the node. They are the network's figures, not the hackathon's scorecard.
@@ -34,7 +38,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 | Requirement | State | What we have | What is missing |
 |---|---|---|---|
 | Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
-| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the five that use no model | One direct-call example, for Classify, in [limits](evidence/reviewer-limits.md), none for Extract or Covenant; no list of failure cases per miner for a reviewer; **paste the reviewer key into the private submission form** (never into the repository) |
+| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the miners that use no model | One direct-call example, for Classify, in [limits](evidence/reviewer-limits.md), none for Extract or Covenant; no list of failure cases per miner for a reviewer; **paste the reviewer key into the private submission form** (never into the repository) |
 | Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases, drafted with AI, in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded question |
 | Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | Only `/health` since 22 December; no availability figure for real answers |
 | Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |
@@ -46,7 +50,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 |---|---|---|
 | Independently tested quality | 35 | Depends on the judges' own tests |
 | Reliability, uptime, capacity | 20 | **Weak**: an [uptime log](https://ace-coderr.github.io/osuwon/evidence/#uptime) of `/health` every 30 minutes starts on 22 December, taken from Cloudflare itself. [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
-| Coverage and consumer outcomes | 15 | Eight Intents built, four live |
+| Coverage and consumer outcomes | 15 | Nine Intents built, six live |
 | Verified consumption through Telegraph | 10 | See below |
 | Cost, latency, serving economics | 10 | **Partly**: price and CPU time, no response-time summary |
 | Integration and documentation | 10 | Have: README, specs, schemas, site |
@@ -54,10 +58,10 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 Consumption points, once per entrant:
 | Point | State |
 |---|---|
-| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6 and 8 |
+| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6, 8 and 9 |
 | Up to three independent consuming groups (3) | **Missing**: nobody else has used them |
 | Three distinct inputs (1) | Have: eight |
-| Use on two UTC dates (1) | **Missing**: all our calls to our miners are on 22 December |
+| Use on two UTC dates (1) | Have for url, threat, extract and classify: 22 and 23 December (section 9) |
 | Verified ranked routing (2) | **Missing**: every call named the miner |
 | Matched delivery and cost records (2) | Have: receipts, `billed_usd` and escrow balance |
 
@@ -65,13 +69,13 @@ Consumption points, once per entrant:
 | Requirement | State | Notes |
 |---|---|---|
 | Installed from a platform on the Integrations page | Have | Claude Code, [section 6](MCP_EVIDENCE.md) |
-| Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract | Classify's calls (section 8) came from our own small stdio client. The Integrations page lists "Any MCP client", so they may count; redoing them from Claude Code removes the doubt |
-| The same for cert and krona | Missing | Waiting until they are live. Covenant and CVE have none either |
+| Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract, classify | Classify's calls of 22 December (section 8) came from our own small stdio client; section 9 repeats them from Claude Code |
+| The same for covenant, cert, krona and footing | **Missing**, one call each | Covenant and Cert are live: waiting for the owner's go-ahead. Krona and Footing: once live. CVE has none |
 
 ### The entry form (one entry per registration, signed by the wallet that registered it, `0x935b…431e`)
 | Field | State | Value or gap |
 |---|---|---|
-| `contactName`, `contactEmail`, `discordUsername` | **Missing** | yours to give |
+| `contactName`, `contactEmail`, `discordUsername` | Have | kept outside this repository |
 | Anjoman account that has signed in once | **Unknown** | needed before any entry is accepted |
 | `projectName` | Partly | "Osuwon", if you agree |
 | `githubUrl` (public) | Have | https://github.com/ace-coderr/osuwon |
@@ -79,7 +83,7 @@ Consumption points, once per entrant:
 | `howToRun` | Partly | [README.md](README.md) covers tests, not how a reviewer calls each miner |
 | `evidence` | Partly | links exist; not written per miner |
 | `publicSummary` | **Missing** | |
-| `missions` (at least one) | Partly | suggestion: model-economy (threat, url, cert, cve), legal (covenant), business-commerce (extract, classify), asset-management (krona) |
+| `missions` (at least one) | Partly | suggestion: model-economy (threat, url, cert, cve), legal (covenant), business-commerce (extract, classify, footing), asset-management (krona) |
 | `details.pairs` | Partly | the table above; not written as an answer |
 | `details.mcp` | Partly | see MCP evidence |
 | `demoUrl` | **Missing** | |
@@ -90,20 +94,20 @@ and progress on the mission's GitHub discussion (**Missing**: nothing we know of
 ## Pool track (3 awards of $200; ranked by the count of distinct accepted items)
 
 ### What we have
-282 rows on the node, sent by `0xCf2c…71EE` (22 December, 23:43 UTC): 185 `eligible` (145 round 1 question rows, 3 truth sources and 37 round 2 rows), 32 `admitted` and waiting for the next freeze, 51 held for review, 6 waiting for the material check and 8 rejected. 12 prepared invoice rows will not be sent, see [evidence/pool.md](evidence/pool.md).
+282 rows on the node, sent by `0xCf2c…71EE` (22 and 23 December): 217 `eligible`, 57 held for review and 8 rejected. 12 prepared invoice rows will not be sent, see [evidence/pool.md](evidence/pool.md).
 
-| Intent | Eligible | Admitted, waiting |
-|---|---|---|
-| CVE_LOOKUP_CVSS | 50 (47 and 3 truth sources) | 0 |
-| CODE_REVIEW_GENERAL | 36 | 0 |
-| CODE_PATCH_VERIFY_GENERAL | 30 | 0 |
-| CONTRACT_OBLIGATION_AUDIT_GENERAL | 20 | 0 |
-| CONTENT_EXTRACTION_GENERAL | 18 | 0 |
-| TEXT_CLASSIFICATION_GENERAL | 16 | 0 |
-| REGRESSION_VERIFY_GENERAL | 14 | 12 |
-| INVOICE_LEDGER_RECONCILE_GENERAL | 1 | 2 |
-| RETURN_POLICY_VERIFY_GENERAL | 0 | 9 |
-| SLA_COMPLIANCE_GENERAL | 0 | 9 |
+| Intent | Eligible | Held for review | Rejected |
+|---|---|---|---|
+| CVE_LOOKUP_CVSS | 50 (47 and 3 truth sources) | 0 | 0 |
+| CODE_REVIEW_GENERAL | 36 | 4 | 0 |
+| CODE_PATCH_VERIFY_GENERAL | 30 | 16 | 2 |
+| REGRESSION_VERIFY_GENERAL | 26 | 11 | 5 |
+| CONTRACT_OBLIGATION_AUDIT_GENERAL | 20 | 0 | 0 |
+| CONTENT_EXTRACTION_GENERAL | 18 | 0 | 0 |
+| TEXT_CLASSIFICATION_GENERAL | 16 | 0 | 0 |
+| SLA_COMPLIANCE_GENERAL | 9 | 12 | 1 |
+| RETURN_POLICY_VERIFY_GENERAL | 9 | 7 | 0 |
+| INVOICE_LEDGER_RECONCILE_GENERAL | 3 | 7 | 0 |
 
 `eligible` is the node's check, not the judges' acceptance.
 
@@ -132,9 +136,9 @@ The full wording is at the top of [evidence/pool.md](evidence/pool.md).
 ### The entry
 | Requirement | State | Notes |
 |---|---|---|
-| One signed submission **per row**, by the wallet that sent it | Drafted, not filed | drafted privately for the eligible and admitted rows, with a script; none signed or sent. The API takes 30 a minute. some drafts (code and contract rows) still need a mission-related MCP request |
+| One signed submission **per row**, by the wallet that sent it | Drafted, not filed | drafted privately for the 217 eligible rows, with a script; none signed or sent. The API takes 30 a minute. every draft now names a mission-related MCP request |
 | `contactName`, `contactEmail`, `discordUsername` | Set at filing | the script reads them when it sends; they are not stored with the drafts |
-| `details.mcp` (required) | Partly | filled for CVE, extraction and classification rows; code and contract rows still need a request |
+| `details.mcp` (required) | Drafted | filled in every row draft; for service-level and return-policy rows it names the calls in [MCP_EVIDENCE.md](MCP_EVIDENCE.md) section 10 |
 | `details.inventory`, `evidence` | Drafted | one per entry; no demo link yet |
 | 2 to 5 minute demo or equivalent | **Missing** | |
 

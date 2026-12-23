@@ -31,7 +31,7 @@ test("each reading keeps one row a miner, and the totals count failures, timings
   assert.deepEqual([s.readings, s.readings_due], [2, 4]);
   assert.deepEqual(s.miners.map((m: any) => m.miner), [...MINERS]);
   const failed = Object.fromEntries(s.miners.map((m: any) => [m.miner, m.failed]));
-  assert.deepEqual(failed, { "osuwon-cert": 0, "osuwon-classify": 0, "osuwon-covenant": 0, "osuwon-extract": 0, "osuwon-krona": 1, "osuwon-threat": 1, "osuwon-url": 1 });
+  assert.deepEqual(failed, { "osuwon-cert": 0, "osuwon-classify": 0, "osuwon-covenant": 0, "osuwon-extract": 0, "osuwon-footing": 0, "osuwon-krona": 1, "osuwon-threat": 1, "osuwon-url": 1 });
   assert.ok(s.miners.every((m: any) => m.checks === 2 && typeof m.median_ms === "number" && m.p95_ms >= m.median_ms));
 });
 

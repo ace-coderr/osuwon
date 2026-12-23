@@ -89,7 +89,7 @@ export const MINERS = [
     evidence: ["evidence/cert-krona.md", "Our checks before registration"],
   },
   {
-    key: "footing", name: "Footing", intent: "DNS_RECORD_LOOKUP_GENERAL", ai: false, path: "/footing", param: "domains",
+    key: "footing", name: "Footing", submitted: true, intent: "DNS_RECORD_LOOKUP_GENERAL", ai: false, path: "/footing", param: "domains",
     does: "Says whether a domain has a DNS record, which providers organisations visibly share, what a simulated outage of one would touch, and who is recorded as depending on whom.",
     sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them; no data licence published by the resolver"], ["Supplier statements and annual reports", "A short quotation from each, credited by its link"], ["AusTender contract notices, Department of Finance", "CC BY 3.0 AU"]],
     limits: ["A dependency is possible exposure, not evidence of an attack, outage or loss.", "Public DNS shows only part of what an organisation uses.", "A simulated outage is not a forecast.", "The list of disclosed links is small: a missing link does not mean no dependency."],

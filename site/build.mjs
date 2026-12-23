@@ -45,7 +45,7 @@ const poolTotal = states.reduce((n, p) => n + p.states.reduce((a, [, c]) => a + 
 const poolEligible = count(states, "eligible");
 const poolAdmitted = count(states, "admitted");
 
-const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Pending evaluation", deregistered: "Withdrawn" };
+const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for evaluation", deregistered: "Withdrawn" };
 const chip = (m) => m.id
   ? `<span class="status s-${m.node.status}" data-status="${m.id}"${m.parked ? " data-parked" : ""}>${m.parked && m.node.status === "rejected" ? "Rejected, parked" : WORDS[m.node.status] ?? esc(m.node.status)}</span>`
   : m.submitted

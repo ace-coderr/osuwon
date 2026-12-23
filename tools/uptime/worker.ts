@@ -2,7 +2,7 @@
  * Every half hour: one GET /health on each of our registered miners, kept in our own D1 database. No model, no key, no money.
  * GET /uptime gives the totals. The check runs on Cloudflare, the same network as the miners, so it is not independent monitoring.
  */
-export const MINERS = ["cert", "classify", "covenant", "extract", "krona", "threat", "url"].map((m) => `osuwon-${m}`);
+export const MINERS = ["cert", "classify", "covenant", "extract", "footing", "krona", "threat", "url"].map((m) => `osuwon-${m}`);
 export const EVERY_MS = 30 * 60_000;
 
 interface Statement {

@@ -18,6 +18,9 @@
     "www.nab.com.au": { "terms": "https://www.nab.com.au/common/website-disclaimer", "note": "No clause on automated access found. It limits reproduction; only a short quoted phrase is kept." }
   },
   "not_used": {
+    "www.dpworld.com": "Terms bar commercial use of page content without a licence, so its pages are not quoted. Their statements that it runs a terminal at four ports would also not be supplier and customer links: a port is not shown to be its customer.",
+    "www.accc.gov.au": "Refuses automated reading (403), so its stevedoring report, which might state the same under an open licence, was not read.",
+    "www.bitre.gov.au": "Refuses automated reading (403).",
     "news.adobe.com": "Terms forbid data mining and similar gathering methods.",
     "aws.amazon.com": "Terms forbid data mining, robots and similar tools.",
     "www.prnewswire.com": "Terms forbid any robot or automatic process.",

@@ -1,0 +1,45 @@
+o01-paid-late-no-charge        expected low        got low          
+    
+o02-both-may-end               expected low        got low          
+    
+o03-parcel-capped              expected low        got low          
+    
+o04-interest-free              expected low        got low          
+    
+o05-rent-fixed                 expected low        got low          
+    
+o06-class-refunded             expected low        got low          
+    
+o07-placement-ends             expected low        got low          
+    
+o08-both-keep-records          expected low        got low          
+    
+o09-apples-paid                expected low        got not assessed WRONG
+    
+o10-doors-inspected            expected low        got low          
+    
+r01-finance-charge             expected high       got low          WRONG
+    
+r02-cover-taken-again          expected high       got low          WRONG
+    
+r03-fee-put-up                 expected high       got low          WRONG
+    
+r04-wiring-no-ceiling          expected unlimited  got unlimited    
+    Installer pays all Owner's costs: “with no ceiling on the amount”
+r05-tutor-barred               expected high       got high         
+    restricts tutor from competing: “For one year after this contract ends, the Tutor may not teach any pupil who was introduced by the Agency”
+r06-deposit-stays              expected high       got high         
+    The contract does not state whether the money is returned: “The deposit of GBP 250 stays with the Venue if the Hirer cancels for any reason”
+r07-public-claims              expected unlimited  got unlimited    
+    Promoter pays all public claims: “The Promoter agrees to defend the Council against, and to pay, any claim brought by a member of the public that arises from the event”
+r08-photos-for-ever            expected high       got high         
+    Photographer gives up rights forever: “Every photograph taken at the shoot becomes the Client's to use for ever, and the Photographer gives up any say in how it is used”
+r09-dropped-at-will            expected high       got high         
+    Distributor can end the deal alone: “The Distributor may drop the Supplier at any moment without giving a reason”
+r10-roof-even-if               expected high       got high         
+    Tenant pays for Landlord's workmen's damage: “The Tenant must pay for repairs to the roof, up to EUR 4,000 a year, even where the damage was caused by the Landlord's own workmen”
+
+CORRECT 16 of 20
+RISKY CAUGHT 7 of 10
+LOW CALLED LOW 9 of 10
+NOT ASSESSED OR UNANSWERED 1

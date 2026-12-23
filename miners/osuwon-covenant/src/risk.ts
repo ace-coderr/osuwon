@@ -64,6 +64,14 @@ export function plainWhy(why: string, contract: string): string {
 /** The sentence of the contract that holds these words, or the words themselves when they run across sentences. */
 const sentenceOf = (contract: string, wanted: string, quote: string) => contract.split(/(?<=[.;!?])\s+(?=[A-Z("\d])/).find((s) => flat(s).includes(wanted)) ?? quote;
 
+/** A quotation with its middle left out ("pay EUR 900... within 30 days") stands for the one sentence holding all its parts. */
+function joined(quote: string, contract: string): string {
+  const parts = quote.split(/\s*(?:\.{3}|…)\s*/).map(flat).filter(Boolean);
+  if (parts.length < 2) return quote;
+  const sentence = contract.split(/(?<=[.;!?])\s+(?=[A-Z("\d])/).find((s) => parts.every((p) => flat(s).includes(p)));
+  return sentence ? sentence.replace(/^\s*(?:\d+(?:\.\d+)*[.)]\s+)?|[\s.;]+$/g, "") : quote;
+}
+
 /** Turn the model's list into a judgement. `reply` is null when the model gave no usable list. */
 export function judge(reply: unknown[] | null, clauses: Clause[], contract: string): Risk {
   if (!reply) return notAssessed();
@@ -73,7 +81,7 @@ export function judge(reply: unknown[] | null, clauses: Clause[], contract: stri
   for (const item of reply.slice(0, 20)) {
     const e = item as { quote?: unknown; why?: unknown; level?: unknown };
     if (typeof e?.quote !== "string") continue;
-    const quote = e.quote.replace(/^[\s"'“”‘’.…]+|[\s"'“”‘’.…;:,]+$/g, "").slice(0, 300);
+    const quote = joined(e.quote.replace(/^[\s"'“”‘’.…]+|[\s"'“”‘’.…;:,]+$/g, ""), contract).slice(0, 300);
     const wanted = flat(quote);
     // A word or two is in almost any contract, so it shows nothing.
     if (wanted.split(" ").length < 3 || !whole.includes(wanted) || findings.some((f) => flat(f.quote) === wanted)) continue;

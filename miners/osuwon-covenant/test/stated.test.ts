@@ -60,3 +60,17 @@ test("a quotation cut short of the risk is widened to its sentence", () => {
   const risk = run(text, "The Member's plan", "renews by itself");
   assert.equal(risk.findings[0].quote, "The Member's plan renews automatically for a further year unless cancelled");
 });
+
+test("other wordings of a late charge, a renewal and a price change are still read", () => {
+  const cases: [string, string, string][] = [
+    ["Bills not cleared by the 20th bear interest at 2% a month while they remain unpaid.", "bear interest at 2% a month", "charges for paying late"],
+    ["The plan is renewed for another year unless the Holder stops it.", "renewed for another year unless the Holder stops it", "renews by itself"],
+    ["The Club may put up the price when it wishes.", "may put up the price", "one side can change the deal"],
+  ];
+  for (const [text, quote, why] of cases) assert.equal(run(text, quote, why).findings.length, 1, text);
+});
+
+test("a quotation with its middle left out is read as its sentence", () => {
+  const text = "The Grocer shall pay ZAR 3,200 for them within 10 days.";
+  assert.equal(run(text, "pay ZAR 3,200... within 10 days", "late fee").level, "low");
+});

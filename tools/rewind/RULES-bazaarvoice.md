@@ -65,3 +65,8 @@ Once, on a local machine, one request at a time and at least 0.6 seconds apart. 
 retried up to five times; there is no second run.
 
 A supplier's widget on a page shows that the shop used the supplier then. It does not show that the shop was breached, or that any data was taken.
+
+## First result
+
+The run finished on 23 December 2026 at 10:01 UTC. SHA-256 of the saved first result, committed before any confirmation was looked for:
+`05a3c27799e7a44633706faaa2e6bbaa3a84103a07699dd53fa41dd3f586b0aa`

@@ -9,6 +9,7 @@
 // Run by hand:  node tools/feeds/refresh.mjs        DRY_RUN=1 downloads and builds but writes nothing.
 import { readFileSync } from "node:fs";
 import { refreshFeed } from "../../packages/feeds/src/lists.ts";
+import { holdBack, nextMeta } from "../../packages/feeds/src/writes.ts";
 import { AWS_URL, buildRanges, CLOUDFLARE_URLS, RANGE_KEY } from "../../miners/osuwon-footing/src/ranges.ts";
 
 const token = process.env.CLOUDFLARE_API_TOKEN;
@@ -67,9 +68,13 @@ const writeKey = (ns, key, bytes) =>
 const same = (a, b) => a !== null && a.length === b.length && a.every((v, i) => v === b[i]);
 const toBytes = (v) => (typeof v === "string" ? new TextEncoder().encode(v) : new Uint8Array(v));
 
-/** A KV store for refreshFeed: reads come from the threat namespace, a changed list is written to every namespace that holds it, and the metadata is written once at the end. */
-const writes = { written: 0, unchanged: 0 };
+/** A KV store for refreshFeed: reads come from the threat namespace, a changed list is written to every namespace that holds it, and the metadata is written once at the end, if it is due (packages/feeds/src/writes.ts). */
+const writes = { written: 0, unchanged: 0, held: 0, keys: 0 };
 let pendingMeta = null;
+const storedMeta = JSON.parse(new TextDecoder().decode((dry ? null : await readKey(THREAT, "meta:v1")) ?? new TextEncoder().encode("{}")));
+const changed = new Set();
+const held = new Set();
+const FEED_OF = { "ipsum:v2": "ipsum", "tor:v2": "tor", "kev:v1": "kev" };
 const kv = {
   async get(key, type) {
     // The metadata of the feeds already refreshed in this run is held back, so the next feed adds to it.
@@ -84,7 +89,9 @@ const kv = {
     if (dry) return;
     const current = await readKey(THREAT, key);
     if (same(current, bytes)) { writes.unchanged++; return; }
-    for (const [ns, keys] of Object.entries(KEYS_IN)) if (keys.includes(key)) await writeKey(ns, key, bytes);
+    if (current !== null && holdBack(FEED_OF[key], storedMeta)) { held.add(FEED_OF[key]); writes.held++; return; }
+    for (const [ns, keys] of Object.entries(KEYS_IN)) if (keys.includes(key)) { await writeKey(ns, key, bytes); writes.keys++; }
+    changed.add(FEED_OF[key]);
     writes.written++;
   },
 };
@@ -102,9 +109,13 @@ for (const feed of ["ipsum", "tor", "kev"]) {
   if (!result.ok) failed++;
 }
 if (pendingMeta !== null && !dry) {
-  const bytes = toBytes(pendingMeta);
-  for (const [ns, keys] of Object.entries(KEYS_IN)) if (keys.includes("meta:v1")) await writeKey(ns, "meta:v1", bytes);
-  writes.written++;
+  const fetched = JSON.parse(pendingMeta);
+  for (const [ns, keys] of Object.entries(KEYS_IN)) {
+    const next = nextMeta(storedMeta, fetched, changed, held, keys.map((k) => FEED_OF[k]).filter(Boolean));
+    if (!next.write) { writes.unchanged++; continue; }
+    await writeKey(ns, "meta:v1", toBytes(JSON.stringify(next.meta)));
+    writes.keys++;
+  }
 }
 // The address ranges. Written when a list changes, and once a day for the date.
 try {
@@ -123,6 +134,7 @@ try {
     else {
       await writeKey(FOOTING, RANGE_KEY, bytes);
       writes.written++;
+      writes.keys++;
     }
   }
   console.log(`ranges: ok, ${aws.prefixes.length + aws.ipv6_prefixes.length} AWS entries, ${bytes.length} bytes`);
@@ -130,6 +142,6 @@ try {
   console.log(`ranges: FAILED, ${error.message}`);
   failed++;
 }
-console.log(`kv writes: ${writes.written} changed or written, ${writes.unchanged} unchanged${dry ? " (dry run: nothing written)" : ""}`);
+console.log(`kv writes: ${writes.keys} (lists changed: ${writes.written}, unchanged: ${writes.unchanged}, held for later: ${writes.held})${dry ? " (dry run: nothing written)" : ""}`);
 // A failed feed keeps its old copy in KV; the run is marked failed so GitHub Actions says so.
 process.exitCode = failed ? 1 : 0;

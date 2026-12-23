@@ -6,7 +6,7 @@ import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts"
 import { checkDomain } from "../../../packages/feeds/src/doh.ts";
 import { isReserved, parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
 import type { KvStore } from "../../../packages/feeds/src/kv.ts";
-import { ageHours, FEEDS, loadIpTable, readMeta } from "../../../packages/feeds/src/lists.ts";
+import { ageHours, FEEDS, loadIpTable, loadMeta } from "../../../packages/feeds/src/lists.ts";
 import { deceptiveUserinfo, eicarFile, hasPunycode, parseTarget } from "./logic.ts";
 
 export interface Env extends CoreEnv {
@@ -44,7 +44,7 @@ export const miner = createMiner<Env>({
   deadlineMs: 12_000,
   browser: true,
   async health(env) {
-    const meta = await readMeta(env.LISTS);
+    const meta = await loadMeta(env.LISTS);
     return { lists: { ipsum: meta.ipsum ? { entries: meta.ipsum.entries, age_hours: ageHours(meta.ipsum) } : null } };
   },
   async answer(params, env) {
@@ -69,17 +69,21 @@ export const miner = createMiner<Env>({
     if (target.scheme === "http:") notes.push("The link is plain http, not https.");
 
     const ipsum = await loadIpTable(env.LISTS, "ipsum");
-    const meta = await readMeta(env.LISTS);
-    if (!ipsum) throw unavailable("the IPsum list has not been loaded yet; try again shortly");
+    const meta = await loadMeta(env.LISTS);
+    // Without the list (KV unreachable on a fresh start) the other checks still run: what they flag is answered, what they
+    // do not flag is never called safe.
+    const unlisted = !ipsum;
     const age = ageHours(meta.ipsum);
     if (age !== null && age > STALE_HOURS) limits.push(`The IPsum copy is ${Math.round(age)} hours old; its refresh has not succeeded since.`);
-    sources.push({ name: FEEDS.ipsum.name, url: FEEDS.ipsum.page, date: meta.ipsum?.fetched_at, licence: FEEDS.ipsum.licence });
+    if (ipsum) sources.push({ name: FEEDS.ipsum.name, url: FEEDS.ipsum.page, date: meta.ipsum?.fetched_at, licence: FEEDS.ipsum.licence });
+    else limits.push("The IPsum list could not be read for this answer; only the other checks ran.");
 
     if (target.ip !== null) {
       if (isReserved(target.ip)) {
         checks.push({ check: "IPsum host check", ran: true, flagged: false, detail: "the host is a private or reserved address: no public feed lists it, and it cannot be judged from outside" });
         notes.push("The host is a private or reserved address.");
       } else {
+        if (!ipsum) throw unavailable("the IPsum list has not been loaded yet; try again shortly");
         const count = ipsum.get(target.ip);
         const hit = count >= LITERAL_MIN;
         checks.push({ check: "IPsum host check", ran: true, flagged: hit, detail: hit ? `the address is on at least ${count >= 3 ? 3 : 2} of IPsum's source blocklists` : "the address is not on IPsum's level-2 list (fewer than 2 source blocklists)" });
@@ -92,8 +96,9 @@ export const miner = createMiner<Env>({
       checks.push({ check: "Cloudflare security DNS", ran: true, flagged: dns.blocked, detail: dns.detail });
       if (dns.blocked) flags.push(`Cloudflare's security resolver blocks ${target.host} as malware or phishing`);
       if (dns.missing) notes.push(`${target.host} does not exist in DNS, so there is nothing to visit.`);
-      const listed = dns.addresses.map((a) => ({ a, n: ipsum.get(parseIpv4(a) ?? 0) })).filter((x) => x.n >= RESOLVED_MIN);
-      checks.push({
+      const listed = ipsum ? dns.addresses.map((a) => ({ a, n: ipsum.get(parseIpv4(a) ?? 0) })).filter((x) => x.n >= RESOLVED_MIN) : [];
+      if (!ipsum) checks.push({ check: "IPsum host check", ran: false, flagged: null, detail: "the list could not be read" });
+      else checks.push({
         check: "IPsum host check",
         ran: true,
         flagged: listed.length > 0,
@@ -102,6 +107,7 @@ export const miner = createMiner<Env>({
       if (listed.length) flags.push(`${target.host} resolves to ${listed[0].a}, which is on at least 3 blocklists aggregated by IPsum`);
     }
 
+    if (unlisted && flags.length === 0) throw unavailable("the IPsum list could not be read, so this link cannot be called safe; try again shortly");
     const safe = flags.length === 0;
     const reason = safe
       ? `No check flagged ${target.host}: ${checks.filter((c) => c.ran).length} checks ran and none found a listing or a deceptive link.${notes.length ? " " + notes.join(" ") : ""}`

@@ -6,7 +6,7 @@ import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts"
 import { checkDomain } from "../../../packages/feeds/src/doh.ts";
 import { isReserved } from "../../../packages/feeds/src/ipv4.ts";
 import type { KvStore } from "../../../packages/feeds/src/kv.ts";
-import { ageHours, FEEDS, loadIpTable, loadKev, readMeta, type FeedId, type Meta } from "../../../packages/feeds/src/lists.ts";
+import { ageHours, FEEDS, loadIpTable, loadKev, loadMeta, type FeedId, type Meta } from "../../../packages/feeds/src/lists.ts";
 import { parseIndicator, type Indicator } from "./logic.ts";
 
 export interface Env extends CoreEnv {
@@ -49,14 +49,14 @@ export const miner = createMiner<Env>({
   deadlineMs: 12_000,
   browser: true,
   async health(env) {
-    const meta = await readMeta(env.LISTS);
+    const meta = await loadMeta(env.LISTS);
     return {
       lists: Object.fromEntries((Object.keys(FEEDS) as FeedId[]).map((id) => [id, meta[id] ? { entries: meta[id]!.entries, age_hours: ageHours(meta[id]) } : null])),
     };
   },
   async answer(params, env) {
     const indicator = parseIndicator(requireText(params, "indicator", 2000));
-    const meta = await readMeta(env.LISTS);
+    const meta = await loadMeta(env.LISTS);
     const evidence: Evidence[] = [];
     const sources: Source[] = [];
     const limits = ["Absence from these feeds is not proof that an indicator is safe.", "Covered: IPv4 addresses, domains and URLs (by host), file hashes, CVE identifiers. Not covered: IPv6 and named actors."];

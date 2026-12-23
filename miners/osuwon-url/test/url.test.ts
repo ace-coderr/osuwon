@@ -126,6 +126,14 @@ test("a resolver or list that is down is a labelled retryable 503", async () => 
   assert.equal((await ask("http://8.8.8.8/", { down: true })).status, 200);
 });
 
+test("with no list to read, a link the other checks flag is still called unsafe, and no other link is called safe", async () => {
+  const flagged = await ask("https://paypal.com@example.com/", { kv: memoryKv() });
+  assert.equal(flagged.status, 200);
+  assert.equal(flagged.body.result.safe, false);
+  assert.ok(flagged.body.limits.some((l: string) => /IPsum list could not be read/.test(l)));
+  assert.equal((await ask("https://example.com/", { kv: memoryKv() })).status, 503);
+});
+
 test("a stale list is used and the answer says so; health shows the list", async () => {
   const kv = await loadedLists();
   const meta = JSON.parse(kv.data.get("meta:v1") as string);

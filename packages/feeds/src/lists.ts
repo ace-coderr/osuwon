@@ -177,8 +177,17 @@ async function remembered<T>(kv: KvStore, key: string, load: () => Promise<T | n
     value = null;
   }
   if (value) box.set(key, { at: Date.now(), value });
+  else if (hit) {
+    // KV did not answer: the copy already held goes on being used, and KV is asked again in a minute.
+    box.set(key, { at: Date.now() - MEMORY_MS + 60_000, value: hit.value });
+    return hit.value as T;
+  }
   return value;
 }
+
+/** The record of the lists, held like the lists themselves, so that answering reads nothing from KV most of the time. */
+export const loadMeta = async (kv: KvStore | undefined): Promise<Meta> =>
+  (kv ? await remembered(kv, "meta", async () => { const meta = await readMeta(kv); return Object.keys(meta).length ? meta : null; }) : null) ?? {};
 
 export const loadIpTable = (kv: KvStore | undefined, id: "ipsum" | "tor"): Promise<IpTable | null> =>
   kv ? remembered(kv, id, async () => { const b = await kv.get(KEYS[id], "arrayBuffer"); return b ? IpTable.from(b) : null; }) : Promise.resolve(null);

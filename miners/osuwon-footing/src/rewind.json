@@ -456,7 +456,8 @@
       "by": "The shop's own notice",
       "url": "https://help.noelleeming.co.nz/Help/s/article/security-breach",
       "date": "2026-11-30"
-     }
+     },
+     "why_missed": "Common Crawl held no product page of this shop before the cut-off: its 26 captures were category and other pages, and none of the ten read mentions Bazaarvoice. A widget added by the shop's tag manager would not show in a saved page."
     },
     {
      "shop": "babybunting.com.au",

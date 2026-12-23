@@ -70,3 +70,7 @@ A supplier's widget on a page shows that the shop used the supplier then. It doe
 
 The run finished on 23 December 2026 at 10:01 UTC. SHA-256 of the saved first result, committed before any confirmation was looked for:
 `05a3c27799e7a44633706faaa2e6bbaa3a84103a07699dd53fa41dd3f586b0aa`
+
+## The miss, looked at afterwards
+
+One confirmed shop on the blind list, Noel Leeming, was not found. Common Crawl held 26 captures of its pages before the cut-off (10 in CC-MAIN-2026-47, 16 in CC-MAIN-2026-43): category and other pages, and no product page. The ten read were read again, the same captures, and none mentions Bazaarvoice or carries its markup; all load a tag manager, and what a tag manager adds in a browser is not in a saved page. Neither the rule nor the score was changed.

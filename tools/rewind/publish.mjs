@@ -8,7 +8,11 @@ import { CRAWLS, INCIDENTS } from "./run.mjs";
 
 const CASES = {
   "yotpo-2026-12": { name: "Yotpo, December 2026", supplier: "Yotpo", aliases: ["yotpo"], rules: "RULES.md" },
-  "bazaarvoice-2026-11": { name: "Bazaarvoice, November 2026", supplier: "Bazaarvoice", aliases: ["bazaarvoice"], rules: "RULES-bazaarvoice.md" },
+  "bazaarvoice-2026-11": {
+    name: "Bazaarvoice, November 2026", supplier: "Bazaarvoice", aliases: ["bazaarvoice"], rules: "RULES-bazaarvoice.md",
+    // Looked at after the score, on the pages already read; neither the rule nor the score was changed for it.
+    why_missed: { "noelleeming.co.nz": "Common Crawl held no product page of this shop before the cut-off: its 26 captures were category and other pages, and none of the ten read mentions Bazaarvoice. A widget added by the shop's tag manager would not show in a saved page." },
+  },
 };
 const iso = (stamp) => `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T00:00:00Z`;
 
@@ -69,7 +73,7 @@ function main(folder, id = "yotpo-2026-12") {
     run_finished: result.finished,
     blind: groups.blind,
     trial: groups.trial,
-    confirmed_shops: named,
+    confirmed_shops: named.map((s) => (about.why_missed?.[s.shop] ? { ...s, why_missed: about.why_missed[s.shop] } : s)),
   };
   const file = new URL("../../miners/osuwon-footing/src/rewind.json", import.meta.url);
   const kept = JSON.parse(readFileSync(file, "utf8")).incidents;

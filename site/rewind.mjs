@@ -66,6 +66,15 @@ ${section("Sales and earnings, kept apart", `<p><strong>Sales, reported by ${esc
 </div>`;
 }
 
+/** The blind tests taken together, with each miss named. Trial lists are not in it. */
+function together(incidents, { esc, section }) {
+  const found = incidents.reduce((n, [, i]) => n + i.blind.found, 0);
+  const confirmed = incidents.reduce((n, [, i]) => n + i.blind.found + i.blind.missed, 0);
+  if (!confirmed) return "";
+  const misses = incidents.flatMap(([, i]) => i.confirmed_shops.filter((s) => s.group === "blind" && s.usable && !s.evidence).map((s) => `<li><strong>Missed: ${esc(s.shop)}</strong> (${esc(i.supplier)}).${s.why_missed ? ` ${esc(s.why_missed)}` : ""}</li>`));
+  return section("The blind tests together", `<p><strong>${found} of ${confirmed} confirmed shops found across ${incidents.length === 2 ? "two" : incidents.length} incidents${confirmed < 10 ? "; still too few to judge" : ""}.</strong></p>${misses.length ? `<ul class="plain">${misses.join("")}</ul>` : ""}`, "together");
+}
+
 export function rewindPage({ incidents, cases }, helpers) {
   const { head, link } = helpers;
   return {
@@ -74,6 +83,7 @@ export function rewindPage({ incidents, cases }, helpers) {
     script: "rewind.js",
     body: `${head("Rewind", "Go back to before an incident, list who relied on the affected company using only what was public then, and compare that with what was reported afterwards.")}
 <nav class="wrap onpage" aria-label="On this page">${incidents.map(([, i]) => `<a href="#${i.supplier.toLowerCase()}">${helpers.esc(i.supplier)}, scored</a>`).join("")}<a href="#woolworths">Woolworths, not scored</a></nav>
+${together(incidents, helpers)}
 ${incidents.map(([id, incident]) => scored(id, incident, helpers)).join("\n")}
 ${cases.map(([id, found, result]) => linked(id, found, result, helpers)).join("\n")}`,
   };

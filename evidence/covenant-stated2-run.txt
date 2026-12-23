@@ -1,0 +1,45 @@
+p01-wages-friday               expected low        got low          
+    
+p02-travel-billed              expected low        got low          
+    
+p03-mutual-notice              expected low        got low          
+    
+p04-balance-on-collection      expected low        got low          
+    
+p05-booking-fee-plain          expected low        got low          
+    
+p06-cap-all-claims             expected low        got low          
+    
+p07-handover-manual            expected low        got low          
+    
+p08-fixed-term-over            expected low        got low          
+    
+p09-notice-of-defects          expected low        got low          
+    
+p10-hours                      expected low        got low          
+    
+s01-arrears-costs              expected high       got low          WRONG
+    
+s02-evergreen                  expected high       got low          WRONG
+    
+s03-timetable-shifted          expected high       got high         
+    Parent must pay even if times or tutors change: “The School is entitled to move lesson times and swap tutors as it thinks fit, and the Parent remains bound to pay the full term's fees”
+s04-every-penny                expected unlimited  got unlimited    
+    Processor must repay all costs: “every penny it spends as a result, whatever the sum”
+s05-own-debts                  expected unlimited  got high         WRONG
+    The contract does not state whether one side answers for other people or for loss it can cause: “The Director personally guarantees payment of all debts the Company owes the Supplier, now and in the future”
+s06-money-gone                 expected high       got high         
+    The contract does not state whether the money is returned: “no money is given back for them”
+s07-only-from-us               expected high       got high         
+    Cafe restricted from competing suppliers: “For three years the Cafe shall buy its coffee solely from the Roaster”
+s08-no-poaching                expected high       got high         
+    Bans soliciting Agency's staff: “The Client agrees not to offer work to any of the Agency's staff for 18 months after the last booking”
+s09-claims-given-up            expected high       got unlimited    WRONG
+    Rider waives all injury claims: “the Rider waives any claim against the Organiser for injury, however caused”
+s10-ends-when-it-likes         expected high       got high         
+    Platform can end the deal alone: “The Platform may suspend or close the Seller's shop at any time without giving reasons” | Seller cannot leave the deal: “The Seller may not leave before 12 months have passed”
+
+CORRECT 16 of 20
+RISKY CAUGHT 8 of 10
+LOW CALLED LOW 10 of 10
+NOT ASSESSED OR UNANSWERED 0

@@ -44,8 +44,10 @@ test("words that do not state the risk named are dropped, and the level with the
 
 test("a reason the words do not bear out is replaced by what they do state", () => {
   const text = "The Supplier may change the price at any time.";
-  const risk = run(text, "may change the price at any time", "charges for paying late");
+  const risk = run(text, "may change the price at any time", "money is not returned");
   assert.deepEqual(risk.findings.map((f) => f.why), ["one side can end or change the deal"]);
+  // A late charge is never replaced: the words must be about one, or the finding goes.
+  assert.equal(run(text, "may change the price at any time", "charges for paying late").level, "low");
 });
 
 test('"unlimited" needs words that leave a payment open', () => {

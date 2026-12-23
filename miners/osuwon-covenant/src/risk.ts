@@ -1,6 +1,6 @@
 import { askJson, MISTRAL, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
 import { grounded } from "./claims.ts";
-import { reasonFor, statedKinds, statesNoMaximum } from "./stated.ts";
+import { cannotBeOpen, reasonFor, statedKinds } from "./stated.ts";
 import type { Clause } from "./logic.ts";
 
 /*
@@ -86,22 +86,24 @@ export function judge(reply: unknown[] | null, clauses: Clause[], contract: stri
     // A word or two is in almost any contract, so it shows nothing.
     if (wanted.split(" ").length < 3 || !whole.includes(wanted) || findings.some((f) => flat(f.quote) === wanted)) continue;
     const why = typeof e.why === "string" ? e.why.replace(/\s+/g, " ").replace(/[.;\s]+$/, "").trim().slice(0, 120) : "";
-    // The words quoted must state a risk. A quotation cut short of them is widened to its sentence, so what is shown says it.
+    // The words quoted must state the risk. A quotation cut short of it is widened to its sentence, so what is shown says it.
     const sentence = sentenceOf(contract, wanted, quote);
+    const reason = why ? plainWhy(why, contract) : "";
     let shown = quote;
     let kinds = statedKinds(shown, sentence);
-    if (!kinds.length && sentence.length <= 300) {
+    let said = reasonFor(reason, kinds);
+    if (said === null && sentence.length <= 300) {
       shown = sentence.replace(/^\s*(?:\d+(?:\.\d+)*[.)]\s+)?|[\s.;]+$/g, "");
       kinds = statedKinds(shown, sentence);
+      said = reasonFor(reason, kinds);
     }
-    if (!kinds.length) {
+    if (said === null) {
       unstated++;
       continue;
     }
     if (findings.some((f) => flat(f.quote) === flat(shown))) continue;
-    const said = why ? reasonFor(plainWhy(why, contract), kinds, shown) : "a term that exposes one side";
-    const level = e.level === "unlimited" && statesNoMaximum(shown, sentence) ? "unlimited" : "high";
-    findings.push({ quote: shown, why: grounded(said, shown, contract), level, clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
+    const level = e.level === "unlimited" && !cannotBeOpen(shown, sentence, reason) ? "unlimited" : "high";
+    findings.push({ quote: shown, why: said ? grounded(said, shown, contract) : "a term that exposes one side", level, clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
   }
   // The model named risks but none of them could be found in the text: that is no ground for saying "low" either.
   // A quotation that is in the text and states no risk does count: it was read, and there is no such risk there.

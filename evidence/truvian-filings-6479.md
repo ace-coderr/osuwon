@@ -13,3 +13,7 @@ describes SEC EDGAR and UK Companies House filings only.
 them, dated 14 December 2026: "Further update on criminal cyber incidents", marked price-sensitive. That matches the date of
 the filing we cite. It is a title in a list: it does not confirm the quoted sales figure. The service names asx.com.au as
 where it read this.
+
+**Later the same day, about 21:08 UTC.** The server had been timing out because it took 14 to 16 seconds to start through
+`npx`, against a limit of 30. It now starts from an installed copy of the same version (2.4.3) in 3 to 5 seconds. The
+running session still held the failed start, so the call had still not been made and nothing had been paid.

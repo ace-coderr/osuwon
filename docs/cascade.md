@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 275,
- "read_at": "2026-12-23T20:11:51.760Z"
+ "ttl": 246,
+ "read_at": "2026-12-23T21:16:08.331Z"
 }
 ```
 
@@ -82,12 +82,12 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "unknown",
-    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.219 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.21.23.232 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
    },
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 555 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -117,11 +117,11 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
   {
    "hostname": "www.bunnings.com.au",
    "record_type": "A",
-   "record": "172.64.149.17",
+   "record": "104.18.38.239",
    "provider": "Cloudflare",
    "region": "edge",
    "range": {
-    "prefix": "172.64.0.0/13",
+    "prefix": "104.16.0.0/13",
     "service": "CLOUDFLARE",
     "region": null
    }

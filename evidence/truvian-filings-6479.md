@@ -1,9 +1,9 @@
 # Truvian Filings (miner #6479) and Woolworths' notice of 14 December 2026
 
-23 December 2026. A record of what was and was not done.
+23 December 2026. A record of what was done, in order; the call was made at the end of the day.
 
-**The paid MCP call was not made.** The Telegraph MCP server did not start in that session (connection timeout), so nothing
-was paid and nothing is claimed as a second source. The Woolworths case cites only the filing we read.
+**At first the paid MCP call was not made.** The Telegraph MCP server did not start in that session (connection timeout), so
+nothing was paid and nothing was claimed as a second source.
 
 **Checked before any call.** `entity` and `period` are required; `question` and `query` are optional. The registered YAML
 describes SEC EDGAR and UK Companies House filings only.
@@ -17,3 +17,8 @@ where it read this.
 **Later the same day, about 21:08 UTC.** The server had been timing out because it took 14 to 16 seconds to start through
 `npx`, against a limit of 30. It now starts from an installed copy of the same version (2.4.3) in 3 to 5 seconds. The
 running session still held the failed start, so the call had still not been made and nothing had been paid.
+
+**The paid call, 21:12 UTC.** Made once through the MCP, $0.01, and it succeeded: see section 12 of
+[MCP_EVIDENCE.md](../MCP_EVIDENCE.md). The case now cites it for the title and date of the 14 December notice, credited to
+MrNetwork. The match is by date and subject: of the four announcements listed for that day, only this one is about the cyber
+incidents, and the title in our own reading had not been recorded.

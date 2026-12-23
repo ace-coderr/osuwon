@@ -538,3 +538,19 @@ One direct call each to two miners that had become live, at 08:47 UTC, $0.02 in 
 |---|---|---|---|---|---|---|---|---|---|
 | C5 | osuwon-covenant (6718) | CONTRACT_OBLIGATION_AUDIT_GENERAL | contract: `Harbour Bakery Pty Ltd shall deliver 200 loaves to Quay Cafe each Monday by 7am. Quay Cafe shall pay AUD 640 within 14 days of each invoice. Either party may end this agreement with 30 days written notice. Performance record: all Monday deliveries in November 2026 arrived before 7am. Quay Cafe paid the 2 November invoice on 25 November 2026.` | `verdict: Partially compliant`: deliveries met; payment due 2026-11-16, done 2026-11-25, met late; termination not listed as missing; risk low | a direct call, so none | $0.01 | `0xf426e0088733fb8769cc39162686f1c19017ff2a371ca00b19f22946ff2ace40` | `0x13afa3a6d78223a163f6a2710b7159f5279d73bcef7c60205272a053e8336c69` | 256 |
 | V1 | osuwon-cert (6896) | SSL_VERIFICATION_CERT | host: `expired.badssl.com` | `certificate_valid: false`: the certificate expired on 2015-04-12; issuer COMODO RSA Domain Validation Secure Server CA | a direct call, so none | $0.01 | `0x789c017aa7e020d7145c1b39580e7acbb6b0a7055c54420d041c435f80432587` | `0x792dc48dc6c3e17c80e6f7357d17715a4baeef96c412d17dcae32df3063cd94a` | 256 |
+
+## 12. Another team's miner, used for a real check (2026-12-23, epoch 260)
+
+One direct call, $0.01, at 21:12 UTC, to MrNetwork's Truvian Filings (6479, `truvian-filings`,
+REGULATORY_FILING_MONITOR_GENERAL). Tool `telegraph_ask_miner`, the miner named by slug (not ranked routing), server 2.4.3,
+node `devnode.telegraphprotocol.com`, the same wallet and escrow as section 6. Why: the Woolworths case quotes a notice of
+14 December 2026, and we wanted a second listing of it.
+
+- Input: `GET /monitor`, `entity=Woolworths Group`, `period=2026-12-01 to 2026-12-20`
+- Answer: 8 ASX announcements, 3 price-sensitive. For 14 December: "Further update on criminal cyber incidents",
+  price-sensitive, 09:17 Sydney time, 2 pages, and three notices about securities.
+- receipt_hash `0xf31764b5b92ee101f46eeddc1375fdf27688e253766aeeab5f4cdecc5fe4da32`
+- signal_hash `0xaee3e10100d803cec72a011c0173903d4520809115b0144c796b3da8b0354bda`
+
+Used for the title and date only. It does not confirm the quoted sales figure, and the listing names asx.com.au as where it
+was read. The miner's registered YAML describes SEC EDGAR and UK Companies House only; this answer was about the ASX.

@@ -412,6 +412,14 @@ test("an unknown incident is not available, and a bad date is refused", async ()
   assert.equal((await from("/footing?incident=x&domains=a.org")).res.status, 400);
 });
 
+test("the second listing of the Woolworths notice is credited for its title and date only", () => {
+  const [, found] = findCase("woolworths-2026-12")!;
+  const also = found.company_reported.also_listed!;
+  assert.equal(also.date, found.company_reported.date);
+  assert.match(also.by, /MrNetwork/);
+  assert.match(also.confirms, /title and date only, not the quoted figure/);
+});
+
 test("the Woolworths case is labelled, unscored, and shows the links with no later report", () => {
   const [id, found] = findCase("woolworths-2026-12")!;
   const r = linkCase(id, found, "2026-12-31");

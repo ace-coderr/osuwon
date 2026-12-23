@@ -118,7 +118,11 @@ export interface LinkCase {
   aliases: string[];
   cutoff: string;
   cutoff_basis: string;
-  company_reported: { by: string; date: string; measure: string; quote: string; url: string };
+  company_reported: {
+    by: string; date: string; measure: string; quote: string; url: string;
+    /** A second listing of the same notice, for what it confirms and no more. */
+    also_listed?: { by: string; title: string; date: string; read: string; confirms: string };
+  };
   /** By link id. A link with none here is unknown. */
   later_reports: Partial<Record<string, LaterReport>>;
   later_reports_checked: string;

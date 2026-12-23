@@ -1,0 +1,48 @@
+Run once on 2026-12-23 against a local Worker (wrangler dev, the deployed models) with the rule as committed just before this run.
+q01-catering-paid-late         expected low        got low          
+    
+q02-translation                expected low        got low          
+    
+q03-scaffold-hire              expected low        got low          
+    
+q04-school-bus                 expected low        got low          
+    
+q05-painting                   expected low        got low          
+    
+q06-software-seats             expected low        got low          
+    
+q07-flowers-weekly             expected low        got low          
+    
+q08-survey-report              expected low        got low          
+    
+q09-room-booked                expected low        got low          
+    
+q10-recipe-book                expected low        got low          
+    
+t01-monthly-uplift             expected high       got high         
+    charges for paying late: “Any sum still owing after the due date grows by 3% on the first of every month until it is cleared”
+t02-silence-renews             expected high       got high         
+    contract renews automatically: “Silence is treated as agreement to a new 12 month term, which begins the day after the old one ends, unless notice reached us 60 days earlier”
+t03-rates-as-posted            expected high       got high         
+    Customer must accept any rate increase: “The Storage Company is free to reset its rates from time to time, and the Customer accepts each new rate once it is posted online”
+t04-whole-bill                 expected unlimited  got unlimited    
+    Contractor pays all harm to neighbors: “The Contractor shall foot the whole bill for any harm to neighbouring property, without limit”
+t05-kept-deposit               expected high       got high         
+    The contract does not state whether the money is returned: “the Studio holds on to the SGD 500 deposit”
+t06-hold-harmless              expected unlimited  got unlimited    
+    Exhibitor must cover all Organiser's claims: “The Exhibitor shall hold the Organiser harmless against all claims arising from anything on the Exhibitor's stand”
+t07-exclusive-agent            expected high       got high         
+    Bans competing with the Press: “For two years the Author shall offer manuscripts to no publisher other than the Press”
+t08-design-owned               expected high       got high         
+    Designer gives up rights: “All rights in the logo pass to the Client on signature, and the Designer may never use it again, even in a portfolio”
+t09-end-on-a-day               expected high       got high         
+    Model cannot leave the deal: “The Model may not withdraw once booked” | Agency can end the deal alone: “The Agency may end the Model's booking on one day's notice”
+t10-others-debts               expected high       got high         
+    Must repay another's loan: “Each member of the group stands behind the others' loans, and must repay up to KES 90,000 if another member does not”
+
+CORRECT 20 of 20
+RISKY CAUGHT 10 of 10
+LOW CALLED LOW 10 of 10
+NOT ASSESSED OR UNANSWERED 0
+
+The same model replies judged by the previous code: 17 of 20 (three ordinary contracts called high), 10 of 10 risky caught.

@@ -1,9 +1,11 @@
 import { askJson, MISTRAL, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
+import { grounded } from "./claims.ts";
 import type { Clause } from "./logic.ts";
 
 /*
  * The risk level is a language model's judgement against a short, general checklist. Every risk it names must quote the words
  * behind it; a quotation that is not in the text is dropped. "low" is only ever said when the model was asked and named nothing.
+ * The model's reason is then held to the contract's own words (claims.ts).
  */
 export const RISK_TASK =
   "Judge whether the contract has terms that expose a party. Checklist: " +
@@ -68,7 +70,7 @@ export function judge(reply: unknown[] | null, clauses: Clause[], contract: stri
     // A word or two is in almost any contract, so it shows nothing.
     if (wanted.split(" ").length < 3 || !whole.includes(wanted) || findings.some((f) => flat(f.quote) === wanted)) continue;
     const why = typeof e.why === "string" ? e.why.replace(/\s+/g, " ").replace(/[.;\s]+$/, "").trim().slice(0, 120) : "";
-    findings.push({ quote, why: why ? plainWhy(why, contract) : "a term that exposes one side", level: e.level === "unlimited" ? "unlimited" : "high", clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
+    findings.push({ quote, why: why ? grounded(plainWhy(why, contract), quote, contract) : "a term that exposes one side", level: e.level === "unlimited" ? "unlimited" : "high", clause: clauses.find((c) => flat(c.text).includes(wanted))?.id });
   }
   // The model named risks but none of them could be found in the text: that is no ground for saying "low" either.
   if (!findings.length) return reply.length ? notAssessed() : { level: "low", reasons: [], findings: [] };
@@ -86,7 +88,9 @@ export const riskSentence = (risk: Risk): string => {
   const all = [...whys, ...risk.reasons.filter((r) => !r.includes(": “"))].join("; ");
   if (risk.level === "not assessed") return "Risk: not assessed.";
   if (risk.level === "low") return "Risk: low; an AI model checked the text and found no one-sided or uncapped term.";
-  return risk.level === "unlimited" ? `Risk: unlimited; ${all}, so the exposure is open-ended.` : `Risk: high; ${all}.`;
+  // "Open-ended" is said only where the contract itself says there is no limit, not where it merely states none.
+  const open = risk.findings.some((f) => f.level === "unlimited" && /\bno maximum\b|\bunlimited\b|\buncapped\b/i.test(f.why));
+  return risk.level === "unlimited" ? `Risk: unlimited; ${all}${open ? ", so the exposure is open-ended" : ""}.` : `Risk: high; ${all}.`;
 };
 
 /** Ask the model. Any failure, an unusable reply included, gives "not assessed". */

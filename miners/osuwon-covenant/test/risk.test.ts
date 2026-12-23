@@ -13,7 +13,7 @@ test("a risk is kept only if the words it quotes are in the contract", () => {
   assert.equal(risk.level, "high");
   assert.equal(risk.findings.length, 1);
   assert.equal(risk.findings[0].clause, clauses[1].id);
-  assert.match(riskSentence(risk), /^Risk: high; the Landlord alone can end the lease\.$/);
+  assert.match(riskSentence(risk), /^Risk: high; the Landlord can end the lease\.$/);
   // Curly quotation marks, case and spacing are not a difference.
   assert.equal(judge([named("\u201CMay end this  lease at any time on seven days\u2019 notice.\u201D", "unlimited")], clauses, TEXT).level, "unlimited");
 });
@@ -40,8 +40,8 @@ test("the answer carries the level, the quotation and the clause it is in", asyn
   const body = await audit(says(JSON.stringify({ risks: [named("may end this lease at any time")] })));
   assert.equal(body.result.risk.level, "high");
   assert.match(body.result.risk.reasons[0], /“may end this lease at any time”$/);
-  assert.match(body.result.summary, /Risk: high; the Landlord alone can end the lease\.$/);
-  assert.deepEqual(body.result.risks.map((r: any) => r.flags), [["The Landlord alone can end the lease"]]);
+  assert.match(body.result.summary, /Risk: high; the Landlord can end the lease\.$/);
+  assert.deepEqual(body.result.risks.map((r: any) => r.flags), [["The Landlord can end the lease"]]);
   assert.ok((await audit(says('{"risks":[]}'))).result.summary.includes("Risk: low;"));
 });
 

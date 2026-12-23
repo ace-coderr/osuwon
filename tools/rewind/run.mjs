@@ -1,13 +1,18 @@
 // Rewind: which shops' pages, captured before an incident was announced, loaded the supplier later affected.
 // Reads Common Crawl by byte range. Keeps facts only (domain, capture time, crawl, host seen, URL), never a page.
-// Usage: node tools/rewind/run.mjs <private folder holding list.txt and trial.txt>. The rules are in RULES.md.
+// Usage: node tools/rewind/run.mjs <private folder holding list.txt and trial.txt> [case]. The rules are in RULES.md and
+// RULES-bazaarvoice.md; without a case it is the first one, Yotpo.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
-export const CUTOFF = "20261210000000";
-export const CRAWLS = ["CC-MAIN-2026-47", "CC-MAIN-2026-43"]; // newest first; both announced before the cut-off
+export const CRAWLS = ["CC-MAIN-2026-47", "CC-MAIN-2026-43"]; // newest first; both announced before every cut-off below
+export const INCIDENTS = {
+  "yotpo-2026-12": { cutoff: "20261210000000", domain: "yotpo.com" },
+  "bazaarvoice-2026-11": { cutoff: "20261124000000", domain: "bazaarvoice.com" },
+};
+export const CUTOFF = INCIDENTS["yotpo-2026-12"].cutoff;
 const BASE = "https://data.commoncrawl.org/";
 const AGENT = "research-client/1.0";
 const GAP_MS = 600;
@@ -16,12 +21,13 @@ const PAGES = 5;
 export const surt = (domain) => domain.split(".").reverse().join(",");
 
 /** Supplier hosts a page points at. Only a subdomain other than www counts; a link to the company's own site does not. */
-export function detect(body) {
+export function detect(body, domain = "yotpo.com") {
   const hosts = new Set();
   let linkOnly = false;
-  for (const m of body.matchAll(/(?:\/\/|\\\/\\\/|%2F%2F)((?:[a-z0-9-]+\.)*yotpo\.com)(?![a-z0-9-]|\.[a-z0-9])/gi)) {
+  const pattern = new RegExp(`(?:\\/\\/|\\\\\\/\\\\\\/|%2F%2F)((?:[a-z0-9-]+\\.)*${domain.replace(/\./g, "\\.")})(?![a-z0-9-]|\\.[a-z0-9])`, "gi");
+  for (const m of body.matchAll(pattern)) {
     const host = m[1].toLowerCase();
-    if (host === "yotpo.com" || host === "www.yotpo.com") linkOnly = true;
+    if (host === domain || host === `www.${domain}`) linkOnly = true;
     else hosts.add(host);
   }
   return { hosts: [...hosts].sort(), linkOnly };
@@ -77,7 +83,7 @@ async function probe(path, from, to) {
 }
 
 /** Captures of a domain in one crawl: status 200, HTML, before the cut-off. At most the first four index blocks are read. */
-export async function captures(crawl, domain) {
+export async function captures(crawl, domain, cutoff = CUTOFF) {
   const folder = `cc-index/collections/${crawl}/indexes/`;
   const cluster = `${folder}cluster.idx`;
   if (!sizes.has(cluster)) sizes.set(cluster, Number((await request(cluster, { method: "HEAD" })).headers.get("content-length")));
@@ -102,26 +108,26 @@ export async function captures(crawl, domain) {
       if (!line.startsWith(`${key})`) && !line.startsWith(`${key},www)`)) continue;
       const ts = line.split(" ")[1];
       const c = JSON.parse(line.slice(line.indexOf("{")));
-      if (ts < CUTOFF && c.status === "200" && String(c.mime).includes("html")) found.push({ ...c, ts });
+      if (ts < cutoff && c.status === "200" && String(c.mime).includes("html")) found.push({ ...c, ts });
     }
   }
   return found;
 }
 
-async function shop(domain) {
+async function shop(domain, incident) {
   const out = { domain, detected: false, pages_read: 0, link_only: false, crawls: [] };
   for (const crawl of CRAWLS) {
     const seen = { crawl, captures: 0, pages: [] };
     out.crawls.push(seen);
     try {
-      const list = await captures(crawl, domain);
+      const list = await captures(crawl, domain, incident.cutoff);
       seen.captures = list.length;
       for (const c of pick(list)) {
         const page = { captured: c.ts, url: c.url, read: false };
         seen.pages.push(page);
         try {
           const record = gunzipSync(await range(c.filename, Number(c.offset), Number(c.offset) + Number(c.length) - 1));
-          const found = detect(bodyOf(record));
+          const found = detect(bodyOf(record), incident.domain);
           page.read = true;
           out.pages_read++;
           out.link_only ||= found.linkOnly;
@@ -141,17 +147,20 @@ async function shop(domain) {
   return out;
 }
 
-async function main(folder) {
+async function main(folder, id = "yotpo-2026-12") {
+  const incident = INCIDENTS[id];
+  if (!incident) throw new Error(`unknown case ${id}`);
   const file = join(folder, "first-result.json");
-  const result = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { cutoff: CUTOFF, crawls: CRAWLS, started: new Date().toISOString(), lists: {}, blind: [], trial: [] };
+  const result = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { incident: id, cutoff: incident.cutoff, crawls: CRAWLS, started: new Date().toISOString(), lists: {}, blind: [], trial: [] };
   if (result.finished) throw new Error("this has already been run; the first result is kept as it is");
+  if (result.cutoff !== incident.cutoff) throw new Error("this folder holds a run of another case");
   for (const [group, name] of [["blind", "list.txt"], ["trial", "trial.txt"]]) {
     const bytes = readFileSync(join(folder, name));
     result.lists[group] = { sha256: createHash("sha256").update(bytes).digest("hex") };
     const domains = bytes.toString("utf8").split(/\s+/).filter(Boolean);
     const done = new Set(result[group].map((s) => s.domain));
     for (const domain of domains.filter((d) => !done.has(d))) {
-      result[group].push(await shop(domain));
+      result[group].push(await shop(domain, incident));
       writeFileSync(file, `${JSON.stringify(result, null, 1)}\n`);
       console.log(`${group} ${result[group].length}/${domains.length}`); // names stay out of the log
     }
@@ -165,4 +174,4 @@ async function main(folder) {
   console.log("first result sha256", createHash("sha256").update(readFileSync(file)).digest("hex"));
 }
 
-if (process.argv[1]?.endsWith("run.mjs") && process.argv[2]) await main(process.argv[2]);
+if (process.argv[1]?.endsWith("run.mjs") && process.argv[2]) await main(process.argv[2], process.argv[3]);

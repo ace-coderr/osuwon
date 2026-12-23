@@ -49,6 +49,8 @@ The website is answered for each web name apart. `provider` also takes one regio
 
 A path keeps one direction and each step reads it out ("A relies on B", or "A sells to B"). A supplier's other customers and a customer's other suppliers are not followed. Ended links are listed, not followed. The effect of a disruption is `unknown` unless a source states it, with the question that needs answering. Every answer shows how many links are held. For a named service only `relies_on_it` is answered.
 
+An organisation carries an optional `lei` where one has been checked against GLEIF's own API (LEI data is CC0, read through that API as GLEIF's terms ask): Woolworths Group, Endeavour Group and Inghams Group, whose registration GLEIF lists as lapsed, which the answer says. The three identifiers were suggested by Anthony (Countersign).
+
 ## Rewind
 `incident` returns a result saved from one run; nothing is looked up when asked. There are two scored cases, `yotpo-2026-12` and `bazaarvoice-2026-11`, each run once. `tools/rewind/RULES.md` and `tools/rewind/RULES-bazaarvoice.md` were committed before their runs and each fixes the cut-off, the pages read, the detection rule, the shop lists (by hash) and the score. `as_of` shows only evidence whose Common Crawl release had been published by that date. Shops confirmed by a public source are named with the page seen and the confirmation; all others are only counted. An unknown incident gets `available: false` and "Not available".
 

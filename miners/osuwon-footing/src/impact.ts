@@ -23,7 +23,16 @@ export interface Dataset {
   version: string;
   checked?: string;
   entities?: Record<string, string[]>;
+  /** Legal Entity Identifiers, by organisation name, each checked at GLEIF's API on the date given. */
+  lei?: Record<string, Lei>;
   links: Link[];
+}
+export interface Lei {
+  code: string;
+  legal_name: string;
+  /** GLEIF's registration status. "LAPSED" means the record has not been renewed, so its details may be out of date. */
+  registration: string;
+  checked: string;
 }
 export const DATASET = dataset as unknown as Dataset;
 
@@ -73,6 +82,7 @@ type Side = "relies on it" | "sells to it";
 export interface Exposed {
   order: number;
   organisation: string;
+  lei?: string;
   /** For each step, how it reads: "A relies on B" down one side, "A sells to B" up the other. A path never turns round. */
   path: (Step & { reads: string })[];
   supplies: string;
@@ -113,6 +123,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
       out.push({
         order: full.length,
         organisation: to,
+        ...(data.lei?.[to] && { lei: data.lei[to].code }),
         path: full.map((p) => ({ ...step(p), reads: down ? `${p.customer} relies on ${p.supplier}` : `${p.supplier} sells to ${p.customer}` })),
         supplies: l.supplies,
         effect: stated?.quote ?? "unknown",
@@ -152,11 +163,12 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
       : `${name}. ${words("Relies on it", relies)}${matched_as === "service" ? "" : ` ${words("Sells to it", sells)}`} A link does not show that a disruption reaches either side; its effect is unknown where no source says.`;
 
   const ids = new Set<string>();
-  const nodes: { id: string; type: "organisation" | "service"; name: string }[] = [];
+  const nodes: { id: string; type: "organisation" | "service"; name: string; lei?: string }[] = [];
   const links: { from: string; to: string; relation: string; strength: string; group: Side }[] = [];
   const node = (n: string, type: "organisation" | "service") => {
     const id = `${type === "service" ? "service" : "org"}:${key(n)}`;
-    if (!ids.has(id)) nodes.push({ id, type, name: n }), ids.add(id);
+    const lei = type === "organisation" ? data.lei?.[n]?.code : undefined;
+    if (!ids.has(id)) nodes.push({ id, type, name: n, ...(lei && { lei }) }), ids.add(id);
     return id;
   };
   if (name) node(name, matched_as === "service" ? "service" : "organisation");
@@ -174,6 +186,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
     recognised: matched_as !== null,
     matched_as,
     name,
+    ...(organisation && data.lei?.[organisation] && { lei: data.lei[organisation].code, lei_record: data.lei[organisation] }),
     depth,
     reason,
     relies_on_it: relies,

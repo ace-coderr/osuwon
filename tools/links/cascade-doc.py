@@ -66,6 +66,9 @@ Inputs: `domains`, `provider`, `duration` (`24h`, `7d`, `30d`). Every result is 
 A domain and its `www` name can sit with different providers, so each is read and every record and map link carries its `hostname`. Builder **onchaindc** pointed this out on `bunnings.com.au`: the apex answers at an address they report as Azure, while `www` goes to Cloudflare. The miner now shows both. It reports the apex as `unknown`, because Azure's address list is not used (Microsoft's terms do not clearly allow it); the Azure reading is onchaindc's, not this miner's.
 
 {block("footing", "/footing?domains=bunnings.com.au", {"web_addresses": [{k: r.get(k) for k in ("hostname", "record_type", "record", "provider", "region", "range", "note") if r.get(k) is not None} for r in split["result"]["organisations"][0]["records"] if r["record_type"] in ("A", "AAAA")]})}
+### Legal Entity Identifiers
+An organisation carries `lei` where one was checked against GLEIF's API (CC0): Woolworths Group, Endeavour Group and Inghams Group, whose registration is listed as lapsed. **Anthony** (Countersign) suggested the three identifiers.
+
 ### One AWS region, such as Sydney
 `provider=AWS Sydney` counts only addresses AWS itself lists in `ap-southeast-2`. A site behind a CDN may still run on AWS Sydney unseen, so "none found" is not "safe". Addresses are matched to the ranges AWS and Cloudflare publish; CDN and global ranges are `edge`, never a city.
 

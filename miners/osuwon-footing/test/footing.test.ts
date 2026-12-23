@@ -539,3 +539,12 @@ test("AAAA is read for up to four domains, and the calls stay within the allowan
     assert.ok(asked.length <= 46, `${n} domains made ${asked.length} calls`);
   }
 });
+
+test("an organisation carries its LEI where GLEIF confirmed one, and a lapsed registration is said", () => {
+  const r = impact("Inghams Group");
+  assert.equal(r.name, "Inghams");
+  assert.equal(r.lei, "529900ZZ4VRHSGVBNE41");
+  assert.equal(r.lei_record!.registration, "LAPSED");
+  assert.equal(impact("Woolworths").map.nodes.find((n) => n.name === "Endeavour Group")!.lei, "254900JAN9FOLMWAD533");
+  assert.equal("lei" in impact("Bunnings"), false);
+});

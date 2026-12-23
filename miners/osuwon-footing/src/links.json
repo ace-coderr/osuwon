@@ -1,5 +1,5 @@
 {
- "version": "2026-12-23.1",
+ "version": "2026-12-23.2",
  "links": [
   {
    "id": "ww-relex",
@@ -673,7 +673,13 @@
   }
  ],
  "checked": "2026-12-22",
+ "lei": {
+  "Woolworths Group": { "code": "QNWEWQBS7HP85QHXQL92", "legal_name": "WOOLWORTHS GROUP LIMITED", "registration": "ISSUED", "checked": "2026-12-23" },
+  "Endeavour Group": { "code": "254900JAN9FOLMWAD533", "legal_name": "ENDEAVOUR GROUP LIMITED", "registration": "ISSUED", "checked": "2026-12-23" },
+  "Inghams": { "code": "529900ZZ4VRHSGVBNE41", "legal_name": "INGHAMS GROUP LIMITED", "registration": "LAPSED", "checked": "2026-12-23" }
+ },
  "entities": {
+  "Inghams": ["inghams group", "inghams group limited"],
   "Woolworths Group": [
    "woolworths",
    "woolworths group limited"

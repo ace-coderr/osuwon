@@ -28,6 +28,16 @@ one-sided duties. It must quote the words behind each risk; a quotation that is 
 `unlimited`, `high` or `low`. `low` is said only when the model named nothing. If the model cannot answer, or nothing it
 quoted can be found, the summary says `Risk: not assessed` and the `risk` field is left out.
 
+The model's short reason for a risk may claim no more than the contract's words say (`src/claims.ts`, rules, no model). A party
+is said to be unable to leave, cancel or terminate only where the contract bars it. A clause that only renews by itself is said
+to renew, and where nothing is written about ending it, that the contract does not state whether or how it can be cancelled.
+The same holds for no maximum (otherwise "no stated maximum"), no notice, money not returned, exclusivity, permanence, "only one
+side may end it" and any other "cannot". Levels and quotations are not touched. The rules read English wording patterns, so an
+unusual way of putting a bar or a claim can slip past them.
+
+Checked 2026-12-23 on 20 new contracts with expected levels and permitted claims committed first
+([record](../../evidence/covenant-wording-run.txt)).
+
 A contract with more than 10 duties, more than one model reply holds, is read by rule from its "shall", "must" and
 "will" sentences, and the answer says so.
 

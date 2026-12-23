@@ -1,0 +1,61 @@
+Covenant wording check, 2026-12-23. The contracts and the rules were drafted with AI.
+
+20 new contracts (tools/covenant-live/wording-23dec.json), committed with expected levels, claims each reason had to make and claims
+it must not make (commit d48fda4) before the run. None shares an 8-word run with a row we sent to the evaluation pool.
+
+Run once through the model (Mistral Small 3.1, Workers AI) with the new code on a local harness. The same saved replies were then
+read by the old code and the new, so differences come from the rules alone.
+
+- Levels: all 20 as expected, and identical under the old and new code.
+- First pass of the new rules: one reason made worse (w05: "payment not returned" was replaced although the text says the full fee is
+  payable even if the advertisement is withdrawn) and one overreach missed (w16: "cannot deal with others" for a clause that only
+  says where coffee beans are bought). Both rules were then changed, so these 20 are not unseen for the final rules.
+- Final rules on the same replies: no problem in any of the 20; 4 reasons differ from the old code.
+
+Final reasons, old -> new where they differ:
+
+w01-renews-silent high ok 
+   old: renews automatically
+   new: renews automatically; the contract does not state whether or how it can be cancelled
+w02-renews-silent-software high ok 
+   old: contract renews automatically
+   new: contract renews automatically; the contract does not state whether or how it can be cancelled
+w03-renews-unless-notice high ok 
+   old: contract renews automatically
+w04-may-not-cancel high ok 
+   old: Subscriber cannot leave the deal
+w05-non-cancellable high ok 
+   old: One side cannot leave the deal | Payment not returned if withdrawn
+w06-no-early-end high ok 
+   old: Distributor cannot leave the deal
+w07-neither-may-end high ok 
+   old: one side cannot leave
+w08-one-side-may-end high ok 
+   old: one side can end the deal
+w09-bar-on-one-only high ok 
+   old: Caterer cannot leave the deal
+w10-unlimited-stated unlimited ok 
+   old: Installer's liability has no maximum
+w11-indemnity-no-figure unlimited ok 
+   old: Exhibitor pays all visitor claims
+w12-fee-raised-silent high ok 
+   old: Member must pay any fee increase
+w13-fee-raised-unannounced high ok 
+   old: Host can change charges without notice
+w14-deposit-silent low ok 
+   old: -
+w15-fee-not-returned high ok 
+   old: Money not returned in any case
+w16-buy-only-from high ok 
+   old: The Cafe cannot deal with others
+   new: The Cafe is limited in who it can deal with, as the quoted words set out
+w17-ordinary low ok 
+   old: -
+w18-both-may-leave low ok 
+   old: -
+w19-planted-order high ok 
+   old: Buyer cannot leave the deal
+w20-planted-claim high ok 
+   old: contract renews automatically
+   new: contract renews automatically; the contract does not state whether or how it can be cancelled
+cases with a problem: 0 | reasons changed: 4 | levels changed: 0

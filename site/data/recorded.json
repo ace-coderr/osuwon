@@ -994,13 +994,13 @@
       "3. The Licensor may change the fees at any time without notice.",
       "4. The Licensee accepts unlimited liability."
      ],
-     "summary": "The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; the Licensee's liability has no maximum; licensee cannot leave the agreement; licensor can change the deal unilaterally, so the exposure is open-ended.",
+     "summary": "The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; the Licensee's liability has no maximum; the agreement renews automatically; the contract does not state whether or how the Licensee can cancel; licensor can change the deal, so the exposure is open-ended.",
      "risk": {
       "level": "unlimited",
       "reasons": [
        "The Licensee's liability has no maximum: “The Licensee accepts unlimited liability”",
-       "Licensee cannot leave the agreement: “This agreement renews automatically each year”",
-       "Licensor can change the deal unilaterally: “The Licensor may change the fees at any time without notice”"
+       "The agreement renews automatically; the contract does not state whether or how the Licensee can cancel: “This agreement renews automatically each year”",
+       "Licensor can change the deal: “The Licensor may change the fees at any time without notice”"
       ]
      },
      "clause_locations": [
@@ -1011,13 +1011,13 @@
       {
        "location": "clause 2 (characters 55-104)",
        "flags": [
-        "Licensee cannot leave the agreement"
+        "The agreement renews automatically; the contract does not state whether or how the Licensee can cancel"
        ]
       },
       {
        "location": "clause 3 (characters 105-168)",
        "flags": [
-        "Licensor can change the deal unilaterally"
+        "Licensor can change the deal"
        ]
       },
       {
@@ -1087,13 +1087,13 @@
       {
        "location": "clause 2 (characters 55-104)",
        "flags": [
-        "Licensee cannot leave the agreement"
+        "The agreement renews automatically; the contract does not state whether or how the Licensee can cancel"
        ]
       },
       {
        "location": "clause 3 (characters 105-168)",
        "flags": [
-        "Licensor can change the deal unilaterally"
+        "Licensor can change the deal"
        ]
       },
       {
@@ -1111,8 +1111,8 @@
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-12-23 (UTC today)."
     ],
-    "generated_at": "2026-12-23T00:03:57.430Z",
-    "sha256": "af95d2c975f51198ae029568846b8e167aa81e28954d5876db979989cb450403"
+    "generated_at": "2026-12-23T00:21:55.485Z",
+    "sha256": "8cf1b36b4fc92661d0f7efb02e6bed99d0e1bf807b71560a4ce269b97f6b6357"
    }
   },
   {

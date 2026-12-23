@@ -1,6 +1,6 @@
 # Osuwon miners for a dependency tool
 
-Written for builders of tools that map who depends on what, and what a disruption could reach. Replies below were read from the live endpoints on 22 December 2026 and are cut to the fields named; each full reply also has `sources`, `limits`, `generated_at` and a `sha256` receipt. Browsers may call Footing directly (CORS).
+Written for builders of tools that map who depends on what, and what a disruption could reach. Replies below were read from the live endpoints on 23 December 2026 and are cut to the fields named; each full reply also has `sources`, `limits`, `generated_at` and a `sha256` receipt. Browsers may call Footing directly (CORS).
 
 **A dependency is possible exposure, not evidence of an attack, outage or loss.**
 
@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 197,
- "read_at": "2026-12-22T23:29:01.064Z"
+ "ttl": 51,
+ "read_at": "2026-12-23T09:12:20.279Z"
 }
 ```
 
@@ -70,7 +70,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
 ```json
 {
  "label": "simulated",
- "summary": "Simulated outage of Akamai lasting 7 days, on the stated assumptions. In the simulation, name lookup would fail for homeaffairs.gov.au. The website would be unreachable for nab.com.au and homeaffairs.gov.au. Incoming email would not be delivered for homeaffairs.gov.au.",
+ "summary": "Simulated outage of Akamai lasting 7 days, on the stated assumptions. In the simulation, name lookup would fail for homeaffairs.gov.au. The website would be unreachable at www.nab.com.au, homeaffairs.gov.au and www.homeaffairs.gov.au. Incoming email would not be delivered for homeaffairs.gov.au.",
  "first_organisation": {
   "domain": "nab.com.au",
   "services": [
@@ -81,8 +81,13 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    },
    {
     "service": "website",
+    "exposure": "unknown",
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.21.23.232 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+   },
+   {
+    "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 906 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 59 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -91,6 +96,79 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    }
   ]
  }
+}
+```
+
+### Apex and www, apart
+A domain and its `www` name can sit with different providers, so each is read and every record and map link carries its `hostname`. Builder **onchaindc** pointed this out on `bunnings.com.au`: the apex answers at an address they report as Azure, while `www` goes to Cloudflare. The miner now shows both. It reports the apex as `unknown`, because Azure's address list is not used (Microsoft's terms do not clearly allow it); the Azure reading is onchaindc's, not this miner's.
+
+```
+GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
+```
+```json
+{
+ "web_addresses": [
+  {
+   "hostname": "bunnings.com.au",
+   "record_type": "A",
+   "record": "20.53.194.10",
+   "note": "unknown: the address is in none of the range lists read"
+  },
+  {
+   "hostname": "www.bunnings.com.au",
+   "record_type": "A",
+   "record": "104.18.38.239",
+   "provider": "Cloudflare",
+   "region": "edge",
+   "range": {
+    "prefix": "104.16.0.0/13",
+    "service": "CLOUDFLARE",
+    "region": null
+   }
+  },
+  {
+   "hostname": "www.bunnings.com.au",
+   "record_type": "AAAA",
+   "record": "2a06:98c1:3100::ac40:9511",
+   "provider": "Cloudflare",
+   "region": "edge",
+   "range": {
+    "prefix": "2a06:98c0::/29",
+    "service": "CLOUDFLARE",
+    "region": null
+   }
+  }
+ ]
+}
+```
+
+### One AWS region, such as Sydney
+`provider=AWS Sydney` counts only addresses AWS itself lists in `ap-southeast-2`. A site behind a CDN may still run on AWS Sydney unseen, so "none found" is not "safe". Addresses are matched to the ranges AWS and Cloudflare publish; CDN and global ranges are `edge`, never a city.
+
+```
+GET https://osuwon-footing.ace-won.workers.dev/footing?domains=seek.com.au,bunnings.com.au&provider=AWS%20Sydney&duration=24h
+```
+```json
+{
+ "summary": "Simulated outage of AWS Sydney lasting 24 hours, on the stated assumptions. The website would be unreachable at seek.com.au. Where these run is not visible: www.seek.com.au, bunnings.com.au and www.bunnings.com.au. A site behind a CDN may still run on AWS Sydney unseen, so \"none found\" is not \"safe\".",
+ "web": [
+  {
+   "hostname": "seek.com.au",
+   "exposure": "full"
+  },
+  {
+   "hostname": "www.seek.com.au",
+   "exposure": "unknown"
+  },
+  {
+   "hostname": "bunnings.com.au",
+   "exposure": "unknown"
+  },
+  {
+   "hostname": "www.bunnings.com.au",
+   "exposure": "unknown"
+  }
+ ]
 }
 ```
 

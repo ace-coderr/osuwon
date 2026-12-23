@@ -1,0 +1,190 @@
+{
+ "at": "2026-12-23T09:09:24.685Z",
+ "target": "https://osuwon-footing.ace-won.workers.dev",
+ "hostnames": 30,
+ "providers_right": 30,
+ "outage_right": 30,
+ "misses": [],
+ "got": {
+  "woolworths.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.woolworths.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "auspost.com.au": {
+   "providers": [
+    "Amazon edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.auspost.com.au": {
+   "providers": [
+    "Amazon edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "nab.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.nab.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "bunnings.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.bunnings.com.au": {
+   "providers": [
+    "Cloudflare edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "homeaffairs.gov.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.homeaffairs.gov.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "optus.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.optus.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "virginaustralia.com": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.virginaustralia.com": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "agl.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.agl.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "originenergy.com.au": {
+   "providers": [
+    "Amazon edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.originenergy.com.au": {
+   "providers": [
+    "Amazon edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "seek.com.au": {
+   "providers": [
+    "Amazon ap-southeast-2"
+   ],
+   "aws_sydney_outage": "full"
+  },
+  "www.seek.com.au": {
+   "providers": [
+    "Cloudflare edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "abs.gov.au": {
+   "providers": [
+    "Amazon edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.abs.gov.au": {
+   "providers": [
+    "Amazon edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "suncorp.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.suncorp.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "bendigobank.com.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.bendigobank.com.au": {
+   "providers": [
+    "Cloudflare edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "canva.com": {
+   "providers": [
+    "Cloudflare edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.canva.com": {
+   "providers": [
+    "Cloudflare edge"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "deakin.edu.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  },
+  "www.deakin.edu.au": {
+   "providers": [
+    "unknown"
+   ],
+   "aws_sydney_outage": "unknown"
+  }
+ }
+}

@@ -26,6 +26,7 @@ prov = get("footing", "/footing?domains=nab.com.au,auspost.com.au&provider=Micro
 out = get("footing", "/footing?domains=nab.com.au,homeaffairs.gov.au&provider=Akamai&duration=7d")
 imp = get("footing", "/footing?organisation=Woolworths%20Group")
 rew = get("footing", "/footing?incident=yotpo-2026-12&as_of=2026-12-10")
+rew2 = get("footing", "/footing?incident=bazaarvoice-2026-11&as_of=2026-11-24")
 woo = get("footing", "/footing?incident=woolworths-2026-12")
 threat = get("threat", "/threat?indicator=cloudflare.com")
 url = get("url", "/url-scan?url=https://www.iana.org/help/example-domains")
@@ -83,6 +84,7 @@ Inputs: `incident`, `as_of` (a date; only what was published by then is shown). 
 Scored, with the list and rules fixed before the run. The score is too small to say how well the method works:
 
 {block("footing", "/footing?incident=yotpo-2026-12&as_of=2026-12-10", {"reason": rew["result"]["reason"], "score": rew["result"]["rewind"]["score"]})}
+{block("footing", "/footing?incident=bazaarvoice-2026-11&as_of=2026-11-24", {"reason": rew2["result"]["reason"], "score": rew2["result"]["rewind"]["score"]})}
 Not scored, because the links were collected after the attack:
 
 {block("footing", "/footing?incident=woolworths-2026-12", {"reason": woo["result"]["reason"], "label": woo["result"]["rewind"]["label"], "scored": woo["result"]["rewind"]["scored"]})}

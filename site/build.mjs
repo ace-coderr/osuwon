@@ -61,7 +61,8 @@ const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 <
 const history = (m) => (m.history ? `<p class="note">${m.history}</p>` : "");
 const zone = (to) => `<div class="zone to-${to}" aria-hidden="true"></div>`;
 
-const REWIND = Object.entries(json("miners/osuwon-footing/src/rewind.json").incidents)[0] ?? null;
+const REWINDS = Object.entries(json("miners/osuwon-footing/src/rewind.json").incidents);
+const REWIND = REWINDS.length > 0;
 const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ...(REWIND ? [["rewind/", "Rewind"]] : []), ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
 const mark = (cls = "mark") => `<svg class="${cls}" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges">${markRects("currentColor")}</svg>`;
 
@@ -324,7 +325,7 @@ page("404.html", { title: "Page not found: Osuwon", description: "This page does
 // ---------- rewind
 if (REWIND) {
   const cases = Object.entries(CASES).map(([id, found]) => [id, found, linkCase(id, found, found.cutoff.slice(0, 10)).rewind]);
-  page("rewind/", rewindPage({ incident: REWIND, cases }, { esc, link, table, section, head }));
+  page("rewind/", rewindPage({ incidents: REWINDS, cases }, { esc, link, table, section, head }));
 }
 
 // ---------- files

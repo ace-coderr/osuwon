@@ -6,7 +6,8 @@ patterns = {
     "key or mnemonic assignment": r"(?i)(private[_ -]?key|mnemonic|seed[_ -]?phrase|secret)[\"']?\s*[:=]\s*[\"'][^\"']{16,}",
     "token": r"\b(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|xox[bp]-[A-Za-z0-9-]{20,})\b",
     "api key header": r"(?i)(apikey|api_key|authorization)[\"']?\s*[:=]\s*[\"'](?:Bearer )?[A-Za-z0-9_\-]{24,}",
-    "AI attribution": r"(?i)co-authored-by|generated (with|by) (claude|ai)|\bcopilot\b",
+    # "Microsoft 365 Copilot" is a product named in a supplier link, not a note on how this project was made.
+    "AI attribution": r"(?i)co-authored-by|generated (with|by) (claude|ai)|(?<!microsoft 365 )\bcopilot\b",
 }
 file, bad = "?", 0
 unlabelled = {}

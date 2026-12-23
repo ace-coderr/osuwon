@@ -77,7 +77,9 @@ export function rewind(id: string, incident: Incident, asOf: string) {
   const words = published.length === 0
     ? `As of ${day}, none of the evidence used had been published, so no shop could have been listed.`
     : `As of ${day}, the supplier could be seen at ${seen(b)} of the ${b.shops} shops on the blind list${all ? "" : " (at least: shops first seen in a later crawl were not looked up in this one)"}. ` +
-      `Of the shops confirmed afterwards that had pages to read, ${b.found} of ${b.found + b.missed} were found using everything published before ${cutoff}.${few}`;
+      (b.found + b.missed
+        ? `Of the shops confirmed afterwards that had pages to read, ${b.found} of ${b.found + b.missed} were found using everything published before ${cutoff}.${few}`
+        : "No shop on the blind list that was confirmed afterwards had a page to read, so there is nothing to score.");
   return {
     query: "rewind" as const,
     reason: `${incident.name}. ${words} ${WIDGET_NOTE}`,

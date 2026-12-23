@@ -377,6 +377,142 @@
      }
     }
    ]
+  },
+  "bazaarvoice-2026-11": {
+   "name": "Bazaarvoice, November 2026",
+   "supplier": "Bazaarvoice",
+   "aliases": [
+    "bazaarvoice"
+   ],
+   "cutoff": "2026-11-24T00:00:00Z",
+   "crawls": [
+    {
+     "id": "CC-MAIN-2026-43",
+     "published": "2026-10-21"
+    },
+    {
+     "id": "CC-MAIN-2026-47",
+     "published": "2026-11-23"
+    }
+   ],
+   "rules": "https://github.com/ace-coderr/osuwon/blob/main/tools/rewind/RULES-bazaarvoice.md",
+   "list_sha256": {
+    "blind": "d3d173fa12783b9dca10976b7b34dfcce2105f48071b2a90bcdb74227bfd9c83",
+    "trial": "a478f6c623644621d2ad5e6a4a87220954309fd25570be02769909bc6044908e"
+   },
+   "first_result_sha256": "05a3c27799e7a44633706faaa2e6bbaa3a84103a07699dd53fa41dd3f586b0aa",
+   "run_finished": "2026-12-23T10:01:44.725Z",
+   "blind": {
+    "shops": 300,
+    "usable": 215,
+    "seen_by_crawl": {
+     "CC-MAIN-2026-47": 17,
+     "CC-MAIN-2026-43": 3
+    },
+    "lookup_failures": 9,
+    "confirmed": 2,
+    "found": 1,
+    "missed": 1,
+    "no_usable_pages": 0,
+    "stated_not_affected": 0
+   },
+   "trial": {
+    "shops": 9,
+    "usable": 8,
+    "seen_by_crawl": {
+     "CC-MAIN-2026-47": 2,
+     "CC-MAIN-2026-43": 0
+    },
+    "lookup_failures": 1,
+    "confirmed": 4,
+    "found": 2,
+    "missed": 1,
+    "no_usable_pages": 1,
+    "stated_not_affected": 0
+   },
+   "confirmed_shops": [
+    {
+     "shop": "briscoes.co.nz",
+     "group": "blind",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261118012800",
+      "url": "https://www.briscoes.co.nz/",
+      "host": "apps.bazaarvoice.com"
+     },
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://www.briscoes.co.nz/faqs/",
+      "date": "2026-12-01"
+     }
+    },
+    {
+     "shop": "noelleeming.co.nz",
+     "group": "blind",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://help.noelleeming.co.nz/Help/s/article/security-breach",
+      "date": "2026-11-30"
+     }
+    },
+    {
+     "shop": "babybunting.com.au",
+     "group": "trial",
+     "usable": false,
+     "evidence": null,
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://investors.babybunting.com.au/cyber-security",
+      "date": "2026-12-16"
+     }
+    },
+    {
+     "shop": "bondisands.com",
+     "group": "trial",
+     "usable": true,
+     "evidence": null,
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://bondisands.com.au/pages/bazaarvoice-data-breach",
+      "date": "2026-12-15"
+     }
+    },
+    {
+     "shop": "officeworks.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261119061945",
+      "url": "https://www.officeworks.com.au/",
+      "host": "apps.bazaarvoice.com"
+     },
+     "confirmation": {
+      "by": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640",
+      "date": "2026-12-19"
+     }
+    },
+    {
+     "shop": "sparkydirect.com.au",
+     "group": "trial",
+     "usable": true,
+     "evidence": {
+      "crawl": "CC-MAIN-2026-47",
+      "captured": "20261111125217",
+      "url": "https://www.sparkydirect.com.au/",
+      "host": "apps.bazaarvoice.com"
+     },
+     "confirmation": {
+      "by": "The shop's own notice",
+      "url": "https://www.sparkydirect.com.au/security-notice",
+      "date": "2026-12-03"
+     }
+    }
+   ]
   }
  }
 }

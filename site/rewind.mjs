@@ -1,4 +1,4 @@
-// The Rewind page, built from the miner's saved results and cases. Only confirmed Yotpo shops are in that file, so only they can be named.
+// The Rewind page, built from the miner's saved results and cases. Only confirmed shops are in that file, so only they can be named.
 const DAY = 86400000;
 const long = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const before = (d) => new Date(Date.parse(d) - DAY).toISOString().slice(0, 10);
@@ -11,6 +11,7 @@ const slider = (id, first, last) => {
 /** The scored case: which shops' pages loaded the supplier before the cut-off, against what was confirmed afterwards. */
 function scored(id, incident, { esc, link, table, section }) {
   const cutoff = incident.cutoff.slice(0, 10);
+  const slug = incident.supplier.toLowerCase();
   const first = "2026-10-01";
   const published = Object.fromEntries(incident.crawls.map((c) => [c.id, c.published]));
   const marks = [first, ...incident.crawls.map((c) => c.published).sort()];
@@ -35,12 +36,12 @@ function scored(id, incident, { esc, link, table, section }) {
   const seen = Object.values(b.seen_by_crawl).reduce((n, x) => n + x, 0);
   const t = incident.trial;
   const trialSeen = Object.values(t.seen_by_crawl).reduce((n, x) => n + x, 0);
-  return `<div data-case id="yotpo">
-${section(`${esc(incident.name)}: scored`, `<p>Which shops' pages loaded ${esc(incident.supplier)} before its incident was announced, using only what was published then. The shop list and the rules were fixed before the run.</p>${slider("asof-yotpo", first, cutoff)}${states}<p class="note">The cut-off is ${long(cutoff)}. Evidence is pages in ${link("https://commoncrawl.org/", "Common Crawl")}, counted from the day each crawl was published. A supplier's widget on a page shows that the shop used the supplier then, not that the shop was breached.</p>`)}
+  return `<div data-case id="${slug}">
+${section(`${esc(incident.name)}: scored`, `<p>Which shops' pages loaded ${esc(incident.supplier)} before its incident was announced, using only what was published then. The shop list and the rules were fixed before the run.</p>${slider(`asof-${slug}`, first, cutoff)}${states}<p class="note">The cut-off is ${long(cutoff)}. Evidence is pages in ${link("https://commoncrawl.org/", "Common Crawl")}, counted from the day each crawl was published. A supplier's widget on a page shows that the shop used the supplier then, not that the shop was breached.</p>`)}
 ${section("Score", `${table(["Blind list", "Shops"], [
     ["On the list", b.shops], ["With at least one page read", b.usable], [`${esc(incident.supplier)} seen on a page`, seen],
     ["Seen but not confirmed: unknown", seen - b.found], ["Confirmed affected afterwards", b.confirmed], ["Of those, found", b.found], ["Of those, missed", b.missed], ["Of those, no usable page", b.no_usable_pages], ["Stated not affected", b.stated_not_affected],
-  ], { cls: "nums count" })}<p>${b.found + b.missed ? `Of the ${b.found + b.missed} confirmed shops with pages to read, ${b.found} ${b.found === 1 ? "was" : "were"} found.` : "No confirmed shop on the blind list had a page to read, so there is nothing to score."}${b.found + b.missed && b.found + b.missed < 10 ? ` <strong>${b.found + b.missed} is too few to say how well this works.</strong>` : ""} Unknown shops are not counted as right or wrong.${b.stated_not_affected >= 20 ? "" : " No precision score is given: too few shops are stated not affected."}</p><p class="note">The trial list of ${t.shops} shops had been looked at before the rules were fixed, so it is not blind and not in the score: ${trialSeen} showed ${esc(incident.supplier)}, ${t.confirmed} were confirmed, of which ${t.found} were found.</p>`, "score")}
+  ], { cls: "nums count" })}<p>${b.found + b.missed ? `Of the ${b.found + b.missed} confirmed shops with pages to read, ${b.found} ${b.found === 1 ? "was" : "were"} found.` : "No confirmed shop on the blind list had a page to read, so there is nothing to score."}${b.found + b.missed && b.found + b.missed < 10 ? ` <strong>${b.found + b.missed} is too few to say how well this works.</strong>` : ""} Unknown shops are not counted as right or wrong.${b.stated_not_affected >= 20 ? "" : " No precision score is given: too few shops are stated not affected."}</p><p class="note">The trial list of ${t.shops} shops had been looked at before the rules were fixed, so it is not blind and not in the score: ${trialSeen} showed ${esc(incident.supplier)}, ${t.confirmed} were confirmed, of which ${t.found} were found.</p>`, `${slug}-score`)}
 ${section("Shops confirmed afterwards", `${rows.length ? table(["Shop", "List", "What could be seen", "Confirmed later"], rows) : "<p>No shop on either list has been confirmed by a public source.</p>"}<p class="note">Only confirmed shops are named. The ${b.shops + t.shops - rows.length} others on the two lists are not: using a supplier is not being breached.</p>`)}
 ${section("How to check it", `<ul class="plain"><li>${link(incident.rules, "Rules, committed before the run")}</li><li>Crawl lookups that failed during the run: ${b.lookup_failures ?? 0} on the blind list, ${t.lookup_failures ?? 0} on the trial list. A shop could have been missed because of one.</li><li>SHA-256 of the blind list<code class="hash">${incident.list_sha256.blind}</code></li><li>SHA-256 of the first result<code class="hash">${incident.first_result_sha256}</code></li><li>Ask the miner<code class="hash">/footing?incident=${id}&amp;as_of=${cutoff}</code></li></ul>`)}
 </div>`;
@@ -65,15 +66,15 @@ ${section("Sales and earnings, kept apart", `<p><strong>Sales, reported by ${esc
 </div>`;
 }
 
-export function rewindPage({ incident, cases }, helpers) {
+export function rewindPage({ incidents, cases }, helpers) {
   const { head, link } = helpers;
   return {
     title: "Rewind: what could have been seen before an incident",
-    description: "Two incidents of December 2026: what public evidence showed beforehand, what was reported afterwards, and a score only where the test was blind.",
+    description: "Past incidents at suppliers: what public evidence showed beforehand, what was reported afterwards, and a score only where the test was blind.",
     script: "rewind.js",
     body: `${head("Rewind", "Go back to before an incident, list who relied on the affected company using only what was public then, and compare that with what was reported afterwards.")}
-<nav class="wrap onpage" aria-label="On this page"><a href="#yotpo">Yotpo, scored</a><a href="#woolworths">Woolworths, not scored</a></nav>
-${scored(...incident, helpers)}
+<nav class="wrap onpage" aria-label="On this page">${incidents.map(([, i]) => `<a href="#${i.supplier.toLowerCase()}">${helpers.esc(i.supplier)}, scored</a>`).join("")}<a href="#woolworths">Woolworths, not scored</a></nav>
+${incidents.map(([id, incident]) => scored(id, incident, helpers)).join("\n")}
 ${cases.map(([id, found, result]) => linked(id, found, result, helpers)).join("\n")}`,
   };
 }

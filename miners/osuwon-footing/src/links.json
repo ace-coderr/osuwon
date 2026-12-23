@@ -1,5 +1,5 @@
 {
- "version": "2026-12-22.1",
+ "version": "2026-12-23.1",
  "links": [
   {
    "id": "ww-relex",
@@ -56,6 +56,20 @@
    "checked": "2026-12-22",
    "status": "current",
    "status_reason": "multi-year supply agreement renewed in the 2025 financial year"
+  },
+  {
+   "id": "ww-googlecloud",
+   "supplier": "Google Cloud",
+   "customer": "Woolworths Group",
+   "supplies": "agentic AI shopping platform (Gemini Enterprise for Customer Experience)",
+   "service": "the Olive digital shopping assistant",
+   "quote": "businesses including Kroger, Lowe's, and Woolworths, will be using these agentic capabilities",
+   "url": "https://www.googlecloudpresscorner.com/2026-01-11-Google-Cloud-Brings-Shopping-and-Customer-Service-Together-with-Gemini-Enterprise-for-Customer-Experience",
+   "source_type": "official statement",
+   "document_date": "2026-01-11",
+   "checked": "2026-12-23",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
   },
   {
    "id": "edv-ww",
@@ -128,6 +142,20 @@
    "status_reason": "renewed for ten years in 2026"
   },
   {
+   "id": "ap-adobe",
+   "supplier": "Adobe",
+   "customer": "Australia Post",
+   "supplies": "customer experience software",
+   "service": "personalised digital customer experiences",
+   "quote": "Australia Post has partnered with Adobe to strengthen its digital capabilities",
+   "url": "https://www.nationaltribune.com.au/australia-post-partners-with-adobe-to-elevate-digital-customer-experiences/",
+   "source_type": "official statement",
+   "document_date": "2025-07-24",
+   "checked": "2026-12-23",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
    "id": "nab-ap",
    "supplier": "Australia Post",
    "customer": "NAB",
@@ -154,6 +182,20 @@
    "checked": "2026-12-22",
    "status": "unclear",
    "status_reason": "a five-year term announced in 2020 has passed; no renewal is recorded here"
+  },
+  {
+   "id": "nab-databricks",
+   "supplier": "Databricks",
+   "customer": "NAB",
+   "supplies": "data analytics software (Genie)",
+   "service": "analytics by NAB's data teams",
+   "quote": "Databricks' Genie and Genie Code tools are now live within NAB's analytics community",
+   "url": "https://www.nab.com.au/news/technology-ai/nab-first-bank-in-australia-rolling-out-conversational-ai-data-tool-to-speed-up-customer-insights",
+   "source_type": "official statement",
+   "document_date": "2026-06-18",
+   "checked": "2026-12-23",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
   },
   {
    "id": "bun-tcs",
@@ -196,6 +238,20 @@
    "checked": "2026-12-22",
    "status": "unclear",
    "status_reason": "announced in 2019; nothing recorded here says it still runs"
+  },
+  {
+   "id": "bun-microsoft",
+   "supplier": "Microsoft",
+   "customer": "Bunnings",
+   "supplies": "workplace AI software (Microsoft 365 Copilot)",
+   "service": "staff productivity",
+   "quote": "Bunnings, Kmart and WesCEF have also enjoyed being early adopters of Microsoft 365 Copilot",
+   "url": "https://news.microsoft.com/en-au/2024/12/11/leveraging-ai-to-transform-customer-and-team-experiences-at-wesfarmers/",
+   "source_type": "official statement",
+   "document_date": "2024-12-11",
+   "checked": "2026-12-23",
+   "status": "unclear",
+   "status_reason": "stated in December 2024 with no end date, more than 24 months ago"
   },
   {
    "id": "cn4279745",

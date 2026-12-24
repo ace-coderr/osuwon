@@ -11,7 +11,7 @@ const fixed = {
   cert: { path: "/cert", param: "host", values: ["google.com", "github.com", "expired.badssl.com", "self-signed.badssl.com"] },
   krona: { path: "/krona", param: "currency", values: ["SEK"] },
   almanac: { path: "/almanac", param: "location", values: ["London", "Tokyo", "Paris, Texas", "France"] },
-  citation: { path: "/citation", param: "query", values: ["10.1016/S0140-6736(97)11096-0", "graph neural networks for drug discovery", "microplastics in drinking water since 2023"] },
+  citation: { path: "/citation", param: "query", values: ["10.1016/S0140-6736(97)11096-0", "Attention Is All You Need", "graph neural networks for drug discovery"] },
   mailguard: { path: "/mailguard", param: "domain", values: ["google.com", "example.com", "gov.uk", "no-such-domain-qx7z3k.com"] },
 };
 // `node site/record.mjs cert krona` records only those and keeps the others as they are.

@@ -53,7 +53,7 @@
       ...list("Candidates", r.candidates.map((c) => `${c.legal_name}, ${c.jurisdiction || "?"}, LEI ${c.registration_id}`)),
     ],
     almanac: (r) => list("Other places of that name", r.other_places.map((p) => [p.name, p.region, p.country].filter(Boolean).join(", "))),
-    citation: (r) => list("Papers", r.papers.map((p) => `${p.retracted ? "RETRACTED. " : ""}${p.title} (${p.year || "no year"}), doi:${p.doi}`)),
+    citation: (r) => list("Papers", r.papers.map((p) => `${p.retracted ? "RETRACTED. " : ""}${p.title} (${p.year || "no year"}), doi:${p.doi}${p.label ? ` [${p.label}]` : ""}`)),
     mailguard: (r) => list("Records", [`SPF: ${r.spf.record || "none"}`, `DMARC: ${r.dmarc.record || "none"}`, `MX: ${r.mx.hosts.map((h) => h.host).join(", ") || "none"}`, `DKIM: ${r.dkim.reason}`]),
     krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),
   };

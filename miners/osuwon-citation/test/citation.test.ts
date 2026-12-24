@@ -1,52 +1,122 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
-import { findDoi, rank, readRequest, type Paper } from "../src/logic.ts";
+import { findArxiv, findDoi, fromArxiv, rank, readRequest, type Paper } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 const cr = (DOI: string, title: string, more: Record<string, unknown> = {}) => ({ DOI, title: [title], issued: { "date-parts": [[2021]] }, type: "journal-article", ...more });
-let caller = 0;
-const ask = async (query: string, reply: (url: string) => Response) => {
-  const env = { FETCHER: async (url: string) => reply(url) };
-  const res = await worker.fetch(new Request(`https://m.test/citation?query=${encodeURIComponent(query)}`, { headers: { "cf-connecting-ip": `10.0.2.${++caller}` } }), env);
-  return { status: res.status, body: (await res.json()) as any };
-};
+const atom = (id: string, title: string, year: number, author: string, more = "") =>
+  `<feed><title>q</title><entry><id>http://arxiv.org/abs/${id}v2</id><title>${title}</title><published>${year}-06-12T00:00:00Z</published><author><name>${author}</name></author>${more}</entry></feed>`;
+const dc = (id: string, title: string, year: number, family: string) => ({ data: { attributes: { doi: `10.48550/arxiv.${id}`, titles: [{ title }], publicationYear: year, publisher: "arXiv", creators: [{ familyName: family, givenName: "A", name: `${family}, A` }] } } });
 const json = (x: unknown, status = 200) => new Response(JSON.stringify(x), { status });
+let caller = 0;
+/** `slot` false stands for another request having taken arXiv's three seconds. */
+const ask = async (query: string, reply: (url: string) => Response | Promise<Response>, slot = true) => {
+  const asked: string[] = [];
+  const BUDGET = { prepare: () => ({ bind: () => ({ first: async () => null, run: async () => ({ meta: { changes: slot ? 1 : 0 } }) }) }) };
+  const env = { FETCHER: async (url: string) => (asked.push(url), reply(url)), BUDGET };
+  const res = await worker.fetch(new Request(`https://m.test/citation?query=${encodeURIComponent(query)}`, { headers: { "cf-connecting-ip": `10.0.2.${++caller}` } }), env);
+  return { status: res.status, body: (await res.json()) as any, asked };
+};
 
-test("a search keeps titles on the topic and names only what an index returned", async () => {
+const TITLE = "Attention Is All You Need";
+const copy = cr("10.65215/copy", TITLE, { type: "posted-content", issued: { "date-parts": [[2025]] }, author: [{ given: "Ashish", family: "Vaswani" }], "is-referenced-by-count": 65 });
+
+test("for an exact title the earliest record comes first and a later copy is labelled", async () => {
+  const { body } = await ask(TITLE, (url) =>
+    url.includes("crossref") ? json({ message: { items: [copy] } })
+      : url.includes("export.arxiv.org") ? new Response(atom("1706.03762", TITLE, 2017, "Ashish Vaswani"))
+        : json(dc("1706.03762", TITLE, 2017, "Vaswani")));
+  assert.deepEqual(body.result.dois, ["10.48550/arxiv.1706.03762", "10.65215/copy"]);
+  assert.deepEqual(body.result.papers.map((p: any) => p.label), [null, "possible re-registration"]);
+  assert.match(body.result.answer, /copy \[possible re-registration\]/);
+  assert.ok(body.sources.some((s: any) => s.note?.startsWith("Thank you to arXiv")));
+  assert.equal(await verifyEnvelope(body), true);
+});
+
+test("a journal version of a preprint is called that, not a re-registration", () => {
+  const p = (doi: string, year: number, type: string, cited_by: number | null): Paper => ({ title: "Deep residual learning for image recognition", doi, year, authors: [], venue: null, type, url: "", retracted: null, retraction_notice_doi: null, cited_by, sources: ["Crossref"], surname: "He", label: null });
+  const out = rank("deep residual learning for image recognition", [[p("10.1109/x", 2016, "proceedings-article", 200000)], [p("10.48550/arxiv.1512.03385", 2015, "preprint", null)]], null);
+  assert.deepEqual(out.map((x) => [x.doi, x.label]), [["10.48550/arxiv.1512.03385", null], ["10.1109/x", "published version"]]);
+});
+
+test("another author's work of the same title stands apart, and a far more cited one comes first", () => {
+  const p = (doi: string, year: number, surname: string, cited_by: number): Paper => ({ title: "A method for digital signatures", doi, year, authors: [], venue: null, type: "journal-article", url: "", retracted: false, retraction_notice_doi: null, cited_by, sources: ["Crossref"], surname, label: null });
+  const out = rank("a method for digital signatures", [[p("10.1/thesis", 1970, "Other", 2), p("10.1/original", 1978, "Rivest", 9000), p("10.1/reprint", 1983, "Rivest", 4)]], null);
+  assert.deepEqual(out.map((x) => [x.doi, x.label]), [["10.1/original", null], ["10.1/reprint", "possible re-registration"], ["10.1/thesis", null]]);
+});
+
+test("an arXiv original, which carries no citation count, is not pushed down by a cited namesake", () => {
+  const p = (doi: string, year: number, surname: string, cited_by: number | null): Paper => ({ title: "Auto-Encoding Variational Bayes", doi, year, authors: [], venue: null, type: null, url: "", retracted: null, retraction_notice_doi: null, cited_by, sources: ["Crossref"], surname, label: null });
+  const out = rank("auto-encoding variational bayes", [[p("10.61603/later", 2024, "Someone", 114)], [p("10.48550/arxiv.1312.6114", 2013, "Kingma", null)]], null);
+  assert.deepEqual(out.map((x) => x.doi), ["10.48550/arxiv.1312.6114", "10.61603/later"]);
+});
+
+test("when arXiv's slot is taken it is not called, and DataCite is searched instead", async () => {
+  const { body, asked } = await ask(TITLE, (url) =>
+    url.includes("crossref") ? json({ message: { items: [] } }) : json({ data: [dc("1706.03762", TITLE, 2017, "Vaswani").data] }), false);
+  assert.equal(asked.some((u) => u.includes("export.arxiv.org")), false);
+  assert.deepEqual(body.result.dois, ["10.48550/arxiv.1706.03762"]);
+});
+
+test("an arXiv DOI that DataCite does not have is not listed", async () => {
+  const { body } = await ask("wasserstein gan", (url) =>
+    url.includes("crossref") ? json({ message: { items: [] } }) : url.includes("export.arxiv.org") ? new Response(atom("2701.00001", "Wasserstein GAN", 2027, "M Arjovsky")) : url.includes("doi.org") ? json({ responseCode: 100 }, 404) : json({}, 404));
+  assert.deepEqual([body.result.found, body.result.dois], [false, []]);
+});
+
+test("an arXiv id is asked of arXiv, and of DataCite when arXiv cannot be asked", async () => {
+  const reply = (url: string) => (url.includes("export.arxiv.org") ? new Response(atom("1706.03762", TITLE, 2017, "Ashish Vaswani")) : url.includes("doi.org/api") ? json({ responseCode: 1 }) : json(dc("1706.03762", TITLE, 2017, "Vaswani")));
+  const free = await ask("arXiv:1706.03762v3", reply);
+  assert.deepEqual([free.body.result.dois, free.asked.some((u) => u.includes("datacite"))], [["10.48550/arxiv.1706.03762"], false]);
+  const taken = await ask("arXiv:1706.03762", reply, false);
+  assert.deepEqual([taken.body.result.dois, taken.asked.length], [["10.48550/arxiv.1706.03762"], 1]);
+  assert.match(taken.asked[0]!, /api\.datacite\.org\/dois\/10\.48550%2Farxiv\.1706\.03762$/);
+});
+
+test("a DOI Crossref lacks is tried at DataCite", async () => {
+  const other = await ask("10.5281/zenodo.1", (url) => (url.includes("crossref") ? new Response("Resource not found.", { status: 404 }) : json({ data: { attributes: { doi: "10.5281/zenodo.1", titles: [{ title: "A data set" }] } } })));
+  assert.deepEqual([other.body.result.dois, other.body.sources.map((s: any) => s.name)], [["10.5281/zenodo.1"], ["DataCite REST API"]]);
+});
+
+test("a search keeps titles on the topic and names only what answered", async () => {
   const { body } = await ask("graph neural networks", (url) =>
     url.includes("crossref") ? json({ message: { items: [cr("10.1/a", "Graph neural networks in chemistry"), cr("10.1/b", "A history of the teapot")] } }) : json({}, 429));
   assert.deepEqual(body.result.dois, ["10.1/a"]);
   assert.equal(body.result.total_matches, 1);
-  assert.ok(body.limits.some((l: string) => l.startsWith("OpenAlex could not be asked")));
-  assert.equal(await verifyEnvelope(body), true);
+  assert.ok(body.limits.some((l: string) => l.startsWith("DataCite could not be asked")));
+  assert.doesNotMatch(JSON.stringify(body), /openalex/i);
 });
 
-test("of one title, the most cited stands for the work, not a reprint", () => {
-  const p = (doi: string, cited_by: number): Paper => ({ title: "A method for digital signatures", doi, year: 1978, authors: [], venue: null, type: null, url: "", retracted: false, retraction_notice_doi: null, cited_by, sources: ["Crossref"] });
-  assert.deepEqual(rank("a method for digital signatures", [[p("10.1/reprint", 4), p("10.1/original", 9000)]], null).map((x) => x.doi), ["10.1/original"]);
+test("a title answered only by a near title says so", async () => {
+  const { body } = await ask("dropout a simple way to prevent neural networks from overfitting", (url) =>
+    url.includes("crossref") ? json({ message: { items: [cr("10.1/n", "Dropout: an effective approach to prevent neural networks from overfitting")] } }) : url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({}, 404));
+  assert.match(body.result.answer, /None of these has exactly the title asked/);
 });
 
 test("a retraction notice is carried with the DOI asked", async () => {
-  const { body } = await ask("10.1234/x", (url) => (url.includes("crossref") ? json({ message: { items: [cr("10.1234/x", "A claim", { "updated-by": [{ type: "retraction", DOI: "10.1/r" }] })] } }) : json({}, 404)));
+  const { body } = await ask("10.1234/x", () => json({ message: cr("10.1234/x", "A claim", { "updated-by": [{ type: "retraction", DOI: "10.1/r" }] }) }));
   assert.deepEqual([body.result.papers[0].retracted, body.result.papers[0].retraction_notice_doi], [true, "10.1/r"]);
   assert.match(body.result.answer, /RETRACTED/);
 });
 
 test("nothing found is an empty result with no DOI", async () => {
-  const { body } = await ask("qzxv vrelm", (url) => (url.includes("crossref") ? json({ message: { items: [cr("10.1/b", "A history of the teapot")] } }) : json({ results: [] })));
+  const { body } = await ask("qzxv vrelm", (url) => (url.includes("crossref") ? json({ message: { items: [cr("10.1/b", "A history of the teapot")] } }) : url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({ data: [] })));
   assert.deepEqual([body.result.found, body.result.dois, body.result.total_matches], [false, [], 0]);
 });
 
-test("both indexes down is an error; one missing a DOI while the other is down settles nothing", async () => {
-  const down = await ask("teapots", () => json({}, 500));
-  assert.ok(down.status >= 500);
-  const half = await ask("10.1234/y", (url) => (url.includes("crossref") ? json({}, 404) : json({}, 429)));
-  assert.equal(half.status, 503);
+test("sources that are down are an error, not an empty result", async () => {
+  assert.ok((await ask("teapots", () => json({}, 500))).status >= 500);
+  assert.equal((await ask("10.1234/y", (url) => (url.includes("crossref") ? json({}, 404) : json({}, 429)))).status, 503);
 });
 
-test("the request's words and years are read, and a DOI is found in a sentence", () => {
+test("the request's words, years, DOI and arXiv id are read", () => {
   assert.deepEqual(readRequest("Find recent papers about soil microbes since 2022", 2026), { text: "soil microbes", from_year: 2022 });
+  assert.equal(readRequest("find the paper titled Wasserstein GAN", 2026).text, "Wasserstein GAN");
   assert.equal(findDoi("see (doi:10.1000/abc.123)."), "10.1000/abc.123");
   assert.equal(findDoi("10.1016/S0140-6736(97)11096-0"), "10.1016/s0140-6736(97)11096-0");
+  assert.equal(findArxiv("what is 2005.11401?"), "2005.11401");
+  assert.equal(findArxiv("https://arxiv.org/abs/hep-th/9711200"), "hep-th/9711200");
+  assert.equal(findArxiv("papers from 2019.2020 on pi = 3.14159"), null);
+  assert.equal(fromArxiv(atom("1706.03762", "A &amp; B", 2017, "X Y", "<arxiv:doi>10.1/Pub</arxiv:doi>"))[0]!.published_doi, "10.1/pub");
 });

@@ -1,4 +1,5 @@
-// Reading a search request, and merging what two scholarly indexes return. Nothing here writes a title or a DOI of its own.
+// Reading a search request, and merging what Crossref, arXiv and DataCite return. No title or DOI is made up here: the one
+// DOI built from a record is arXiv's own form for an arXiv id, and it is listed only after DataCite confirms it.
 
 export interface Paper {
   title: string;
@@ -14,9 +15,28 @@ export interface Paper {
   /** How often the index says it is cited; used to tell an original from a reprint of the same title. */
   cited_by: number | null;
   sources: string[];
+  /** Family name of the first author, to tell a copy of a work from another work of the same title. */
+  surname: string;
+  /** Set on a later record of a work already listed. */
+  label: "published version" | "possible re-registration" | "another record with this title" | null;
 }
 
 export const findDoi = (text: string): string | null => /\b10\.\d{4,9}\/[^\s"'<>]+/.exec(text)?.[0].replace(/[.,;:?!\]]+$/, "").replace(/\)+$/, (m, at, all) => (all.includes("(") ? m : "")).toLowerCase() ?? null;
+
+const ARXIV_DOI = "10.48550/arxiv.";
+export const arxivDoi = (id: string) => `${ARXIV_DOI}${id.toLowerCase()}`;
+export const isArxivDoi = (doi: string) => doi.startsWith(ARXIV_DOI);
+
+/** An arXiv identifier written in the request: with "arXiv:", as a link, in the old subject/number form, or bare. */
+export function findArxiv(text: string): string | null {
+  const marked = /(?:arxiv\s*:\s*|arxiv\.org\/(?:abs|pdf)\/)([a-z-]+(?:\.[a-z]{2})?\/\d{7}|\d{4}\.\d{4,5})/i.exec(text);
+  if (marked) return marked[1]!.toLowerCase();
+  const old = /(?<![\w./-])(astro-ph|cond-mat|gr-qc|hep-ex|hep-lat|hep-ph|hep-th|math-ph|math|nlin|nucl-ex|nucl-th|physics|quant-ph|q-alg|alg-geom)\/(\d{7})(?!\d)/i.exec(text);
+  if (old) return `${old[1]}/${old[2]}`.toLowerCase();
+  // Bare numbers: the year and month must be possible ones for this form, which began in April 2007.
+  const bare = /(?<![\w./-])((?:0[7-9]|[1-3]\d)(?:0[1-9]|1[0-2])\.\d{4,5})(?:v\d+)?(?![\w/]|\.\d)/.exec(text);
+  return bare ? bare[1]! : null;
+}
 
 const NUMBERS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
 
@@ -34,6 +54,7 @@ export function readRequest(query: string, thisYear: number): { text: string; fr
   take(/\b(?:published )?(?:in|over) (?:the )?(?:last|past) year\b/i, () => thisYear - 1);
   text = text
     .replace(/^\s*(?:please\s+)?(?:find|search for|search|show me|list|get|look up|what are)\s+/i, "")
+    .replace(/^\s*(?:the\s+(?:paper|article)\s+(?:(?:titled|called|named)\s+)?|(?:paper|article)\s+(?:titled|called|named)\s+)/i, "")
     .replace(/^\s*(?:(?:recent|some|any)\s+)?(?:(?:peer[- ]reviewed|scholarly|academic|research|scientific)\s+)*(?:papers?|articles?|studies|literature|publications|research)\s+(?:on|about|into|regarding)\s+/i, "")
     .replace(/\bpublished\b\s*$/i, "")
     .replace(/[?.!\s]+$/g, "")
@@ -42,7 +63,8 @@ export function readRequest(query: string, thisYear: number): { text: string; fr
   return { text: text || query.trim(), from_year: from };
 }
 
-const clean = (s: unknown) => String(s ?? "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&apos;": "'" };
+const clean = (s: unknown) => String(s ?? "").replace(/<[^>]+>/g, "").replace(/&(?:amp|lt|gt|quot|apos|#39);/g, (e) => ENTITIES[e]!).replace(/\s+/g, " ").trim();
 export const plainTitle = (s: string) => clean(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 const WITHDRAWN = new Set(["retraction", "withdrawal", "removal"]);
@@ -64,40 +86,108 @@ export function fromCrossref(item: any): Paper | null {
     retraction_notice_doi: notice?.DOI?.toLowerCase() ?? null,
     cited_by: item["is-referenced-by-count"] ?? null,
     sources: ["Crossref"],
+    surname: clean(item.author?.[0]?.family ?? item.author?.[0]?.name),
+    label: null,
   };
 }
 
-export function fromOpenAlex(item: any): Paper | null {
-  const title = clean(item?.title ?? item?.display_name);
-  const doi = String(item?.doi ?? "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").toLowerCase();
+/** A DataCite record's `attributes`. DataCite records no retractions, so only a title that says so counts. */
+export function fromDataCite(record: any): Paper | null {
+  const title = clean(record?.titles?.[0]?.title);
+  const doi = String(record?.doi ?? "").toLowerCase();
   if (!title || !doi) return null;
+  const creators: any[] = record.creators ?? [];
   return {
     title,
     doi,
-    year: item.publication_year ?? null,
-    authors: (item.authorships ?? []).slice(0, 3).map((a: any) => clean(a?.author?.display_name)).filter(Boolean),
-    venue: clean(item.primary_location?.source?.display_name) || null,
-    type: item.type ?? null,
+    year: Number(record.publicationYear) || null,
+    authors: creators.slice(0, 3).map((c) => clean(c.givenName && c.familyName ? `${c.givenName} ${c.familyName}` : c.name)).filter(Boolean),
+    venue: clean(typeof record.publisher === "string" ? record.publisher : record.publisher?.name) || null,
+    type: isArxivDoi(doi) ? "preprint" : clean(record.types?.resourceTypeGeneral).toLowerCase() || null,
     url: `https://doi.org/${doi}`,
-    retracted: typeof item.is_retracted === "boolean" ? item.is_retracted || /^retracted\b/i.test(title) : null,
+    retracted: /^retracted\b/i.test(title) ? true : null,
     retraction_notice_doi: null,
-    cited_by: item.cited_by_count ?? null,
-    sources: ["OpenAlex"],
+    cited_by: record.citationCount || null,
+    sources: ["DataCite"],
+    surname: clean(creators[0]?.familyName ?? String(creators[0]?.name ?? "").split(",")[0]),
+    label: null,
   };
 }
 
-/** One record a DOI: Crossref's words, and retracted if either says so. */
+/** The entries of an arXiv API answer (Atom). `published_doi` is the DOI the authors gave for a published version. */
+export function fromArxiv(xml: string): { paper: Paper; published_doi: string | null }[] {
+  const tag = (entry: string, name: string) => clean(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`).exec(entry)?.[1]);
+  return xml.split("<entry>").slice(1).flatMap((entry) => {
+    const id = /arxiv\.org\/abs\/([^<\s]+?)(?:v\d+)?<\/id>/.exec(entry)?.[1];
+    const title = tag(entry, "title");
+    if (!id || !title) return [];
+    const authors = [...entry.matchAll(/<name>([\s\S]*?)<\/name>/g)].map((m) => clean(m[1])).filter(Boolean);
+    const paper: Paper = {
+      title,
+      doi: arxivDoi(id),
+      year: Number(tag(entry, "published").slice(0, 4)) || null,
+      authors: authors.slice(0, 3),
+      venue: "arXiv",
+      type: "preprint",
+      url: `https://doi.org/${arxivDoi(id)}`,
+      retracted: null,
+      retraction_notice_doi: null,
+      cited_by: null,
+      sources: ["arXiv"],
+      surname: authors[0]?.split(" ").pop() ?? "",
+      label: null,
+    };
+    return [{ paper, published_doi: tag(entry, "arxiv:doi").toLowerCase() || null }];
+  });
+}
+
+/** One record a DOI: Crossref's words first, then DataCite's, and retracted if any says so. */
 export function join(a: Paper, b: Paper): Paper {
-  const [main, other] = a.sources.includes("Crossref") ? [a, b] : [b, a];
+  const order = (p: Paper) => (p.sources.includes("Crossref") ? 0 : p.sources.includes("DataCite") ? 1 : 2);
+  const [main, other] = order(a) <= order(b) ? [a, b] : [b, a];
   return {
     ...main,
     year: main.year ?? other.year,
     authors: main.authors.length ? main.authors : other.authors,
     venue: main.venue ?? other.venue,
+    surname: main.surname || other.surname,
     retracted: main.retracted || other.retracted ? true : main.retracted ?? other.retracted,
     cited_by: main.cited_by === null && other.cited_by === null ? null : Math.max(main.cited_by ?? 0, other.cited_by ?? 0),
     sources: [...new Set([...main.sources, ...other.sources])],
   };
+}
+
+export const titleKey = (title: string) => plainTitle(title).replace(/^retracted (article )?/, "");
+
+const PUBLISHED = new Set(["journal-article", "proceedings-article", "book-chapter", "book"]);
+const preprint = (p: Paper) => isArxivDoi(p.doi) || p.type === "posted-content";
+
+/** What a later record of the same title and first author is, beside the earliest one. */
+function labelled(copy: Paper, first: Paper): Paper {
+  const years = (copy.year ?? 0) - (first.year ?? 0);
+  const label = PUBLISHED.has(copy.type ?? "") && preprint(first) && years >= 0 && years <= 5 ? "published version" : years > 0 ? "possible re-registration" : "another record with this title";
+  return { ...copy, label };
+}
+
+/**
+ * The records of one title, as separate works (by first author), each with its earliest record first. The earliest work
+ * leads, unless its citation count is known and a later one is cited far more (a paper after an obscure namesake). A
+ * record with no count, as arXiv's have none, is never pushed down by one that has.
+ */
+export function works(papers: Paper[]): Paper[][] {
+  const byAuthor = new Map<string, Paper[]>();
+  for (const p of papers) {
+    const who = plainTitle(p.surname) || p.doi;
+    byAuthor.set(who, [...(byAuthor.get(who) ?? []), p]);
+  }
+  const all = [...byAuthor.values()]
+    .map((records) => [...records].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || Number(preprint(b)) - Number(preprint(a)) || (b.cited_by ?? 0) - (a.cited_by ?? 0)))
+    .sort((a, b) => (a[0]!.year ?? 9999) - (b[0]!.year ?? 9999));
+  const known = all[0]?.[0]?.cited_by ?? null;
+  const cited = (records: Paper[]) => Math.max(...records.map((p) => p.cited_by ?? 0));
+  if (known === null) return all;
+  const far = all.slice(1).filter((w) => cited(w) >= Math.max(100, 10 * known)).sort((a, b) => cited(b) - cited(a))[0];
+  return far ? [far, ...all.filter((w) => w !== far)] : all;
 }
 
 const STOP = new Set("a an and are as at be by for from in into is it of on or the to with what which about between using via how does do recent new study studies paper papers research effect effects".split(" "));
@@ -105,7 +195,10 @@ const words = (s: string) => plainTitle(s).split(" ").filter((w) => w.length > 1
 /** Words compared by their first six letters, so "microplastics" meets "microplastic". */
 const stem = (w: string) => w.slice(0, 6);
 
-/** Keeps results whose title shares enough of the words asked, and orders them: an exact title first, then by both indexes' ranks. */
+/**
+ * Keeps results whose title shares enough of the words asked, ordered by the sources' ranks. A title asked for exactly
+ * comes first, as each work's earliest record followed by its later copies, labelled. Any other title is listed once.
+ */
 export function rank(text: string, lists: Paper[][], fromYear: number | null): Paper[] {
   const asked = [...new Set(words(text).map(stem))];
   const want = plainTitle(text);
@@ -118,28 +211,30 @@ export function rank(text: string, lists: Paper[][], fromYear: number | null): P
       scored.set(paper.doi, { paper: held ? join(held.paper, paper) : paper, score });
     });
   }
-  const kept = [...scored.values()]
-    .filter(({ paper }) => {
-      if (/^(correction|erratum|corrigendum|retraction|reply|comment|withdrawal notice|author correction|publisher correction)\b\s*(:|to|—|-|of|notice)/i.test(paper.title)) return false;
-      if (fromYear && !(paper.year !== null && paper.year >= fromYear)) return false;
-      const have = new Set(words(`${paper.title} ${paper.authors.join(" ")} ${paper.year ?? ""} ${paper.venue ?? ""}`).map(stem));
-      const inTitle = new Set(words(paper.title).map(stem));
-      return asked.filter((w) => have.has(w)).length >= needed && asked.some((w) => inTitle.has(w));
-    })
-    .map((x) => ({ ...x, score: x.score + (plainTitle(x.paper.title).replace(/^retracted (article )?/, "") === want ? 1 : 0) }))
-    .sort((first, second) => second.score - first.score)
-    .map(({ paper }) => paper);
-  // One title is listed once, at its best place: a work often has a preprint, a reprint and an original, and the most cited stands for it.
-  const byTitle = new Map<string, Paper>();
-  for (const p of kept) {
-    const k = plainTitle(p.title).replace(/^retracted (article )?/, "");
-    const held = byTitle.get(k);
-    if (!held || (p.cited_by ?? 0) > (held.cited_by ?? 0)) byTitle.set(k, p);
+  const kept = [...scored.values()].filter(({ paper }) => {
+    if (/^(correction|erratum|corrigendum|retraction|reply|comment|withdrawal notice|author correction|publisher correction)\b\s*(:|to|—|-|of|notice)/i.test(paper.title)) return false;
+    if (fromYear && !(paper.year !== null && paper.year >= fromYear)) return false;
+    if (titleKey(paper.title) === want) return true;
+    const have = new Set(words(`${paper.title} ${paper.authors.join(" ")} ${paper.year ?? ""} ${paper.venue ?? ""}`).map(stem));
+    const inTitle = new Set(words(paper.title).map(stem));
+    return asked.filter((w) => have.has(w)).length >= needed && asked.some((w) => inTitle.has(w));
+  });
+  const titles = new Map<string, { papers: Paper[]; score: number }>();
+  for (const { paper, score } of kept) {
+    const k = titleKey(paper.title);
+    const held = titles.get(k) ?? { papers: [], score: 0 };
+    titles.set(k, { papers: [...held.papers, paper], score: Math.max(held.score, score) });
   }
-  return [...byTitle.values()];
+  return [...titles.entries()]
+    .sort(([k1, a], [k2, b]) => Number(k2 === want) - Number(k1 === want) || b.score - a.score)
+    .flatMap(([k, { papers }]) => {
+      // For a title not asked for word for word, the most cited record stands for it.
+      if (k !== want) return [[...papers].sort((a, b) => (b.cited_by ?? 0) - (a.cited_by ?? 0))[0]!];
+      return works(papers).flatMap(([first, ...copies]) => [first!, ...copies.slice(0, 2).map((c) => labelled(c, first!))]);
+    });
 }
 
-const cite = (p: Paper) => `${p.title} (${[p.authors[0] ? `${p.authors[0]}${p.authors.length > 1 ? " et al." : ""}` : null, p.year, p.venue].filter(Boolean).join(", ")}), doi:${p.doi}${p.retracted ? " [RETRACTED]" : ""}`;
+const cite = (p: Paper) => `${p.title} (${[p.authors[0] ? `${p.authors[0]}${p.authors.length > 1 ? " et al." : ""}` : null, p.year, p.venue].filter(Boolean).join(", ")}), doi:${p.doi}${p.label ? ` [${p.label}]` : ""}${p.retracted ? " [RETRACTED]" : ""}`;
 
 const cut = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
 
@@ -150,7 +245,7 @@ export function write(text: string, papers: Paper[], direct: boolean): { answer:
   }
   if (direct) {
     const p = papers[0]!;
-    const state = p.retracted ? `It is RETRACTED${p.retraction_notice_doi ? ` (notice doi:${p.retraction_notice_doi})` : ""}.` : p.retracted === false ? "The sources do not mark it retracted." : "Neither source says whether it is retracted.";
+    const state = p.retracted ? `It is RETRACTED${p.retraction_notice_doi ? ` (notice doi:${p.retraction_notice_doi})` : ""}.` : p.retracted === false ? "The sources do not mark it retracted." : "No source consulted records whether it is retracted.";
     return { answer: `${cite(p)}. ${state}`, brief: cut(`${p.retracted ? "Retracted" : p.retracted === false ? "Not marked retracted" : "Found"}: ${p.title}`, 80) };
   }
   return {

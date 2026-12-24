@@ -2,12 +2,13 @@ version: '1'
 kind: miner
 slug: osuwon-citation
 protocol: generic
-name: Osuwon Citation (papers and DOIs from Crossref and OpenAlex)
+name: Osuwon Citation (papers and DOIs from Crossref, arXiv and DataCite)
 description: >-
-  Finds scholarly papers on a topic, or looks up one DOI, in Crossref and OpenAlex, and returns titles and DOIs
-  exactly as those indexes give them, with authors, year, venue and whether a retraction is recorded. Nothing is
-  generated. OpenAlex's keyless allowance is often used up, so many answers rest on Crossref alone and say so. No
-  language model.
+  Finds scholarly papers on a topic or by title in Crossref and among arXiv papers, or looks up one DOI or arXiv id,
+  and returns titles and DOIs exactly as the sources give them, with authors, year, venue and whether a retraction is
+  recorded. For a title asked word for word the earliest record comes first, and a later record of the same title and
+  first author is labelled a published version or a possible re-registration. Nothing is generated. A lookup takes
+  about a second; a new topic search can take 5 to 10. No language model.
 base_url: https://osuwon-citation.ace-won.workers.dev
 docs:
   repository: https://github.com/ace-coderr/osuwon
@@ -29,14 +30,14 @@ endpoints:
     external_path: /citation
     method: GET
     description: >-
-      Papers matching a topic by the words of their titles, or the record of the DOI in the query, with retractions
-      marked.
+      Papers matching a topic by the words of their titles, or the record of the DOI or arXiv id in the query, with
+      retractions marked.
     intents:
       - ACADEMIC_SEARCH_GENERAL
     params:
       query:
         required:
-          - {name: query, type: string, intents: ['*'], description: 'A topic, a title, a question asking for papers, or a DOI.'}
+          - {name: query, type: string, intents: ['*'], description: 'A topic, a title, a question asking for papers, a DOI or an arXiv id.'}
         optional:
           - {name: limit, type: number, intents: ['*'], description: 'How many papers to return, 1 to 10. 5 when left out.'}
           - {name: from_year, type: number, intents: ['*'], description: 'Only papers from this year on.'}
@@ -71,7 +72,7 @@ input_schema:
   properties:
     query:
       type: string
-      description: 'A topic, a title, a question asking for papers, or a DOI.'
+      description: 'A topic, a title, a question asking for papers, a DOI or an arXiv id.'
     limit:
       type: number
       description: 'How many papers to return, 1 to 10. 5 when left out.'

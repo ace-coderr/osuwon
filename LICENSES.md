@@ -109,5 +109,7 @@ written. The descriptor cannot be withdrawn by the uploader. If the Shodan terms
 | Photon place search, over OpenStreetMap data | almanac | data ODbL 1.0; the service is free for fair use, with no guarantee | OpenStreetMap contributors credited; searches cached a day |
 | Nominatim | **not used** | its usage policy asks for the developer's own informed decision | left for the owner to choose |
 | Crossref REST API, with Retraction Watch notices | citation | bibliographic facts, free to reuse | only facts returned, no abstracts |
-| OpenAlex | citation, when it answers | CC0 1.0 | named in `sources`; no key or account |
+| arXiv API | citation | metadata CC0 1.0; one request every three seconds across the whole service | a lease in D1 keeps the gap; "Thank you to arXiv for use of its open access interoperability"; not endorsed by arXiv |
+| DataCite REST API | citation | metadata CC0 1.0 | named in `sources`; no key or account |
+| doi.org resolver | citation, for arXiv DOIs | public DOI resolution | asked only whether a DOI resolves |
 | Public DNS through Cloudflare's 1.1.1.1 resolver | mailguard | records as their owners publish them | nothing is sent to the domain |

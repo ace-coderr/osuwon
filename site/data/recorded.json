@@ -4335,14 +4335,9 @@
       "name": "Crossref REST API, with Retraction Watch notices",
       "url": "https://api.crossref.org/works",
       "licence": "bibliographic facts, free to reuse"
-     },
-     {
-      "name": "OpenAlex",
-      "url": "https://api.openalex.org/works",
-      "licence": "CC0 1.0"
      }
     ],
-    "method": "Looks the DOI up in Crossref and OpenAlex. Every title and DOI is as those indexes give it. No language model.",
+    "method": "Looks the DOI up at Crossref or, for arXiv's and others, at arXiv and DataCite. Every title and DOI is as the source gives it; arXiv's DOIs are its own form for its ids, checked at doi.org. No language model.",
     "result": {
      "found": true,
      "answer": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(10)60175-4).",
@@ -4369,11 +4364,11 @@
        "url": "https://doi.org/10.1016/s0140-6736(97)11096-0",
        "retracted": true,
        "retraction_notice_doi": "10.1016/s0140-6736(10)60175-4",
-       "cited_by": 3636,
+       "cited_by": 2062,
        "sources": [
-        "Crossref",
-        "OpenAlex"
-       ]
+        "Crossref"
+       ],
+       "label": null
       }
      ],
      "searched": {
@@ -4384,14 +4379,180 @@
      "reason": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(10)60175-4)."
     },
     "limits": [
-     "Only what Crossref and OpenAlex index, and only works with a DOI. A paper missing here may still exist.",
+     "Only works with a DOI in Crossref, or an arXiv paper. A paper missing here may still exist.",
      "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
-     "retracted is as the sources record it; false means neither marks it, not that the paper is sound.",
-     "A DOI is listed as the index holds it: a copy or later re-registration can appear where the first publisher registered none.",
-     "total_matches counts the results that passed the word test among the first 20 from each index, not all that exist."
+     "retracted comes from Crossref's records; false means they mark none, and null that no source consulted records it. Neither means the paper is sound.",
+     "\"Possible re-registration\" means a later record with the same title and first author. It is a prompt to check, not a finding about either record.",
+     "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist."
     ],
-    "generated_at": "2026-12-24T11:24:10.884Z",
-    "sha256": "fa4acb20998e1f28c94c0c35fc0075b14d4f0de7023a356c77b8f8eab731aed1"
+    "generated_at": "2026-12-24T13:21:10.741Z",
+    "sha256": "763f5a8dcb18361750d935611418112cac96a1fe773c4c1be4eee779bd4df3b9"
+   }
+  },
+  {
+   "path": "/citation",
+   "params": {
+    "query": "Attention Is All You Need"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-citation",
+    "version": "1.0.0",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "inputs": {
+     "query": "Attention Is All You Need"
+    },
+    "sources": [
+     {
+      "name": "arXiv API",
+      "url": "https://export.arxiv.org/api/query",
+      "licence": "metadata CC0 1.0",
+      "note": "Thank you to arXiv for use of its open access interoperability."
+     },
+     {
+      "name": "doi.org resolver (that an arXiv DOI resolves)",
+      "url": "https://doi.org",
+      "licence": "public DOI resolution"
+     }
+    ],
+    "method": "Searches titles in Crossref and among arXiv papers (arXiv's API, or DataCite), keeps results whose title shares the words asked, and merges them by DOI. For a title asked word for word, the earliest record of each work comes first and later ones are labelled. No language model.",
+    "result": {
+     "found": true,
+     "answer": "5 papers on \"Attention Is All You Need\": 1) Attention Is All You Need (Ashish Vaswani et al., 2017, arXiv), doi:10.48550/arxiv.1706.03762; 2) Not All Attention Is All You Need (Hongqiu Wu et al., 2021, arXiv), doi:10.48550/arxiv.2104.04692; 3) Tensor Product Attention Is All You Need (Yifan Zhang et al., 2025, arXiv), doi:10.48550/arxiv.2501.06425; 4) Element-wise Attention Is All You Need (Guoxin Feng, 2025, arXiv), doi:10.48550/arxiv.2501.05730; 5) Attention is All You Need in Speech Separation (Cem Subakan et al., 2020, arXiv), doi:10.48550/arxiv.2010.13154. Crossref had not answered in time, so a published version or a later copy may not be listed.",
+     "paper_titles": [
+      "Attention Is All You Need",
+      "Not All Attention Is All You Need",
+      "Tensor Product Attention Is All You Need",
+      "Element-wise Attention Is All You Need",
+      "Attention is All You Need in Speech Separation"
+     ],
+     "dois": [
+      "10.48550/arxiv.1706.03762",
+      "10.48550/arxiv.2104.04692",
+      "10.48550/arxiv.2501.06425",
+      "10.48550/arxiv.2501.05730",
+      "10.48550/arxiv.2010.13154"
+     ],
+     "total_matches": 5,
+     "brief": "5 papers; first: Attention Is All You Need",
+     "papers": [
+      {
+       "title": "Attention Is All You Need",
+       "doi": "10.48550/arxiv.1706.03762",
+       "year": 2017,
+       "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar"
+       ],
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.1706.03762",
+       "retracted": null,
+       "retraction_notice_doi": null,
+       "cited_by": null,
+       "sources": [
+        "arXiv"
+       ],
+       "label": null
+      },
+      {
+       "title": "Not All Attention Is All You Need",
+       "doi": "10.48550/arxiv.2104.04692",
+       "year": 2021,
+       "authors": [
+        "Hongqiu Wu",
+        "Hai Zhao",
+        "Min Zhang"
+       ],
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.2104.04692",
+       "retracted": null,
+       "retraction_notice_doi": null,
+       "cited_by": null,
+       "sources": [
+        "arXiv"
+       ],
+       "label": null
+      },
+      {
+       "title": "Tensor Product Attention Is All You Need",
+       "doi": "10.48550/arxiv.2501.06425",
+       "year": 2025,
+       "authors": [
+        "Yifan Zhang",
+        "Yifeng Liu",
+        "Huizhuo Yuan"
+       ],
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.2501.06425",
+       "retracted": null,
+       "retraction_notice_doi": null,
+       "cited_by": null,
+       "sources": [
+        "arXiv"
+       ],
+       "label": null
+      },
+      {
+       "title": "Element-wise Attention Is All You Need",
+       "doi": "10.48550/arxiv.2501.05730",
+       "year": 2025,
+       "authors": [
+        "Guoxin Feng"
+       ],
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.2501.05730",
+       "retracted": null,
+       "retraction_notice_doi": null,
+       "cited_by": null,
+       "sources": [
+        "arXiv"
+       ],
+       "label": null
+      },
+      {
+       "title": "Attention is All You Need in Speech Separation",
+       "doi": "10.48550/arxiv.2010.13154",
+       "year": 2020,
+       "authors": [
+        "Cem Subakan",
+        "Mirco Ravanelli",
+        "Samuele Cornell"
+       ],
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.2010.13154",
+       "retracted": null,
+       "retraction_notice_doi": null,
+       "cited_by": null,
+       "sources": [
+        "arXiv"
+       ],
+       "label": null
+      }
+     ],
+     "searched": {
+      "text": "Attention Is All You Need",
+      "from_year": null,
+      "direct_lookup": false
+     },
+     "reason": "5 papers on \"Attention Is All You Need\": 1) Attention Is All You Need (Ashish Vaswani et al., 2017, arXiv), doi:10.48550/arxiv.1706.03762; 2) Not All Attention Is All You Need (Hongqiu Wu et al., 2021, arXiv), doi:10.48550/arxiv.2104.04692; 3) Tensor Product Attention Is All You Need (Yifan Zhang et al., 2025, arXiv), doi:10.48550/arxiv.2501.06425; 4) Element-wise Attention Is All You Need (Guoxin Feng, 2025, arXiv), doi:10.48550/arxiv.2501.05730; 5) Attention is All You Need in Speech Separation (Cem Subakan et al., 2020, arXiv), doi:10.48550/arxiv.2010.13154."
+    },
+    "limits": [
+     "Only works with a DOI in Crossref, or an arXiv paper. A paper missing here may still exist.",
+     "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
+     "retracted comes from Crossref's records; false means they mark none, and null that no source consulted records it. Neither means the paper is sound.",
+     "\"Possible re-registration\" means a later record with the same title and first author. It is a prompt to check, not a finding about either record.",
+     "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist.",
+     "Crossref had not answered in time, so a published version or a later copy may not be listed."
+    ],
+    "generated_at": "2026-12-24T13:21:13.991Z",
+    "sha256": "09e13eb591134d5154c56fd432f48c0d61a0aa2d5c3b64c8c0b63d88490c354b"
    }
   },
   {
@@ -4415,45 +4576,27 @@
       "licence": "bibliographic facts, free to reuse"
      }
     ],
-    "method": "Searches Crossref and OpenAlex, keeps results whose title shares the words asked, and merges them by DOI. Every title and DOI is as those indexes give it. No language model.",
+    "method": "Searches titles in Crossref and among arXiv papers (arXiv's API, or DataCite), keeps results whose title shares the words asked, and merges them by DOI. For a title asked word for word, the earliest record of each work comes first and later ones are labelled. No language model.",
     "result": {
      "found": true,
-     "answer": "5 papers on \"graph neural networks for drug discovery\": 1) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 2) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 3) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461.",
+     "answer": "5 papers on \"graph neural networks for drug discovery\": 1) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 2) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 3) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461. None of these has exactly the title asked.",
      "paper_titles": [
-      "Graph Neural Networks for COVID-19 Drug Discovery",
       "Molecular generative Graph Neural Networks for Drug Discovery",
       "Graph neural networks driven acceleration in drug discovery",
+      "Graph Neural Networks for COVID-19 Drug Discovery",
       "AI-Enhanced Drug Discovery Using Graph Neural Networks",
       "Graph Neural Networks in Modern AI-Aided Drug Discovery"
      ],
      "dois": [
-      "10.1109/bigdata50022.2020.9378164",
       "10.1016/j.neucom.2021.04.039",
       "10.1016/j.apsb.2025.10.011",
+      "10.1109/bigdata50022.2020.9378164",
       "10.48165/iitmjit.2025.11.1.11",
       "10.1021/acs.chemrev.5c00461"
      ],
      "total_matches": 20,
-     "brief": "5 papers; first: Graph Neural Networks for COVID-19 Drug Discovery",
+     "brief": "5 papers; first: Molecular generative Graph Neural Networks for Drug Discovery",
      "papers": [
-      {
-       "title": "Graph Neural Networks for COVID-19 Drug Discovery",
-       "doi": "10.1109/bigdata50022.2020.9378164",
-       "year": 2020,
-       "authors": [
-        "Mark Cheung",
-        "Jose M. F. Moura"
-       ],
-       "venue": "2020 IEEE International Conference on Big Data (Big Data)",
-       "type": "proceedings-article",
-       "url": "https://doi.org/10.1109/bigdata50022.2020.9378164",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 26,
-       "sources": [
-        "Crossref"
-       ]
-      },
       {
        "title": "Molecular generative Graph Neural Networks for Drug Discovery",
        "doi": "10.1016/j.neucom.2021.04.039",
@@ -4471,7 +4614,8 @@
        "cited_by": 179,
        "sources": [
         "Crossref"
-       ]
+       ],
+       "label": null
       },
       {
        "title": "Graph neural networks driven acceleration in drug discovery",
@@ -4489,7 +4633,27 @@
        "cited_by": 41,
        "sources": [
         "Crossref"
-       ]
+       ],
+       "label": null
+      },
+      {
+       "title": "Graph Neural Networks for COVID-19 Drug Discovery",
+       "doi": "10.1109/bigdata50022.2020.9378164",
+       "year": 2020,
+       "authors": [
+        "Mark Cheung",
+        "Jose M. F. Moura"
+       ],
+       "venue": "2020 IEEE International Conference on Big Data (Big Data)",
+       "type": "proceedings-article",
+       "url": "https://doi.org/10.1109/bigdata50022.2020.9378164",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 26,
+       "sources": [
+        "Crossref"
+       ],
+       "label": null
       },
       {
        "title": "AI-Enhanced Drug Discovery Using Graph Neural Networks",
@@ -4504,7 +4668,8 @@
        "cited_by": 0,
        "sources": [
         "Crossref"
-       ]
+       ],
+       "label": null
       },
       {
        "title": "Graph Neural Networks in Modern AI-Aided Drug Discovery",
@@ -4523,7 +4688,8 @@
        "cited_by": 123,
        "sources": [
         "Crossref"
-       ]
+       ],
+       "label": null
       }
      ],
      "searched": {
@@ -4531,174 +4697,19 @@
       "from_year": null,
       "direct_lookup": false
      },
-     "reason": "5 papers on \"graph neural networks for drug discovery\": 1) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 2) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 3) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461."
+     "reason": "5 papers on \"graph neural networks for drug discovery\": 1) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 2) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 3) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461."
     },
     "limits": [
-     "Only what Crossref and OpenAlex index, and only works with a DOI. A paper missing here may still exist.",
+     "Only works with a DOI in Crossref, or an arXiv paper. A paper missing here may still exist.",
      "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
-     "retracted is as the sources record it; false means neither marks it, not that the paper is sound.",
-     "A DOI is listed as the index holds it: a copy or later re-registration can appear where the first publisher registered none.",
-     "total_matches counts the results that passed the word test among the first 20 from each index, not all that exist.",
-     "OpenAlex could not be asked just now, so this rests on one index."
+     "retracted comes from Crossref's records; false means they mark none, and null that no source consulted records it. Neither means the paper is sound.",
+     "\"Possible re-registration\" means a later record with the same title and first author. It is a prompt to check, not a finding about either record.",
+     "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist.",
+     "None of these has exactly the title asked.",
+     "DataCite could not be asked just now."
     ],
-    "generated_at": "2026-12-24T11:24:11.303Z",
-    "sha256": "dc9fa34b4e78478f4157a3977092cf3c337e0c3f612aee96e015e279e6c8f73c"
-   }
-  },
-  {
-   "path": "/citation",
-   "params": {
-    "query": "microplastics in drinking water since 2023"
-   },
-   "method": "GET",
-   "status": 200,
-   "receipt": {
-    "miner": "osuwon-citation",
-    "version": "1.0.0",
-    "intent": "ACADEMIC_SEARCH_GENERAL",
-    "inputs": {
-     "query": "microplastics in drinking water since 2023",
-     "from_year": "2023"
-    },
-    "sources": [
-     {
-      "name": "Crossref REST API, with Retraction Watch notices",
-      "url": "https://api.crossref.org/works",
-      "licence": "bibliographic facts, free to reuse"
-     }
-    ],
-    "method": "Searches Crossref and OpenAlex, keeps results whose title shares the words asked, and merges them by DOI. Every title and DOI is as those indexes give it. No language model.",
-    "result": {
-     "found": true,
-     "answer": "5 papers on \"microplastics in drinking water\": 1) MICROPLASTICS IN DRINKING WATER (Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd et al., 2025, Voda 2025 : zbornik radova), doi:10.46793/voda25.377nb; 2) Regulate microplastics in drinking water (Xue Xiao, 2025, Science), doi:10.1126/science.adw8873; 3) Analytical Techniques for Microplastics in Drinking Water (Yee Ming Siu et al., 2026, Handbook of Microplastics and Associated Chemicals), doi:10.1201/9781003633969-22; 4) Identification and Description of Drinking Water Microplastics (Khadijah Khan et al., 2026, Water, Air, & Soil Pollution), doi:10.1007/s11270-026-09565-3; 5) Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle (R. Rodríguez-Barroso et al., 2025, Cleaner Engineering and Technology), doi:10.1016/j.clet.2025.100972.",
-     "paper_titles": [
-      "MICROPLASTICS IN DRINKING WATER",
-      "Regulate microplastics in drinking water",
-      "Analytical Techniques for Microplastics in Drinking Water",
-      "Identification and Description of Drinking Water Microplastics",
-      "Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle"
-     ],
-     "dois": [
-      "10.46793/voda25.377nb",
-      "10.1126/science.adw8873",
-      "10.1201/9781003633969-22",
-      "10.1007/s11270-026-09565-3",
-      "10.1016/j.clet.2025.100972"
-     ],
-     "total_matches": 19,
-     "brief": "5 papers; first: MICROPLASTICS IN DRINKING WATER",
-     "papers": [
-      {
-       "title": "MICROPLASTICS IN DRINKING WATER",
-       "doi": "10.46793/voda25.377nb",
-       "year": 2025,
-       "authors": [
-        "Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd",
-        "Ljiljana Nikolić Bujanović",
-        "Sanja Mrazovac Kurilić"
-       ],
-       "venue": "Voda 2025 : zbornik radova",
-       "type": "proceedings-article",
-       "url": "https://doi.org/10.46793/voda25.377nb",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 0,
-       "sources": [
-        "Crossref"
-       ]
-      },
-      {
-       "title": "Regulate microplastics in drinking water",
-       "doi": "10.1126/science.adw8873",
-       "year": 2025,
-       "authors": [
-        "Xue Xiao"
-       ],
-       "venue": "Science",
-       "type": "journal-article",
-       "url": "https://doi.org/10.1126/science.adw8873",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 3,
-       "sources": [
-        "Crossref"
-       ]
-      },
-      {
-       "title": "Analytical Techniques for Microplastics in Drinking Water",
-       "doi": "10.1201/9781003633969-22",
-       "year": 2026,
-       "authors": [
-        "Yee Ming Siu",
-        "Yuen Tung Joyce Mo",
-        "Ki-Hyun Kim"
-       ],
-       "venue": "Handbook of Microplastics and Associated Chemicals",
-       "type": "book-chapter",
-       "url": "https://doi.org/10.1201/9781003633969-22",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 0,
-       "sources": [
-        "Crossref"
-       ]
-      },
-      {
-       "title": "Identification and Description of Drinking Water Microplastics",
-       "doi": "10.1007/s11270-026-09565-3",
-       "year": 2026,
-       "authors": [
-        "Khadijah Khan",
-        "Abida Kausar",
-        "Safina Kousar"
-       ],
-       "venue": "Water, Air, & Soil Pollution",
-       "type": "journal-article",
-       "url": "https://doi.org/10.1007/s11270-026-09565-3",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 0,
-       "sources": [
-        "Crossref"
-       ]
-      },
-      {
-       "title": "Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle",
-       "doi": "10.1016/j.clet.2025.100972",
-       "year": 2025,
-       "authors": [
-        "R. Rodríguez-Barroso",
-        "A. Cruceira",
-        "M.D. Coello"
-       ],
-       "venue": "Cleaner Engineering and Technology",
-       "type": "journal-article",
-       "url": "https://doi.org/10.1016/j.clet.2025.100972",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 8,
-       "sources": [
-        "Crossref"
-       ]
-      }
-     ],
-     "searched": {
-      "text": "microplastics in drinking water",
-      "from_year": 2023,
-      "direct_lookup": false
-     },
-     "reason": "5 papers on \"microplastics in drinking water\": 1) MICROPLASTICS IN DRINKING WATER (Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd et al., 2025, Voda 2025 : zbornik radova), doi:10.46793/voda25.377nb; 2) Regulate microplastics in drinking water (Xue Xiao, 2025, Science), doi:10.1126/science.adw8873; 3) Analytical Techniques for Microplastics in Drinking Water (Yee Ming Siu et al., 2026, Handbook of Microplastics and Associated Chemicals), doi:10.1201/9781003633969-22; 4) Identification and Description of Drinking Water Microplastics (Khadijah Khan et al., 2026, Water, Air, & Soil Pollution), doi:10.1007/s11270-026-09565-3; 5) Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle (R. Rodríguez-Barroso et al., 2025, Cleaner Engineering and Technology), doi:10.1016/j.clet.2025.100972."
-    },
-    "limits": [
-     "Only what Crossref and OpenAlex index, and only works with a DOI. A paper missing here may still exist.",
-     "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
-     "retracted is as the sources record it; false means neither marks it, not that the paper is sound.",
-     "A DOI is listed as the index holds it: a copy or later re-registration can appear where the first publisher registered none.",
-     "total_matches counts the results that passed the word test among the first 20 from each index, not all that exist.",
-     "OpenAlex could not be asked just now, so this rests on one index."
-    ],
-    "generated_at": "2026-12-24T11:24:11.724Z",
-    "sha256": "af3d522dfda5dda65263ce5f0a016b73e78d780e462589f33f7df7600669af61"
+    "generated_at": "2026-12-24T13:21:20.247Z",
+    "sha256": "9efef35e1a58b68e32e39a6574829ad574e428f4856a4a39d6d65d13fb1b4f53"
    }
   }
  ],

@@ -118,9 +118,9 @@ export const MINERS = [
   },
   {
     key: "citation", name: "Citation", intent: "ACADEMIC_SEARCH_GENERAL", ai: false, path: "/citation", param: "query",
-    does: "Finds papers on a topic, or looks up a DOI, with titles and DOIs exactly as the indexes give them, and marks retractions.",
-    sources: [["Crossref REST API, with Retraction Watch notices", "Bibliographic facts, free to reuse"], ["OpenAlex, when it answers", "CC0 1.0"]],
-    limits: ["OpenAlex usually refuses the keyless requests, so most answers rest on Crossref alone and say so.", "Relevance is judged by the words of the title; no paper is read.", "Only works with a DOI. “Not marked retracted” is not “sound”."],
+    does: "Finds papers on a topic or by title, or looks up a DOI or arXiv id, with titles and DOIs exactly as the sources give them, and marks retractions.",
+    sources: [["Crossref REST API, with Retraction Watch notices", "Bibliographic facts, free to reuse"], ["arXiv API", "Metadata CC0 1.0. Thank you to arXiv for use of its open access interoperability."], ["DataCite REST API", "CC0 1.0"], ["doi.org resolver", "Public DOI resolution"]],
+    limits: ["A new topic search can take 5 to 10 seconds; a lookup about one.", "Relevance is judged by the words of the title; no paper is read.", "Only works with a DOI in Crossref, or on arXiv. “Not marked retracted” is not “sound”."],
     checks: { title: "Three questions, and the answers", note: "Our own choice of questions.", head: ["Asked", "Answer"], row: (r) => [r.params.query, r.receipt.result.answer] },
     differs: "We have not called the other miners on this Intent, so we make no comparison. Nothing in an answer is generated, and a retraction is stated in it.",
     evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],

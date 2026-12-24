@@ -1,0 +1,1367 @@
+{
+ "miner": "citation",
+ "at": "2026-12-24T11:15:20.028Z",
+ "score": "20 of 20",
+ "results": [
+  {
+   "id": "c01",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid (J. D. WATSON et al., 1953, Nature), doi:10.1038/171737a0. The sources do not mark it retracted.",
+    "paper_titles": [
+     "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid"
+    ],
+    "dois": [
+     "10.1038/171737a0"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: Molecular Structure of Nucleic Acids: A Structure for Deo…",
+    "papers": [
+     {
+      "title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+      "doi": "10.1038/171737a0",
+      "year": 1953,
+      "authors": [
+       "J. D. WATSON",
+       "F. H. C. CRICK"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/171737a0",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 20066,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1038/171737a0",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid (J. D. WATSON et al., 1953, Nature), doi:10.1038/171737a0. The sources do not mark it retracted."
+   }
+  },
+  {
+   "id": "c02",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity (Martin Jinek et al., 2012, Science), doi:10.1126/science.1225829. The sources do not mark it retracted.",
+    "paper_titles": [
+     "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity"
+    ],
+    "dois": [
+     "10.1126/science.1225829"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: A Programmable Dual-RNA–Guided DNA Endonuclease in Adapti…",
+    "papers": [
+     {
+      "title": "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+      "doi": "10.1126/science.1225829",
+      "year": 2012,
+      "authors": [
+       "Martin Jinek",
+       "Krzysztof Chylinski",
+       "Ines Fonfara"
+      ],
+      "venue": "Science",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/science.1225829",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 20822,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1126/science.1225829",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity (Martin Jinek et al., 2012, Science), doi:10.1126/science.1225829. The sources do not mark it retracted."
+   }
+  },
+  {
+   "id": "c03",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(10)60175-4).",
+    "paper_titles": [
+     "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+    ],
+    "dois": [
+     "10.1016/s0140-6736(97)11096-0"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis,…",
+    "papers": [
+     {
+      "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+      "doi": "10.1016/s0140-6736(97)11096-0",
+      "year": 1998,
+      "authors": [
+       "AJ Wakefield",
+       "SH Murch",
+       "A Anthony"
+      ],
+      "venue": "The Lancet",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0140-6736(97)11096-0",
+      "retracted": true,
+      "retraction_notice_doi": "10.1016/s0140-6736(10)60175-4",
+      "cited_by": 3636,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1016/s0140-6736(97)11096-0",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(10)60175-4)."
+   }
+  },
+  {
+   "id": "c04",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis (Mandeep R Mehra et al., 2020, The Lancet), doi:10.1016/s0140-6736(20)31180-6 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(20)31324-6).",
+    "paper_titles": [
+     "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis"
+    ],
+    "dois": [
+     "10.1016/s0140-6736(20)31180-6"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED: Hydroxychloroquine or chloroquine with or without a macro…",
+    "papers": [
+     {
+      "title": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis",
+      "doi": "10.1016/s0140-6736(20)31180-6",
+      "year": 2020,
+      "authors": [
+       "Mandeep R Mehra",
+       "Sapan S Desai",
+       "Frank Ruschitzka"
+      ],
+      "venue": "The Lancet",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0140-6736(20)31180-6",
+      "retracted": true,
+      "retraction_notice_doi": "10.1016/s0140-6736(20)31324-6",
+      "cited_by": 1043,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1016/s0140-6736(20)31180-6",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis (Mandeep R Mehra et al., 2020, The Lancet), doi:10.1016/s0140-6736(20)31180-6 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(20)31324-6)."
+   }
+  },
+  {
+   "id": "c05",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial (Philippe Gautret et al., 2020, International Journal of Antimicrobial Agents), doi:10.1016/j.ijantimicag.2020.105949 [RETRACTED]. It is RETRACTED (notice doi:10.1016/j.ijantimicag.2024.107416).",
+    "paper_titles": [
+     "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial"
+    ],
+    "dois": [
+     "10.1016/j.ijantimicag.2020.105949"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COV…",
+    "papers": [
+     {
+      "title": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial",
+      "doi": "10.1016/j.ijantimicag.2020.105949",
+      "year": 2020,
+      "authors": [
+       "Philippe Gautret",
+       "Jean-Christophe Lagier",
+       "Philippe Parola"
+      ],
+      "venue": "International Journal of Antimicrobial Agents",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/j.ijantimicag.2020.105949",
+      "retracted": true,
+      "retraction_notice_doi": "10.1016/j.ijantimicag.2024.107416",
+      "cited_by": 5606,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1016/j.ijantimicag.2020.105949",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial (Philippe Gautret et al., 2020, International Journal of Antimicrobial Agents), doi:10.1016/j.ijantimicag.2020.105949 [RETRACTED]. It is RETRACTED (notice doi:10.1016/j.ijantimicag.2024.107416)."
+   }
+  },
+  {
+   "id": "c06",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency (Haruko Obokata et al., 2014, Nature), doi:10.1038/nature12968 [RETRACTED]. It is RETRACTED (notice doi:10.1038/nature13598).",
+    "paper_titles": [
+     "RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency"
+    ],
+    "dois": [
+     "10.1038/nature12968"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cel…",
+    "papers": [
+     {
+      "title": "RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency",
+      "doi": "10.1038/nature12968",
+      "year": 2014,
+      "authors": [
+       "Haruko Obokata",
+       "Teruhiko Wakayama",
+       "Yoshiki Sasai"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/nature12968",
+      "retracted": true,
+      "retraction_notice_doi": "10.1038/nature13598",
+      "cited_by": 329,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1038/nature12968",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency (Haruko Obokata et al., 2014, Nature), doi:10.1038/nature12968 [RETRACTED]. It is RETRACTED (notice doi:10.1038/nature13598)."
+   }
+  },
+  {
+   "id": "c07",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19 (Mandeep R. Mehra et al., 2020, New England Journal of Medicine), doi:10.1056/nejmoa2007621 [RETRACTED]. It is RETRACTED (notice doi:10.1056/nejmc2021225).",
+    "paper_titles": [
+     "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19"
+    ],
+    "dois": [
+     "10.1056/nejmoa2007621"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Co…",
+    "papers": [
+     {
+      "title": "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19",
+      "doi": "10.1056/nejmoa2007621",
+      "year": 2020,
+      "authors": [
+       "Mandeep R. Mehra",
+       "Sapan S. Desai",
+       "SreyRam Kuy"
+      ],
+      "venue": "New England Journal of Medicine",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1056/nejmoa2007621",
+      "retracted": true,
+      "retraction_notice_doi": "10.1056/nejmc2021225",
+      "cited_by": 1481,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1056/nejmoa2007621",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19 (Mandeep R. Mehra et al., 2020, New England Journal of Medicine), doi:10.1056/nejmoa2007621 [RETRACTED]. It is RETRACTED (notice doi:10.1056/nejmc2021225)."
+   }
+  },
+  {
+   "id": "c08",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine (Fernando P. Polack et al., 2020, New England Journal of Medicine), doi:10.1056/nejmoa2034577. The sources do not mark it retracted.",
+    "paper_titles": [
+     "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine"
+    ],
+    "dois": [
+     "10.1056/nejmoa2034577"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+    "papers": [
+     {
+      "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+      "doi": "10.1056/nejmoa2034577",
+      "year": 2020,
+      "authors": [
+       "Fernando P. Polack",
+       "Stephen J. Thomas",
+       "Nicholas Kitchin"
+      ],
+      "venue": "New England Journal of Medicine",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1056/nejmoa2034577",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 16202,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1056/nejmoa2034577",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine (Fernando P. Polack et al., 2020, New England Journal of Medicine), doi:10.1056/nejmoa2034577. The sources do not mark it retracted."
+   }
+  },
+  {
+   "id": "c09",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "answer": "No record of the DOI 10.9999/this-doi-does-not-exist-4471 was found.",
+    "paper_titles": [],
+    "dois": [],
+    "total_matches": 0,
+    "brief": "No record of that DOI was found.",
+    "papers": [],
+    "searched": {
+     "text": "10.9999/this-doi-does-not-exist-4471",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "No record of the DOI 10.9999/this-doi-does-not-exist-4471 was found."
+   }
+  },
+  {
+   "id": "c10",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Deep learning (Yann LeCun et al., 2015, Nature), doi:10.1038/nature14539. The sources do not mark it retracted.",
+    "paper_titles": [
+     "Deep learning"
+    ],
+    "dois": [
+     "10.1038/nature14539"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: Deep learning",
+    "papers": [
+     {
+      "title": "Deep learning",
+      "doi": "10.1038/nature14539",
+      "year": 2015,
+      "authors": [
+       "Yann LeCun",
+       "Yoshua Bengio",
+       "Geoffrey Hinton"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/nature14539",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 117489,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1038/nature14539",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Deep learning (Yann LeCun et al., 2015, Nature), doi:10.1038/nature14539. The sources do not mark it retracted."
+   }
+  },
+  {
+   "id": "c11",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"Highly accurate protein structure prediction with AlphaFold\": 1) Highly accurate protein structure prediction with AlphaFold (John Jumper et al., 2021, Nature), doi:10.1038/s41586-021-03819-2; 2) Protein Structure Prediction (AlphaFold) (Shinya Fushinobu, 2026, Glycoscience: A Global Roadmap 2025 from Japan), doi:10.1007/978-981-95-7386-8_22; 3) Protein structure prediction beyond AlphaFold (Guo-Wei Wei, 2019, Nature Machine Intelligence), doi:10.1038/s42256-019-0086-4; 4) Highly Accurate Protein Structure Classification and Prediction (Anirban Saha et al., 2023, 2023 2nd International Conference on Computational Systems and Communication (ICCSC)), doi:10.1109/iccsc56913.2023.10142975; 5) Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking (Mads Jeppesen et al., 2023, Nature Communications), doi:10.1038/s41467-023-43681-6.",
+    "paper_titles": [
+     "Highly accurate protein structure prediction with AlphaFold",
+     "Protein Structure Prediction (AlphaFold)",
+     "Protein structure prediction beyond AlphaFold",
+     "Highly Accurate Protein Structure Classification and Prediction",
+     "Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking"
+    ],
+    "dois": [
+     "10.1038/s41586-021-03819-2",
+     "10.1007/978-981-95-7386-8_22",
+     "10.1038/s42256-019-0086-4",
+     "10.1109/iccsc56913.2023.10142975",
+     "10.1038/s41467-023-43681-6"
+    ],
+    "total_matches": 18,
+    "brief": "5 papers; first: Highly accurate protein structure prediction with AlphaFold",
+    "papers": [
+     {
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "doi": "10.1038/s41586-021-03819-2",
+      "year": 2021,
+      "authors": [
+       "John Jumper",
+       "Richard Evans",
+       "Alexander Pritzel"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 48692,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Protein Structure Prediction (AlphaFold)",
+      "doi": "10.1007/978-981-95-7386-8_22",
+      "year": 2026,
+      "authors": [
+       "Shinya Fushinobu"
+      ],
+      "venue": "Glycoscience: A Global Roadmap 2025 from Japan",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1007/978-981-95-7386-8_22",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Protein structure prediction beyond AlphaFold",
+      "doi": "10.1038/s42256-019-0086-4",
+      "year": 2019,
+      "authors": [
+       "Guo-Wei Wei"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s42256-019-0086-4",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 73,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Highly Accurate Protein Structure Classification and Prediction",
+      "doi": "10.1109/iccsc56913.2023.10142975",
+      "year": 2023,
+      "authors": [
+       "Anirban Saha",
+       "Indranil Sarkar"
+      ],
+      "venue": "2023 2nd International Conference on Computational Systems and Communication (ICCSC)",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/iccsc56913.2023.10142975",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking",
+      "doi": "10.1038/s41467-023-43681-6",
+      "year": 2023,
+      "authors": [
+       "Mads Jeppesen",
+       "Ingemar André"
+      ],
+      "venue": "Nature Communications",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41467-023-43681-6",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 43,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "Highly accurate protein structure prediction with AlphaFold",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"Highly accurate protein structure prediction with AlphaFold\": 1) Highly accurate protein structure prediction with AlphaFold (John Jumper et al., 2021, Nature), doi:10.1038/s41586-021-03819-2; 2) Protein Structure Prediction (AlphaFold) (Shinya Fushinobu, 2026, Glycoscience: A Global Roadmap 2025 from Japan), doi:10.1007/978-981-95-7386-8_22; 3) Protein structure prediction beyond AlphaFold (Guo-Wei Wei, 2019, Nature Machine Intelligence), doi:10.1038/s42256-019-0086-4; 4) Highly Accurate Protein Structure Classification and Prediction (Anirban Saha et al., 2023, 2023 2nd International Conference on Computational Systems and Communication (ICCSC)), doi:10.1109/iccsc56913.2023.10142975; 5) Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking (Mads Jeppesen et al., 2023, Nature Communications), doi:10.1038/s41467-023-43681-6."
+   }
+  },
+  {
+   "id": "c12",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"A method for obtaining digital signatures and public-key cryptosystems\": 1) A method for obtaining digital signatures and public-key cryptosystems (R. L. Rivest et al., 1978, Communications of the ACM), doi:10.1145/359340.359342; 2) A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (1978) (Ronald Rivest et al., 2021, Ideas That Created the Future), doi:10.7551/mitpress/12274.003.0047; 3) Public-Key Cryptosystems and Digital Signatures (2014, A Cryptography Primer), doi:10.1017/cbo9781139084772.015; 4) CRYPTANALYSIS OF PUBLIC-KEY CRYPTOSYSTEMS AND DIGITAL SIGNATURES (D. Giri, 2013, International Journal of Pure and Apllied Mathematics), doi:10.12732/ijpam.v83i5.4; 5) Digital signatures with RSA and other public-key cryptosystems (Dorothy E. Denning, 1984, Communications of the ACM), doi:10.1145/358027.358052.",
+    "paper_titles": [
+     "A method for obtaining digital signatures and public-key cryptosystems",
+     "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (1978)",
+     "Public-Key Cryptosystems and Digital Signatures",
+     "CRYPTANALYSIS OF PUBLIC-KEY CRYPTOSYSTEMS AND DIGITAL SIGNATURES",
+     "Digital signatures with RSA and other public-key cryptosystems"
+    ],
+    "dois": [
+     "10.1145/359340.359342",
+     "10.7551/mitpress/12274.003.0047",
+     "10.1017/cbo9781139084772.015",
+     "10.12732/ijpam.v83i5.4",
+     "10.1145/358027.358052"
+    ],
+    "total_matches": 13,
+    "brief": "5 papers; first: A method for obtaining digital signatures and public-key crypt…",
+    "papers": [
+     {
+      "title": "A method for obtaining digital signatures and public-key cryptosystems",
+      "doi": "10.1145/359340.359342",
+      "year": 1978,
+      "authors": [
+       "R. L. Rivest",
+       "A. Shamir",
+       "L. Adleman"
+      ],
+      "venue": "Communications of the ACM",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/359340.359342",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 12345,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (1978)",
+      "doi": "10.7551/mitpress/12274.003.0047",
+      "year": 2021,
+      "authors": [
+       "Ronald Rivest",
+       "Adi Shamir",
+       "Len Adleman"
+      ],
+      "venue": "Ideas That Created the Future",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.7551/mitpress/12274.003.0047",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 10,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Public-Key Cryptosystems and Digital Signatures",
+      "doi": "10.1017/cbo9781139084772.015",
+      "year": 2014,
+      "authors": [],
+      "venue": "A Cryptography Primer",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1017/cbo9781139084772.015",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "CRYPTANALYSIS OF PUBLIC-KEY CRYPTOSYSTEMS AND DIGITAL SIGNATURES",
+      "doi": "10.12732/ijpam.v83i5.4",
+      "year": 2013,
+      "authors": [
+       "D. Giri"
+      ],
+      "venue": "International Journal of Pure and Apllied Mathematics",
+      "type": "journal-article",
+      "url": "https://doi.org/10.12732/ijpam.v83i5.4",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Digital signatures with RSA and other public-key cryptosystems",
+      "doi": "10.1145/358027.358052",
+      "year": 1984,
+      "authors": [
+       "Dorothy E. Denning"
+      ],
+      "venue": "Communications of the ACM",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/358027.358052",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 68,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "A method for obtaining digital signatures and public-key cryptosystems",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"A method for obtaining digital signatures and public-key cryptosystems\": 1) A method for obtaining digital signatures and public-key cryptosystems (R. L. Rivest et al., 1978, Communications of the ACM), doi:10.1145/359340.359342; 2) A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (1978) (Ronald Rivest et al., 2021, Ideas That Created the Future), doi:10.7551/mitpress/12274.003.0047; 3) Public-Key Cryptosystems and Digital Signatures (2014, A Cryptography Primer), doi:10.1017/cbo9781139084772.015; 4) CRYPTANALYSIS OF PUBLIC-KEY CRYPTOSYSTEMS AND DIGITAL SIGNATURES (D. Giri, 2013, International Journal of Pure and Apllied Mathematics), doi:10.12732/ijpam.v83i5.4; 5) Digital signatures with RSA and other public-key cryptosystems (Dorothy E. Denning, 1984, Communications of the ACM), doi:10.1145/358027.358052."
+   }
+  },
+  {
+   "id": "c13",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"Observation of Gravitational Waves from a Binary Black Hole Merger\": 1) Observation of Gravitational Waves from a Binary Black Hole Merger (B. P. Abbott et al., 2016, Physical Review Letters), doi:10.1103/physrevlett.116.061102; 2) Reproducing GW150914: The First Observation of Gravitational Waves From a Binary Black Hole Merger (Duncan A. Brown et al., 2021, Computing in Science & Engineering), doi:10.1109/mcse.2021.3059232; 3) Observation of gravitational waves from a binary black hole merger – dawn of a new astronomy (Benno Willke, 2018, Symmetry: Culture and Science), doi:10.26830/symmetry_2018_2_257; 4) Review: \"Reproducing GW150914: the first observation of gravitational waves from a binary black hole merger\" (Ian Hawke, 2021), doi:10.22541/au.161220228.87275329/v1; 5) Search for gravitational waves from binary black hole inspiral, merger, and ringdown (J. Abadie et al., 2011, Physical Review D), doi:10.1103/physrevd.83.122005.",
+    "paper_titles": [
+     "Observation of Gravitational Waves from a Binary Black Hole Merger",
+     "Reproducing GW150914: The First Observation of Gravitational Waves From a Binary Black Hole Merger",
+     "Observation of gravitational waves from a binary black hole merger – dawn of a new astronomy",
+     "Review: \"Reproducing GW150914: the first observation of gravitational waves from a binary black hole merger\"",
+     "Search for gravitational waves from binary black hole inspiral, merger, and ringdown"
+    ],
+    "dois": [
+     "10.1103/physrevlett.116.061102",
+     "10.1109/mcse.2021.3059232",
+     "10.26830/symmetry_2018_2_257",
+     "10.22541/au.161220228.87275329/v1",
+     "10.1103/physrevd.83.122005"
+    ],
+    "total_matches": 19,
+    "brief": "5 papers; first: Observation of Gravitational Waves from a Binary Black Hole Me…",
+    "papers": [
+     {
+      "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+      "doi": "10.1103/physrevlett.116.061102",
+      "year": 2016,
+      "authors": [
+       "B. P. Abbott",
+       "R. Abbott",
+       "T. D. Abbott"
+      ],
+      "venue": "Physical Review Letters",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1103/physrevlett.116.061102",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 12258,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Reproducing GW150914: The First Observation of Gravitational Waves From a Binary Black Hole Merger",
+      "doi": "10.1109/mcse.2021.3059232",
+      "year": 2021,
+      "authors": [
+       "Duncan A. Brown",
+       "Karan Vahi",
+       "Michela Taufer"
+      ],
+      "venue": "Computing in Science & Engineering",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/mcse.2021.3059232",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 11,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Observation of gravitational waves from a binary black hole merger – dawn of a new astronomy",
+      "doi": "10.26830/symmetry_2018_2_257",
+      "year": 2018,
+      "authors": [
+       "Benno Willke"
+      ],
+      "venue": "Symmetry: Culture and Science",
+      "type": "journal-article",
+      "url": "https://doi.org/10.26830/symmetry_2018_2_257",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Review: \"Reproducing GW150914: the first observation of gravitational waves from a binary black hole merger\"",
+      "doi": "10.22541/au.161220228.87275329/v1",
+      "year": 2021,
+      "authors": [
+       "Ian Hawke"
+      ],
+      "venue": null,
+      "type": "posted-content",
+      "url": "https://doi.org/10.22541/au.161220228.87275329/v1",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Search for gravitational waves from binary black hole inspiral, merger, and ringdown",
+      "doi": "10.1103/physrevd.83.122005",
+      "year": 2011,
+      "authors": [
+       "J. Abadie",
+       "B. P. Abbott",
+       "R. Abbott"
+      ],
+      "venue": "Physical Review D",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1103/physrevd.83.122005",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 84,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"Observation of Gravitational Waves from a Binary Black Hole Merger\": 1) Observation of Gravitational Waves from a Binary Black Hole Merger (B. P. Abbott et al., 2016, Physical Review Letters), doi:10.1103/physrevlett.116.061102; 2) Reproducing GW150914: The First Observation of Gravitational Waves From a Binary Black Hole Merger (Duncan A. Brown et al., 2021, Computing in Science & Engineering), doi:10.1109/mcse.2021.3059232; 3) Observation of gravitational waves from a binary black hole merger – dawn of a new astronomy (Benno Willke, 2018, Symmetry: Culture and Science), doi:10.26830/symmetry_2018_2_257; 4) Review: \"Reproducing GW150914: the first observation of gravitational waves from a binary black hole merger\" (Ian Hawke, 2021), doi:10.22541/au.161220228.87275329/v1; 5) Search for gravitational waves from binary black hole inspiral, merger, and ringdown (J. Abadie et al., 2011, Physical Review D), doi:10.1103/physrevd.83.122005."
+   }
+  },
+  {
+   "id": "c14",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"CRISPR gene editing published\": 1) Gene Editing/CRISPR (Thales A. C. de Guimaraes et al., 2025, Diseases of the Retina and Vitreous), doi:10.1007/978-3-031-29358-0_20-1; 2) 14 CRISPR GENE EDITING (Michael Le Page, 2026, New Scientist), doi:10.1016/s0262-4079(26)00148-x; 3) CRISPR-Based Gene Editing (Shakeel Ahmad et al., 2025), doi:10.1201/9781032712147; 4) Gene Editing: CRISPR and Beyond (Wheatley Research Consultancy, Bagley, Minnesota, USA et al., 2025, Premier Journal of Biomedical Science), doi:10.70389/pjbs.100002; 5) Gene Editing by CRISPR-Cas (Aarif Ali et al., 2025), doi:10.1201/9781003537151.",
+    "paper_titles": [
+     "Gene Editing/CRISPR",
+     "14 CRISPR GENE EDITING",
+     "CRISPR-Based Gene Editing",
+     "Gene Editing: CRISPR and Beyond",
+     "Gene Editing by CRISPR-Cas"
+    ],
+    "dois": [
+     "10.1007/978-3-031-29358-0_20-1",
+     "10.1016/s0262-4079(26)00148-x",
+     "10.1201/9781032712147",
+     "10.70389/pjbs.100002",
+     "10.1201/9781003537151"
+    ],
+    "total_matches": 19,
+    "brief": "5 papers; first: Gene Editing/CRISPR",
+    "papers": [
+     {
+      "title": "Gene Editing/CRISPR",
+      "doi": "10.1007/978-3-031-29358-0_20-1",
+      "year": 2025,
+      "authors": [
+       "Thales A. C. de Guimaraes",
+       "Stephen H. Tsang",
+       "Thiago Cabral"
+      ],
+      "venue": "Diseases of the Retina and Vitreous",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1007/978-3-031-29358-0_20-1",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "14 CRISPR GENE EDITING",
+      "doi": "10.1016/s0262-4079(26)00148-x",
+      "year": 2026,
+      "authors": [
+       "Michael Le Page"
+      ],
+      "venue": "New Scientist",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0262-4079(26)00148-x",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "CRISPR-Based Gene Editing",
+      "doi": "10.1201/9781032712147",
+      "year": 2025,
+      "authors": [
+       "Shakeel Ahmad",
+       "Asif Ali Khan",
+       "Muhammad Arshad Javed"
+      ],
+      "venue": null,
+      "type": "book",
+      "url": "https://doi.org/10.1201/9781032712147",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Gene Editing: CRISPR and Beyond",
+      "doi": "10.70389/pjbs.100002",
+      "year": 2025,
+      "authors": [
+       "Wheatley Research Consultancy, Bagley, Minnesota, USA",
+       "Mary Christine Wheatley"
+      ],
+      "venue": "Premier Journal of Biomedical Science",
+      "type": "journal-article",
+      "url": "https://doi.org/10.70389/pjbs.100002",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Gene Editing by CRISPR-Cas",
+      "doi": "10.1201/9781003537151",
+      "year": 2025,
+      "authors": [
+       "Aarif Ali",
+       "Farheen Shafique"
+      ],
+      "venue": null,
+      "type": "book",
+      "url": "https://doi.org/10.1201/9781003537151",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "CRISPR gene editing published",
+     "from_year": 2024,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"CRISPR gene editing published\": 1) Gene Editing/CRISPR (Thales A. C. de Guimaraes et al., 2025, Diseases of the Retina and Vitreous), doi:10.1007/978-3-031-29358-0_20-1; 2) 14 CRISPR GENE EDITING (Michael Le Page, 2026, New Scientist), doi:10.1016/s0262-4079(26)00148-x; 3) CRISPR-Based Gene Editing (Shakeel Ahmad et al., 2025), doi:10.1201/9781032712147; 4) Gene Editing: CRISPR and Beyond (Wheatley Research Consultancy, Bagley, Minnesota, USA et al., 2025, Premier Journal of Biomedical Science), doi:10.70389/pjbs.100002; 5) Gene Editing by CRISPR-Cas (Aarif Ali et al., 2025), doi:10.1201/9781003537151."
+   }
+  },
+  {
+   "id": "c15",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"microplastics in drinking water\": 1) MICROPLASTICS IN DRINKING WATER (Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd et al., 2025, Voda 2025 : zbornik radova), doi:10.46793/voda25.377nb; 2) Regulate microplastics in drinking water (Xue Xiao, 2025, Science), doi:10.1126/science.adw8873; 3) Analytical Techniques for Microplastics in Drinking Water (Yee Ming Siu et al., 2026, Handbook of Microplastics and Associated Chemicals), doi:10.1201/9781003633969-22; 4) Identification and Description of Drinking Water Microplastics (Khadijah Khan et al., 2026, Water, Air, & Soil Pollution), doi:10.1007/s11270-026-09565-3; 5) Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle (R. Rodríguez-Barroso et al., 2025, Cleaner Engineering and Technology), doi:10.1016/j.clet.2025.100972.",
+    "paper_titles": [
+     "MICROPLASTICS IN DRINKING WATER",
+     "Regulate microplastics in drinking water",
+     "Analytical Techniques for Microplastics in Drinking Water",
+     "Identification and Description of Drinking Water Microplastics",
+     "Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle"
+    ],
+    "dois": [
+     "10.46793/voda25.377nb",
+     "10.1126/science.adw8873",
+     "10.1201/9781003633969-22",
+     "10.1007/s11270-026-09565-3",
+     "10.1016/j.clet.2025.100972"
+    ],
+    "total_matches": 19,
+    "brief": "5 papers; first: MICROPLASTICS IN DRINKING WATER",
+    "papers": [
+     {
+      "title": "MICROPLASTICS IN DRINKING WATER",
+      "doi": "10.46793/voda25.377nb",
+      "year": 2025,
+      "authors": [
+       "Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd",
+       "Ljiljana Nikolić Bujanović",
+       "Sanja Mrazovac Kurilić"
+      ],
+      "venue": "Voda 2025 : zbornik radova",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.46793/voda25.377nb",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Regulate microplastics in drinking water",
+      "doi": "10.1126/science.adw8873",
+      "year": 2025,
+      "authors": [
+       "Xue Xiao"
+      ],
+      "venue": "Science",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/science.adw8873",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 3,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Analytical Techniques for Microplastics in Drinking Water",
+      "doi": "10.1201/9781003633969-22",
+      "year": 2026,
+      "authors": [
+       "Yee Ming Siu",
+       "Yuen Tung Joyce Mo",
+       "Ki-Hyun Kim"
+      ],
+      "venue": "Handbook of Microplastics and Associated Chemicals",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1201/9781003633969-22",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Identification and Description of Drinking Water Microplastics",
+      "doi": "10.1007/s11270-026-09565-3",
+      "year": 2026,
+      "authors": [
+       "Khadijah Khan",
+       "Abida Kausar",
+       "Safina Kousar"
+      ],
+      "venue": "Water, Air, & Soil Pollution",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1007/s11270-026-09565-3",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle",
+      "doi": "10.1016/j.clet.2025.100972",
+      "year": 2025,
+      "authors": [
+       "R. Rodríguez-Barroso",
+       "A. Cruceira",
+       "M.D. Coello"
+      ],
+      "venue": "Cleaner Engineering and Technology",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/j.clet.2025.100972",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 8,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "microplastics in drinking water",
+     "from_year": 2023,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"microplastics in drinking water\": 1) MICROPLASTICS IN DRINKING WATER (Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd et al., 2025, Voda 2025 : zbornik radova), doi:10.46793/voda25.377nb; 2) Regulate microplastics in drinking water (Xue Xiao, 2025, Science), doi:10.1126/science.adw8873; 3) Analytical Techniques for Microplastics in Drinking Water (Yee Ming Siu et al., 2026, Handbook of Microplastics and Associated Chemicals), doi:10.1201/9781003633969-22; 4) Identification and Description of Drinking Water Microplastics (Khadijah Khan et al., 2026, Water, Air, & Soil Pollution), doi:10.1007/s11270-026-09565-3; 5) Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle (R. Rodríguez-Barroso et al., 2025, Cleaner Engineering and Technology), doi:10.1016/j.clet.2025.100972."
+   }
+  },
+  {
+   "id": "c16",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"graph neural networks for drug discovery\": 1) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 2) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 3) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461.",
+    "paper_titles": [
+     "Graph Neural Networks for COVID-19 Drug Discovery",
+     "Molecular generative Graph Neural Networks for Drug Discovery",
+     "Graph neural networks driven acceleration in drug discovery",
+     "AI-Enhanced Drug Discovery Using Graph Neural Networks",
+     "Graph Neural Networks in Modern AI-Aided Drug Discovery"
+    ],
+    "dois": [
+     "10.1109/bigdata50022.2020.9378164",
+     "10.1016/j.neucom.2021.04.039",
+     "10.1016/j.apsb.2025.10.011",
+     "10.48165/iitmjit.2025.11.1.11",
+     "10.1021/acs.chemrev.5c00461"
+    ],
+    "total_matches": 20,
+    "brief": "5 papers; first: Graph Neural Networks for COVID-19 Drug Discovery",
+    "papers": [
+     {
+      "title": "Graph Neural Networks for COVID-19 Drug Discovery",
+      "doi": "10.1109/bigdata50022.2020.9378164",
+      "year": 2020,
+      "authors": [
+       "Mark Cheung",
+       "Jose M. F. Moura"
+      ],
+      "venue": "2020 IEEE International Conference on Big Data (Big Data)",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/bigdata50022.2020.9378164",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 26,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Molecular generative Graph Neural Networks for Drug Discovery",
+      "doi": "10.1016/j.neucom.2021.04.039",
+      "year": 2021,
+      "authors": [
+       "Pietro Bongini",
+       "Monica Bianchini",
+       "Franco Scarselli"
+      ],
+      "venue": "Neurocomputing",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/j.neucom.2021.04.039",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 179,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Graph neural networks driven acceleration in drug discovery",
+      "doi": "10.1016/j.apsb.2025.10.011",
+      "year": 2025,
+      "authors": [
+       "Rui Wang",
+       "Chunlin Zhuang"
+      ],
+      "venue": "Acta Pharmaceutica Sinica B",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/j.apsb.2025.10.011",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 41,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "AI-Enhanced Drug Discovery Using Graph Neural Networks",
+      "doi": "10.48165/iitmjit.2025.11.1.11",
+      "year": 2025,
+      "authors": [],
+      "venue": "IITM Journal of Information Technology",
+      "type": "journal-article",
+      "url": "https://doi.org/10.48165/iitmjit.2025.11.1.11",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Graph Neural Networks in Modern AI-Aided Drug Discovery",
+      "doi": "10.1021/acs.chemrev.5c00461",
+      "year": 2025,
+      "authors": [
+       "Odin Zhang",
+       "Haitao Lin",
+       "Xujun Zhang"
+      ],
+      "venue": "Chemical Reviews",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1021/acs.chemrev.5c00461",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 123,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "graph neural networks for drug discovery",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"graph neural networks for drug discovery\": 1) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 2) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 3) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461."
+   }
+  },
+  {
+   "id": "c17",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "answer": "No paper matching \"qzxvplorth vrelmont snarfblattery\" was found.",
+    "paper_titles": [],
+    "dois": [],
+    "total_matches": 0,
+    "brief": "No matching paper was found.",
+    "papers": [],
+    "searched": {
+     "text": "qzxvplorth vrelmont snarfblattery",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "No paper matching \"qzxvplorth vrelmont snarfblattery\" was found."
+   }
+  },
+  {
+   "id": "c18",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "code": "invalid_input",
+    "message": "query is required",
+    "retryable": false
+   }
+  },
+  {
+   "id": "c19",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"Wakefield 1998 ileal-lymphoid-nodular hyperplasia non-specific colitis\": 1) RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]; 2) Ileal lymphoid nodular hyperplasia, non-specific colitis and regressive behavioural disorder: a new syndrome? (A J Wakefield et al., 1997, Journal of Pediatric Gastroenterology & Nutrition), doi:10.1097/00005176-199700002-00048; 3) Autism, Ileal-lymphoid-Nodular Hyperplasia and Measles (2002, European Journal of Pediatrics), doi:10.1007/s00431-002-1068-8; 4) MMR vaccination, ileal lymphoid nodular hyperplasia, and pervasive developmental disorder (Barbara A Hendrickson et al., 2002, The Lancet), doi:10.1016/s0140-6736(02)08948-1; 5) P0503 INNATE IMMUNITY OF EOSINOPHILIC COLITIS AND LYMPHOID NODULAR HYPERPLASIA (A. A. Deo et al., 2004, Journal of Pediatric Gastroenterology and Nutrition), doi:10.1097/00005176-200406001-00627.",
+    "paper_titles": [
+     "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+     "Ileal lymphoid nodular hyperplasia, non-specific colitis and regressive behavioural disorder: a new syndrome?",
+     "Autism, Ileal-lymphoid-Nodular Hyperplasia and Measles",
+     "MMR vaccination, ileal lymphoid nodular hyperplasia, and pervasive developmental disorder",
+     "P0503 INNATE IMMUNITY OF EOSINOPHILIC COLITIS AND LYMPHOID NODULAR HYPERPLASIA"
+    ],
+    "dois": [
+     "10.1016/s0140-6736(97)11096-0",
+     "10.1097/00005176-199700002-00048",
+     "10.1007/s00431-002-1068-8",
+     "10.1016/s0140-6736(02)08948-1",
+     "10.1097/00005176-200406001-00627"
+    ],
+    "total_matches": 6,
+    "brief": "5 papers; first: RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific co…",
+    "papers": [
+     {
+      "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+      "doi": "10.1016/s0140-6736(97)11096-0",
+      "year": 1998,
+      "authors": [
+       "AJ Wakefield",
+       "SH Murch",
+       "A Anthony"
+      ],
+      "venue": "The Lancet",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0140-6736(97)11096-0",
+      "retracted": true,
+      "retraction_notice_doi": "10.1016/s0140-6736(10)60175-4",
+      "cited_by": 2062,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Ileal lymphoid nodular hyperplasia, non-specific colitis and regressive behavioural disorder: a new syndrome?",
+      "doi": "10.1097/00005176-199700002-00048",
+      "year": 1997,
+      "authors": [
+       "A J Wakefield",
+       "S H Murch",
+       "A Anthony"
+      ],
+      "venue": "Journal of Pediatric Gastroenterology & Nutrition",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1097/00005176-199700002-00048",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 2,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "Autism, Ileal-lymphoid-Nodular Hyperplasia and Measles",
+      "doi": "10.1007/s00431-002-1068-8",
+      "year": 2002,
+      "authors": [],
+      "venue": "European Journal of Pediatrics",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1007/s00431-002-1068-8",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "MMR vaccination, ileal lymphoid nodular hyperplasia, and pervasive developmental disorder",
+      "doi": "10.1016/s0140-6736(02)08948-1",
+      "year": 2002,
+      "authors": [
+       "Barbara A Hendrickson",
+       "Jerrold R Turner"
+      ],
+      "venue": "The Lancet",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0140-6736(02)08948-1",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 12,
+      "sources": [
+       "Crossref"
+      ]
+     },
+     {
+      "title": "P0503 INNATE IMMUNITY OF EOSINOPHILIC COLITIS AND LYMPHOID NODULAR HYPERPLASIA",
+      "doi": "10.1097/00005176-200406001-00627",
+      "year": 2004,
+      "authors": [
+       "A. A. Deo",
+       "R. Lavi",
+       "M. D. Srivastava"
+      ],
+      "venue": "Journal of Pediatric Gastroenterology and Nutrition",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1097/00005176-200406001-00627",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "Wakefield 1998 ileal-lymphoid-nodular hyperplasia non-specific colitis",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"Wakefield 1998 ileal-lymphoid-nodular hyperplasia non-specific colitis\": 1) RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]; 2) Ileal lymphoid nodular hyperplasia, non-specific colitis and regressive behavioural disorder: a new syndrome? (A J Wakefield et al., 1997, Journal of Pediatric Gastroenterology & Nutrition), doi:10.1097/00005176-199700002-00048; 3) Autism, Ileal-lymphoid-Nodular Hyperplasia and Measles (2002, European Journal of Pediatrics), doi:10.1007/s00431-002-1068-8; 4) MMR vaccination, ileal lymphoid nodular hyperplasia, and pervasive developmental disorder (Barbara A Hendrickson et al., 2002, The Lancet), doi:10.1016/s0140-6736(02)08948-1; 5) P0503 INNATE IMMUNITY OF EOSINOPHILIC COLITIS AND LYMPHOID NODULAR HYPERPLASIA (A. A. Deo et al., 2004, Journal of Pediatric Gastroenterology and Nutrition), doi:10.1097/00005176-200406001-00627."
+   }
+  },
+  {
+   "id": "c20",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Highly accurate protein structure prediction with AlphaFold (John Jumper et al., 2021, Nature), doi:10.1038/s41586-021-03819-2. The sources do not mark it retracted.",
+    "paper_titles": [
+     "Highly accurate protein structure prediction with AlphaFold"
+    ],
+    "dois": [
+     "10.1038/s41586-021-03819-2"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: Highly accurate protein structure prediction with AlphaFo…",
+    "papers": [
+     {
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "doi": "10.1038/s41586-021-03819-2",
+      "year": 2021,
+      "authors": [
+       "John Jumper",
+       "Richard Evans",
+       "Alexander Pritzel"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 53195,
+      "sources": [
+       "Crossref",
+       "OpenAlex"
+      ]
+     }
+    ],
+    "searched": {
+     "text": "10.1038/s41586-021-03819-2",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Highly accurate protein structure prediction with AlphaFold (John Jumper et al., 2021, Nature), doi:10.1038/s41586-021-03819-2. The sources do not mark it retracted."
+   }
+  }
+ ]
+}

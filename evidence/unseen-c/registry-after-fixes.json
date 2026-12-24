@@ -1,0 +1,563 @@
+{
+ "miner": "registry",
+ "at": "2026-12-24T11:19:01.059Z",
+ "score": "20 of 20",
+ "results": [
+  {
+   "id": "r01",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "Apple Inc.",
+    "registration_id": "HWUPKR0MPOU8FGXBT394",
+    "registry_number": "806592",
+    "registry_authority": "RA000598",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "US-CA",
+    "registered_address": "C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale, US-CA, 91203, US",
+    "headquarters_address": "One Apple Park Way, Cupertino, US-CA, 95014, US",
+    "incorporated": "1977-01-03",
+    "other_names": [
+     "Apple Computer, Inc."
+    ],
+    "candidates": [],
+    "reason": "Apple Inc. is active. LEI HWUPKR0MPOU8FGXBT394, register number 806592, jurisdiction US-CA."
+   }
+  },
+  {
+   "id": "r02",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "TESCO PLC",
+    "registration_id": "2138002P5RNKC5W2JZ46",
+    "registry_number": "00445790",
+    "registry_authority": "RA000585",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "GB",
+    "registered_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "headquarters_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "incorporated": "1947-11-27",
+    "other_names": [],
+    "candidates": [],
+    "reason": "TESCO PLC is active. LEI 2138002P5RNKC5W2JZ46, register number 00445790, jurisdiction GB."
+   }
+  },
+  {
+   "id": "r03",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "TESCO PLC",
+    "registration_id": "2138002P5RNKC5W2JZ46",
+    "registry_number": "00445790",
+    "registry_authority": "RA000585",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "GB",
+    "registered_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "headquarters_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "incorporated": "1947-11-27",
+    "other_names": [],
+    "candidates": [],
+    "reason": "TESCO PLC is active. LEI 2138002P5RNKC5W2JZ46, register number 00445790, jurisdiction GB."
+   }
+  },
+  {
+   "id": "r04",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "Siemens Aktiengesellschaft",
+    "registration_id": "W38RGI023J3WT1HWRP32",
+    "registry_number": "HRB 6684",
+    "registry_authority": "RA000304",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "DE",
+    "registered_address": "Werner-von-Siemens-Str. 1, München, DE-BY, 80333, DE",
+    "headquarters_address": "Werner-von-Siemens-Str. 1, München, DE-BY, 80333, DE",
+    "incorporated": "1996-08-27",
+    "other_names": [],
+    "candidates": [],
+    "reason": "Siemens Aktiengesellschaft is active. LEI W38RGI023J3WT1HWRP32, register number HRB 6684, jurisdiction DE."
+   }
+  },
+  {
+   "id": "r05",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "WOOLWORTHS GROUP LIMITED",
+    "registration_id": "QNWEWQBS7HP85QHXQL92",
+    "registry_number": "000 014 675",
+    "registry_authority": "RA000014",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "AU",
+    "registered_address": "1 Woolworths Way, Bella Vista, Sydney, AU-NSW, 2153, AU",
+    "headquarters_address": "1 Woolworths Way, Bella Vista, Sydney, AU-NSW, 2153, AU",
+    "incorporated": "1999-11-01",
+    "other_names": [
+     "WOOLWORTHS LTD"
+    ],
+    "candidates": [],
+    "reason": "WOOLWORTHS GROUP LIMITED is active. LEI QNWEWQBS7HP85QHXQL92, register number 000 014 675, jurisdiction AU."
+   }
+  },
+  {
+   "id": "r06",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "INGHAMS GROUP LIMITED",
+    "registration_id": "529900ZZ4VRHSGVBNE41",
+    "registry_number": "162 709 506",
+    "registry_authority": "RA000014",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "LAPSED",
+    "jurisdiction": "AU",
+    "registered_address": "Level 4, 1 Julius Avenue, North Ryde, AU-NSW, 2113, AU",
+    "headquarters_address": "Level 4, 1 Julius Avenue, North Ryde NSW, AU-NSW, 2113, AU",
+    "incorporated": null,
+    "other_names": [],
+    "candidates": [],
+    "reason": "INGHAMS GROUP LIMITED is active. LEI 529900ZZ4VRHSGVBNE41, register number 162 709 506, jurisdiction AU. Its LEI record is lapsed, so these details may be out of date."
+   }
+  },
+  {
+   "id": "r07",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "NESTLÉ S.A.",
+    "registration_id": "KY37LUS27QQX7BB93L28",
+    "registry_number": "CHE-105.909.036",
+    "registry_authority": "RA000549",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "CH",
+    "registered_address": "AVENUE NESTLE 55, VEVEY, CH-VD, 1800, CH",
+    "headquarters_address": "AVENUE NESTLE 55, VEVEY, CH-VD, 1800, CH",
+    "incorporated": "2000-06-25",
+    "other_names": [
+     "NESTLE S.A."
+    ],
+    "candidates": [],
+    "reason": "NESTLÉ S.A. is active. LEI KY37LUS27QQX7BB93L28, register number CHE-105.909.036, jurisdiction CH. Matched \"Nestle S.A.\" ignoring case, accents, punctuation and how the legal form is written, or by another name GLEIF holds."
+   }
+  },
+  {
+   "id": "r08",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "lei",
+    "ambiguous": false,
+    "legal_name": "TESCO PLC",
+    "registration_id": "2138002P5RNKC5W2JZ46",
+    "registry_number": "00445790",
+    "registry_authority": "RA000585",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "GB",
+    "registered_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "headquarters_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "incorporated": "1947-11-27",
+    "other_names": [],
+    "candidates": [],
+    "reason": "TESCO PLC is active. LEI 2138002P5RNKC5W2JZ46, register number 00445790, jurisdiction GB."
+   }
+  },
+  {
+   "id": "r09",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "registry_number",
+    "ambiguous": false,
+    "legal_name": "TESCO PLC",
+    "registration_id": "2138002P5RNKC5W2JZ46",
+    "registry_number": "00445790",
+    "registry_authority": "RA000585",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "GB",
+    "registered_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "headquarters_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+    "incorporated": "1947-11-27",
+    "other_names": [],
+    "candidates": [],
+    "reason": "TESCO PLC is active. LEI 2138002P5RNKC5W2JZ46, register number 00445790, jurisdiction GB."
+   }
+  },
+  {
+   "id": "r10",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "トヨタ自動車株式会社",
+    "registration_id": "5493006W3QUS5LMH6R84",
+    "registry_number": "1803-01-018771",
+    "registry_authority": "RA000412",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "JP",
+    "registered_address": "トヨタ町1番地, 愛知県 豊田市, 471-8571, JP",
+    "headquarters_address": "トヨタ町1番地, 愛知県 豊田市, 471-8571, JP",
+    "incorporated": "1937-08-26",
+    "other_names": [
+     "Toyota Motor Corporation"
+    ],
+    "candidates": [],
+    "reason": "トヨタ自動車株式会社 is active. LEI 5493006W3QUS5LMH6R84, register number 1803-01-018771, jurisdiction JP. Matched \"Toyota Motor Corporation\" ignoring case, accents, punctuation and how the legal form is written, or by another name GLEIF holds."
+   }
+  },
+  {
+   "id": "r11",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "VOLKSWAGEN AKTIENGESELLSCHAFT",
+    "registration_id": "529900NNUPAGGOMPXZ31",
+    "registry_number": "HRB 100484",
+    "registry_authority": "RA000221",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "DE",
+    "registered_address": "Berliner Ring 2, Wolfsburg, DE-NI, 38440, DE",
+    "headquarters_address": "Berliner Ring 2, Wolfsburg, DE-NI, 38440, DE",
+    "incorporated": "1960-07-05",
+    "other_names": [],
+    "candidates": [],
+    "reason": "VOLKSWAGEN AKTIENGESELLSCHAFT is active. LEI 529900NNUPAGGOMPXZ31, register number HRB 100484, jurisdiction DE."
+   }
+  },
+  {
+   "id": "r12",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "Silicon Valley Bank",
+    "registration_id": "0K2D5AK28E3O5CC06E35",
+    "registry_number": "24735",
+    "registry_authority": "RA000744",
+    "active": false,
+    "entity_status": "INACTIVE",
+    "lei_status": "RETIRED",
+    "jurisdiction": "US",
+    "registered_address": "3003 Tasman Drive, Santa Clara, US-CA, 95054, US",
+    "headquarters_address": "3003 Tasman Drive, Santa Clara, US-CA, 95054, US",
+    "incorporated": "1983-10-17",
+    "other_names": [],
+    "candidates": [],
+    "reason": "Silicon Valley Bank is not active. LEI 0K2D5AK28E3O5CC06E35, register number 24735, jurisdiction US. Its LEI record is retired, so these details may be out of date."
+   }
+  },
+  {
+   "id": "r13",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "LEHMAN BROTHERS HOLDINGS INC.",
+    "registration_id": "549300FDK6ZP3YIHRJ47",
+    "registry_number": "2024634",
+    "registry_authority": "RA000602",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "LAPSED",
+    "jurisdiction": "US-DE",
+    "registered_address": "C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON, US-DE, 19808, US",
+    "headquarters_address": "2711 Centerville Road, Suite 400, Wilmington, US-DE, 19808, US",
+    "incorporated": "1983-12-29",
+    "other_names": [],
+    "candidates": [],
+    "reason": "LEHMAN BROTHERS HOLDINGS INC. is active. LEI 549300FDK6ZP3YIHRJ47, register number 2024634, jurisdiction US-DE. Its LEI record is lapsed, so these details may be out of date."
+   }
+  },
+  {
+   "id": "r14",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "match": "exact_name",
+    "ambiguous": true,
+    "legal_name": null,
+    "registration_id": null,
+    "registry_number": null,
+    "registry_authority": null,
+    "active": null,
+    "entity_status": null,
+    "lei_status": null,
+    "jurisdiction": null,
+    "registered_address": null,
+    "headquarters_address": null,
+    "incorporated": null,
+    "other_names": [],
+    "candidates": [
+     {
+      "legal_name": "DELTA",
+      "registration_id": "969500TRDHF2ALK44D70",
+      "jurisdiction": "FR",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "984783639"
+     },
+     {
+      "legal_name": "DELTA",
+      "registration_id": "969500HXNJATBNW1OE57",
+      "jurisdiction": "FR",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "994438877"
+     },
+     {
+      "legal_name": "DELTA",
+      "registration_id": "96950060KMW1YXIH0636",
+      "jurisdiction": "FR",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "922420963"
+     },
+     {
+      "legal_name": "DELTA",
+      "registration_id": "9845006X77B70683B768",
+      "jurisdiction": "FR",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "981430150"
+     },
+     {
+      "legal_name": "DELTA",
+      "registration_id": "969500X4GP0CWVHGHU52",
+      "jurisdiction": "FR",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "844820290"
+     }
+    ],
+    "reason": "Several records in GLEIF in FR are named \"Delta\" and none is singled out. They are listed as candidates; send the LEI or register number."
+   }
+  },
+  {
+   "id": "r15",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "match": "none",
+    "ambiguous": false,
+    "legal_name": null,
+    "registration_id": null,
+    "registry_number": null,
+    "registry_authority": null,
+    "active": null,
+    "entity_status": null,
+    "lei_status": null,
+    "jurisdiction": null,
+    "registered_address": null,
+    "headquarters_address": null,
+    "incorporated": null,
+    "other_names": [],
+    "candidates": [],
+    "reason": "GLEIF has no record in GB matching \"Zorvex Quillon Holdings Ltd\". GLEIF lists only organisations that hold a Legal Entity Identifier. Not being in GLEIF does not mean a company does not exist."
+   }
+  },
+  {
+   "id": "r16",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "match": "none",
+    "ambiguous": false,
+    "legal_name": null,
+    "registration_id": null,
+    "registry_number": null,
+    "registry_authority": null,
+    "active": null,
+    "entity_status": null,
+    "lei_status": null,
+    "jurisdiction": null,
+    "registered_address": null,
+    "headquarters_address": null,
+    "incorporated": null,
+    "other_names": [],
+    "candidates": [],
+    "reason": "GLEIF has no record in FR matching \"Tesco PLC\". GLEIF lists only organisations that hold a Legal Entity Identifier. Not being in GLEIF does not mean a company does not exist."
+   }
+  },
+  {
+   "id": "r17",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "MICROSOFT CORPORATION",
+    "registration_id": "INR2EJN1ERAN0W5ZP974",
+    "registry_number": "600 413 485",
+    "registry_authority": "RA000641",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "ISSUED",
+    "jurisdiction": "US-WA",
+    "registered_address": "300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER, US-WA, 98501, US",
+    "headquarters_address": "ONE MICROSOFT WAY, REDMOND, US-WA, 98052-8300, US",
+    "incorporated": "1993-09-22",
+    "other_names": [],
+    "candidates": [],
+    "reason": "MICROSOFT CORPORATION is active. LEI INR2EJN1ERAN0W5ZP974, register number 600 413 485, jurisdiction US-WA."
+   }
+  },
+  {
+   "id": "r18",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "match": "similar_only",
+    "ambiguous": false,
+    "legal_name": null,
+    "registration_id": null,
+    "registry_number": null,
+    "registry_authority": null,
+    "active": null,
+    "entity_status": null,
+    "lei_status": null,
+    "jurisdiction": null,
+    "registered_address": null,
+    "headquarters_address": null,
+    "incorporated": null,
+    "other_names": [],
+    "candidates": [
+     {
+      "legal_name": "BARCLAYS PLC",
+      "registration_id": "213800LBQA1Y9L22JB70",
+      "jurisdiction": "GB",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "00048839"
+     },
+     {
+      "legal_name": "BARCLAYS BANK PLC",
+      "registration_id": "2549003Q5J2G7ALNU316",
+      "jurisdiction": "GB",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "68S01191"
+     },
+     {
+      "legal_name": "BARCLAYS BANK PLC",
+      "registration_id": "G5GSEF7VJP5I7OUK5573",
+      "jurisdiction": "GB",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "01026167"
+     },
+     {
+      "legal_name": "BARCLAYS BANK UK PLC",
+      "registration_id": "213800UUGANOMFJ9X769",
+      "jurisdiction": "GB",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "09740322"
+     },
+     {
+      "legal_name": "BARCLAYS CHARITY FUND",
+      "registration_id": "213800A2OSRD6LQNUE35",
+      "jurisdiction": "GB",
+      "active": true,
+      "lei_status": "ISSUED",
+      "registry_number": "600940"
+     }
+    ],
+    "reason": "GLEIF has no record in GB named exactly \"Barclays\". Records with similar names are listed as candidates; none is assumed to be the same company."
+   }
+  },
+  {
+   "id": "r19",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "code": "invalid_input",
+    "message": "company is required",
+    "retryable": false
+   }
+  },
+  {
+   "id": "r20",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "match": "exact_name",
+    "ambiguous": false,
+    "legal_name": "Wirecard AG",
+    "registration_id": "529900A8LX4KL0YUTH71",
+    "registry_number": "HRB 169227",
+    "registry_authority": "RA000304",
+    "active": true,
+    "entity_status": "ACTIVE",
+    "lei_status": "LAPSED",
+    "jurisdiction": "DE",
+    "registered_address": "Einsteinring 35, Aschheim, DE-BY, 85609, DE",
+    "headquarters_address": "Einsteinring 35, Aschheim, DE-BY, 85609, DE",
+    "incorporated": null,
+    "other_names": [],
+    "candidates": [],
+    "reason": "Wirecard AG is active. LEI 529900A8LX4KL0YUTH71, register number HRB 169227, jurisdiction DE. Its LEI record is lapsed, so these details may be out of date."
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.ts";
+import { isLei, jurisdictionCode, otherSpelling } from "../src/logic.ts";
+import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
+
+const record = (lei: string, name: string, o: { jurisdiction?: string; status?: string; leiStatus?: string; number?: string; other?: string[] } = {}) => ({
+  id: lei,
+  attributes: {
+    entity: { legalName: { name }, otherNames: (o.other ?? []).map((n) => ({ name: n })), jurisdiction: o.jurisdiction ?? "GB", status: o.status ?? "ACTIVE", registeredAs: o.number ?? null, legalAddress: { addressLines: ["1 High Street"], city: "London", country: "GB" } },
+    registration: { status: o.leiStatus ?? "ISSUED", lastUpdateDate: "2026-11-01T00:00:00Z" },
+  },
+});
+
+let caller = 0;
+const ask = async (query: string, reply: (url: string) => Response) => {
+  const env = { FETCHER: async (url: string) => reply(url) };
+  const res = await worker.fetch(new Request(`https://m.test/registry${query}`, { headers: { "cf-connecting-ip": `10.0.0.${++caller}` } }), env);
+  return { status: res.status, body: (await res.json()) as any };
+};
+const holding = (...records: unknown[]) => () => new Response(JSON.stringify({ data: records, meta: { pagination: { total: records.length } } }));
+
+test("a name in full is matched and the receipt holds", async () => {
+  const { body } = await ask("?company=acme%20plc&jurisdiction=United%20Kingdom", holding(record("A".repeat(20), "ACME PLC", { number: "01234567" })));
+  assert.deepEqual([body.result.found, body.result.match, body.result.active, body.result.registry_number], [true, "exact_name", true, "01234567"]);
+  assert.equal(await verifyEnvelope(body), true);
+});
+
+test("two live companies of one name are not chosen between, however fresh one LEI is", async () => {
+  const { body } = await ask("?company=Acme%20Ltd", holding(record("A".repeat(20), "Acme Ltd"), record("B".repeat(20), "Acme Ltd", { leiStatus: "LAPSED" })));
+  assert.deepEqual([body.result.found, body.result.ambiguous, body.result.registration_id, body.result.candidates.length], [false, true, null, 2]);
+});
+
+test("a dissolved namesake gives way to the live company, and is still listed", async () => {
+  const { body } = await ask("?company=Acme%20Ltd", holding(record("A".repeat(20), "Acme Ltd", { status: "INACTIVE" }), record("B".repeat(20), "Acme Ltd")));
+  assert.equal(body.result.registration_id, "B".repeat(20));
+  assert.equal(body.result.candidates.length, 1);
+  assert.match(body.result.reason, /1 other record of this name/);
+});
+
+test("a similar name is listed, never taken for the company", async () => {
+  const { body } = await ask("?company=Acme", holding(record("A".repeat(20), "Acme Holdings Ltd")));
+  assert.deepEqual([body.result.found, body.result.match, body.result.legal_name], [false, "similar_only", null]);
+});
+
+test("nothing found says that GLEIF is not every company", async () => {
+  const { body } = await ask("?company=Nobody%20Ltd", holding());
+  assert.deepEqual([body.result.found, body.result.active], [false, null]);
+  assert.match(body.result.reason, /does not mean a company does not exist/);
+});
+
+test("GLEIF down is an error, never an empty result", async () => {
+  const { status, body } = await ask("?company=Acme", () => new Response("no", { status: 503 }));
+  assert.ok(status >= 500);
+  assert.equal(body.result, undefined);
+});
+
+test("names of places become current codes, and check digits are checked", () => {
+  assert.deepEqual(["Germany", "Myanmar (Burma)", "Yemen", "Vietnam", "uk", "Delaware", "US-CA"].map(jurisdictionCode), ["DE", "MM", "YE", "VN", "GB", "US-DE", "US-CA"]);
+  assert.equal(jurisdictionCode("Atlantis"), null);
+  assert.equal(isLei("HWUPKR0MPOU8FGXBT394"), true);
+  assert.equal(isLei("HWUPKR0MPOU8FGXBT395"), false);
+});
+
+test("a legal form written another way is the same name, and is searched for", async () => {
+  const nestle = record("C".repeat(20), "NESTLÉ S.A.", { jurisdiction: "CH" });
+  const { body } = await ask("?company=Nestle%20SA&jurisdiction=CH", (url) => holding(...(url.includes("S.A.") ? [nestle] : []))());
+  assert.deepEqual([body.result.found, body.result.registration_id], [true, "C".repeat(20)]);
+  assert.deepEqual(["BHP Group Ltd", "Deutsche Bank AG", "Apple Incorporated", "Tesco PLC"].map(otherSpelling), ["BHP Group Limited", "Deutsche Bank Aktiengesellschaft", "Apple Inc", null]);
+});
+
+test("a branch filed under the company's name is not a second company", async () => {
+  const branch = record("D".repeat(20), "Acme Bank AG", { jurisdiction: "DE" });
+  (branch.attributes.entity as any).category = "BRANCH";
+  const { body } = await ask("?company=Acme%20Bank%20AG", holding(branch, record("E".repeat(20), "ACME BANK AG", { jurisdiction: "DE" })));
+  assert.deepEqual([body.result.ambiguous, body.result.registration_id], [false, "E".repeat(20)]);
+});

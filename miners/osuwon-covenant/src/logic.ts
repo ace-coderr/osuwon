@@ -87,9 +87,6 @@ const NOT_A_REPORT = /\b(?:shall|must|will|should|may)\b|^\s*(?:if|where|unless|
 /** "11 May 2026", "May 2026" and "May 11" are dates, not the word "may". */
 const MAY_DATE = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}\b/g;
 const isDutyWording = (s: string) => NOT_A_REPORT.test(s.replace(MAY_DATE, " "));
-/** When a reported event happened: the first date in the sentence that is not the "as of" date of the whole text. */
-const reportDate = (s: string) => findDates(s.replace(/\b(?:as of|as at|today is|dated)\b[^,.;]{3,40}/gi, " "))[0]?.iso ?? null;
-const NEGATED = /\b(?:not|never|neither|nor)\b|\bno\s+[a-z]|n't\b/i;
 /** "No payment has been made": says nothing about other duties, but every amount owed is unpaid. */
 const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?(?:been )?(?:made|received)\b/i;
 
@@ -225,7 +222,7 @@ export function blank(text: string, spans: Span[]): string {
 
 export const INJECTED_FLAG = "wording that gives orders to an AI reader; it is not a contract term and was ignored";
 
-export type Status = "met" | "met late" | "partly met" | "overdue" | "not yet due" | "disputed" | "done, timing not stated" | "past due date, performance not stated" | "open";
+export type Status = "met" | "met late" | "partly met" | "overdue" | "not yet due" | "disputed" | "done, timing not stated" | "timing unclear" | "past due date, performance not stated" | "open";
 
 export interface Obligation {
   clause: number;
@@ -239,7 +236,7 @@ export interface Obligation {
   status: Status;
   /** When the record says it was done. */
   performed_on?: string;
-  /** The event whose date would be needed to say whether it was on time. */
+  /** What would be needed to say how it went: the date of an event, or which report is right. */
   timing_needs?: string;
   /** A right, a prohibition or boilerplate: nothing has to be reported for it. */
   term_only?: true;
@@ -347,7 +344,6 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     return of(parts.reduce((best, part) => (score(part) > score(best) ? part : best)));
   };
   const duties: Duty[] = [];
-  const evidenced: ("yes" | "no" | "unknown")[] = [];
   // A model can put anything in the list; only objects are readings.
   for (const item of raw.slice(0, 150).filter((x) => x && typeof x === "object")) {
     let action = str(item.action);
@@ -367,24 +363,11 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     const trigger = str(item.trigger);
     const condition = str(item.condition);
     const penalty = str(item.penalty);
-    const evidence = str(item.evidence);
-    let performed: "yes" | "no" | "unknown" = "unknown";
-    let doneOn: string | null = null;
-    if (evidence && isGrounded(evidence, contract) && (item.performed === "yes" || item.performed === "no")) {
-      performed = item.performed;
-      doneOn = reportDate(evidence);
-    }
-
     // With several dates in the clause, the model may point at one; it counts only if the clause really holds it.
     const pointed = clauseDates.length > 1 && trigger ? findDates(trigger)[0]?.iso : undefined;
     const due = (clauseDates.find((d) => d.iso === pointed) ?? part.dates[0])?.iso ?? null;
-    const status: Status =
-      performed === "yes" ? (doneOn && due && doneOn > due ? "met late" : "met")
-      : performed === "no" && due && due < asOf ? "overdue"
-      : due && due >= asOf ? "not yet due"
-      : due ? "past due date, performance not stated"
-      : performed === "no" && !relative ? "overdue"
-      : "open";
+    // What happened is read from the record by rule below, never from the model's own say-so.
+    const status: Status = due && due >= asOf ? "not yet due" : due ? "past due date, performance not stated" : "open";
 
     out.push({
       clause: clause.id,
@@ -399,21 +382,19 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
       ...(!setsATask(wording, due, payment) && { term_only: true as const }),
     });
     duties.push({ party: out[out.length - 1].party, action, wording, deadline: due, relative, payment });
-    evidenced.push(performed);
     if (unworded || overlap(action, clauseStems) === 1 && action.length > clause.text.length * 0.8) quoted.add(out[out.length - 1]);
   }
   const kept = withoutRestatements(out, quoted);
   // What the record says is weighed once, over the duties that stand.
   const at = kept.map((o) => out.indexOf(o));
-  const found = weigh(at.map((i) => duties[i]), record, Number((findDates(contract)[0]?.iso ?? asOf).slice(0, 4)));
+  const found = weigh(at.map((i) => duties[i]), record, Number((findDates(contract)[0]?.iso ?? asOf).slice(0, 4)), asOf);
   kept.forEach((o, k) => {
-    // "Nothing has been delivered" and "no payment has been made" speak for every such duty at once.
-    if (nothing || (unpaid && o.payment)) {
+    // "Nothing has been delivered" and "no payment has been made" speak for every such duty at once; a delivery that did not come says nothing of money.
+    if ((nothing && !(/^pay/i.test(o.action) && /delivered/i.test(NOTHING_DELIVERED.exec(contract)![0]))) || (unpaid && o.payment)) {
       o.status = o.deadline && o.deadline < asOf ? "overdue" : o.deadline ? "not yet due" : o.trigger ? "open" : "overdue";
       delete o.term_only;
       return;
     }
-    if (evidenced[at[k]] !== "unknown") return;
     const f = found[k];
     const deadline = o.deadline ?? f.deadline;
     let status: Status | null = settle(f, deadline, asOf);
@@ -426,8 +407,9 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     // Not done, but the date it was due from is not given: nobody can say it is overdue yet.
     if (status === "overdue" && !deadline && duties[at[k]].relative) status = "open";
     o.status = status;
-    if (f.doneOn) o.performed_on = f.doneOn;
+    if (f.doneOn && status !== "timing unclear") o.performed_on = f.doneOn;
     if (status === "done, timing not stated" && f.needs) o.timing_needs = f.needs;
+    if (status === "timing unclear") o.timing_needs = f.unsure ?? f.maybe[0]?.why;
   });
   return kept;
 }
@@ -474,7 +456,8 @@ export function missingFacts(obligations: Obligation[]): string[] {
   const what = (o: Obligation) => `${o.party ? `${o.party}: ` : ""}${tidy(o.action).replace(CLAUSE_NUMBER, "").slice(0, 90)}`;
   const gaps = counted.flatMap((o) =>
     o.status === "disputed" ? [`which account is right, as the text conflicts on “${what(o)}”`]
-    : o.status === "done, timing not stated" ? [`the date of the ${o.timing_needs ?? "event"}, to tell whether “${what(o)}” was on time`]
+    : o.status === "done, timing not stated" ? [o.timing_needs?.startsWith("which") ? `${o.timing_needs}, to tell whether “${what(o)}” was on time` : `the date of the ${o.timing_needs ?? "event"}, to tell whether “${what(o)}” was on time`]
+    : o.status === "timing unclear" ? [`${o.timing_needs ?? "which report is about it"}, to settle “${what(o)}”`]
     : o.status === "open" || o.status === "past due date, performance not stated" ? [`whether “${what(o)}” was done`]
     : []);
   return gaps.length ? gaps : ["nothing is due yet, and the text reports no performance"];
@@ -609,7 +592,7 @@ export function proseSummary(verdict: Verdict, obligations: Obligation[], clause
   }
   const shown = [...items.filter((i) => i.urgent), ...items.filter((i) => !i.urgent)].slice(0, 3).sort((a, b) => a.clause - b.clause);
   const more = items.length - shown.length;
-  const reported = obligations.some((o) => o.performed_on || ["met", "met late", "partly met", "overdue", "disputed", "done, timing not stated"].includes(o.status));
+  const reported = obligations.some((o) => o.performed_on || ["met", "met late", "partly met", "overdue", "disputed", "done, timing not stated", "timing unclear"].includes(o.status));
   const gaps = verdict === "Unclear" && obligations.length ? missingFacts(obligations) : [];
   const lead = verdict !== "Unclear" ? `${verdict} as of ${asOf}: `
     : !gaps.length ? ""

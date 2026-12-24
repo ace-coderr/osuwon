@@ -23,14 +23,17 @@ The text is split into numbered clauses with character positions. The model list
 keeps only those tied to a real clause, with a party, penalty and trigger that appear in the text. Dates and amounts
 are read from the clause by rule. The verdict, overdue flags and missing-clause checklist are rules.
 
-**Terms and record** (`src/facts.ts`, rules, no model). A sentence that reports what happened ("Quay Cafe paid the 2 November
-invoice on 25 November") is not a term and is never listed as an obligation. Each is matched to the duty it reports on by the
-kind of act, the parties, the thing, any number and the amount. A period counted from an event ("within 14 days of each
-invoice") becomes a date when the record gives the event's date. A duty is then met, met late, partly met, overdue, disputed
-(the accounts contradict each other), done with timing not stated, or not reported. The verdict follows: a late, missed or
-part-done duty is a breach; `Unclear` is said only when something needed is not in the text, and `missing_facts` names it.
-Rights, prohibitions and boilerplate need no report. These are English wording patterns: a record worded unusually can be read
-as a term, or matched to the wrong duty.
+**Terms and record** (`src/facts.ts` and `src/events.ts`, rules, no model). A sentence that reports what happened ("Quay
+Cafe paid the 2 November invoice on 25 November") is not a term and is never listed as an obligation. It is cut into single
+actions, and an action is attached to a duty only when the party, the kind of act and the thing acted on all agree (a number,
+a named instalment and the amount are checked too). If two duties could be meant and nothing picks one, or two dates or an
+amount conflict, the duty is `timing unclear` and `missing_facts` says what is needed: a wrong date is worse than none. "All"
+or "both" reaches only the duties whose kind of thing it names. A period counted from an event ("within 14 days of each
+invoice") becomes a date when the record dates the event, wherever in the sentence the date stands. A duty is then met, met
+late, partly met, overdue, disputed (the accounts contradict each other), timing unclear, done with timing not stated, or not
+reported. The verdict follows: a late, missed or part-done duty is a breach; `Unclear` is said only when something needed is
+not in the text, and `missing_facts` names it. Rights, prohibitions and boilerplate need no report. These are English wording
+patterns: a record worded unusually can be read as a term, left unattached, or matched to the wrong duty.
 
 Checked 2026-12-23 on 20 contracts with expected verdicts committed first: 12 right on the first run (the earlier code: 9),
 20 after general fixes, on contracts no longer unseen ([record](../../evidence/covenant-verdict-run.txt)).

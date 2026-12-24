@@ -594,5 +594,7 @@ call, two faults in `facts.ts`:
 2. The invoice's date stands at the start of its sentence ("On 7 December ... sent an invoice"), where it is not read as the
    invoice's date. With the date after the word "invoice", the same facts give `met`.
 
-Not fixed or redeployed at the time of writing.
+**Fixed and redeployed the same day** (version `1a882a43`), with general rules and no change to `miner.yaml`. The same contract,
+sent to the live miner directly (no paid call), now reads both duties `met`, verdict `Compliant`, risk `high`. How it was tested:
+[evidence/covenant-stress-24dec.md](evidence/covenant-stress-24dec.md). The row above stays as it was answered.
 

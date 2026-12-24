@@ -74,4 +74,7 @@ are now no worse than the live code on any count: 53 / 7 / 0, 27 / 3 / 0 and 26 
   (`tools/covenant-stress/risk-pairs.mjs`).
 - AI cost per answer, counted from the model's own usage: about 15 to 16 neurons before, 23 to 24 after, on contracts that
   report events (up about 8). A contract with no report sends the same question as before.
-- 287 unit tests pass. Deployed as version `79fc855b`; `miner.yaml` unchanged.
+- The first deploy (version `79fc855b`) failed one of the six live model checks: the model tied "a colleague of the warden
+  cleared some litter" to the other side's duty, neither duty had a named party to compare with, and the answer said
+  `Compliant`. A stranger's act can no longer settle such a duty. Every set above scored the same after that fix.
+- 290 unit tests pass. Deployed as version `5ead0da0`; `miner.yaml` unchanged.

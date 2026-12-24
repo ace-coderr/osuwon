@@ -235,6 +235,8 @@ function holds(act: Act, task: Task, rivals: Task[], parties: string[]): boolean
   if (/\b(?:still|remain\w*|stay\w*|sitting|waiting|awaiting|yet)\b/i.test(said) && !NOT_DONE.test(said)) return false;
   // Party: someone else did it, unless the words name the party that owes it ("a Vertex engineer").
   // Where no verb was read, a party named may only be the place or the owner ("was back at the hotel").
+  // Someone who is no party did something, and the duty names nobody to compare with: nothing shows it was for the duty.
+  if (act.bases.length && act.actor === -1 && task.party === null) return false;
   if (act.bases.length && act.actor !== null && task.party !== null) {
     const receiving = act.receives && !task.families.includes("collect");
     if (receiving ? act.actor === task.party : act.actor !== task.party && !(act.actor === -1 && partyWords(parties)[task.party].some((w) => new RegExp(`\\b${w}\\b`, "i").test(said)))) return false;

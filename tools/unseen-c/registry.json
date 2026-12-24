@@ -1,0 +1,238 @@
+[
+ {
+  "id": "r01",
+  "q": {
+   "company": "Apple Inc.",
+   "jurisdiction": "United States"
+  },
+  "expect": {
+   "registration_id": "HWUPKR0MPOU8FGXBT394",
+   "found": true,
+   "active": true
+  }
+ },
+ {
+  "id": "r02",
+  "q": {
+   "company": "Tesco PLC",
+   "jurisdiction": "United Kingdom"
+  },
+  "expect": {
+   "registration_id": "2138002P5RNKC5W2JZ46",
+   "found": true,
+   "active": true,
+   "jurisdiction": "GB"
+  }
+ },
+ {
+  "id": "r03",
+  "q": {
+   "company": "tesco plc",
+   "jurisdiction": "GB"
+  },
+  "expect": {
+   "registration_id": "2138002P5RNKC5W2JZ46",
+   "found": true
+  }
+ },
+ {
+  "id": "r04",
+  "q": {
+   "company": "Siemens Aktiengesellschaft",
+   "jurisdiction": "Germany"
+  },
+  "expect": {
+   "registration_id": "W38RGI023J3WT1HWRP32",
+   "found": true,
+   "jurisdiction": "DE"
+  }
+ },
+ {
+  "id": "r05",
+  "q": {
+   "company": "Woolworths Group Limited",
+   "jurisdiction": "Australia"
+  },
+  "expect": {
+   "registration_id": "QNWEWQBS7HP85QHXQL92",
+   "found": true,
+   "active": true
+  }
+ },
+ {
+  "id": "r06",
+  "q": {
+   "company": "Inghams Group Limited",
+   "jurisdiction": "AU"
+  },
+  "expect": {
+   "registration_id": "529900ZZ4VRHSGVBNE41",
+   "found": true,
+   "lei_status": "LAPSED"
+  }
+ },
+ {
+  "id": "r07",
+  "q": {
+   "company": "Nestle S.A.",
+   "jurisdiction": "Switzerland"
+  },
+  "expect": {
+   "registration_id": "KY37LUS27QQX7BB93L28",
+   "found": true
+  }
+ },
+ {
+  "id": "r08",
+  "q": {
+   "company": "2138002P5RNKC5W2JZ46",
+   "jurisdiction": "GB"
+  },
+  "expect": {
+   "registration_id": "2138002P5RNKC5W2JZ46",
+   "found": true,
+   "match": "lei"
+  }
+ },
+ {
+  "id": "r09",
+  "q": {
+   "company": "00445790",
+   "jurisdiction": "GB"
+  },
+  "expect": {
+   "registration_id": "2138002P5RNKC5W2JZ46",
+   "found": true,
+   "match": "registry_number"
+  }
+ },
+ {
+  "id": "r10",
+  "q": {
+   "company": "Toyota Motor Corporation",
+   "jurisdiction": "Japan"
+  },
+  "expect": {
+   "registration_id": "5493006W3QUS5LMH6R84",
+   "found": true
+  }
+ },
+ {
+  "id": "r11",
+  "q": {
+   "company": "Volkswagen Aktiengesellschaft",
+   "jurisdiction": "DE"
+  },
+  "expect": {
+   "registration_id": "529900NNUPAGGOMPXZ31",
+   "found": true,
+   "active": true
+  }
+ },
+ {
+  "id": "r12",
+  "q": {
+   "company": "Silicon Valley Bank",
+   "jurisdiction": "US"
+  },
+  "expect": {
+   "registration_id": "0K2D5AK28E3O5CC06E35",
+   "found": true,
+   "active": false
+  }
+ },
+ {
+  "id": "r13",
+  "q": {
+   "company": "Lehman Brothers Holdings Inc.",
+   "jurisdiction": "Delaware"
+  },
+  "expect": {
+   "registration_id": "549300FDK6ZP3YIHRJ47",
+   "found": true,
+   "lei_status": "LAPSED"
+  }
+ },
+ {
+  "id": "r14",
+  "q": {
+   "company": "Delta",
+   "jurisdiction": "France"
+  },
+  "expect": {
+   "found": false,
+   "ambiguous": true,
+   "registration_id": null,
+   "min_candidates": 2
+  }
+ },
+ {
+  "id": "r15",
+  "q": {
+   "company": "Zorvex Quillon Holdings Ltd",
+   "jurisdiction": "GB"
+  },
+  "expect": {
+   "found": false,
+   "match": "none",
+   "registration_id": null,
+   "active": null
+  }
+ },
+ {
+  "id": "r16",
+  "q": {
+   "company": "Tesco PLC",
+   "jurisdiction": "France"
+  },
+  "expect": {
+   "found": false,
+   "registration_id": null
+  }
+ },
+ {
+  "id": "r17",
+  "q": {
+   "company": "Microsoft Corporation",
+   "jurisdiction": "United States"
+  },
+  "expect": {
+   "registration_id": "INR2EJN1ERAN0W5ZP974",
+   "found": true
+  }
+ },
+ {
+  "id": "r18",
+  "q": {
+   "company": "Barclays",
+   "jurisdiction": "United Kingdom"
+  },
+  "expect": {
+   "found": false,
+   "registration_id": null,
+   "candidate": "213800LBQA1Y9L22JB70"
+  }
+ },
+ {
+  "id": "r19",
+  "q": {
+   "jurisdiction": "GB"
+  },
+  "expect": {
+   "http": 400,
+   "code": "invalid_input"
+  }
+ },
+ {
+  "id": "r20",
+  "q": {
+   "company": "Wirecard AG",
+   "jurisdiction": "Germany"
+  },
+  "expect": {
+   "registration_id": "529900A8LX4KL0YUTH71",
+   "found": true,
+   "lei_status": "LAPSED"
+  }
+ }
+]

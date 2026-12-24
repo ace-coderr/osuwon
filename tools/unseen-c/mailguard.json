@@ -1,0 +1,254 @@
+[
+ {
+  "id": "m01",
+  "q": {
+   "domain": "google.com",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m02",
+  "q": {
+   "domain": "gmail.com",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "redirect",
+   "dmarc": "none"
+  }
+ },
+ {
+  "id": "m03",
+  "q": {
+   "domain": "example.com",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "null_mx": true,
+   "spf": "-all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m04",
+  "q": {
+   "domain": "microsoft.com",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "-all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m05",
+  "q": {
+   "domain": "github.com",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "quarantine"
+  }
+ },
+ {
+  "id": "m06",
+  "q": {
+   "domain": "proton.me",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "quarantine"
+  }
+ },
+ {
+  "id": "m07",
+  "q": {
+   "domain": "bbc.co.uk",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m08",
+  "q": {
+   "domain": "wikipedia.org",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m09",
+  "q": {
+   "domain": "apple.com",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "quarantine"
+  }
+ },
+ {
+  "id": "m10",
+  "q": {
+   "domain": "amazon.com",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "-all",
+   "dmarc": "quarantine"
+  }
+ },
+ {
+  "id": "m11",
+  "q": {
+   "domain": "nhs.uk",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "-all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m12",
+  "q": {
+   "domain": "gov.uk",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": false,
+   "spf": "-all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m13",
+  "q": {
+   "domain": "python.org",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "~all",
+   "dmarc": "none"
+  }
+ },
+ {
+  "id": "m14",
+  "q": {
+   "domain": "anjoman.ai",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "spf": null,
+   "dmarc": "quarantine"
+  }
+ },
+ {
+  "id": "m15",
+  "q": {
+   "domain": "yahoo.com",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "mx": true,
+   "spf": "redirect",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m16",
+  "q": {
+   "domain": "no-such-domain-qx7z3k.com",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": false,
+   "status": "NXDOMAIN"
+  }
+ },
+ {
+  "id": "m17",
+  "q": {
+   "domain": "ace-won.workers.dev",
+   "record_type": "TXT"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "spf": null,
+   "dmarc": null
+  }
+ },
+ {
+  "id": "m18",
+  "q": {
+   "domain": "someone@zoho.com",
+   "record_type": "MX"
+  },
+  "expect": {
+   "lookup_ok": true,
+   "read_as": "zoho.com",
+   "mx": true,
+   "spf": "-all",
+   "dmarc": "reject"
+  }
+ },
+ {
+  "id": "m19",
+  "q": {
+   "record_type": "MX"
+  },
+  "expect": {
+   "http": 400,
+   "code": "invalid_input"
+  }
+ },
+ {
+  "id": "m20",
+  "q": {
+   "domain": "google.com",
+   "record_type": "BANANA"
+  },
+  "expect": {
+   "http": 400,
+   "code": "invalid_input"
+  }
+ }
+]

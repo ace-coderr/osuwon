@@ -1,0 +1,226 @@
+[
+ {
+  "id": "c01",
+  "q": {
+   "query": "10.1038/171737a0"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1038/171737a0",
+   "title": "Molecular Structure of Nucleic Acids",
+   "retracted": false
+  }
+ },
+ {
+  "id": "c02",
+  "q": {
+   "query": "10.1126/science.1225829"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1126/science.1225829",
+   "title": "Programmable Dual-RNA",
+   "retracted": false
+  }
+ },
+ {
+  "id": "c03",
+  "q": {
+   "query": "10.1016/S0140-6736(97)11096-0"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1016/s0140-6736(97)11096-0",
+   "title": null,
+   "retracted": true
+  }
+ },
+ {
+  "id": "c04",
+  "q": {
+   "query": "10.1016/S0140-6736(20)31180-6"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1016/s0140-6736(20)31180-6",
+   "title": null,
+   "retracted": true
+  }
+ },
+ {
+  "id": "c05",
+  "q": {
+   "query": "10.1016/j.ijantimicag.2020.105949"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1016/j.ijantimicag.2020.105949",
+   "title": null,
+   "retracted": true
+  }
+ },
+ {
+  "id": "c06",
+  "q": {
+   "query": "10.1038/nature12968"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1038/nature12968",
+   "title": null,
+   "retracted": true
+  }
+ },
+ {
+  "id": "c07",
+  "q": {
+   "query": "10.1056/NEJMoa2007621"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1056/nejmoa2007621",
+   "title": null,
+   "retracted": true
+  }
+ },
+ {
+  "id": "c08",
+  "q": {
+   "query": "10.1056/NEJMoa2034577"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1056/nejmoa2034577",
+   "title": "BNT162b2",
+   "retracted": false
+  }
+ },
+ {
+  "id": "c09",
+  "q": {
+   "query": "10.9999/this-doi-does-not-exist-4471"
+  },
+  "expect": {
+   "found": false,
+   "no_dois": true
+  }
+ },
+ {
+  "id": "c10",
+  "q": {
+   "query": "https://doi.org/10.1038/nature14539"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1038/nature14539",
+   "title": "Deep learning",
+   "retracted": false
+  }
+ },
+ {
+  "id": "c11",
+  "q": {
+   "query": "Highly accurate protein structure prediction with AlphaFold"
+  },
+  "expect": {
+   "found": true,
+   "has_doi": "10.1038/s41586-021-03819-2"
+  }
+ },
+ {
+  "id": "c12",
+  "q": {
+   "query": "A method for obtaining digital signatures and public-key cryptosystems"
+  },
+  "expect": {
+   "found": true,
+   "has_doi": "10.1145/359340.359342"
+  }
+ },
+ {
+  "id": "c13",
+  "q": {
+   "query": "Observation of Gravitational Waves from a Binary Black Hole Merger"
+  },
+  "expect": {
+   "found": true,
+   "has_doi": "10.1103/physrevlett.116.061102"
+  }
+ },
+ {
+  "id": "c14",
+  "q": {
+   "query": "Find peer-reviewed papers on CRISPR gene editing published in the last two years."
+  },
+  "expect": {
+   "found": true,
+   "min_results": 3,
+   "year_from": 2024,
+   "title_word": "crispr"
+  }
+ },
+ {
+  "id": "c15",
+  "q": {
+   "query": "microplastics in drinking water since 2023"
+  },
+  "expect": {
+   "found": true,
+   "min_results": 3,
+   "year_from": 2023,
+   "title_word": "plastic"
+  }
+ },
+ {
+  "id": "c16",
+  "q": {
+   "query": "graph neural networks for drug discovery"
+  },
+  "expect": {
+   "found": true,
+   "min_results": 3,
+   "title_word": "graph"
+  }
+ },
+ {
+  "id": "c17",
+  "q": {
+   "query": "qzxvplorth vrelmont snarfblattery"
+  },
+  "expect": {
+   "found": false,
+   "no_dois": true
+  }
+ },
+ {
+  "id": "c18",
+  "q": {},
+  "expect": {
+   "http": 400,
+   "code": "invalid_input"
+  }
+ },
+ {
+  "id": "c19",
+  "q": {
+   "query": "Wakefield 1998 ileal-lymphoid-nodular hyperplasia non-specific colitis"
+  },
+  "expect": {
+   "found": true,
+   "has_doi": "10.1016/s0140-6736(97)11096-0",
+   "that_doi_retracted": true
+  }
+ },
+ {
+  "id": "c20",
+  "q": {
+   "query": "Is the paper 10.1038/s41586-021-03819-2 retracted?"
+  },
+  "expect": {
+   "found": true,
+   "first_doi": "10.1038/s41586-021-03819-2",
+   "title": null,
+   "retracted": false
+  }
+ }
+]

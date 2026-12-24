@@ -1,0 +1,234 @@
+[
+ {
+  "id": "w01",
+  "q": {
+   "location": "London"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "GB",
+   "lat": 51.51,
+   "lon": -0.13
+  }
+ },
+ {
+  "id": "w02",
+  "q": {
+   "location": "Karachi"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "PK",
+   "lat": 24.86,
+   "lon": 67.01
+  }
+ },
+ {
+  "id": "w03",
+  "q": {
+   "location": "Tokyo"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "JP",
+   "lat": 35.68,
+   "lon": 139.69
+  }
+ },
+ {
+  "id": "w04",
+  "q": {
+   "location": "Paris"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "FR",
+   "lat": 48.86,
+   "lon": 2.35,
+   "other_country": "US"
+  }
+ },
+ {
+  "id": "w05",
+  "q": {
+   "location": "Paris, Texas"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "US",
+   "lat": 33.66,
+   "lon": -95.56
+  }
+ },
+ {
+  "id": "w06",
+  "q": {
+   "location": "London, Ontario"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "CA",
+   "lat": 42.98,
+   "lon": -81.25
+  }
+ },
+ {
+  "id": "w07",
+  "q": {
+   "location": "Springfield, Illinois"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "US",
+   "lat": 39.8,
+   "lon": -89.64
+  }
+ },
+ {
+  "id": "w08",
+  "q": {
+   "location": "São Paulo"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "BR",
+   "lat": -23.55,
+   "lon": -46.63
+  }
+ },
+ {
+  "id": "w09",
+  "q": {
+   "location": "Reykjavik"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "IS",
+   "lat": 64.15,
+   "lon": -21.94
+  }
+ },
+ {
+  "id": "w10",
+  "q": {
+   "location": "Lagos"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "NG",
+   "lat": 6.45,
+   "lon": 3.39
+  }
+ },
+ {
+  "id": "w11",
+  "q": {
+   "location": "Lagos, Portugal"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "PT",
+   "lat": 37.1,
+   "lon": -8.67
+  }
+ },
+ {
+  "id": "w12",
+  "q": {
+   "location": "Cambridge, Massachusetts"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "US",
+   "lat": 42.37,
+   "lon": -71.11
+  }
+ },
+ {
+  "id": "w13",
+  "q": {
+   "location": "59.91,10.75"
+  },
+  "expect": {
+   "found": true,
+   "lat": 59.91,
+   "lon": 10.75
+  }
+ },
+ {
+  "id": "w14",
+  "q": {
+   "location": "-33.87, 151.21"
+  },
+  "expect": {
+   "found": true,
+   "lat": -33.87,
+   "lon": 151.21
+  }
+ },
+ {
+  "id": "w15",
+  "q": {
+   "location": "Ulaanbaatar"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "MN",
+   "lat": 47.92,
+   "lon": 106.92
+  }
+ },
+ {
+  "id": "w16",
+  "q": {
+   "location": "Nairobi"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "KE",
+   "lat": -1.29,
+   "lon": 36.82
+  }
+ },
+ {
+  "id": "w17",
+  "q": {
+   "location": "Springfield"
+  },
+  "expect": {
+   "found": true,
+   "country_code": "US",
+   "lat": null,
+   "lon": null,
+   "min_other": 2
+  }
+ },
+ {
+  "id": "w18",
+  "q": {
+   "location": "Zzqxv Plorthmere"
+  },
+  "expect": {
+   "found": false,
+   "temperature": null
+  }
+ },
+ {
+  "id": "w19",
+  "q": {},
+  "expect": {
+   "http": 400,
+   "code": "invalid_input"
+  }
+ },
+ {
+  "id": "w20",
+  "q": {
+   "location": "95,10"
+  },
+  "expect": {
+   "http": 400,
+   "code": "invalid_input"
+  }
+ }
+]

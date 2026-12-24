@@ -66,7 +66,8 @@ export const miner = createMiner<Env>({
     const company = requireText(params, "company", 200).replace(/^["'“]+|["'”]+$/g, "").trim();
     if (!company) throw invalidInput("company is required");
     const where = params.jurisdiction?.trim();
-    const jurisdiction = where ? jurisdictionCode(where.slice(0, 60)) : null;
+    // "Delaware, USA" is read from its first part when the whole is not a name we know.
+    const jurisdiction = where ? (jurisdictionCode(where.slice(0, 60)) ?? jurisdictionCode(where.slice(0, 60).split(",")[0]!)) : null;
     if (where && !jurisdiction) throw invalidInput(`jurisdiction "${where.slice(0, 40)}" is not recognised; send a country name or code, such as GB, United States or US-DE`);
 
     let choice: Choice;

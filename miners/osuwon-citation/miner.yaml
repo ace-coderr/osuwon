@@ -1,0 +1,127 @@
+version: '1'
+kind: miner
+slug: osuwon-citation
+protocol: generic
+name: Osuwon Citation (papers and DOIs from Crossref and OpenAlex)
+description: >-
+  Finds scholarly papers on a topic, or looks up one DOI, in Crossref and OpenAlex, and returns titles and DOIs
+  exactly as those indexes give them, with authors, year, venue and whether a retraction is recorded. Nothing is
+  generated. OpenAlex's keyless allowance is often used up, so many answers rest on Crossref alone and say so. No
+  language model.
+base_url: https://osuwon-citation.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 20 requests per minute
+    property: rate
+    value_num: 20
+    window_seconds: 60
+endpoints:
+  - path: /citation
+    external_path: /citation
+    method: GET
+    description: >-
+      Papers matching a topic by the words of their titles, or the record of the DOI in the query, with retractions
+      marked.
+    intents:
+      - ACADEMIC_SEARCH_GENERAL
+    params:
+      query:
+        required:
+          - {name: query, type: string, intents: ['*'], description: 'A topic, a title, a question asking for papers, or a DOI.'}
+        optional:
+          - {name: limit, type: number, intents: ['*'], description: 'How many papers to return, 1 to 10. 5 when left out.'}
+          - {name: from_year, type: number, intents: ['*'], description: 'Only papers from this year on.'}
+semantics:
+  signal_mapping:
+    label_field: result.found
+    reason_field: result.reason
+  supported_intents:
+    - ACADEMIC_SEARCH_GENERAL
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /citation
+    input:
+      query:
+        from: query
+        how: The topic or question exactly as given.
+    output:
+      answer:
+        path: result.answer
+      paper_titles:
+        path: result.paper_titles
+      dois:
+        path: result.dois
+      total_matches:
+        path: result.total_matches
+      brief:
+        path: result.brief
+input_schema:
+  type: object
+  required:
+    - query
+  properties:
+    query:
+      type: string
+      description: 'A topic, a title, a question asking for papers, or a DOI.'
+    limit:
+      type: number
+      description: 'How many papers to return, 1 to 10. 5 when left out.'
+    from_year:
+      type: number
+      description: 'Only papers from this year on.'
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required: [found, answer, paper_titles, dois, total_matches, brief, reason]
+      properties:
+        found: {type: boolean}
+        answer: {type: string}
+        paper_titles: {type: array, items: {type: string}}
+        dois: {type: array, items: {type: string}}
+        total_matches: {type: integer}
+        brief: {type: string, maxLength: 80}
+        papers: {type: array, items: {type: object}}
+        searched: {type: object}
+        reason: {type: string}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

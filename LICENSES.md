@@ -100,3 +100,14 @@ written. The descriptor cannot be withdrawn by the uploader. If the Shodan terms
 | Item | Used by | Licence | Condition met |
 |---|---|---|---|
 | Productivity Commission, *Lifting productivity at Australia's container ports*, Inquiry report no. 99 (2022) | footing | CC BY 4.0, except the Coat of Arms and third-party content (licence page of the report, read 24 December) | five sentences quoted unchanged, none third-party; attributed with the Commission's reference, the copyright line and the licence; our fields said to be ours; no endorsement suggested; the Coat of Arms is not used. Collected by Anthony (Countersign) |
+
+## Used by osuwon-registry, -almanac, -citation and -mailguard (terms read 2026-12-24)
+| Item | Used by | Licence | Condition met |
+|---|---|---|---|
+| GLEIF LEI records API | registry | CC0 1.0 | named in each answer's `sources` |
+| MET Norway, Locationforecast 2.0 | almanac | CC BY 4.0, also NLOD 2.0 | credited; the application identifies itself; answers cached; coordinates cut to 4 decimals |
+| Photon place search, over OpenStreetMap data | almanac | data ODbL 1.0; the service is free for fair use, with no guarantee | OpenStreetMap contributors credited; searches cached a day |
+| Nominatim | **not used** | its usage policy asks for the developer's own informed decision | left for the owner to choose |
+| Crossref REST API, with Retraction Watch notices | citation | bibliographic facts, free to reuse | only facts returned, no abstracts |
+| OpenAlex | citation, when it answers | CC0 1.0 | named in `sources`; no key or account |
+| Public DNS through Cloudflare's 1.1.1.1 resolver | mailguard | records as their owners publish them | nothing is sent to the domain |

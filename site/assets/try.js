@@ -22,6 +22,10 @@
     classify: (r) => [r.category, `${r.reason} Confidence ${r.confidence}.`],
     cert: (r) => [r.certificate_valid ? "Certificate is valid" : "Certificate is not valid", r.reason],
     krona: (r) => [`1 US dollar = ${r.rate} Swedish kronor`, r.reason],
+    registry: (r) => [r.found ? `${r.legal_name}${r.active === false ? " is not active" : r.active ? " is active" : ""}` : r.ambiguous ? "More than one company" : "No company of that name", r.reason],
+    almanac: (r) => [r.temperature_c == null ? "No temperature" : `${r.temperature_c} °C`, r.reason],
+    citation: (r) => [r.found ? `${r.dois.length} paper${r.dois.length === 1 ? "" : "s"}` : "Nothing found", r.brief],
+    mailguard: (r) => [r.lookup_ok ? "The lookup succeeded" : "The lookup found no such domain", r.reason],
     footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: "Who is exposed" }[r.query], r.reason],
   };
   const BODY = {
@@ -44,6 +48,13 @@
       ...list("Sells to it", (r.sells_to_it || []).map((d) => `Step ${d.order}: ${d.path[d.path.length - 1].reads} (${d.supplies}). Effect ${d.effect}.`)),
       ...list("Records", (r.records || []).map(String)),
     ],
+    registry: (r) => [
+      ...list("Record", r.found ? [`LEI ${r.registration_id}`, `Register number: ${r.registry_number || "not stated"}`, `Jurisdiction: ${r.jurisdiction || "not stated"}`, `Registered address: ${r.registered_address || "not stated"}`] : []),
+      ...list("Candidates", r.candidates.map((c) => `${c.legal_name}, ${c.jurisdiction || "?"}, LEI ${c.registration_id}`)),
+    ],
+    almanac: (r) => list("Other places of that name", r.other_places.map((p) => [p.name, p.region, p.country].filter(Boolean).join(", "))),
+    citation: (r) => list("Papers", r.papers.map((p) => `${p.retracted ? "RETRACTED. " : ""}${p.title} (${p.year || "no year"}), doi:${p.doi}`)),
+    mailguard: (r) => list("Records", [`SPF: ${r.spf.record || "none"}`, `DMARC: ${r.dmarc.record || "none"}`, `MX: ${r.mx.hosts.map((h) => h.host).join(", ") || "none"}`, `DKIM: ${r.dkim.reason}`]),
     krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),
   };
 

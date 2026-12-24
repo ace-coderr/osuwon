@@ -97,6 +97,43 @@ export const MINERS = [
     differs: "Other miners on this Intent return the records. Osuwon Footing also says which of them several organisations share, shows the record behind each claim with its time to live, and keeps public-DNS findings apart from disclosed supplier links.",
     evidence: ["evidence/footing.md", "How it was checked"],
   },
+  // Built on 24 December and not registered: no number, no ranking, nothing from the node.
+  {
+    key: "registry", name: "Registry", intent: "CORPORATE_REGISTRY_LOOKUP_GENERAL", ai: false, path: "/registry", param: "company",
+    does: "Looks a company up in GLEIF’s identifier records: legal name, LEI, register number, jurisdiction, address and whether it is active.",
+    sources: [["GLEIF LEI records API", "CC0 1.0"]],
+    limits: ["Only organisations that hold a Legal Entity Identifier. Not being there does not mean a company does not exist.", "An index of identifiers, not the company register: no directors or owners.", "A similar name is only listed, and two live companies of one name are not chosen between.", "A lapsed record may be out of date."],
+    checks: { title: "Four lookups, and the answers", note: "Our own choice of names.", head: ["Asked", "Found", "Why"], row: (r) => [Object.values(r.params).join(" · "), r.receipt.result.registration_id ?? "none", r.receipt.result.reason] },
+    differs: "We have not called the other miners on this Intent, so we make no comparison. It refuses to guess between companies of one name and says what GLEIF does not cover.",
+    evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
+  },
+  {
+    key: "almanac", name: "Almanac", intent: "WEATHER_CHECK_TEMPERATURE", ai: false, path: "/almanac", param: "location",
+    does: "Gives the air temperature now for a city or a pair of coordinates, with the hour it is for.",
+    sources: [["MET Norway, Locationforecast 2.0", "CC BY 4.0; data from The Norwegian Meteorological Institute"], ["Photon place search", "OpenStreetMap data, ODbL 1.0, © OpenStreetMap contributors"]],
+    limits: ["A forecast model’s value, not a weather station reading.", "Where several places share a name, the best known is used and the others are listed.", "A country or state is not answered: name a city."],
+    checks: { title: "Four places, and the answers", note: "The node publishes three cities for this Intent: London, Karachi and Tokyo.", head: ["Asked", "Temperature", "Why"], row: (r) => [r.params.location, r.receipt.result.temperature_c == null ? "none" : `${r.receipt.result.temperature_c} °C`, r.receipt.result.reason] },
+    differs: "We have not called the other miners on this Intent, so we make no comparison. It says that the figure is modelled, and which place of a shared name it took.",
+    evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
+  },
+  {
+    key: "citation", name: "Citation", intent: "ACADEMIC_SEARCH_GENERAL", ai: false, path: "/citation", param: "query",
+    does: "Finds papers on a topic, or looks up a DOI, with titles and DOIs exactly as the indexes give them, and marks retractions.",
+    sources: [["Crossref REST API, with Retraction Watch notices", "Bibliographic facts, free to reuse"], ["OpenAlex, when it answers", "CC0 1.0"]],
+    limits: ["OpenAlex usually refuses the keyless requests, so most answers rest on Crossref alone and say so.", "Relevance is judged by the words of the title; no paper is read.", "Only works with a DOI. “Not marked retracted” is not “sound”."],
+    checks: { title: "Three questions, and the answers", note: "Our own choice of questions.", head: ["Asked", "Answer"], row: (r) => [r.params.query, r.receipt.result.answer] },
+    differs: "We have not called the other miners on this Intent, so we make no comparison. Nothing in an answer is generated, and a retraction is stated in it.",
+    evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
+  },
+  {
+    key: "mailguard", name: "Mailguard", intent: "EMAIL_SECURITY_GENERAL", ai: false, path: "/mailguard", param: "domain",
+    does: "Reads an email domain’s SPF, DMARC and MX records and says what they ask a receiver to do.",
+    sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them"]],
+    limits: ["DKIM cannot be checked without the sender’s selector.", "SPF includes are not followed.", "What a policy asks is not what every receiver does."],
+    checks: { title: "Four domains, and the answers", note: "Our own choice of domains.", head: ["Asked", "Lookup succeeded?", "Why"], row: (r) => [r.params.domain, r.receipt.result.lookup_ok ? "Yes" : "No", r.receipt.result.reason] },
+    differs: "We have not called the other miners on this Intent, so we make no comparison. It reports a null MX and an inherited DMARC policy, and says nothing about DKIM it cannot see.",
+    evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP from 22 to 24 December 2026 (receipts on the Evidence page). */

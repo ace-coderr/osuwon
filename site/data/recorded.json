@@ -3809,5 +3809,1205 @@
     "sha256": "f8bde70a2734b9c6aeb1dd56822c4da40f66fbb353eced0925eb995e739b4871"
    }
   }
+ ],
+ "registry": [
+  {
+   "path": "/registry",
+   "params": {
+    "company": "Tesco PLC",
+    "jurisdiction": "United Kingdom"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-registry",
+    "version": "1.0.0",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "inputs": {
+     "company": "Tesco PLC",
+     "jurisdiction": "United Kingdom"
+    },
+    "sources": [
+     {
+      "name": "GLEIF LEI record: TESCO PLC",
+      "url": "https://api.gleif.org/api/v1/lei-records/2138002P5RNKC5W2JZ46",
+      "date": "2025-11-21",
+      "licence": "CC0 1.0"
+     }
+    ],
+    "method": "Looks the name, LEI or register number up in GLEIF's records. A name must match in full, ignoring case, accents, punctuation and how the legal form is written (Ltd or Limited, AG or Aktiengesellschaft); a similar name is only listed. No language model.",
+    "result": {
+     "found": true,
+     "match": "exact_name",
+     "ambiguous": false,
+     "legal_name": "TESCO PLC",
+     "registration_id": "2138002P5RNKC5W2JZ46",
+     "registry_number": "00445790",
+     "registry_authority": "RA000585",
+     "active": true,
+     "entity_status": "ACTIVE",
+     "lei_status": "ISSUED",
+     "jurisdiction": "GB",
+     "registered_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+     "headquarters_address": "TESCO HOUSE, SHIRE PARK, KESTREL WAY, WELWYN GARDEN CITY, GB-HRT, AL7 1GA, GB",
+     "incorporated": "1947-11-27",
+     "other_names": [],
+     "candidates": [],
+     "reason": "TESCO PLC is active. LEI 2138002P5RNKC5W2JZ46, register number 00445790, jurisdiction GB."
+    },
+    "limits": [
+     "GLEIF lists only organisations that hold a Legal Entity Identifier. Not being in GLEIF does not mean a company does not exist.",
+     "GLEIF is an index of identifiers, not the company register itself: it holds no directors, shareholders or beneficial owners.",
+     "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
+     "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list)."
+    ],
+    "generated_at": "2026-12-24T11:24:10.921Z",
+    "sha256": "58b911aeacc9e8c3954a0d865c6ba81861dc54c13e1effaabbc9238f31001ecf"
+   }
+  },
+  {
+   "path": "/registry",
+   "params": {
+    "company": "Silicon Valley Bank",
+    "jurisdiction": "US"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-registry",
+    "version": "1.0.0",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "inputs": {
+     "company": "Silicon Valley Bank",
+     "jurisdiction": "US"
+    },
+    "sources": [
+     {
+      "name": "GLEIF LEI record: Silicon Valley Bank",
+      "url": "https://api.gleif.org/api/v1/lei-records/0K2D5AK28E3O5CC06E35",
+      "date": "2023-03-20",
+      "licence": "CC0 1.0"
+     }
+    ],
+    "method": "Looks the name, LEI or register number up in GLEIF's records. A name must match in full, ignoring case, accents, punctuation and how the legal form is written (Ltd or Limited, AG or Aktiengesellschaft); a similar name is only listed. No language model.",
+    "result": {
+     "found": true,
+     "match": "exact_name",
+     "ambiguous": false,
+     "legal_name": "Silicon Valley Bank",
+     "registration_id": "0K2D5AK28E3O5CC06E35",
+     "registry_number": "24735",
+     "registry_authority": "RA000744",
+     "active": false,
+     "entity_status": "INACTIVE",
+     "lei_status": "RETIRED",
+     "jurisdiction": "US",
+     "registered_address": "3003 Tasman Drive, Santa Clara, US-CA, 95054, US",
+     "headquarters_address": "3003 Tasman Drive, Santa Clara, US-CA, 95054, US",
+     "incorporated": "1983-10-17",
+     "other_names": [],
+     "candidates": [],
+     "reason": "Silicon Valley Bank is not active. LEI 0K2D5AK28E3O5CC06E35, register number 24735, jurisdiction US. Its LEI record is retired, so these details may be out of date."
+    },
+    "limits": [
+     "GLEIF lists only organisations that hold a Legal Entity Identifier. Not being in GLEIF does not mean a company does not exist.",
+     "GLEIF is an index of identifiers, not the company register itself: it holds no directors, shareholders or beneficial owners.",
+     "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
+     "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list)."
+    ],
+    "generated_at": "2026-12-24T11:24:11.131Z",
+    "sha256": "6dcae6ddde7160d6ffff624772800bd96c17fc585b61ecfa0046959dd72c9059"
+   }
+  },
+  {
+   "path": "/registry",
+   "params": {
+    "company": "Delta",
+    "jurisdiction": "France"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-registry",
+    "version": "1.0.0",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "inputs": {
+     "company": "Delta",
+     "jurisdiction": "France"
+    },
+    "sources": [
+     {
+      "name": "GLEIF LEI records API",
+      "url": "https://api.gleif.org/api/v1/lei-records",
+      "licence": "CC0 1.0"
+     }
+    ],
+    "method": "Looks the name, LEI or register number up in GLEIF's records. A name must match in full, ignoring case, accents, punctuation and how the legal form is written (Ltd or Limited, AG or Aktiengesellschaft); a similar name is only listed. No language model.",
+    "result": {
+     "found": false,
+     "match": "exact_name",
+     "ambiguous": true,
+     "legal_name": null,
+     "registration_id": null,
+     "registry_number": null,
+     "registry_authority": null,
+     "active": null,
+     "entity_status": null,
+     "lei_status": null,
+     "jurisdiction": null,
+     "registered_address": null,
+     "headquarters_address": null,
+     "incorporated": null,
+     "other_names": [],
+     "candidates": [
+      {
+       "legal_name": "DELTA",
+       "registration_id": "969500TRDHF2ALK44D70",
+       "jurisdiction": "FR",
+       "active": true,
+       "lei_status": "ISSUED",
+       "registry_number": "984783639"
+      },
+      {
+       "legal_name": "DELTA",
+       "registration_id": "969500HXNJATBNW1OE57",
+       "jurisdiction": "FR",
+       "active": true,
+       "lei_status": "ISSUED",
+       "registry_number": "994438877"
+      },
+      {
+       "legal_name": "DELTA",
+       "registration_id": "96950060KMW1YXIH0636",
+       "jurisdiction": "FR",
+       "active": true,
+       "lei_status": "ISSUED",
+       "registry_number": "922420963"
+      },
+      {
+       "legal_name": "DELTA",
+       "registration_id": "9845006X77B70683B768",
+       "jurisdiction": "FR",
+       "active": true,
+       "lei_status": "ISSUED",
+       "registry_number": "981430150"
+      },
+      {
+       "legal_name": "DELTA",
+       "registration_id": "969500X4GP0CWVHGHU52",
+       "jurisdiction": "FR",
+       "active": true,
+       "lei_status": "ISSUED",
+       "registry_number": "844820290"
+      }
+     ],
+     "reason": "Several records in GLEIF in FR are named \"Delta\" and none is singled out. They are listed as candidates; send the LEI or register number."
+    },
+    "limits": [
+     "GLEIF lists only organisations that hold a Legal Entity Identifier. Not being in GLEIF does not mean a company does not exist.",
+     "GLEIF is an index of identifiers, not the company register itself: it holds no directors, shareholders or beneficial owners.",
+     "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
+     "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list).",
+     "43 more records matched the name search than were compared. Send the jurisdiction, LEI or register number to be sure."
+    ],
+    "generated_at": "2026-12-24T11:24:11.363Z",
+    "sha256": "6eea820eb76cedd75dcdb2b4097bb2e9c448ce8be937bec66beb2337c15c6532"
+   }
+  },
+  {
+   "path": "/registry",
+   "params": {
+    "company": "Deutsche Bank AG",
+    "jurisdiction": "Germany"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-registry",
+    "version": "1.0.0",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "inputs": {
+     "company": "Deutsche Bank AG",
+     "jurisdiction": "Germany"
+    },
+    "sources": [
+     {
+      "name": "GLEIF LEI record: DEUTSCHE BANK AKTIENGESELLSCHAFT",
+      "url": "https://api.gleif.org/api/v1/lei-records/7LTWFZYICNSX8D621K86",
+      "date": "2026-04-07",
+      "licence": "CC0 1.0"
+     }
+    ],
+    "method": "Looks the name, LEI or register number up in GLEIF's records. A name must match in full, ignoring case, accents, punctuation and how the legal form is written (Ltd or Limited, AG or Aktiengesellschaft); a similar name is only listed. No language model.",
+    "result": {
+     "found": true,
+     "match": "exact_name",
+     "ambiguous": false,
+     "legal_name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+     "registration_id": "7LTWFZYICNSX8D621K86",
+     "registry_number": "HRB 30000",
+     "registry_authority": "RA000242",
+     "active": true,
+     "entity_status": "ACTIVE",
+     "lei_status": "ISSUED",
+     "jurisdiction": "DE",
+     "registered_address": "Taunusanlage 12, Frankfurt am Main, DE-HE, 60325, DE",
+     "headquarters_address": "Taunusanlage 12, Frankfurt am Main, DE-HE, 60325, DE",
+     "incorporated": "1952-11-10",
+     "other_names": [],
+     "candidates": [],
+     "reason": "DEUTSCHE BANK AKTIENGESELLSCHAFT is active. LEI 7LTWFZYICNSX8D621K86, register number HRB 30000, jurisdiction DE. Matched \"Deutsche Bank AG\" ignoring case, accents, punctuation and how the legal form is written, or by another name GLEIF holds."
+    },
+    "limits": [
+     "GLEIF lists only organisations that hold a Legal Entity Identifier. Not being in GLEIF does not mean a company does not exist.",
+     "GLEIF is an index of identifiers, not the company register itself: it holds no directors, shareholders or beneficial owners.",
+     "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
+     "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list)."
+    ],
+    "generated_at": "2026-12-24T11:24:11.732Z",
+    "sha256": "558c5ec46ba29a256fd440e43e1254b651aad06848036881905bf6265aeaff06"
+   }
+  }
+ ],
+ "almanac": [
+  {
+   "path": "/almanac",
+   "params": {
+    "location": "London"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-almanac",
+    "version": "1.0.0",
+    "intent": "WEATHER_CHECK_TEMPERATURE",
+    "inputs": {
+     "location": "London"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=51.5074&lon=-0.1278",
+      "date": "2026-12-24T09:21:31Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",
+    "result": {
+     "found": true,
+     "temperature_c": 10.3,
+     "temperature_f": 50.5,
+     "time": "2026-12-24T11:00:00Z",
+     "updated_at": "2026-12-24T09:21:31Z",
+     "value_kind": "forecast model",
+     "location": {
+      "name": "London",
+      "region": "England",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "latitude": 51.5074,
+      "longitude": -0.1278
+     },
+     "other_places": [
+      {
+       "name": "London",
+       "region": "Ontario",
+       "country": "Canada",
+       "country_code": "CA",
+       "latitude": 42.9837,
+       "longitude": -81.2496
+      },
+      {
+       "name": "London",
+       "region": "Kentucky",
+       "country": "United States",
+       "country_code": "US",
+       "latitude": 37.1283,
+       "longitude": -84.0836
+      },
+      {
+       "name": "London",
+       "region": "Ohio",
+       "country": "United States",
+       "country_code": "US",
+       "latitude": 39.8864,
+       "longitude": -83.4483
+      },
+      {
+       "name": "London",
+       "region": "Arkansas",
+       "country": "United States",
+       "country_code": "US",
+       "latitude": 35.329,
+       "longitude": -93.253
+      },
+      {
+       "name": "London",
+       "region": "California",
+       "country": "United States",
+       "country_code": "US",
+       "latitude": 36.4761,
+       "longitude": -119.4432
+      }
+     ],
+     "reason": "10.3 °C (50.5 °F) in London, England, United Kingdom for 11:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include London, Ontario, Canada; London, Kentucky, United States; London, Ohio, United States."
+    },
+    "limits": [
+     "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
+     "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
+    ],
+    "generated_at": "2026-12-24T11:24:10.573Z",
+    "sha256": "4cb72f917c3208b670ae195bf51d97d488f04978444aef583ffc03a275aba1cc"
+   }
+  },
+  {
+   "path": "/almanac",
+   "params": {
+    "location": "Tokyo"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-almanac",
+    "version": "1.0.0",
+    "intent": "WEATHER_CHECK_TEMPERATURE",
+    "inputs": {
+     "location": "Tokyo"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=35.6769&lon=139.7639",
+      "date": "2026-12-24T09:21:30Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",
+    "result": {
+     "found": true,
+     "temperature_c": 9.5,
+     "temperature_f": 49.1,
+     "time": "2026-12-24T11:00:00Z",
+     "updated_at": "2026-12-24T09:21:30Z",
+     "value_kind": "forecast model",
+     "location": {
+      "name": "Tokyo",
+      "region": null,
+      "country": "Japan",
+      "country_code": "JP",
+      "latitude": 35.6769,
+      "longitude": 139.7639
+     },
+     "other_places": [],
+     "reason": "9.5 °C (49.1 °F) in Tokyo, Japan for 11:00 UTC, from MET Norway's forecast model, not a station reading."
+    },
+    "limits": [
+     "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
+     "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
+    ],
+    "generated_at": "2026-12-24T11:24:10.904Z",
+    "sha256": "024f3306418c7549e90cfc6d1a0ad8bd9b3918921af1ea12a79e947de68b5913"
+   }
+  },
+  {
+   "path": "/almanac",
+   "params": {
+    "location": "Paris, Texas"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-almanac",
+    "version": "1.0.0",
+    "intent": "WEATHER_CHECK_TEMPERATURE",
+    "inputs": {
+     "location": "Paris, Texas"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=33.6618&lon=-95.5555",
+      "date": "2026-12-24T09:21:31Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",
+    "result": {
+     "found": true,
+     "temperature_c": -1,
+     "temperature_f": 30.2,
+     "time": "2026-12-24T11:00:00Z",
+     "updated_at": "2026-12-24T09:21:31Z",
+     "value_kind": "forecast model",
+     "location": {
+      "name": "Paris",
+      "region": "Texas",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 33.6618,
+      "longitude": -95.5555
+     },
+     "other_places": [],
+     "reason": "-1 °C (30.2 °F) in Paris, Texas, United States for 11:00 UTC, from MET Norway's forecast model, not a station reading."
+    },
+    "limits": [
+     "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
+     "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
+    ],
+    "generated_at": "2026-12-24T11:24:11.180Z",
+    "sha256": "98c0af22d7b27fa04ed3e30010827d9d931064b05116b83038ef735aabe24113"
+   }
+  },
+  {
+   "path": "/almanac",
+   "params": {
+    "location": "France"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-almanac",
+    "version": "1.0.0",
+    "intent": "WEATHER_CHECK_TEMPERATURE",
+    "inputs": {
+     "location": "France"
+    },
+    "sources": [
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Looks the place name up, then reads MET Norway's forecast for its coordinates. No language model.",
+    "result": {
+     "found": false,
+     "temperature_c": null,
+     "temperature_f": null,
+     "time": null,
+     "updated_at": null,
+     "value_kind": "forecast model",
+     "location": null,
+     "other_places": [],
+     "reason": "\"France\" is a country, which has no single temperature. Name a town or city in it."
+    },
+    "limits": [
+     "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
+     "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
+    ],
+    "generated_at": "2026-12-24T11:24:11.469Z",
+    "sha256": "738efe784fdd6ab5372185ddea369aad7643cf07e2385e2775412e3cdae649bf"
+   }
+  }
+ ],
+ "citation": [
+  {
+   "path": "/citation",
+   "params": {
+    "query": "10.1016/S0140-6736(97)11096-0"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-citation",
+    "version": "1.0.0",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "inputs": {
+     "query": "10.1016/S0140-6736(97)11096-0"
+    },
+    "sources": [
+     {
+      "name": "Crossref REST API, with Retraction Watch notices",
+      "url": "https://api.crossref.org/works",
+      "licence": "bibliographic facts, free to reuse"
+     },
+     {
+      "name": "OpenAlex",
+      "url": "https://api.openalex.org/works",
+      "licence": "CC0 1.0"
+     }
+    ],
+    "method": "Looks the DOI up in Crossref and OpenAlex. Every title and DOI is as those indexes give it. No language model.",
+    "result": {
+     "found": true,
+     "answer": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(10)60175-4).",
+     "paper_titles": [
+      "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+     ],
+     "dois": [
+      "10.1016/s0140-6736(97)11096-0"
+     ],
+     "total_matches": 1,
+     "brief": "Retracted: RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis,…",
+     "papers": [
+      {
+       "title": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+       "doi": "10.1016/s0140-6736(97)11096-0",
+       "year": 1998,
+       "authors": [
+        "AJ Wakefield",
+        "SH Murch",
+        "A Anthony"
+       ],
+       "venue": "The Lancet",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1016/s0140-6736(97)11096-0",
+       "retracted": true,
+       "retraction_notice_doi": "10.1016/s0140-6736(10)60175-4",
+       "cited_by": 3636,
+       "sources": [
+        "Crossref",
+        "OpenAlex"
+       ]
+      }
+     ],
+     "searched": {
+      "text": "10.1016/s0140-6736(97)11096-0",
+      "from_year": null,
+      "direct_lookup": true
+     },
+     "reason": "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (AJ Wakefield et al., 1998, The Lancet), doi:10.1016/s0140-6736(97)11096-0 [RETRACTED]. It is RETRACTED (notice doi:10.1016/s0140-6736(10)60175-4)."
+    },
+    "limits": [
+     "Only what Crossref and OpenAlex index, and only works with a DOI. A paper missing here may still exist.",
+     "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
+     "retracted is as the sources record it; false means neither marks it, not that the paper is sound.",
+     "A DOI is listed as the index holds it: a copy or later re-registration can appear where the first publisher registered none.",
+     "total_matches counts the results that passed the word test among the first 20 from each index, not all that exist."
+    ],
+    "generated_at": "2026-12-24T11:24:10.884Z",
+    "sha256": "fa4acb20998e1f28c94c0c35fc0075b14d4f0de7023a356c77b8f8eab731aed1"
+   }
+  },
+  {
+   "path": "/citation",
+   "params": {
+    "query": "graph neural networks for drug discovery"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-citation",
+    "version": "1.0.0",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "inputs": {
+     "query": "graph neural networks for drug discovery"
+    },
+    "sources": [
+     {
+      "name": "Crossref REST API, with Retraction Watch notices",
+      "url": "https://api.crossref.org/works",
+      "licence": "bibliographic facts, free to reuse"
+     }
+    ],
+    "method": "Searches Crossref and OpenAlex, keeps results whose title shares the words asked, and merges them by DOI. Every title and DOI is as those indexes give it. No language model.",
+    "result": {
+     "found": true,
+     "answer": "5 papers on \"graph neural networks for drug discovery\": 1) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 2) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 3) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461.",
+     "paper_titles": [
+      "Graph Neural Networks for COVID-19 Drug Discovery",
+      "Molecular generative Graph Neural Networks for Drug Discovery",
+      "Graph neural networks driven acceleration in drug discovery",
+      "AI-Enhanced Drug Discovery Using Graph Neural Networks",
+      "Graph Neural Networks in Modern AI-Aided Drug Discovery"
+     ],
+     "dois": [
+      "10.1109/bigdata50022.2020.9378164",
+      "10.1016/j.neucom.2021.04.039",
+      "10.1016/j.apsb.2025.10.011",
+      "10.48165/iitmjit.2025.11.1.11",
+      "10.1021/acs.chemrev.5c00461"
+     ],
+     "total_matches": 20,
+     "brief": "5 papers; first: Graph Neural Networks for COVID-19 Drug Discovery",
+     "papers": [
+      {
+       "title": "Graph Neural Networks for COVID-19 Drug Discovery",
+       "doi": "10.1109/bigdata50022.2020.9378164",
+       "year": 2020,
+       "authors": [
+        "Mark Cheung",
+        "Jose M. F. Moura"
+       ],
+       "venue": "2020 IEEE International Conference on Big Data (Big Data)",
+       "type": "proceedings-article",
+       "url": "https://doi.org/10.1109/bigdata50022.2020.9378164",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 26,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Molecular generative Graph Neural Networks for Drug Discovery",
+       "doi": "10.1016/j.neucom.2021.04.039",
+       "year": 2021,
+       "authors": [
+        "Pietro Bongini",
+        "Monica Bianchini",
+        "Franco Scarselli"
+       ],
+       "venue": "Neurocomputing",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1016/j.neucom.2021.04.039",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 179,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Graph neural networks driven acceleration in drug discovery",
+       "doi": "10.1016/j.apsb.2025.10.011",
+       "year": 2025,
+       "authors": [
+        "Rui Wang",
+        "Chunlin Zhuang"
+       ],
+       "venue": "Acta Pharmaceutica Sinica B",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1016/j.apsb.2025.10.011",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 41,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "AI-Enhanced Drug Discovery Using Graph Neural Networks",
+       "doi": "10.48165/iitmjit.2025.11.1.11",
+       "year": 2025,
+       "authors": [],
+       "venue": "IITM Journal of Information Technology",
+       "type": "journal-article",
+       "url": "https://doi.org/10.48165/iitmjit.2025.11.1.11",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 0,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Graph Neural Networks in Modern AI-Aided Drug Discovery",
+       "doi": "10.1021/acs.chemrev.5c00461",
+       "year": 2025,
+       "authors": [
+        "Odin Zhang",
+        "Haitao Lin",
+        "Xujun Zhang"
+       ],
+       "venue": "Chemical Reviews",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1021/acs.chemrev.5c00461",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 123,
+       "sources": [
+        "Crossref"
+       ]
+      }
+     ],
+     "searched": {
+      "text": "graph neural networks for drug discovery",
+      "from_year": null,
+      "direct_lookup": false
+     },
+     "reason": "5 papers on \"graph neural networks for drug discovery\": 1) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 2) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 3) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461."
+    },
+    "limits": [
+     "Only what Crossref and OpenAlex index, and only works with a DOI. A paper missing here may still exist.",
+     "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
+     "retracted is as the sources record it; false means neither marks it, not that the paper is sound.",
+     "A DOI is listed as the index holds it: a copy or later re-registration can appear where the first publisher registered none.",
+     "total_matches counts the results that passed the word test among the first 20 from each index, not all that exist.",
+     "OpenAlex could not be asked just now, so this rests on one index."
+    ],
+    "generated_at": "2026-12-24T11:24:11.303Z",
+    "sha256": "dc9fa34b4e78478f4157a3977092cf3c337e0c3f612aee96e015e279e6c8f73c"
+   }
+  },
+  {
+   "path": "/citation",
+   "params": {
+    "query": "microplastics in drinking water since 2023"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-citation",
+    "version": "1.0.0",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "inputs": {
+     "query": "microplastics in drinking water since 2023",
+     "from_year": "2023"
+    },
+    "sources": [
+     {
+      "name": "Crossref REST API, with Retraction Watch notices",
+      "url": "https://api.crossref.org/works",
+      "licence": "bibliographic facts, free to reuse"
+     }
+    ],
+    "method": "Searches Crossref and OpenAlex, keeps results whose title shares the words asked, and merges them by DOI. Every title and DOI is as those indexes give it. No language model.",
+    "result": {
+     "found": true,
+     "answer": "5 papers on \"microplastics in drinking water\": 1) MICROPLASTICS IN DRINKING WATER (Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd et al., 2025, Voda 2025 : zbornik radova), doi:10.46793/voda25.377nb; 2) Regulate microplastics in drinking water (Xue Xiao, 2025, Science), doi:10.1126/science.adw8873; 3) Analytical Techniques for Microplastics in Drinking Water (Yee Ming Siu et al., 2026, Handbook of Microplastics and Associated Chemicals), doi:10.1201/9781003633969-22; 4) Identification and Description of Drinking Water Microplastics (Khadijah Khan et al., 2026, Water, Air, & Soil Pollution), doi:10.1007/s11270-026-09565-3; 5) Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle (R. Rodríguez-Barroso et al., 2025, Cleaner Engineering and Technology), doi:10.1016/j.clet.2025.100972.",
+     "paper_titles": [
+      "MICROPLASTICS IN DRINKING WATER",
+      "Regulate microplastics in drinking water",
+      "Analytical Techniques for Microplastics in Drinking Water",
+      "Identification and Description of Drinking Water Microplastics",
+      "Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle"
+     ],
+     "dois": [
+      "10.46793/voda25.377nb",
+      "10.1126/science.adw8873",
+      "10.1201/9781003633969-22",
+      "10.1007/s11270-026-09565-3",
+      "10.1016/j.clet.2025.100972"
+     ],
+     "total_matches": 19,
+     "brief": "5 papers; first: MICROPLASTICS IN DRINKING WATER",
+     "papers": [
+      {
+       "title": "MICROPLASTICS IN DRINKING WATER",
+       "doi": "10.46793/voda25.377nb",
+       "year": 2025,
+       "authors": [
+        "Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd",
+        "Ljiljana Nikolić Bujanović",
+        "Sanja Mrazovac Kurilić"
+       ],
+       "venue": "Voda 2025 : zbornik radova",
+       "type": "proceedings-article",
+       "url": "https://doi.org/10.46793/voda25.377nb",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 0,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Regulate microplastics in drinking water",
+       "doi": "10.1126/science.adw8873",
+       "year": 2025,
+       "authors": [
+        "Xue Xiao"
+       ],
+       "venue": "Science",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1126/science.adw8873",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 3,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Analytical Techniques for Microplastics in Drinking Water",
+       "doi": "10.1201/9781003633969-22",
+       "year": 2026,
+       "authors": [
+        "Yee Ming Siu",
+        "Yuen Tung Joyce Mo",
+        "Ki-Hyun Kim"
+       ],
+       "venue": "Handbook of Microplastics and Associated Chemicals",
+       "type": "book-chapter",
+       "url": "https://doi.org/10.1201/9781003633969-22",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 0,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Identification and Description of Drinking Water Microplastics",
+       "doi": "10.1007/s11270-026-09565-3",
+       "year": 2026,
+       "authors": [
+        "Khadijah Khan",
+        "Abida Kausar",
+        "Safina Kousar"
+       ],
+       "venue": "Water, Air, & Soil Pollution",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1007/s11270-026-09565-3",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 0,
+       "sources": [
+        "Crossref"
+       ]
+      },
+      {
+       "title": "Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle",
+       "doi": "10.1016/j.clet.2025.100972",
+       "year": 2025,
+       "authors": [
+        "R. Rodríguez-Barroso",
+        "A. Cruceira",
+        "M.D. Coello"
+       ],
+       "venue": "Cleaner Engineering and Technology",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1016/j.clet.2025.100972",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 8,
+       "sources": [
+        "Crossref"
+       ]
+      }
+     ],
+     "searched": {
+      "text": "microplastics in drinking water",
+      "from_year": 2023,
+      "direct_lookup": false
+     },
+     "reason": "5 papers on \"microplastics in drinking water\": 1) MICROPLASTICS IN DRINKING WATER (Univerzitet Union-Nikola Tesla, Cara Dušana 62-64 Beograd et al., 2025, Voda 2025 : zbornik radova), doi:10.46793/voda25.377nb; 2) Regulate microplastics in drinking water (Xue Xiao, 2025, Science), doi:10.1126/science.adw8873; 3) Analytical Techniques for Microplastics in Drinking Water (Yee Ming Siu et al., 2026, Handbook of Microplastics and Associated Chemicals), doi:10.1201/9781003633969-22; 4) Identification and Description of Drinking Water Microplastics (Khadijah Khan et al., 2026, Water, Air, & Soil Pollution), doi:10.1007/s11270-026-09565-3; 5) Microplastics in drinking water. Efficiency of treatment and distribution of a drinking water cycle (R. Rodríguez-Barroso et al., 2025, Cleaner Engineering and Technology), doi:10.1016/j.clet.2025.100972."
+    },
+    "limits": [
+     "Only what Crossref and OpenAlex index, and only works with a DOI. A paper missing here may still exist.",
+     "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
+     "retracted is as the sources record it; false means neither marks it, not that the paper is sound.",
+     "A DOI is listed as the index holds it: a copy or later re-registration can appear where the first publisher registered none.",
+     "total_matches counts the results that passed the word test among the first 20 from each index, not all that exist.",
+     "OpenAlex could not be asked just now, so this rests on one index."
+    ],
+    "generated_at": "2026-12-24T11:24:11.724Z",
+    "sha256": "af3d522dfda5dda65263ce5f0a016b73e78d780e462589f33f7df7600669af61"
+   }
+  }
+ ],
+ "mailguard": [
+  {
+   "path": "/mailguard",
+   "params": {
+    "domain": "google.com"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-mailguard",
+    "version": "1.0.0",
+    "intent": "EMAIL_SECURITY_GENERAL",
+    "inputs": {
+     "domain": "google.com",
+     "record_type": "MX"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, asked of Cloudflare's resolver (cloudflare-dns.com)",
+      "url": "https://cloudflare-dns.com/dns-query?name=google.com&type=MX",
+      "date": "2026-12-24T11:24:10.503Z",
+      "licence": "public DNS records"
+     }
+    ],
+    "method": "Reads the domain's DNS records over HTTPS and applies the SPF, DMARC and null MX rules of RFC 7208, 7489 and 7505. Nothing is sent to the domain. No language model.",
+    "result": {
+     "lookup_ok": true,
+     "domain": "google.com",
+     "record_type": "MX",
+     "status": "NOERROR",
+     "records": [
+      "10 smtp.google.com."
+     ],
+     "ttl": 53,
+     "spf": {
+      "present": true,
+      "record": "v=spf1 include:_spf.google.com ~all",
+      "all": "~all",
+      "valid": true,
+      "problems": []
+     },
+     "dmarc": {
+      "present": true,
+      "record": "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com",
+      "policy": "reject",
+      "subdomain_policy": null,
+      "percent": null,
+      "reports_to": "mailto:mailauth-reports@google.com",
+      "inherited_from": null,
+      "problems": []
+     },
+     "mx": {
+      "present": true,
+      "hosts": [
+       {
+        "priority": 10,
+        "host": "smtp.google.com"
+       }
+      ],
+      "null_mx": false
+     },
+     "dkim": {
+      "checked": false,
+      "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+     },
+     "protection": "enforced",
+     "read_at": "2026-12-24T11:24:10.503Z",
+     "reason": "google.com: SPF ends ~all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+    },
+    "limits": [
+     "Records as the resolver's cache had them at the time shown.",
+     "SPF includes and redirects are not followed, so the number of lookups is only what the record itself asks.",
+     "A policy says what a receiver is asked to do, not what every receiver does. No message was examined.",
+     "DKIM is checked only for a selector you send.",
+     "A parent domain is found from a short list of shared suffixes, not the whole public suffix list."
+    ],
+    "generated_at": "2026-12-24T11:24:10.509Z",
+    "sha256": "45fdab9c1eade2067823486861ec78d49b57df5a4ec7313c426348c680b0ae33"
+   }
+  },
+  {
+   "path": "/mailguard",
+   "params": {
+    "domain": "example.com"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-mailguard",
+    "version": "1.0.0",
+    "intent": "EMAIL_SECURITY_GENERAL",
+    "inputs": {
+     "domain": "example.com",
+     "record_type": "MX"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, asked of Cloudflare's resolver (cloudflare-dns.com)",
+      "url": "https://cloudflare-dns.com/dns-query?name=example.com&type=MX",
+      "date": "2026-12-24T11:24:10.778Z",
+      "licence": "public DNS records"
+     }
+    ],
+    "method": "Reads the domain's DNS records over HTTPS and applies the SPF, DMARC and null MX rules of RFC 7208, 7489 and 7505. Nothing is sent to the domain. No language model.",
+    "result": {
+     "lookup_ok": true,
+     "domain": "example.com",
+     "record_type": "MX",
+     "status": "NOERROR",
+     "records": [
+      "0 ."
+     ],
+     "ttl": 23,
+     "spf": {
+      "present": true,
+      "record": "v=spf1 -all",
+      "all": "-all",
+      "valid": true,
+      "problems": []
+     },
+     "dmarc": {
+      "present": true,
+      "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+      "policy": "reject",
+      "subdomain_policy": "reject",
+      "percent": null,
+      "reports_to": null,
+      "inherited_from": null,
+      "problems": []
+     },
+     "mx": {
+      "present": true,
+      "hosts": [
+       {
+        "priority": 0,
+        "host": "."
+       }
+      ],
+      "null_mx": true
+     },
+     "dkim": {
+      "checked": false,
+      "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+     },
+     "protection": "enforced",
+     "read_at": "2026-12-24T11:24:10.778Z",
+     "reason": "example.com: SPF ends -all; DMARC p=reject; a null MX: it accepts no mail. Protection against forged mail: enforced."
+    },
+    "limits": [
+     "Records as the resolver's cache had them at the time shown.",
+     "SPF includes and redirects are not followed, so the number of lookups is only what the record itself asks.",
+     "A policy says what a receiver is asked to do, not what every receiver does. No message was examined.",
+     "DKIM is checked only for a selector you send.",
+     "A parent domain is found from a short list of shared suffixes, not the whole public suffix list."
+    ],
+    "generated_at": "2026-12-24T11:24:10.779Z",
+    "sha256": "e8b341a95599fb302a2e70352a7d7dfe49174a0e2f57442fdcd8f26869881a0c"
+   }
+  },
+  {
+   "path": "/mailguard",
+   "params": {
+    "domain": "gov.uk"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-mailguard",
+    "version": "1.0.0",
+    "intent": "EMAIL_SECURITY_GENERAL",
+    "inputs": {
+     "domain": "gov.uk",
+     "record_type": "MX"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, asked of Cloudflare's resolver (cloudflare-dns.com)",
+      "url": "https://cloudflare-dns.com/dns-query?name=gov.uk&type=MX",
+      "date": "2026-12-24T11:24:11.016Z",
+      "licence": "public DNS records"
+     }
+    ],
+    "method": "Reads the domain's DNS records over HTTPS and applies the SPF, DMARC and null MX rules of RFC 7208, 7489 and 7505. Nothing is sent to the domain. No language model.",
+    "result": {
+     "lookup_ok": true,
+     "domain": "gov.uk",
+     "record_type": "MX",
+     "status": "NOERROR",
+     "records": [],
+     "ttl": null,
+     "spf": {
+      "present": true,
+      "record": "v=spf1 -all",
+      "all": "-all",
+      "valid": true,
+      "problems": []
+     },
+     "dmarc": {
+      "present": true,
+      "record": "v=DMARC1;p=reject;sp=none;np=reject;adkim=s;aspf=s;fo=1;rua=mailto:dmarc-rua@dmarc.service.gov.uk",
+      "policy": "reject",
+      "subdomain_policy": "none",
+      "percent": null,
+      "reports_to": "mailto:dmarc-rua@dmarc.service.gov.uk",
+      "inherited_from": null,
+      "problems": []
+     },
+     "mx": {
+      "present": false,
+      "hosts": [],
+      "null_mx": false
+     },
+     "dkim": {
+      "checked": false,
+      "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+     },
+     "protection": "enforced",
+     "read_at": "2026-12-24T11:24:11.016Z",
+     "reason": "gov.uk: SPF ends -all; DMARC p=reject; no MX record. Protection against forged mail: enforced."
+    },
+    "limits": [
+     "Records as the resolver's cache had them at the time shown.",
+     "SPF includes and redirects are not followed, so the number of lookups is only what the record itself asks.",
+     "A policy says what a receiver is asked to do, not what every receiver does. No message was examined.",
+     "DKIM is checked only for a selector you send.",
+     "A parent domain is found from a short list of shared suffixes, not the whole public suffix list."
+    ],
+    "generated_at": "2026-12-24T11:24:11.018Z",
+    "sha256": "85972ad035f97f40454c3b3ef3c7a8b3f3b624feeef02de6e06260799b67bb76"
+   }
+  },
+  {
+   "path": "/mailguard",
+   "params": {
+    "domain": "no-such-domain-qx7z3k.com"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "miner": "osuwon-mailguard",
+    "version": "1.0.0",
+    "intent": "EMAIL_SECURITY_GENERAL",
+    "inputs": {
+     "domain": "no-such-domain-qx7z3k.com",
+     "record_type": "MX"
+    },
+    "sources": [
+     {
+      "name": "Public DNS, asked of Cloudflare's resolver (cloudflare-dns.com)",
+      "url": "https://cloudflare-dns.com/dns-query?name=no-such-domain-qx7z3k.com&type=MX",
+      "date": "2026-12-24T11:24:11.274Z",
+      "licence": "public DNS records"
+     }
+    ],
+    "method": "Reads the domain's DNS records over HTTPS and applies the SPF, DMARC and null MX rules of RFC 7208, 7489 and 7505. Nothing is sent to the domain. No language model.",
+    "result": {
+     "lookup_ok": false,
+     "domain": "no-such-domain-qx7z3k.com",
+     "record_type": "MX",
+     "status": "NXDOMAIN",
+     "records": [],
+     "ttl": null,
+     "spf": {
+      "present": false,
+      "record": null,
+      "all": null,
+      "valid": false,
+      "problems": [
+       "No SPF record: receivers cannot tell which servers may send for this domain."
+      ]
+     },
+     "dmarc": {
+      "present": false,
+      "record": null,
+      "policy": null,
+      "subdomain_policy": null,
+      "percent": null,
+      "reports_to": null,
+      "inherited_from": null,
+      "problems": [
+       "No DMARC record: receivers get no instruction for mail that fails the checks."
+      ]
+     },
+     "mx": {
+      "present": false,
+      "hosts": [],
+      "null_mx": false
+     },
+     "dkim": {
+      "checked": false,
+      "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+     },
+     "protection": null,
+     "read_at": "2026-12-24T11:24:11.274Z",
+     "reason": "no-such-domain-qx7z3k.com does not exist in DNS (NXDOMAIN), so it has no mail records."
+    },
+    "limits": [
+     "Records as the resolver's cache had them at the time shown.",
+     "SPF includes and redirects are not followed, so the number of lookups is only what the record itself asks.",
+     "A policy says what a receiver is asked to do, not what every receiver does. No message was examined.",
+     "DKIM is checked only for a selector you send.",
+     "A parent domain is found from a short list of shared suffixes, not the whole public suffix list."
+    ],
+    "generated_at": "2026-12-24T11:24:11.274Z",
+    "sha256": "fb37545081f24bef2aa01219d0d87ac21b29698f71ee2b91637b0b749456bfe5"
+   }
+  }
  ]
 }

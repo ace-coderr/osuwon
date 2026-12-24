@@ -10,6 +10,9 @@ const fixed = {
   cve: { path: "/cve", param: "cve_id", values: ["CVE-2021-44228", "CVE-2024-3094", "CVE-2014-0160", "CVE-2017-0144"] },
   cert: { path: "/cert", param: "host", values: ["google.com", "github.com", "expired.badssl.com", "self-signed.badssl.com"] },
   krona: { path: "/krona", param: "currency", values: ["SEK"] },
+  almanac: { path: "/almanac", param: "location", values: ["London", "Tokyo", "Paris, Texas", "France"] },
+  citation: { path: "/citation", param: "query", values: ["10.1016/S0140-6736(97)11096-0", "graph neural networks for drug discovery", "microplastics in drinking water since 2023"] },
+  mailguard: { path: "/mailguard", param: "domain", values: ["google.com", "example.com", "gov.uk", "no-such-domain-qx7z3k.com"] },
 };
 // `node site/record.mjs cert krona` records only those and keeps the others as they are.
 const only = process.argv.slice(2);
@@ -23,6 +26,8 @@ const footing = [
   { name: "example.com", record_type: "MX" },
 ];
 const jobs = footing.map((params) => ({ miner: "footing", path: "/footing", params, method: "GET" }));
+const registry = [{ company: "Tesco PLC", jurisdiction: "United Kingdom" }, { company: "Silicon Valley Bank", jurisdiction: "US" }, { company: "Delta", jurisdiction: "France" }, { company: "Deutsche Bank AG", jurisdiction: "Germany" }];
+jobs.push(...registry.map((params) => ({ miner: "registry", path: "/registry", params, method: "GET" })));
 for (const [miner, f] of Object.entries(fixed)) for (const v of f.values) jobs.push({ miner, path: f.path, params: { [f.param]: v }, method: "GET" });
 for (const [miner, list] of Object.entries(picked)) {
   const c = cases(miner);
@@ -55,6 +60,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m]])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

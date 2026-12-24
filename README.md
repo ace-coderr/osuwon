@@ -17,6 +17,10 @@ On 24 December 2026 eight were live. CVE was rejected and is parked. Footing is 
 | [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
 | [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
 | [footing](miners/osuwon-footing/SPEC.md) (live, not yet graded) | DNS_RECORD_LOOKUP_GENERAL | 7039 |
+| [registry](miners/osuwon-registry/SPEC.md) | CORPORATE_REGISTRY_LOOKUP_GENERAL | not registered yet |
+| [almanac](miners/osuwon-almanac/SPEC.md) | WEATHER_CHECK_TEMPERATURE | not registered yet |
+| [citation](miners/osuwon-citation/SPEC.md) | ACADEMIC_SEARCH_GENERAL | not registered yet |
+| [mailguard](miners/osuwon-mailguard/SPEC.md) | EMAIL_SECURITY_GENERAL | not registered yet |
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 

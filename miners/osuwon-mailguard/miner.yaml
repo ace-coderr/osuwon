@@ -1,0 +1,125 @@
+version: '1'
+kind: miner
+slug: osuwon-mailguard
+protocol: generic
+name: Osuwon Mailguard (SPF, DMARC and MX from public DNS)
+description: >-
+  Says whether a DNS lookup for an email domain succeeded, and reads its SPF, DMARC and MX records, including a null
+  MX, with what they ask a receiver to do. DKIM cannot be proven without the sender's selector and is checked only
+  when one is sent. Passive public DNS through Cloudflare's resolver; nothing is sent to the domain. No language
+  model.
+base_url: https://osuwon-mailguard.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /mailguard
+    external_path: /mailguard
+    method: GET
+    description: >-
+      The requested DNS lookup of a domain, with its SPF, DMARC and MX records read.
+    intents:
+      - EMAIL_SECURITY_GENERAL
+    params:
+      query:
+        required:
+          - {name: domain, type: string, intents: ['*'], description: 'An email domain, or an address at it, for example example.com.'}
+        optional:
+          - {name: record_type, type: string, intents: ['*'], description: 'A DNS record type, for example MX or TXT. MX when left out.'}
+          - {name: selector, type: string, intents: ['*'], description: 'A DKIM selector, to check the key under it.'}
+semantics:
+  signal_mapping:
+    label_field: result.status
+    reason_field: result.reason
+  supported_intents:
+    - EMAIL_SECURITY_GENERAL
+intent_mapping:
+  EMAIL_SECURITY_GENERAL:
+    endpoint: /mailguard
+    input:
+      domain:
+        from: domain
+        how: The email domain exactly as given.
+      record_type:
+        from: record_type
+        how: The DNS record type exactly as given.
+    output:
+      lookup_ok:
+        path: result.lookup_ok
+input_schema:
+  type: object
+  required:
+    - domain
+  properties:
+    domain:
+      type: string
+      description: 'An email domain, or an address at it, for example example.com.'
+    record_type:
+      type: string
+      description: 'A DNS record type, for example MX or TXT. MX when left out.'
+    selector:
+      type: string
+      description: 'A DKIM selector, to check the key under it.'
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required: [lookup_ok, domain, record_type, status, spf, dmarc, mx, dkim, reason]
+      properties:
+        lookup_ok: {type: boolean}
+        domain: {type: string}
+        record_type: {type: string}
+        status: {type: string, enum: [NOERROR, NXDOMAIN]}
+        records: {type: array, items: {type: string}}
+        ttl: {type: [number, 'null']}
+        spf: {type: object}
+        dmarc: {type: object}
+        mx: {type: object}
+        dkim: {type: object}
+        protection: {type: [string, 'null'], enum: [enforced, partial, none, null]}
+        read_at: {type: string}
+        reason: {type: string}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

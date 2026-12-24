@@ -1,0 +1,109 @@
+version: '1'
+kind: miner
+slug: osuwon-almanac
+protocol: generic
+name: Osuwon Almanac (current temperature from MET Norway)
+description: >-
+  Gives the air temperature now for a city or a latitude,longitude, in Celsius and Fahrenheit, with the time it is
+  for. The value is from MET Norway's forecast model, not a weather station reading. Data from MET Norway (CC BY 4.0);
+  place names are looked up with Photon over OpenStreetMap data (ODbL, © OpenStreetMap contributors). Where several
+  places share a name the others are listed. No language model.
+base_url: https://osuwon-almanac.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /almanac
+    external_path: /almanac
+    method: GET
+    description: >-
+      The model temperature of the hour nearest now at a named place or at coordinates.
+    intents:
+      - WEATHER_CHECK_TEMPERATURE
+    params:
+      query:
+        required:
+          - {name: location, type: string, intents: ['*'], description: 'A city or town, optionally with region or country (Paris, Texas), or latitude,longitude.'}
+semantics:
+  signal_mapping:
+    label_field: result.value_kind
+    reason_field: result.reason
+  supported_intents:
+    - WEATHER_CHECK_TEMPERATURE
+intent_mapping:
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /almanac
+    input:
+      location:
+        from: location
+        how: The city or place name, or latitude,longitude, exactly as given.
+    output:
+      temperature_c:
+        path: result.temperature_c
+input_schema:
+  type: object
+  required:
+    - location
+  properties:
+    location:
+      type: string
+      description: 'A city or town, optionally with region or country (Paris, Texas), or latitude,longitude.'
+output_schema:
+  type: object
+  required:
+    - miner
+    - version
+    - intent
+    - result
+    - limits
+    - sha256
+  properties:
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+        required: [name, licence]
+        properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
+    method:
+      type: string
+    result:
+      type: object
+      required: [found, temperature_c, time, value_kind, reason]
+      properties:
+        found: {type: boolean}
+        temperature_c: {type: [number, 'null']}
+        temperature_f: {type: [number, 'null']}
+        time: {type: [string, 'null']}
+        updated_at: {type: [string, 'null']}
+        value_kind: {type: string}
+        location: {type: [object, 'null']}
+        other_places: {type: array, items: {type: object}}
+        reason: {type: string}
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

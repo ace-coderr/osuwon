@@ -19,7 +19,7 @@ const sha = (text) => createHash("sha256").update(text).digest("hex");
 const stamp = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 const version = (f) => `${BASE}assets/${f}?v=${sha(read(`site/assets/${f}`)).slice(0, 8)}`;
 
-const WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen"];
 const word = (n) => WORD[n] ?? String(n);
 const Word = (n) => word(n).replace(/^./, (c) => c.toUpperCase());
 const andList = (list) => (list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]);
@@ -143,6 +143,10 @@ const TRY = {
   cert: { label: "Domain name", examples: ["expired.badssl.com", "github.com", "self-signed.badssl.com", "google.com"] },
   krona: { label: "Currency", examples: ["SEK", "USD/SEK"] },
   footing: { label: "1 to 6 domain names, with commas", examples: ["nab.com.au,auspost.com.au", "homeaffairs.gov.au", "bunnings.com.au,coles.com.au"] },
+  registry: { label: "Company name, LEI or register number", examples: ["Tesco PLC", "Nestlé SA", "HWUPKR0MPOU8FGXBT394"] },
+  almanac: { label: "City, or latitude,longitude", examples: ["London", "Paris, Texas", "59.91,10.75"] },
+  citation: { label: "Topic, title or DOI", examples: ["graph neural networks for drug discovery", "10.1016/S0140-6736(97)11096-0"] },
+  mailguard: { label: "Email domain", examples: ["google.com", "example.com", "gov.uk"] },
 };
 
 /** The console. Miners that use no model answer live; on the Try it page the others show recorded receipts. */
@@ -180,6 +184,10 @@ const SHOWN = {
   cert: () => { const r = recordedRow("cert", (x) => x.params.host === "expired.badssl.com"); const a = r.receipt.result; return [r, r.params.host, a.certificate_valid ? "Certificate is valid" : "Certificate is not valid", `<p>${esc(clip(a.reason, 170))}</p>`, { certificate_valid: a.certificate_valid, reason_code: a.reason_code, days_to_expiry: a.certificate?.days_to_expiry ?? null }]; },
   krona: () => { const r = recordedRow("krona"); const a = r.receipt.result; return [r, r.params.currency, `${a.rate} SEK to 1 USD`, `<p>${esc(clip(a.reason, 170))}</p>`, { rate: a.rate, rate_date: a.rate_date, agree: a.agree }]; },
   footing: () => { const r = recordedRow("footing", (x) => x.params.duration); const o = r.receipt.result.outage; if (o.label !== "simulated") throw new Error("the footing outage receipt is no longer marked simulated"); return [r, `${r.params.domains} · ${r.params.provider} unavailable for ${r.params.duration}`, `Simulated outage of ${r.params.provider}`, `<p>${esc(clip(o.summary, 200))}</p>`, { label: o.label, provider: o.provider, duration: o.duration }]; },
+  registry: () => { const r = recordedRow("registry", (x) => x.params.company === "Tesco PLC"); const a = r.receipt.result; return [r, `${r.params.company} · ${r.params.jurisdiction}`, a.active ? `${a.legal_name} is active` : a.legal_name, `<p>${esc(clip(a.reason, 170))}</p>`, { registration_id: a.registration_id, registry_number: a.registry_number, active: a.active }]; },
+  almanac: () => { const r = recordedRow("almanac", (x) => x.params.location === "Tokyo"); const a = r.receipt.result; return [r, r.params.location, `${a.temperature_c} °C`, `<p>${esc(clip(a.reason, 170))}</p>`, { temperature_c: a.temperature_c, time: a.time, value_kind: a.value_kind }]; },
+  citation: () => { const r = recordedRow("citation", (x) => /S0140/.test(x.params.query)); const a = r.receipt.result; return [r, r.params.query, a.papers[0].retracted ? "Retracted" : "Not marked retracted", `<p>${esc(clip(a.answer, 170))}</p>`, { dois: a.dois, retracted: a.papers[0].retracted }]; },
+  mailguard: () => { const r = recordedRow("mailguard", (x) => x.params.domain === "google.com"); const a = r.receipt.result; return [r, r.params.domain, `Protection: ${a.protection}`, `<p>${esc(clip(a.reason, 170))}</p>`, { lookup_ok: a.lookup_ok, spf: a.spf.all, dmarc: a.dmarc.policy }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
 const feature = (m, i) => {

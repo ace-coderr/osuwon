@@ -4,7 +4,7 @@
  * matched to the duty it reports on, deadlines that count from an event are worked out, and the duty's status follows from both.
  */
 import { findDates } from "../../../packages/core/src/text.ts";
-import { actions, addDays, baseForms, CLAIM, DATE, familiesOfVerb, money, NOUN_FAMILY, nounFamily, partyWords, plain, root, roots, singular, type Act } from "./events.ts";
+import { actions, addDays, baseForms, CLAIM, DATE, familiesOfVerb, money, NOUN_FAMILY, nounFamily, partyWords, plain, root, roots, singular, verbsBehind, type Act } from "./events.ts";
 
 const ANY_DATE = new RegExp(`\\b${DATE}`, "gi");
 
@@ -29,7 +29,7 @@ export function splitSentences(text: string): Sentence[] {
 
 const HEADING = /^\W*(?:performance(?:\s+(?:record|history|notes?|log|report|to date))?|records?|facts?|status(?:\s+(?:update|report))?|delivery\s+(?:log|record|history)|payment\s+(?:history|record|log)|history|log|update|to date|so far|what happened|site\s+(?:diary|log))\s*[:—–]/i;
 /** "May 2026" and "2 May" are dates, not the word "may". */
-const MONTH_MAY = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}\b|\b(?:in|of|by|until|during|since)\s+May\b/g;
+const MONTH_MAY = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}(?:st|nd|rd|th)?\b|\b(?:in|of|by|until|during|since)\s+May\b/g;
 const DUTY_MODAL = /\b(?:shall|must|will|should|may|might|can(?:not)?|agrees? to|undertakes? to|is to|are to|(?:is|are) (?:required|obliged) to)\b/i;
 const CONDITIONAL = /^\W*(?:\d{1,2}[.)]\s*)?(?:if|where|unless|once|when|whenever|in the event|provided that)\b/i;
 /** Words that state how things stand under the deal: "is payable", "are non-refundable". */
@@ -45,7 +45,11 @@ const PRESENT_VERB = /\b(?:passes|applies|bears|accrues|belongs|expires|ends|sta
 function reportsWhatHappened(sentence: string): boolean {
   const s = sentence.replace(MONTH_MAY, " ");
   if (DUTY_MODAL.test(s) || CONDITIONAL.test(s) || TERM_PRESENT.test(s)) return false;
+  // A question or an order to the reader is not a report.
+  if (/^\W*(?:please|list|flag|summari[sz]e|audit|identify|extract|review|tell me)\b|\?\s*$/i.test(s)) return false;
   if (PASSIVE.test(s)) return true;
+  if (/\b(?:at no (?:point|time)|on no occasion|not once)\b/i.test(s)) return true;
+  if (/\b(?:was|were)\s+(?:[\w-]+\s+){0,3}?(?:short|late|early)\b|\b(?:was|were)\s+(?:shod|sewn|sown|flown|driven|fed|hung|dug|caught|cut|swept|mown|laid|drawn|written)\b/i.test(s)) return true;
   if (STATE.test(s) && !GENERAL_STATE.test(s)) return true;
   if (NEGATIVE_PAST.test(s) && PAST_VERB.test(s)) return true;
   // "A fixed term" and "the agreed fee" describe a thing; "is" and "has no" state how matters stand.
@@ -103,6 +107,8 @@ const PARTS: [string, RegExp][] = [
   ["second", /\bsecond (?:instalment|installment|payment|half|stage)\b/i],
   ["third", /\bthird (?:instalment|installment|payment|stage)\b/i],
 ];
+/** Verbs that end in "ly" and are not adverbs. */
+const ADVERBS = /^(?:(?:also|then|promptly|(?!(?:supply|apply|reply|multiply|comply|rely|fly)\b)\w+ly)\s+)+/i;
 const partsNamed = (s: string) => PARTS.filter(([, re]) => re.test(s)).map(([name]) => name);
 const MONEY_NOUN = /\b(rent|refund|salary|wages?|commission)\b/i;
 /** "invoice 318", "report no. 7": the number says which one. */
@@ -114,10 +120,10 @@ const LIMIT = /\b(?:by|before|no later than|not later than|within|on or before|u
 
 /** What matching needs from a duty. */
 function ofDuty(duty: Duty, parties: string[]) {
-  const action = plain(duty.action).replace(/^(?:(?:also|then|promptly|\w+ly)\s+)+/i, "");
+  const action = plain(duty.action).replace(ADVERBS, "");
   const verb = (/^[A-Za-z-]+/.exec(action)?.[0] ?? "").toLowerCase();
   const particle = /^[A-Za-z-]+\s+(over|in|up|out|off|back)\b/i.exec(action)?.[1]?.toLowerCase() ?? "";
-  const bases = baseForms(verb);
+  const bases = [...baseForms(verb), ...(particle ? [`${verb}${particle}`] : [])];
   // The thing acted on, without the timing that follows it.
   const rest = action
     .slice(verb.length)
@@ -134,6 +140,8 @@ function ofDuty(duty: Duty, parties: string[]) {
   const skip = new Set(partyWords(parties).flat());
   const owed = duty.payment ? money(duty.payment)[0] : undefined;
   return {
+    /** "install it": the thing is the one the duty before named. */
+    pronoun: /^\s*(?:it|them)\b/i.test(rest),
     bases,
     families,
     object: roots(rest.replace(/\b(?:invoice|payment|delivery)s?\b/gi, " "), skip),
@@ -194,6 +202,7 @@ const value = (w: string) => (/^\d+$/.test(w) ? Number(w) : NUMBER.indexOf(w.toL
 
 /** "only 150 of the 200", "two of the five were late", "part of the order". */
 function onlyPart(fact: string): boolean {
+  if (/\b\d+\s+(?:[\w-]+\s+)?short\b/i.test(fact)) return true;
   if (/\b(?:partly|partially|in part|part[- ](?:paid|payment|delivery)|part of|half of|some of|all but|except|short(?:fall)? (?:of|by))\b/i.test(fact)) return true;
   if (/\bonly (?!on\b|after\b|in (?:january|february|march|april|may|june|july|august|september|october|november|december)\b)/i.test(fact)) return true;
   if (/\d\s+of\s+(?:the\s+)?(?:[A-Z]{3}\s?|[$€£₦])\d/.test(fact)) return true;
@@ -240,10 +249,15 @@ function countsFrom(wording: string): { word: string; from: (iso: string) => str
   if (net) return { word: "invoice", from: (iso) => addDays(iso, Number(net[1])) };
   const period = PERIOD.exec(text);
   if (period) {
-    const word = eventWord(EVENT.exec(text.slice(period.index + period[0].length))?.[1]);
+    const after = text.slice(period.index + period[0].length);
+    // "within 21 days of receiving the deposit": the date wanted is when the deposit came.
+    const received = /\b(?:of|after|from|following)\s+(?:receiving|receipt of)\s+(?:(?:the|a|an|each|its)\s+)?([a-z]+)/i.exec(after)?.[1];
+    const word = received ?? eventWord(EVENT.exec(after)?.[1]);
     if (word) return { word, from: (iso) => addPeriod(iso, Number(period[1]) || 1, period[3].toLowerCase(), /business|working/i.test(period[2] ?? "")) };
-    return null;
   }
+  // "If a show is cancelled, ... within 10 days": the period runs from what the condition names.
+  const cond = period && /\b(?:if|when|once)\b[^,]*?\b(?:is|are|was|were|has been)\s+(\w+ed)\b/i.exec(text);
+  if (cond) return { word: cond[1], from: (iso) => addPeriod(iso, Number(period[1]) || 1, period[3].toLowerCase(), false) };
   const at = AT_EVENT.exec(text);
   if (!at) return null;
   return { word: eventWord(at[1].replace(/^receipt of (?:the |an? |each )?/i, "")) ?? at[1], from: (iso) => iso };
@@ -251,17 +265,19 @@ function countsFrom(wording: string): { word: string; from: (iso: string) => str
 
 /** The dates the record gives for the event a period counts from. */
 function eventDates(word: string, acts: Act[], act: Act | null): string[] {
-  const key = root(word);
-  const about = acts.flatMap((a) => a.about.filter((x) => root(x.noun) === key).map((x) => x.iso));
+  const keys = new Set(verbsBehind(word).map(root));
+  const names = (noun: string) => keys.has(root(noun));
+  const money = NOUN_FAMILY[singular(word)] === "pay";
+  const about = acts.flatMap((a) => a.about.filter((x) => names(x.noun)).map((x) => x.iso));
   const is = (a: Act) =>
-    !a.families.includes("pay") &&
-    (a.object.has(key) || (a.head !== null && root(a.head) === key) || a.bases.some((b) => root(b) === key) ||
-      (key === "deliv" && (a.families.includes("deliver") || a.receives)) || (key === "compl" && a.families.includes("complet".slice(0, 8))) ||
-      (/^(?:signa|sign)$/.test(key) && a.bases.includes("sign")) || (key === "invoi" && a.families.includes("invoice")) || (key === "receip" && a.receives));
-  const dated = acts.filter(is).map((a) => a.about.find((x) => root(x.noun) === key)?.iso ?? (a.twoDates ? null : a.on)).filter((d): d is string => Boolean(d));
+    (money || !a.families.includes("pay")) &&
+    ([...a.object].some((r) => keys.has(r)) || (a.head !== null && names(a.head)) || a.bases.some(names) ||
+      (keys.has("deliv") && (a.families.includes("deliver") || a.receives)) || (/^complet/i.test(word) && a.families.some((f) => f === "complete" || f === "repair" || f === "upkeep")) ||
+      (names("signature") && a.bases.includes("sign")) || (names("invoice") && a.families.includes("invoice")) || (names("receipt") && a.receives));
+  const dated = acts.filter(is).map((a) => a.about.find((x) => names(x.noun))?.iso ?? (a.twoDates ? null : a.on)).filter((d): d is string => Boolean(d));
   const all = [...new Set([...about, ...dated])];
   // The report itself may say which one it means.
-  const meant = act?.about.find((x) => root(x.noun) === key)?.iso;
+  const meant = act?.about.find((x) => names(x.noun))?.iso;
   return meant ? [meant] : all;
 }
 
@@ -288,10 +304,16 @@ const KEY = new RegExp(`${DATE}|\\b(?:january|february|march|april|june|july|aug
 const quoted = (s: string) => `“${s.replace(/[.;\s]+$/, "").slice(0, 90)}”`;
 
 /** For each duty, what the record says about it. */
-export function weigh(duties: Duty[], record: string[], year: number, asOf = "9999-12-31"): Finding[] {
+export function weigh(duties: Duty[], record: string[], year: number, asOf = "9999-12-31"): Finding[] & { unplaced: string[] } {
   const findings: Finding[] = duties.map(() => ({ outcomes: [], deadline: null, doneOn: null, needs: null, unsure: null, maybe: [] }));
-  const parties = [...new Set(duties.map((d) => d.party).filter((p): p is string => Boolean(p)))];
-  const tasks: Task[] = duties.map((d) => ({ ...ofDuty(d, parties), party: d.party ? parties.indexOf(d.party) : null }));
+  // "The Library" and "the Library" are one party.
+  const keyOf = (p: string) => p.toLowerCase().replace(/^the\s+/, "").trim();
+  const parties = [...new Map(duties.map((d) => d.party).filter((p): p is string => Boolean(p)).map((p) => [keyOf(p), p])).values()];
+  const tasks: Task[] = duties.map((d) => ({ ...ofDuty(d, parties), party: d.party ? parties.findIndex((p) => keyOf(p) === keyOf(d.party!)) : null }));
+  tasks.forEach((t, i) => {
+    if (t.pronoun && i) t.object = new Set([...t.object, ...tasks[i - 1].object]);
+  });
+  const unplaced: string[] = [];
   const vocabulary = new Set(duties.flatMap((d) => [...roots(d.wording)]));
   const acts = actions(record.slice(0, 60), { parties: partyWords(parties), verbs: new Set(tasks.flatMap((t) => t.bases)), year });
   const paid = duties.map(() => [] as { sum: number; on: string | null }[]);
@@ -310,7 +332,9 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
     else if (fits.length) {
       const best = Math.max(...scores);
       const top = fits.filter((i) => scores[i] === best);
-      chosen = all ? fits : (speaksOfAll(act, tasks, fits) ?? (top.length === 1 ? top : []));
+      // "The first ...", "the second ..." picks among equals by the order the contract sets them.
+      const nth = ["first", "second", "third", "fourth"].findIndex((w) => new RegExp(`\\b${w}\\b`, "i").test(act.text.replace(ANY_DATE, " ")));
+      chosen = all ? fits : (speaksOfAll(act, tasks, fits) ?? (top.length === 1 ? top : nth >= 0 && top[nth] !== undefined ? [top[nth]] : []));
       if (!chosen.length) {
         const said = saidOutcome(act.text, duties[top[0]]);
         for (const i of top) findings[i].maybe.push({ bad: said === "late" || said === "notDone" || said === "short", why: `which duty ${quoted(act.text)} is about` });
@@ -321,8 +345,12 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
       if (NOT_DONE.test(act.text) && !NEVER_BAD.test(act.text) || /\b(?:late|short)\b/i.test(act.text) && !NEVER_BAD.test(act.text)) {
         tasks.forEach((t, i) => t.takes && act.families.some((f) => t.families.includes(f)) && findings[i].maybe.push({ bad: true, why: `which duty ${quoted(act.text)} is about` }));
       }
+      // A report of some doing that found no duty: something may have been complied with.
+      else if (!NEVER_BAD.test(act.text) && (act.bases.some((b) => /^(?:take|do|make|carry|happen|go|run)$/.test(b)) || tasks.some((t) => t.takes && act.families.some((f) => t.families.includes(f))))) unplaced.push(act.sentence);
       continue;
     }
+    // "Nothing further has been paid" is about what no report has covered.
+    if (/\b(?:nothing (?:further|else|more)|no (?:other|further))\b/i.test(act.text)) chosen = fits.filter((i) => !findings[i].outcomes.length);
     previous = chosen;
 
     for (const i of chosen) {
@@ -385,7 +413,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
     const dates = counting ? eventDates(counting.word, acts, null) : [];
     if (counting && dates.length === 1) found.deadline = counting.from(dates[0]);
   });
-  return findings;
+  return Object.assign(findings, { unplaced });
 }
 
 /** One status from everything the record says about a duty; null when it says nothing. */

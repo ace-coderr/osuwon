@@ -87,13 +87,25 @@ export const NOUN_FAMILY: Record<string, string> = {
 export const singular = (w: string) => w.toLowerCase().replace(/ies$/, "y").replace(/(ss|ch|sh|x)es$/, "$1").replace(/([^s])s$/, "$1");
 export const nounFamily = (w: string) => NOUN_FAMILY[singular(w)];
 
-const STOP = new Set("the and for its their his her was were has have had with that this these those from into onto over under than then also not but all both each every any some one per them they he she it will shall must may day days week weeks month months year years time date same full other whole part now yet still only just goods item items thing things everything order amount sum money january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday first second third fourth last next final agreed said today".split(" "));
+const STOP = new Set("visit visits session sessions round rounds occasion occasions further nothing neither nor the and for its their his her was were has have had with that this these those from into onto over under than then also not but all both each every any some one per them they he she it will shall must may day days week weeks month months year years time date same full other whole part now yet still only just goods item items thing things everything order amount sum money january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday first second third fourth last next final agreed said today".split(" "));
 /** A word cut to its root, so "tuning" meets "tune" and "cleaned" meets "cleaning". */
 export const root = (w: string) => singular(w).replace(/(?:ing|ed)$/, "").replace(/e$/, "").slice(0, 5);
 export const roots = (text: string, skip: Set<string> = new Set()) =>
-  new Set((text.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !STOP.has(w) && !STOP.has(singular(w)) && !skip.has(w) && !/^(?:usd|eur|gbp|ngn|cad|aud|chf|jpy|pounds?|euros?|dollars?|naira)$/.test(w)).map(root).filter((r) => r.length >= 3));
+  new Set((text.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !STOP.has(w) && !STOP.has(singular(w)) && !skip.has(w) && !/[a-z]{3}ly$/.test(w) && !/^(?:usd|eur|gbp|ngn|cad|aud|chf|jpy|pounds?|euros?|dollars?|naira)$/.test(w)).map(root).filter((r) => r.length >= 3));
 
-const IRREGULAR: Record<string, string> = { paid: "pay", repaid: "repay", sent: "send", built: "build", gave: "give", given: "give", took: "take", taken: "take", brought: "bring", sold: "sell", taught: "teach", held: "hold", made: "make", kept: "keep", left: "leave", did: "do", done: "do", ran: "run", found: "find", got: "get", swept: "sweep", fed: "feed", grown: "grow", drew: "draw", drawn: "draw", wrote: "write", written: "write", drove: "drive", driven: "drive", flew: "fly", flown: "fly", mown: "mow", sewn: "sew", sown: "sow", shown: "show", bought: "buy", caught: "catch", laid: "lay", met: "meet", lent: "lend", spent: "spend", told: "tell", sang: "sing", sung: "sing", bound: "bind", ground: "grind", dug: "dig", hung: "hang", chose: "choose", chosen: "choose", began: "begin", begun: "begin", came: "come", went: "go" };
+/** The verbs a noun could be made from: "placement" from "place", "vaccination" from "vaccinate", "delivery" from "deliver". */
+export function verbsBehind(noun: string): string[] {
+  const w = singular(noun);
+  const out = [w];
+  for (const end of ["ment", "ation", "ion", "ing", "al", "y", "ance", "ence"]) {
+    if (w.length - end.length < 3 || !w.endsWith(end)) continue;
+    const stem = w.slice(0, -end.length);
+    out.push(stem, `${stem}e`, ...(/([b-df-hj-np-tv-z])\1$/.test(stem) ? [stem.slice(0, -1)] : []));
+  }
+  return out;
+}
+
+const IRREGULAR: Record<string, string> = { paid: "pay", repaid: "repay", sent: "send", built: "build", gave: "give", given: "give", took: "take", taken: "take", brought: "bring", sold: "sell", taught: "teach", held: "hold", made: "make", kept: "keep", left: "leave", did: "do", done: "do", ran: "run", shod: "shoe", worn: "wear", found: "find", got: "get", swept: "sweep", fed: "feed", grown: "grow", drew: "draw", drawn: "draw", wrote: "write", written: "write", drove: "drive", driven: "drive", flew: "fly", flown: "fly", mown: "mow", sewn: "sew", sown: "sow", shown: "show", bought: "buy", caught: "catch", laid: "lay", met: "meet", lent: "lend", spent: "spend", told: "tell", sang: "sing", sung: "sing", bound: "bind", ground: "grind", dug: "dig", hung: "hang", chose: "choose", chosen: "choose", began: "begin", begun: "begin", came: "come", went: "go" };
 /** The forms a past or present verb could come from. */
 export function baseForms(word: string): string[] {
   const w = word.toLowerCase();
@@ -114,7 +126,7 @@ export const CLAIM = /\b(?:says?|states?|claims?|alleges?|according to|maintains
 /** How something stands: "was on time", "remains unpaid". */
 const STATE = /\b(?:was|were|is|are|remains?|stays?|has been|have been)\s+(?:(?:still|all|both|also|not|fully|now)\s+)*(?:late|early|short|on time|in time|in full|unpaid|outstanding|overdue|undelivered|incomplete|unfinished|in arrears|behind|complete)\b|\bremains? outstanding\b/i;
 const BEEN = "(?:was|were|is|are|got|being|remains?|stays?|(?:has|have|had)(?:\\s+(?:not|never|yet|still|all|both|also|now))*\\s+been)";
-const PASSIVE = new RegExp(`\\b${BEEN}\\s+(?:(?:\\w+ly|not|never|all|both|also|only|then|duly)\\s+){0,3}(\\w+ed|paid|repaid|sent|made|built|done|given|taken|brought|met|held|swept|shown|mown|laid|bought|drawn|written|put)\\b`, "i");
+const PASSIVE = new RegExp(`\\b${BEEN}\\s+(?:(?:\\w+ly|not|never|all|both|also|only|then|duly)\\s+){0,3}(\\w+ed|paid|repaid|sent|made|built|done|given|taken|brought|met|held|swept|shown|mown|laid|bought|drawn|written|put|shod|sewn|sown|flown|driven|fed|hung|dug|caught|cut)\\b`, "i");
 const NEGATED_BASE = /\b(?:did not|didn't|has not|hasn't|have not|haven't|never|failed to|refused to|yet to|could not|couldn't|would not|wouldn't)\s+(?:(?:\w+ly|yet|been)\s+)?([a-z]{2,})/i;
 
 interface VerbAt { verb: string; index: number; end: number; passive: boolean; state: boolean }
@@ -164,10 +176,12 @@ export interface Act {
   claim: boolean;
 }
 
-const LIGHT = /^(?:make|do|carry|perform|receive|arrive|take|happen|come|follow|give|hold|complete|finish|effect|reach|go|land|get|have|clear|record)$/;
+const LIGHT = /^(?:run|make|do|carry|perform|receive|arrive|take|happen|come|follow|give|hold|complete|finish|effect|reach|go|land|get|have|clear|record)$/;
 const INTRANSITIVE = /^(?:arrive|come|follow|happen|land|go|start|begin|finish|end)$/;
 const ACTION_NOUN = new RegExp(`\\b(?:${Object.keys(NOUN_FAMILY).map((n) => (n.endsWith("y") ? `${n.slice(0, -1)}(?:y|ies)` : `${n}(?:e?s)?`)).join("|")})\\b`, "i");
 const ABOUT = new RegExp(`\\b(invoice|bill|order|report|notice|delivery|instalment|visit|statement)s?\\b(?:\\s+(?:no\\.?\\s*)?#?[\\w-]*\\d[\\w-]*,?)?\\s+(?:of|dated|from)\\s+(${DATE})|\\b(${DATE})\\s+(invoice|bill|order|report|delivery|instalment|visit|statement)\\b`, "gi");
+/** Nouns that name the doing and not a thing: they say nothing about which thing it was done to. */
+const ACTION_ONLY = /^(?:payment|delivery|shipment|consignment|load|invoice|inspection|service|servicing|cleaning|maintenance|backup|mowing|repair|installation|completion|painting|collection|training|refund|repayment|work|job)$/;
 /** Beside a payment, "the delivery on 3 May" says which delivery, not when it was paid. */
 const ABOUT_WHEN_PAYING = new RegExp(`\\b(?:for|of|against)\\s+(?:the\\s+)?(?:[\\w-]+\\s+){0,3}?(invoice|bill|delivery|visit|order|report)\\b\\s+on\\s+(${DATE})`, "gi");
 
@@ -222,6 +236,8 @@ export function actions(record: string[], told: Told): Act[] {
   let lastOn: string | null = null;
   for (const raw of record) {
     let sentence = plain(raw)
+      // "Neither the X nor the Y has been done" is two reports.
+      .replace(/^\W*neither\s+(.+?)\s+nor\s+(.+?)\s+(have|has|was|were)\s+([^.;]+)/i, "$1 $3 not $4 and $2 $3 not $4")
       .replace(/^\W*(?:[\w ]{0,28}(?:record|history|notes?|log|report|facts|status|update|to date|so far|happened|diary))\s*[:—–]\s*/i, "")
       .replace(new RegExp(`\\b(?:as of|as at|today is|dated)\\s+${DATE}\\s*,\\s*`, "gi"), "");
     // A date that opens the sentence speaks for every action in it that has none of its own.
@@ -246,7 +262,7 @@ export function actions(record: string[], told: Told): Act[] {
       if (verb && particle) rest = rest.replace(/^\s+\w+/, "");
       const bases = verb && !verb.state ? baseForms(verb.verb) : [];
       const phrase = verb?.verb ? `${verb.verb}${particle ? ` ${particle.toLowerCase()}` : ""}` : "";
-      const direct = rest.split(/\b(?:on|by|in|at|to|from|within|after|before|upon|until|since|late|early|and)\b|[.,;:]/i)[0].trim();
+      const direct = rest.split(/\b(?:on|by|in|at|to|from|within|after|before|upon|until|since|late|early|and)\b|[.,;:]/i)[0].replace(ANY_DATE, "").trim();
       const byWhom = /\bby\s+(?!\d)([^.,;]+?)(?=\s+(?:on|in|at|before|after)\b|[.,;]|$)/i.exec(rest)?.[1] ?? "";
 
       let thing: string;
@@ -257,7 +273,7 @@ export function actions(record: string[], told: Told): Act[] {
       if (!verb) {
         thing = text;
         who = namedIn(text, told.parties);
-      } else if (verb.passive || thingSubject) {
+      } else if (verb.passive || thingSubject || (named === null && subject && !direct && !/^(?:he|she|they|it|we|i|and|then)$/i.test(subject) && /(?:ed|wn|en|shod|paid|sent|made|built)$/.test(verb.verb))) {
         thing = subject;
         who = byWhom ? (namedIn(byWhom, told.parties) ?? -1) : null;
         // "The payment reached Quillon": the one named after the verb takes it, and did not do it.
@@ -266,11 +282,30 @@ export function actions(record: string[], told: Told): Act[] {
         thing = direct;
         who = !subject ? actor : /^(?:he|she|they|it|we|i|both|all)$/i.test(subject) ? null : named ?? (/^(?:and|then)?$/i.test(subject) ? actor : -1);
       }
-      if (!verb?.passive && !thingSubject && who !== null) actor = who;
+      if (verb && !verb.passive && !thingSubject && who !== null) actor = who;
       // "it", "them", "this" and "which" stand for what was spoken of just before.
       if (/^(?:it|them|this|these|those|that|the same)?$/i.test(thing.trim()) && lastThing && (verb?.passive || thing.trim())) thing = lastThing;
       else if (thing.trim()) lastThing = thing.trim();
 
+      // "The walks took place", "no backup ran": the noun names the duty's own verb.
+      const nominal: string[] = [];
+      const soft = !phrase || bases.some((b) => LIGHT.test(b));
+      if (soft) {
+        for (const w of thing.toLowerCase().match(/\p{L}{3,}/gu) ?? []) {
+          const verbs = verbsBehind(w).filter((v) => told.verbs.has(v));
+          if (!verbs.length) continue;
+          nominal.push(w);
+          bases.push(...verbs);
+        }
+      } else {
+        // "The rewiring was completed": what was completed is the duty's verb, not a thing.
+        for (const w of thing.toLowerCase().match(/\p{L}{3,}ing\b/gu) ?? []) {
+          const verbs = verbsBehind(w).filter((v) => told.verbs.has(v));
+          if (!verbs.length || !bases.some((b) => /^(?:complete|finish|start|begin)$/.test(b))) continue;
+          nominal.push(w);
+          bases.push(...verbs);
+        }
+      }
       const headWord = ACTION_NOUN.exec(thing)?.[0] ?? null;
       const head = headWord ? singular(headWord) : null;
       const verbFamilies = phrase ? familiesOfVerb(phrase) : [];
@@ -280,7 +315,7 @@ export function actions(record: string[], told: Told): Act[] {
         head === "invoice" && !verbFamilies.includes("pay") ? ["invoice"]
         : named_ === "pay" && !verbFamilies.includes("collect") ? ["pay"]
         : sum.length && (verbFamilies.includes("submit") || receives) && /^\s*(?:[A-Z]{3}\s?\d|[$€£₦]|\d[\d,.]*\s?(?:pounds|euros|dollars|naira))/.test(thing) ? ["pay"]
-        : !verb || verb.state || !verbFamilies.length || bases.some((b) => LIGHT.test(b)) ? (named_ ? [named_] : receives && thing ? ["deliver"] : verbFamilies)
+        : !verb || verb.state || !verbFamilies.length || bases.some((b) => LIGHT.test(b)) ? (named_ ? [named_] : receives && thing ? ["deliver"] : [...verbFamilies, ...nominal.flatMap((w) => verbsBehind(w).filter((v) => told.verbs.has(v)).flatMap(familiesOfVerb))])
         : verbFamilies;
 
       const about: Act["about"] = [];
@@ -310,7 +345,7 @@ export function actions(record: string[], told: Told): Act[] {
       }
       if (on) lastOn = on;
       // The word that names the action says nothing about which thing: "the delivery", "payment".
-      const generic = new Set([...(head && NOUN_FAMILY[head] && ["payment", "delivery", "invoice"].includes(head) ? [head, `${head}s`, "payments", "deliveries"] : []), ...told.parties.flat()]);
+      const generic = new Set([...(head && ACTION_ONLY.test(head) ? [head, `${head}s`, `${head}es`, head.replace(/y$/, "ies")] : []), ...nominal, ...told.parties.flat()]);
       out.push({ text: piece, sentence: raw, bases, families, actor: who, receives, object: roots(thing.replace(ANY_DATE, " "), generic), head, amounts: sum, on, twoDates: dates.length > 1, about, claim });
     }
   }

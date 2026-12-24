@@ -1,6 +1,7 @@
 import { findDates, findMoney, isGrounded, normalise, type FoundDate } from "../../../packages/core/src/text.ts";
 import { riskSentence, type Risk } from "./risk.ts";
 import { factSentences, settle, weigh, type Duty } from "./facts.ts";
+import { plain } from "./events.ts";
 
 export interface Clause {
   id: number;
@@ -85,7 +86,7 @@ const REPORTED = /\b(?:was|were|has been|have been|has not been|have not been|ha
 const REPORTED_PAST = /\b(?:paid|delivered|completed|received)\s+(?:the |a |an |its |their |all |in full|\d|[A-Z]{3}\s?\d)/;
 const NOT_A_REPORT = /\b(?:shall|must|will|should|may)\b|^\s*(?:if|where|unless|once|when|in the event)\b/i;
 /** "11 May 2026", "May 2026" and "May 11" are dates, not the word "may". */
-const MAY_DATE = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}\b/g;
+const MAY_DATE = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}(?:st|nd|rd|th)?\b/g;
 const isDutyWording = (s: string) => NOT_A_REPORT.test(s.replace(MAY_DATE, " "));
 /** "No payment has been made": says nothing about other duties, but every amount owed is unpaid. */
 const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?(?:been )?(?:made|received)\b/i;
@@ -117,14 +118,22 @@ export function readByRule(clauses: Clause[], multiOnly = false): RawObligation[
       for (const duty of sentence.split(DUTY_BREAK)) {
         const modal = MODAL.exec(duty);
         if (!modal) continue;
+        // A comma inside "3,150" ends nothing; a heading such as "The agreement:" is not part of the name.
         const subject = duty
           .slice(0, modal.index)
           .replace(CLAUSE_NUMBER, "")
-          .split(",")
+          .split(/:|,(?!\d)/)
           .pop()!
           .trim();
         if (subject) party = subject.length <= 60 ? subject : null;
-        out.push({ clause: clause.id, party, action: duty.slice(modal.index + modal[0].length, modal.index + 260).replace(/[.;]\s*$/, "") });
+        let action = duty.slice(modal.index + modal[0].length, modal.index + 260).replace(/[.;]\s*$/, "");
+        // "The fee shall be paid by the School": the School owes it, and what it owes is to pay the fee.
+        const passive = /^be\s+(paid|delivered|completed|submitted|sent|provided|returned|installed|repaired|cleaned|inspected|collected|supplied|filed)\s+by\s+((?:[Tt]he\s+)?[A-Z][\w&'-]*(?:\s+[A-Z][\w&'-]*)*)/.exec(action);
+        if (passive) {
+          party = passive[2];
+          action = `${passive[1] === "paid" ? "pay" : passive[1] === "sent" ? "send" : passive[1].replace(/(?<=suppli)ed$/, "").replace(/^suppli$/, "supply").replace(/(?<=submit)ted$/, "").replace(/(?<=(?:provid|complet|fil))ed$/, "e").replace(/ed$/, "")} ${subject.replace(/^The\b/, "the")}${action.slice(passive[0].length)}`;
+        }
+        out.push({ clause: clause.id, party, action });
         if (out.length === 150) return out;
       }
     }
@@ -327,7 +336,8 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   const facts = new Map<string, Facts>();
   const factsOf = (text: string) => {
     let f = facts.get(text);
-    if (!f) facts.set(text, (f = { stems: new Set(stems(text)), dates: findDates(text.replace(STATED_TODAY, " ")), relative: RELATIVE.exec(text)?.[0] ?? null, payment: findMoney(text)[0] ?? null }));
+    // Dates, periods and sums written in words count the same: "the third of April", "within one week".
+    if (!f) facts.set(text, (f = { stems: new Set(stems(text)), dates: findDates(plain(text.replace(STATED_TODAY, " "))), relative: RELATIVE.exec(text)?.[0] ?? RELATIVE.exec(plain(text))?.[0] ?? null, payment: findMoney(text)[0] ?? findMoney(plain(text))[0] ?? null }));
     return f;
   };
   const partsOf = new Map<Clause, string[]>();
@@ -354,7 +364,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     // A sentence of the record is never a duty, whoever proposed it.
     if (record.some((f) => f.includes(action!.replace(/[.;\s]+$/, "")) && !clause.text.includes(action!.replace(/[.;\s]+$/, "")))) continue;
     const { stems: clauseStems, dates: clauseDates } = factsOf(clause.text);
-    const unworded = overlap(action, clauseStems) < 0.4;
+    const unworded = overlap(action, clauseStems) < 0.4 && !normalise(clause.text).includes(normalise(action));
     if (unworded) action = clause.text.slice(0, 300);
     const { wording, facts: part } = partFor(clause, action);
     const { relative, payment } = part;
@@ -411,7 +421,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     if (status === "done, timing not stated" && f.needs) o.timing_needs = f.needs;
     if (status === "timing unclear") o.timing_needs = f.unsure ?? f.maybe[0]?.why;
   });
-  return kept;
+  return Object.assign(kept, { unplaced: found.unplaced });
 }
 
 /**
@@ -443,6 +453,9 @@ export function verdictFor(obligations: Obligation[]): Verdict {
   const counted = obligations.filter((o) => !o.term_only);
   const count = (x: Status) => counted.filter((o) => o.status === x).length;
   const good = count("met") + count("partly met");
+  // "Non-compliant" says nothing was complied with: not while a report is still unread or unsettled.
+  const unread = (obligations as { unplaced?: string[] }).unplaced?.length || count("timing unclear") || count("done, timing not stated");
+  if (!good && unread && (count("overdue") || count("met late"))) return "Unclear";
   // Done after the deadline is not compliance, so a late duty counts against the contract like an overdue one.
   if (count("overdue") || count("met late") || count("partly met")) return good ? "Partially compliant" : "Non-compliant";
   if (good && counted.every((o) => o.status === "met" || o.status === "not yet due")) return "Compliant";
@@ -453,13 +466,14 @@ export function verdictFor(obligations: Obligation[]): Verdict {
 export function missingFacts(obligations: Obligation[]): string[] {
   const counted = obligations.filter((o) => !o.term_only);
   if (!counted.length) return ["the text sets no duty that a record could be checked against"];
+  const unplaced = ((obligations as { unplaced?: string[] }).unplaced ?? []).map((s) => `which duty “${s.replace(/[.;\s]+$/, "").slice(0, 90)}” is about`);
   const what = (o: Obligation) => `${o.party ? `${o.party}: ` : ""}${tidy(o.action).replace(CLAUSE_NUMBER, "").slice(0, 90)}`;
-  const gaps = counted.flatMap((o) =>
+  const gaps = [...unplaced, ...counted.flatMap((o) =>
     o.status === "disputed" ? [`which account is right, as the text conflicts on “${what(o)}”`]
     : o.status === "done, timing not stated" ? [o.timing_needs?.startsWith("which") ? `${o.timing_needs}, to tell whether “${what(o)}” was on time` : `the date of the ${o.timing_needs ?? "event"}, to tell whether “${what(o)}” was on time`]
     : o.status === "timing unclear" ? [`${o.timing_needs ?? "which report is about it"}, to settle “${what(o)}”`]
     : o.status === "open" || o.status === "past due date, performance not stated" ? [`whether “${what(o)}” was done`]
-    : []);
+    : [])];
   return gaps.length ? gaps : ["nothing is due yet, and the text reports no performance"];
 }
 

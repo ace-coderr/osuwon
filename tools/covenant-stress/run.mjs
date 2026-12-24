@@ -35,7 +35,10 @@ function grade(item, result) {
   const got = result.obligation_details.filter((o) => !o.term_only);
   const used = new Set();
   for (const want of item.duties) {
-    const mine = got.filter((o) => want.k.test(`${o.party ?? ""} ${o.action}`));
+    let mine = got.filter((o) => want.k.test(`${o.party ?? ""} ${o.action}`));
+    // "clean" is the duty that begins with it, not the payment "within 10 days of the cleaning".
+    const opens = mine.filter((o) => want.k.exec(o.action)?.index === 0);
+    if (opens.length) mine = opens;
     if (!mine.length) unclear.push(`${want.k.source}: no duty read`);
     for (const o of mine) {
       used.add(o);

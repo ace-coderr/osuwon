@@ -20,6 +20,21 @@
     "confirms": "the title and date only, not the quoted figure"
    }
   },
+  "company_updates": [
+   {
+    "by": "Woolworths Group",
+    "date": "2026-12-16",
+    "title": "Woolworths Group provides further update on criminal cyber incidents",
+    "gives": "no sales or earnings figure",
+    "quotes": [
+     "a criminal cyber attack forced our websites and apps offline, and disrupted the way we pick, transport and stock products across Australia and New Zealand.",
+     "Every single Woolworths store across Australia and New Zealand is open and receiving regular deliveries, but many are experiencing gaps in supply.",
+     "our online services will not be restored until the new year.",
+     "Credit card information was not accessed."
+    ],
+    "url": "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344"
+   }
+  ],
   "later_reports": {
    "edv-ww": {
     "by": "Endeavour Group",

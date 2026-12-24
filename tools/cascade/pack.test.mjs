@@ -81,7 +81,8 @@ test("sales, earnings and no material impact stay apart", () => {
 
 test("every quoted sentence is the one the data holds", () => {
   const held = new Set([...data.links.links.map((l) => l.quote), data.cases["woolworths-2026-12"].company_reported.quote,
-    ...Object.values(data.cases["woolworths-2026-12"].later_reports).flatMap((r) => r.quotes)]);
+    ...Object.values(data.cases["woolworths-2026-12"].later_reports).flatMap((r) => r.quotes),
+    ...data.cases["woolworths-2026-12"].company_updates.flatMap((u) => u.quotes)]);
   for (const r of all) if (r.quote) assert.ok(held.has(r.quote), r.id);
 });
 

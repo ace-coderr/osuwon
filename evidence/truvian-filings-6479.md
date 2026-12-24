@@ -25,3 +25,10 @@ MrNetwork. Of the four announcements listed for that day, only this one is about
 **Title compared, 24 December.** Our saved copy of the filing is headed "Woolworths Group provides further update on
 criminal cyber incidents". The listing's title is the same words without "Woolworths Group provides". So the two agree on
 subject and date, but not word for word.
+
+**Title closed, 24 December.** Market Index lists the notice of 14 December 2026, 9:17am, as "Further update on criminal
+cyber incidents": word for word what the miner returned. That was read by hand; the site refuses automated requests, so we
+did not re-read it. The difference above is between the filing's own heading and the title it is listed under.
+
+**Cite the date with the title.** The next notice, of 16 December 2026, is listed under the same title. A title alone does
+not say which of the two is meant.

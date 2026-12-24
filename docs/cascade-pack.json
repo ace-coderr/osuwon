@@ -36,7 +36,7 @@
  },
  "counts": {
   "records": 71,
-  "statements": 1,
+  "statements": 5,
   "incidents": 3,
   "by_incident": {
    "woolworths-2026-12": 13,
@@ -76,6 +76,50 @@
      "source_url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
      "published": "2026-12-14",
      "date_basis": "the date on the announcement",
+     "checked": "2026-12-24"
+    },
+    {
+     "id": "woolworths-2026-12:statement:2026-12-16:1",
+     "organisation": "Woolworths Group",
+     "claim": "Woolworths Group said the attack forced its websites and apps offline and disrupted how it picks, transports and stocks products in Australia and New Zealand.",
+     "claim_type": "fact",
+     "quote": "a criminal cyber attack forced our websites and apps offline, and disrupted the way we pick, transport and stock products across Australia and New Zealand.",
+     "source_url": "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344",
+     "published": "2026-12-16",
+     "date_basis": "the date on the announcement; read on 24 December from a copy of the ASX filing (ASX 2A1717344) saved by hand, as the site refuses automated requests",
+     "checked": "2026-12-24"
+    },
+    {
+     "id": "woolworths-2026-12:statement:2026-12-16:2",
+     "organisation": "Woolworths Group",
+     "claim": "Woolworths Group said on 16 December that all its stores were open and receiving regular deliveries, but many had gaps in supply.",
+     "claim_type": "fact",
+     "quote": "Every single Woolworths store across Australia and New Zealand is open and receiving regular deliveries, but many are experiencing gaps in supply.",
+     "source_url": "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344",
+     "published": "2026-12-16",
+     "date_basis": "the date on the announcement; read on 24 December from a copy of the ASX filing (ASX 2A1717344) saved by hand, as the site refuses automated requests",
+     "checked": "2026-12-24"
+    },
+    {
+     "id": "woolworths-2026-12:statement:2026-12-16:3",
+     "organisation": "Woolworths Group",
+     "claim": "Woolworths Group said its online services would not be restored until the new year.",
+     "claim_type": "fact",
+     "quote": "our online services will not be restored until the new year.",
+     "source_url": "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344",
+     "published": "2026-12-16",
+     "date_basis": "the date on the announcement; read on 24 December from a copy of the ASX filing (ASX 2A1717344) saved by hand, as the site refuses automated requests",
+     "checked": "2026-12-24"
+    },
+    {
+     "id": "woolworths-2026-12:statement:2026-12-16:4",
+     "organisation": "Woolworths Group",
+     "claim": "Woolworths Group said credit card information was not accessed.",
+     "claim_type": "fact",
+     "quote": "Credit card information was not accessed.",
+     "source_url": "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344",
+     "published": "2026-12-16",
+     "date_basis": "the date on the announcement; read on 24 December from a copy of the ASX filing (ASX 2A1717344) saved by hand, as the site refuses automated requests",
      "checked": "2026-12-24"
     }
    ]

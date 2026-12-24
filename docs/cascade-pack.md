@@ -4,7 +4,7 @@ Three incidents, each claim with its source and the date it can be replayed from
 
 Raw JSON: https://raw.githubusercontent.com/ace-coderr/osuwon/main/docs/cascade-pack.json
 
-71 records and 1 incident statement: 6 link, 4 no report, 3 report, 17 evidence, 29 confirmation, 12 miss.
+71 records and 5 incident statements. Records: 6 link, 4 no report, 3 report, 17 evidence, 29 confirmation, 12 miss.
 
 ## Using it
 
@@ -19,6 +19,13 @@ Raw JSON: https://raw.githubusercontent.com/ace-coderr/osuwon/main/docs/cascade-
 Not blind: the links were collected after the attack, from documents published before it.
 
 Woolworths' own figure is for **sales** (an estimate): Woolworths Group said its sales from the second incident on 8 December to 13 December were lower by about $180 million, about $140 million of it in Australian Food. [Announcement](https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf), 2026-12-14.
+
+Its [notice of 2026-12-16](https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344) gives no sales or earnings figure. It says:
+
+- Woolworths Group said the attack forced its websites and apps offline and disrupted how it picks, transports and stocks products in Australia and New Zealand.
+- Woolworths Group said on 16 December that all its stores were open and receiving regular deliveries, but many had gaps in supply.
+- Woolworths Group said its online services would not be restored until the new year.
+- Woolworths Group said credit card information was not accessed.
 
 | Organisation | Link | Document before the attack | Reported afterwards |
 |---|---|---|---|

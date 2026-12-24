@@ -123,6 +123,8 @@ export interface LinkCase {
     /** A second listing of the same notice, for what it confirms and no more. */
     also_listed?: { by: string; title: string; date: string; read: string; confirms: string };
   };
+  /** Later notices from the organisation itself that give no figure to set beside a link. */
+  company_updates?: { by: string; date: string; title: string; gives: string; quotes: string[]; url: string }[];
   /** By link id. A link with none here is unknown. */
   later_reports: Partial<Record<string, LaterReport>>;
   later_reports_checked: string;
@@ -177,6 +179,7 @@ export function linkCase(id: string, found: LinkCase, asOf: string, data: Datase
       relies_on_it: relies,
       sells_to_it: sells,
       disrupted_company_reported: found.company_reported,
+      ...(found.company_updates && { disrupted_company_updates: found.company_updates }),
       later_reports_checked: found.later_reports_checked,
     },
   };

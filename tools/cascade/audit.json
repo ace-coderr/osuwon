@@ -81,6 +81,10 @@
    "published": "2026-12-10",
    "basis": "the last-updated date on the page",
    "first_published": "2026-12-03"
+  },
+  "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344": {
+   "published": "2026-12-16",
+   "basis": "the date on the announcement; read on 24 December from a copy of the ASX filing (ASX 2A1717344) saved by hand, as the site refuses automated requests"
   }
  },
  "wording": {
@@ -106,7 +110,23 @@
    "measure": "sales"
   },
   "confirmation:kmart.com.au": "ABC News reported that Kmart told customers their data had been accessed in the Yotpo incident.",
-  "confirmation:officeworks.com.au": "ABC News reported that Officeworks told customers their data had been accessed in the Bazaarvoice incident."
+  "confirmation:officeworks.com.au": "ABC News reported that Officeworks told customers their data had been accessed in the Bazaarvoice incident.",
+  "statement:2026-12-16:1": {
+   "claim": "Woolworths Group said the attack forced its websites and apps offline and disrupted how it picks, transports and stocks products in Australia and New Zealand.",
+   "claim_type": "fact"
+  },
+  "statement:2026-12-16:2": {
+   "claim": "Woolworths Group said on 16 December that all its stores were open and receiving regular deliveries, but many had gaps in supply.",
+   "claim_type": "fact"
+  },
+  "statement:2026-12-16:3": {
+   "claim": "Woolworths Group said its online services would not be restored until the new year.",
+   "claim_type": "fact"
+  },
+  "statement:2026-12-16:4": {
+   "claim": "Woolworths Group said credit card information was not accessed.",
+   "claim_type": "fact"
+  }
  },
  "captures": {
   "beaconlighting.com.au|CC-MAIN-2026-47|20261117103211": {

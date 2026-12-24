@@ -66,12 +66,19 @@ export function build({ links, cases, rewind, audit }) {
     }
   }
   const own = found.company_reported;
+  // Later notices from the organisation itself: each sentence is its own dated statement.
+  const updates = (found.company_updates ?? []).flatMap((u) => u.quotes.map((quote, i) => {
+    const key = `statement:${u.date}:${i + 1}`;
+    const said = audit.wording[key];
+    if (!said) throw new Error(`no wording for ${key}`);
+    return { id: `${WOOLWORTHS}:${key}`, organisation: org, ...said, quote, source_url: u.url, ...dated(u.url, u.date), checked };
+  }));
   const incidents = [{
     id: WOOLWORTHS, name: found.name, organisation: org, cutoff: found.cutoff, cutoff_basis: found.cutoff_basis, label: found.label,
     statements: [{
       id: `${WOOLWORTHS}:statement:sales`, organisation: org, ...audit.wording["statement:sales"], quote: own.quote,
       source_url: own.url, ...dated(own.url, own.date), checked,
-    }],
+    }, ...updates],
   }];
 
   for (const [id, incident] of Object.entries(rewind.incidents)) {
@@ -145,7 +152,7 @@ export function build({ links, cases, rewind, audit }) {
 
 export function page(pack) {
   const woolworths = pack.records.filter((r) => r.incident === WOOLWORTHS);
-  const money = pack.incidents[0].statements[0];
+  const [money, ...updates] = pack.incidents[0].statements;
   const link = (text, url) => `[${text}](${url.replaceAll(" ", "%20")})`;
   const rows = woolworths.filter((r) => r.kind === "link").map((l) => {
     const after = woolworths.filter((r) => r.organisation === l.organisation && r.kind !== "link");
@@ -174,7 +181,7 @@ Three incidents, each claim with its source and the date it can be replayed from
 
 Raw JSON: ${RAW_PACK}
 
-${pack.counts.records} records and ${pack.counts.statements} incident statement: ${Object.entries(pack.counts.by_kind).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(", ")}.
+${pack.counts.records} records and ${pack.counts.statements} incident statements. Records: ${Object.entries(pack.counts.by_kind).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(", ")}.
 
 ## Using it
 
@@ -190,7 +197,11 @@ Not blind: the links were collected after the attack, from documents published b
 
 Woolworths' own figure is for **sales** (an estimate): ${money.claim} ${link("Announcement", money.source_url)}, ${money.published}.
 
-| Organisation | Link | Document before the attack | Reported afterwards |
+${updates.length ? `Its ${link("notice of " + updates[0].published, updates[0].source_url)} gives no sales or earnings figure. It says:
+
+${updates.map((u) => `- ${u.claim}`).join("\n")}
+
+` : ""}| Organisation | Link | Document before the attack | Reported afterwards |
 |---|---|---|---|
 ${rows.join("\n")}
 

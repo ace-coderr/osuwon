@@ -203,6 +203,7 @@ function rewindAnswer(params: Record<string, string>) {
       sources: [
         ...rows.map((r) => ({ name: `Link: ${r.reads}`, url: r.source_url, date: r.document_date ?? undefined, licence: "a short quotation, credited by its link; the page stays its publisher's" })),
         ...[...later, links.company_reported].map((r) => ({ name: `Later report: ${r.by}`, url: r.url, date: r.date, licence: "a short quotation from a company announcement, credited by its link" })),
+        ...(links.company_updates ?? []).map((u) => ({ name: `Later notice: ${u.by}`, url: u.url, date: u.date, licence: "a short quotation from a company announcement, credited by its link" })),
         ...(links.company_reported.also_listed ? [{ name: `Title and date of ${links.company_reported.by}'s notice, as listed by ${links.company_reported.also_listed.by}`, url: "https://github.com/ace-coderr/osuwon/blob/main/evidence/truvian-filings-6479.md", date: links.company_reported.also_listed.read, licence: "facts only: a title and a date" }] : []),
       ],
       method: "Lists recorded links whose documents were published by the date and before the cut-off, then what each company reported afterwards. Saved data only, and no language model.",

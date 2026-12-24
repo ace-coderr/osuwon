@@ -1,0 +1,1433 @@
+{
+ "miner": "citation",
+ "at": "2026-12-24T13:05:10.885Z",
+ "score": "18 of 20",
+ "results": [
+  {
+   "id": "d01",
+   "ok": true,
+   "ms": 3497,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "3 papers on \"Distilling the knowledge in a neural network\": 1) Distilling the Knowledge in a Neural Network (Geoffrey Hinton et al., 2015, arXiv), doi:10.48550/arxiv.1503.02531; 2) Distilling the knowledge with quantum neural networks (Yuxuan Yan et al., 2026, arXiv), doi:10.48550/arxiv.2603.21586; 3) Distilling Holistic Knowledge with Graph Neural Networks (Sheng Zhou et al., 2021, arXiv), doi:10.48550/arxiv.2108.05507. Crossref had not answered in time, so a published version or a later copy may not be listed.",
+    "paper_titles": [
+     "Distilling the Knowledge in a Neural Network",
+     "Distilling the knowledge with quantum neural networks",
+     "Distilling Holistic Knowledge with Graph Neural Networks"
+    ],
+    "dois": [
+     "10.48550/arxiv.1503.02531",
+     "10.48550/arxiv.2603.21586",
+     "10.48550/arxiv.2108.05507"
+    ],
+    "total_matches": 3,
+    "brief": "3 papers; first: Distilling the Knowledge in a Neural Network",
+    "papers": [
+     {
+      "title": "Distilling the Knowledge in a Neural Network",
+      "doi": "10.48550/arxiv.1503.02531",
+      "year": 2015,
+      "authors": [
+       "Geoffrey Hinton",
+       "Oriol Vinyals",
+       "Jeff Dean"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1503.02531",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     },
+     {
+      "title": "Distilling the knowledge with quantum neural networks",
+      "doi": "10.48550/arxiv.2603.21586",
+      "year": 2026,
+      "authors": [
+       "Yuxuan Yan",
+       "Sitian Qian",
+       "Qi Zhao"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.2603.21586",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     },
+     {
+      "title": "Distilling Holistic Knowledge with Graph Neural Networks",
+      "doi": "10.48550/arxiv.2108.05507",
+      "year": 2021,
+      "authors": [
+       "Sheng Zhou",
+       "Yucheng Wang",
+       "Defang Chen"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.2108.05507",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "Distilling the knowledge in a neural network",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "3 papers on \"Distilling the knowledge in a neural network\": 1) Distilling the Knowledge in a Neural Network (Geoffrey Hinton et al., 2015, arXiv), doi:10.48550/arxiv.1503.02531; 2) Distilling the knowledge with quantum neural networks (Yuxuan Yan et al., 2026, arXiv), doi:10.48550/arxiv.2603.21586; 3) Distilling Holistic Knowledge with Graph Neural Networks (Sheng Zhou et al., 2021, arXiv), doi:10.48550/arxiv.2108.05507."
+   }
+  },
+  {
+   "id": "d02",
+   "ok": true,
+   "ms": 3203,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "1 paper on \"Neural machine translation by jointly learning to align and translate\": 1) Neural Machine Translation by Jointly Learning to Align and Translate (Dzmitry Bahdanau et al., 2014, arXiv), doi:10.48550/arxiv.1409.0473. Crossref had not answered in time, so a published version or a later copy may not be listed.",
+    "paper_titles": [
+     "Neural Machine Translation by Jointly Learning to Align and Translate"
+    ],
+    "dois": [
+     "10.48550/arxiv.1409.0473"
+    ],
+    "total_matches": 1,
+    "brief": "1 papers; first: Neural Machine Translation by Jointly Learning to Align and Tr…",
+    "papers": [
+     {
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "doi": "10.48550/arxiv.1409.0473",
+      "year": 2014,
+      "authors": [
+       "Dzmitry Bahdanau",
+       "Kyunghyun Cho",
+       "Yoshua Bengio"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1409.0473",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "Neural machine translation by jointly learning to align and translate",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "1 paper on \"Neural machine translation by jointly learning to align and translate\": 1) Neural Machine Translation by Jointly Learning to Align and Translate (Dzmitry Bahdanau et al., 2014, arXiv), doi:10.48550/arxiv.1409.0473."
+   }
+  },
+  {
+   "id": "d03",
+   "ok": false,
+   "ms": 4600,
+   "wrong": [
+    "first DOI: \"10.61603/ceas.v2i1.33\", expected \"10.48550/arxiv.1312.6114\""
+   ],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"Auto-Encoding Variational Bayes\": 1) Auto-Encoding Variational Bayes (Yankun Chen et al., 2024, Cambridge Explorations in Arts and Sciences), doi:10.61603/ceas.v2i1.33; 2) Auto-Encoding Variational Bayes (Diederik P Kingma et al., 2013, arXiv), doi:10.48550/arxiv.1312.6114; 3) Auto-Encoding Variational Bayes for Inferring Topics and Visualization (Dang Pham et al., 2020, Proceedings of the 28th International Conference on Computational Linguistics), doi:10.18653/v1/2020.coling-main.458; 4) Nonparametric Inference for Auto-Encoding Variational Bayes (Erik Bodin et al., 2017, arXiv), doi:10.48550/arxiv.1712.06536; 5) Generative Learning from Semantically Confused Label Distribution via Auto-Encoding Variational Bayes (Xinhai Li et al., 2025, Electronics), doi:10.3390/electronics14132736.",
+    "paper_titles": [
+     "Auto-Encoding Variational Bayes",
+     "Auto-Encoding Variational Bayes",
+     "Auto-Encoding Variational Bayes for Inferring Topics and Visualization",
+     "Nonparametric Inference for Auto-Encoding Variational Bayes",
+     "Generative Learning from Semantically Confused Label Distribution via Auto-Encoding Variational Bayes"
+    ],
+    "dois": [
+     "10.61603/ceas.v2i1.33",
+     "10.48550/arxiv.1312.6114",
+     "10.18653/v1/2020.coling-main.458",
+     "10.48550/arxiv.1712.06536",
+     "10.3390/electronics14132736"
+    ],
+    "total_matches": 20,
+    "brief": "5 papers; first: Auto-Encoding Variational Bayes",
+    "papers": [
+     {
+      "title": "Auto-Encoding Variational Bayes",
+      "doi": "10.61603/ceas.v2i1.33",
+      "year": 2024,
+      "authors": [
+       "Yankun Chen",
+       "Jingxuan Liu",
+       "Lingyun Peng"
+      ],
+      "venue": "Cambridge Explorations in Arts and Sciences",
+      "type": "journal-article",
+      "url": "https://doi.org/10.61603/ceas.v2i1.33",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 114,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Auto-Encoding Variational Bayes",
+      "doi": "10.48550/arxiv.1312.6114",
+      "year": 2013,
+      "authors": [
+       "Diederik P Kingma",
+       "Max Welling"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1312.6114",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     },
+     {
+      "title": "Auto-Encoding Variational Bayes for Inferring Topics and Visualization",
+      "doi": "10.18653/v1/2020.coling-main.458",
+      "year": 2020,
+      "authors": [
+       "Dang Pham",
+       "Tuan Le"
+      ],
+      "venue": "Proceedings of the 28th International Conference on Computational Linguistics",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2020.coling-main.458",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 12,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Nonparametric Inference for Auto-Encoding Variational Bayes",
+      "doi": "10.48550/arxiv.1712.06536",
+      "year": 2017,
+      "authors": [
+       "Erik Bodin",
+       "Iman Malik",
+       "Carl Henrik Ek"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1712.06536",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     },
+     {
+      "title": "Generative Learning from Semantically Confused Label Distribution via Auto-Encoding Variational Bayes",
+      "doi": "10.3390/electronics14132736",
+      "year": 2025,
+      "authors": [
+       "Xinhai Li",
+       "Chenxu Meng",
+       "Heng Zhou"
+      ],
+      "venue": "Electronics",
+      "type": "journal-article",
+      "url": "https://doi.org/10.3390/electronics14132736",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 5,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "Auto-Encoding Variational Bayes",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"Auto-Encoding Variational Bayes\": 1) Auto-Encoding Variational Bayes (Yankun Chen et al., 2024, Cambridge Explorations in Arts and Sciences), doi:10.61603/ceas.v2i1.33; 2) Auto-Encoding Variational Bayes (Diederik P Kingma et al., 2013, arXiv), doi:10.48550/arxiv.1312.6114; 3) Auto-Encoding Variational Bayes for Inferring Topics and Visualization (Dang Pham et al., 2020, Proceedings of the 28th International Conference on Computational Linguistics), doi:10.18653/v1/2020.coling-main.458; 4) Nonparametric Inference for Auto-Encoding Variational Bayes (Erik Bodin et al., 2017, arXiv), doi:10.48550/arxiv.1712.06536; 5) Generative Learning from Semantically Confused Label Distribution via Auto-Encoding Variational Bayes (Xinhai Li et al., 2025, Electronics), doi:10.3390/electronics14132736."
+   }
+  },
+  {
+   "id": "d04",
+   "ok": false,
+   "ms": 3259,
+   "wrong": [
+    "lacks 10.1007/978-3-319-24574-4_28"
+   ],
+   "result": {
+    "found": true,
+    "answer": "1 paper on \"U-Net: Convolutional Networks for Biomedical Image Segmentation\": 1) U-Net: Convolutional Networks for Biomedical Image Segmentation (Olaf Ronneberger et al., 2015, arXiv), doi:10.48550/arxiv.1505.04597. Crossref had not answered in time, so a published version or a later copy may not be listed.",
+    "paper_titles": [
+     "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+    ],
+    "dois": [
+     "10.48550/arxiv.1505.04597"
+    ],
+    "total_matches": 1,
+    "brief": "1 papers; first: U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "papers": [
+     {
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "doi": "10.48550/arxiv.1505.04597",
+      "year": 2015,
+      "authors": [
+       "Olaf Ronneberger",
+       "Philipp Fischer",
+       "Thomas Brox"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1505.04597",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "1 paper on \"U-Net: Convolutional Networks for Biomedical Image Segmentation\": 1) U-Net: Convolutional Networks for Biomedical Image Segmentation (Olaf Ronneberger et al., 2015, arXiv), doi:10.48550/arxiv.1505.04597."
+   }
+  },
+  {
+   "id": "d05",
+   "ok": true,
+   "ms": 1258,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Model Cards for Model Reporting (Margaret Mitchell et al., 2018, arXiv), doi:10.48550/arxiv.1810.03993. No source consulted records whether it is retracted.",
+    "paper_titles": [
+     "Model Cards for Model Reporting"
+    ],
+    "dois": [
+     "10.48550/arxiv.1810.03993"
+    ],
+    "total_matches": 1,
+    "brief": "Found: Model Cards for Model Reporting",
+    "papers": [
+     {
+      "title": "Model Cards for Model Reporting",
+      "doi": "10.48550/arxiv.1810.03993",
+      "year": 2018,
+      "authors": [
+       "Margaret Mitchell",
+       "Simone Wu",
+       "Andrew Zaldivar"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1810.03993",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.48550/arxiv.1810.03993",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Model Cards for Model Reporting (Margaret Mitchell et al., 2018, arXiv), doi:10.48550/arxiv.1810.03993. No source consulted records whether it is retracted."
+   }
+  },
+  {
+   "id": "d06",
+   "ok": true,
+   "ms": 1182,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "The Large N Limit of Superconformal Field Theories and Supergravity (Juan M. Maldacena, 1997, arXiv), doi:10.48550/arxiv.hep-th/9711200. No source consulted records whether it is retracted.",
+    "paper_titles": [
+     "The Large N Limit of Superconformal Field Theories and Supergravity"
+    ],
+    "dois": [
+     "10.48550/arxiv.hep-th/9711200"
+    ],
+    "total_matches": 1,
+    "brief": "Found: The Large N Limit of Superconformal Field Theories and Supergravity",
+    "papers": [
+     {
+      "title": "The Large N Limit of Superconformal Field Theories and Supergravity",
+      "doi": "10.48550/arxiv.hep-th/9711200",
+      "year": 1997,
+      "authors": [
+       "Juan M. Maldacena"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.hep-th/9711200",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.48550/arxiv.hep-th/9711200",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "The Large N Limit of Superconformal Field Theories and Supergravity (Juan M. Maldacena, 1997, arXiv), doi:10.48550/arxiv.hep-th/9711200. No source consulted records whether it is retracted."
+   }
+  },
+  {
+   "id": "d07",
+   "ok": true,
+   "ms": 999,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Patrick Lewis et al., 2020, arXiv), doi:10.48550/arxiv.2005.11401. No source consulted records whether it is retracted.",
+    "paper_titles": [
+     "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+    ],
+    "dois": [
+     "10.48550/arxiv.2005.11401"
+    ],
+    "total_matches": 1,
+    "brief": "Found: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "papers": [
+     {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "doi": "10.48550/arxiv.2005.11401",
+      "year": 2020,
+      "authors": [
+       "Patrick Lewis",
+       "Ethan Perez",
+       "Aleksandra Piktus"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.2005.11401",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.48550/arxiv.2005.11401",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Patrick Lewis et al., 2020, arXiv), doi:10.48550/arxiv.2005.11401. No source consulted records whether it is retracted."
+   }
+  },
+  {
+   "id": "d08",
+   "ok": true,
+   "ms": 10680,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"A mathematical theory of communication\": 1) A Mathematical Theory of Communication (C. E. Shannon, 1948, Bell System Technical Journal), doi:10.1002/j.1538-7305.1948.tb01338.x; 2) A Mathematical Theory of Communication (C. E. Shannon, 1948, Bell System Technical Journal), doi:10.1002/j.1538-7305.1948.tb00917.x [another record with this title]; 3) A mathematical theory of communication (C. E. Shannon, 2001, ACM SIGMOBILE Mobile Computing and Communications Review), doi:10.1145/584091.584093 [possible re-registration]; 4) A Mathematical Theory of Communication (2009, Claude E. Shannon), doi:10.1109/9780470544242.ch1; 5) Mathematical Theory of Communication (2009, Encyclopedia of Neuroscience), doi:10.1007/978-3-540-29678-2_3338.",
+    "paper_titles": [
+     "A Mathematical Theory of Communication",
+     "A Mathematical Theory of Communication",
+     "A mathematical theory of communication",
+     "A Mathematical Theory of Communication",
+     "Mathematical Theory of Communication"
+    ],
+    "dois": [
+     "10.1002/j.1538-7305.1948.tb01338.x",
+     "10.1002/j.1538-7305.1948.tb00917.x",
+     "10.1145/584091.584093",
+     "10.1109/9780470544242.ch1",
+     "10.1007/978-3-540-29678-2_3338"
+    ],
+    "total_matches": 19,
+    "brief": "5 papers; first: A Mathematical Theory of Communication",
+    "papers": [
+     {
+      "title": "A Mathematical Theory of Communication",
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "year": 1948,
+      "authors": [
+       "C. E. Shannon"
+      ],
+      "venue": "Bell System Technical Journal",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 57665,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "A Mathematical Theory of Communication",
+      "doi": "10.1002/j.1538-7305.1948.tb00917.x",
+      "year": 1948,
+      "authors": [
+       "C. E. Shannon"
+      ],
+      "venue": "Bell System Technical Journal",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1002/j.1538-7305.1948.tb00917.x",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 10406,
+      "sources": [
+       "Crossref"
+      ],
+      "label": "another record with this title"
+     },
+     {
+      "title": "A mathematical theory of communication",
+      "doi": "10.1145/584091.584093",
+      "year": 2001,
+      "authors": [
+       "C. E. Shannon"
+      ],
+      "venue": "ACM SIGMOBILE Mobile Computing and Communications Review",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/584091.584093",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 4557,
+      "sources": [
+       "Crossref"
+      ],
+      "label": "possible re-registration"
+     },
+     {
+      "title": "A Mathematical Theory of Communication",
+      "doi": "10.1109/9780470544242.ch1",
+      "year": 2009,
+      "authors": [],
+      "venue": "Claude E. Shannon",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1109/9780470544242.ch1",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 37,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Mathematical Theory of Communication",
+      "doi": "10.1007/978-3-540-29678-2_3338",
+      "year": 2009,
+      "authors": [],
+      "venue": "Encyclopedia of Neuroscience",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1007/978-3-540-29678-2_3338",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 4,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "A mathematical theory of communication",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"A mathematical theory of communication\": 1) A Mathematical Theory of Communication (C. E. Shannon, 1948, Bell System Technical Journal), doi:10.1002/j.1538-7305.1948.tb01338.x; 2) A Mathematical Theory of Communication (C. E. Shannon, 1948, Bell System Technical Journal), doi:10.1002/j.1538-7305.1948.tb00917.x [another record with this title]; 3) A mathematical theory of communication (C. E. Shannon, 2001, ACM SIGMOBILE Mobile Computing and Communications Review), doi:10.1145/584091.584093 [possible re-registration]; 4) A Mathematical Theory of Communication (2009, Claude E. Shannon), doi:10.1109/9780470544242.ch1; 5) Mathematical Theory of Communication (2009, Encyclopedia of Neuroscience), doi:10.1007/978-3-540-29678-2_3338."
+   }
+  },
+  {
+   "id": "d09",
+   "ok": true,
+   "ms": 10591,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"Highly accurate protein structure prediction with AlphaFold\": 1) Highly accurate protein structure prediction with AlphaFold (John Jumper et al., 2021, Nature), doi:10.1038/s41586-021-03819-2; 2) Protein Structure Prediction (AlphaFold) (Shinya Fushinobu, 2026, Glycoscience: A Global Roadmap 2025 from Japan), doi:10.1007/978-981-95-7386-8_22; 3) Protein structure prediction beyond AlphaFold (Guo-Wei Wei, 2019, Nature Machine Intelligence), doi:10.1038/s42256-019-0086-4; 4) Highly Accurate Protein Structure Classification and Prediction (Anirban Saha et al., 2023, 2023 2nd International Conference on Computational Systems and Communication (ICCSC)), doi:10.1109/iccsc56913.2023.10142975; 5) Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking (Mads Jeppesen et al., 2023, Nature Communications), doi:10.1038/s41467-023-43681-6.",
+    "paper_titles": [
+     "Highly accurate protein structure prediction with AlphaFold",
+     "Protein Structure Prediction (AlphaFold)",
+     "Protein structure prediction beyond AlphaFold",
+     "Highly Accurate Protein Structure Classification and Prediction",
+     "Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking"
+    ],
+    "dois": [
+     "10.1038/s41586-021-03819-2",
+     "10.1007/978-981-95-7386-8_22",
+     "10.1038/s42256-019-0086-4",
+     "10.1109/iccsc56913.2023.10142975",
+     "10.1038/s41467-023-43681-6"
+    ],
+    "total_matches": 18,
+    "brief": "5 papers; first: Highly accurate protein structure prediction with AlphaFold",
+    "papers": [
+     {
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "doi": "10.1038/s41586-021-03819-2",
+      "year": 2021,
+      "authors": [
+       "John Jumper",
+       "Richard Evans",
+       "Alexander Pritzel"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 48718,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Protein Structure Prediction (AlphaFold)",
+      "doi": "10.1007/978-981-95-7386-8_22",
+      "year": 2026,
+      "authors": [
+       "Shinya Fushinobu"
+      ],
+      "venue": "Glycoscience: A Global Roadmap 2025 from Japan",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.1007/978-981-95-7386-8_22",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Protein structure prediction beyond AlphaFold",
+      "doi": "10.1038/s42256-019-0086-4",
+      "year": 2019,
+      "authors": [
+       "Guo-Wei Wei"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s42256-019-0086-4",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 73,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Highly Accurate Protein Structure Classification and Prediction",
+      "doi": "10.1109/iccsc56913.2023.10142975",
+      "year": 2023,
+      "authors": [
+       "Anirban Saha",
+       "Indranil Sarkar"
+      ],
+      "venue": "2023 2nd International Conference on Computational Systems and Communication (ICCSC)",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/iccsc56913.2023.10142975",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking",
+      "doi": "10.1038/s41467-023-43681-6",
+      "year": 2023,
+      "authors": [
+       "Mads Jeppesen",
+       "Ingemar André"
+      ],
+      "venue": "Nature Communications",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/s41467-023-43681-6",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 43,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "Highly accurate protein structure prediction with AlphaFold",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"Highly accurate protein structure prediction with AlphaFold\": 1) Highly accurate protein structure prediction with AlphaFold (John Jumper et al., 2021, Nature), doi:10.1038/s41586-021-03819-2; 2) Protein Structure Prediction (AlphaFold) (Shinya Fushinobu, 2026, Glycoscience: A Global Roadmap 2025 from Japan), doi:10.1007/978-981-95-7386-8_22; 3) Protein structure prediction beyond AlphaFold (Guo-Wei Wei, 2019, Nature Machine Intelligence), doi:10.1038/s42256-019-0086-4; 4) Highly Accurate Protein Structure Classification and Prediction (Anirban Saha et al., 2023, 2023 2nd International Conference on Computational Systems and Communication (ICCSC)), doi:10.1109/iccsc56913.2023.10142975; 5) Accurate prediction of protein assembly structure by combining AlphaFold and symmetrical docking (Mads Jeppesen et al., 2023, Nature Communications), doi:10.1038/s41467-023-43681-6."
+   }
+  },
+  {
+   "id": "d10",
+   "ok": true,
+   "ms": 898,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Mastering the game of Go with deep neural networks and tree search (David Silver et al., 2016, Nature), doi:10.1038/nature16961. The sources do not mark it retracted.",
+    "paper_titles": [
+     "Mastering the game of Go with deep neural networks and tree search"
+    ],
+    "dois": [
+     "10.1038/nature16961"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: Mastering the game of Go with deep neural networks and tr…",
+    "papers": [
+     {
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "doi": "10.1038/nature16961",
+      "year": 2016,
+      "authors": [
+       "David Silver",
+       "Aja Huang",
+       "Chris J. Maddison"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/nature16961",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 12151,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.1038/nature16961",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Mastering the game of Go with deep neural networks and tree search (David Silver et al., 2016, Nature), doi:10.1038/nature16961. The sources do not mark it retracted."
+   }
+  },
+  {
+   "id": "d11",
+   "ok": true,
+   "ms": 585,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED ARTICLE: Bidirectional developmental potential in reprogrammed cells with acquired pluripotency (Haruko Obokata et al., 2014, Nature), doi:10.1038/nature12969 [RETRACTED]. It is RETRACTED (notice doi:10.1038/nature13599).",
+    "paper_titles": [
+     "RETRACTED ARTICLE: Bidirectional developmental potential in reprogrammed cells with acquired pluripotency"
+    ],
+    "dois": [
+     "10.1038/nature12969"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED ARTICLE: Bidirectional developmental potential in reprogra…",
+    "papers": [
+     {
+      "title": "RETRACTED ARTICLE: Bidirectional developmental potential in reprogrammed cells with acquired pluripotency",
+      "doi": "10.1038/nature12969",
+      "year": 2014,
+      "authors": [
+       "Haruko Obokata",
+       "Yoshiki Sasai",
+       "Hitoshi Niwa"
+      ],
+      "venue": "Nature",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1038/nature12969",
+      "retracted": true,
+      "retraction_notice_doi": "10.1038/nature13599",
+      "cited_by": 109,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.1038/nature12969",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED ARTICLE: Bidirectional developmental potential in reprogrammed cells with acquired pluripotency (Haruko Obokata et al., 2014, Nature), doi:10.1038/nature12969 [RETRACTED]. It is RETRACTED (notice doi:10.1038/nature13599)."
+   }
+  },
+  {
+   "id": "d12",
+   "ok": true,
+   "ms": 507,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "RETRACTED: A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus (Felisa Wolfe-Simon et al., 2011, Science), doi:10.1126/science.1197258 [RETRACTED]. It is RETRACTED (notice doi:10.1126/science.adu5488).",
+    "paper_titles": [
+     "RETRACTED: A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus"
+    ],
+    "dois": [
+     "10.1126/science.1197258"
+    ],
+    "total_matches": 1,
+    "brief": "Retracted: RETRACTED: A Bacterium That Can Grow by Using Arsenic Instead of Pho…",
+    "papers": [
+     {
+      "title": "RETRACTED: A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus",
+      "doi": "10.1126/science.1197258",
+      "year": 2011,
+      "authors": [
+       "Felisa Wolfe-Simon",
+       "Jodi Switzer Blum",
+       "Thomas R. Kulp"
+      ],
+      "venue": "Science",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/science.1197258",
+      "retracted": true,
+      "retraction_notice_doi": "10.1126/science.adu5488",
+      "cited_by": 396,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.1126/science.1197258",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "RETRACTED: A Bacterium That Can Grow by Using Arsenic Instead of Phosphorus (Felisa Wolfe-Simon et al., 2011, Science), doi:10.1126/science.1197258 [RETRACTED]. It is RETRACTED (notice doi:10.1126/science.adu5488)."
+   }
+  },
+  {
+   "id": "d13",
+   "ok": true,
+   "ms": 4244,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"Visfatin: a protein secreted by visceral fat that mimics the effects of insulin\": 1) Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin (Atsunori Fukuhara et al., 2005, Science), doi:10.1126/science.1097243 [RETRACTED]; 2) Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin (Atsunori Fukuhara et al., 2005, Obstetrical & Gynecological Survey), doi:10.1097/01.ogx.0000172388.75302.e6 [another record with this title]; 3) Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin (L. Kennedy, 2006, Yearbook of Endocrinology), doi:10.1016/s0084-3741(08)70276-2; 4) An Insulin Mimic Secreted by Visceral Fat (2005, Science's STKE), doi:10.1126/stke.2682005tw40; 5) 1139-OR: Preserved Insulin Secretion Amplifies Metabolic Effects of Visceral Fat (KÁLMÁN B. BÓDIS et al., 2026, Diabetes), doi:10.2337/db26-1139-or.",
+    "paper_titles": [
+     "Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin",
+     "Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin",
+     "Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin",
+     "An Insulin Mimic Secreted by Visceral Fat",
+     "1139-OR: Preserved Insulin Secretion Amplifies Metabolic Effects of Visceral Fat"
+    ],
+    "dois": [
+     "10.1126/science.1097243",
+     "10.1097/01.ogx.0000172388.75302.e6",
+     "10.1016/s0084-3741(08)70276-2",
+     "10.1126/stke.2682005tw40",
+     "10.2337/db26-1139-or"
+    ],
+    "total_matches": 5,
+    "brief": "5 papers; first: Visfatin: A Protein Secreted by Visceral Fat That Mimics the E…",
+    "papers": [
+     {
+      "title": "Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin",
+      "doi": "10.1126/science.1097243",
+      "year": 2005,
+      "authors": [
+       "Atsunori Fukuhara",
+       "Morihiro Matsuda",
+       "Masako Nishizawa"
+      ],
+      "venue": "Science",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/science.1097243",
+      "retracted": true,
+      "retraction_notice_doi": "10.1126/science.318.5850.565b",
+      "cited_by": 1462,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin",
+      "doi": "10.1097/01.ogx.0000172388.75302.e6",
+      "year": 2005,
+      "authors": [
+       "Atsunori Fukuhara",
+       "Morihiro Matsuda",
+       "Masako Nishizawa"
+      ],
+      "venue": "Obstetrical & Gynecological Survey",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1097/01.ogx.0000172388.75302.e6",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 5,
+      "sources": [
+       "Crossref"
+      ],
+      "label": "another record with this title"
+     },
+     {
+      "title": "Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin",
+      "doi": "10.1016/s0084-3741(08)70276-2",
+      "year": 2006,
+      "authors": [
+       "L. Kennedy"
+      ],
+      "venue": "Yearbook of Endocrinology",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0084-3741(08)70276-2",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 2,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "An Insulin Mimic Secreted by Visceral Fat",
+      "doi": "10.1126/stke.2682005tw40",
+      "year": 2005,
+      "authors": [],
+      "venue": "Science's STKE",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1126/stke.2682005tw40",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "1139-OR: Preserved Insulin Secretion Amplifies Metabolic Effects of Visceral Fat",
+      "doi": "10.2337/db26-1139-or",
+      "year": 2026,
+      "authors": [
+       "KÁLMÁN B. BÓDIS",
+       "ALEXANDRA CHADT",
+       "CHRISTIAN BINSCH"
+      ],
+      "venue": "Diabetes",
+      "type": "journal-article",
+      "url": "https://doi.org/10.2337/db26-1139-or",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "Visfatin: a protein secreted by visceral fat that mimics the effects of insulin",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"Visfatin: a protein secreted by visceral fat that mimics the effects of insulin\": 1) Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin (Atsunori Fukuhara et al., 2005, Science), doi:10.1126/science.1097243 [RETRACTED]; 2) Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin (Atsunori Fukuhara et al., 2005, Obstetrical & Gynecological Survey), doi:10.1097/01.ogx.0000172388.75302.e6 [another record with this title]; 3) Visfatin: A Protein Secreted by Visceral Fat That Mimics the Effects of Insulin (L. Kennedy, 2006, Yearbook of Endocrinology), doi:10.1016/s0084-3741(08)70276-2; 4) An Insulin Mimic Secreted by Visceral Fat (2005, Science's STKE), doi:10.1126/stke.2682005tw40; 5) 1139-OR: Preserved Insulin Secretion Amplifies Metabolic Effects of Visceral Fat (KÁLMÁN B. BÓDIS et al., 2026, Diabetes), doi:10.2337/db26-1139-or."
+   }
+  },
+  {
+   "id": "d14",
+   "ok": true,
+   "ms": 1200,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "answer": "No record of the DOI 10.1038/this-was-never-issued-90817 was found.",
+    "paper_titles": [],
+    "dois": [],
+    "total_matches": 0,
+    "brief": "No record of that DOI was found.",
+    "papers": [],
+    "searched": {
+     "text": "10.1038/this-was-never-issued-90817",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "No record of the DOI 10.1038/this-was-never-issued-90817 was found."
+   }
+  },
+  {
+   "id": "d15",
+   "ok": true,
+   "ms": 543,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "answer": "No record of the DOI 10.48550/arxiv.2401.99999 was found.",
+    "paper_titles": [],
+    "dois": [],
+    "total_matches": 0,
+    "brief": "No record of that DOI was found.",
+    "papers": [],
+    "searched": {
+     "text": "10.48550/arxiv.2401.99999",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "No record of the DOI 10.48550/arxiv.2401.99999 was found."
+   }
+  },
+  {
+   "id": "d16",
+   "ok": true,
+   "ms": 6680,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"kelp forest carbon storage\": 1) Estimating carbon storage and flux in sea urchin barrens following kelp forest collapse (Laura Rogers-Bennett et al., 2026), doi:10.2139/ssrn.6128382; 2) Invisible Kelp Forest (Melody Jue et al., 2024, Plant Perspectives), doi:10.3197/whppp.63845494909712; 3) In the Kelp Forest (Katrina Naomi, 2022, The Keats-Shelley Review), doi:10.1080/09524142.2022.2075584; 4) Climate‐driven shifts in kelp forest composition reduce carbon sequestration potential (Luka Seamus Wright et al., 2022, Global Change Biology), doi:10.1111/gcb.16299; 5) Beijing Forest Carbon Storage Potential Capacity (Jiqin Ren et al., 2024, Észak-magyarországi Stratégiai Füzetek), doi:10.32976/stratfuz.2024.14.",
+    "paper_titles": [
+     "Estimating carbon storage and flux in sea urchin barrens following kelp forest collapse",
+     "Invisible Kelp Forest",
+     "In the Kelp Forest",
+     "Climate‐driven shifts in kelp forest composition reduce carbon sequestration potential",
+     "Beijing Forest Carbon Storage Potential Capacity"
+    ],
+    "dois": [
+     "10.2139/ssrn.6128382",
+     "10.3197/whppp.63845494909712",
+     "10.1080/09524142.2022.2075584",
+     "10.1111/gcb.16299",
+     "10.32976/stratfuz.2024.14"
+    ],
+    "total_matches": 18,
+    "brief": "5 papers; first: Estimating carbon storage and flux in sea urchin barrens follo…",
+    "papers": [
+     {
+      "title": "Estimating carbon storage and flux in sea urchin barrens following kelp forest collapse",
+      "doi": "10.2139/ssrn.6128382",
+      "year": 2026,
+      "authors": [
+       "Laura Rogers-Bennett",
+       "Sarah Farnsworth Hayroyan",
+       "Gabrielle Yang"
+      ],
+      "venue": null,
+      "type": "posted-content",
+      "url": "https://doi.org/10.2139/ssrn.6128382",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Invisible Kelp Forest",
+      "doi": "10.3197/whppp.63845494909712",
+      "year": 2024,
+      "authors": [
+       "Melody Jue",
+       "Anya Yermakova",
+       "Jacob Cram"
+      ],
+      "venue": "Plant Perspectives",
+      "type": "journal-article",
+      "url": "https://doi.org/10.3197/whppp.63845494909712",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "In the Kelp Forest",
+      "doi": "10.1080/09524142.2022.2075584",
+      "year": 2022,
+      "authors": [
+       "Katrina Naomi"
+      ],
+      "venue": "The Keats-Shelley Review",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1080/09524142.2022.2075584",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Climate‐driven shifts in kelp forest composition reduce carbon sequestration potential",
+      "doi": "10.1111/gcb.16299",
+      "year": 2022,
+      "authors": [
+       "Luka Seamus Wright",
+       "Albert Pessarrodona",
+       "Andy Foggo"
+      ],
+      "venue": "Global Change Biology",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1111/gcb.16299",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 51,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Beijing Forest Carbon Storage Potential Capacity",
+      "doi": "10.32976/stratfuz.2024.14",
+      "year": 2024,
+      "authors": [
+       "Jiqin Ren",
+       "Xiangyu Qi",
+       "Sijia Yang"
+      ],
+      "venue": "Észak-magyarországi Stratégiai Füzetek",
+      "type": "journal-article",
+      "url": "https://doi.org/10.32976/stratfuz.2024.14",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 1,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "kelp forest carbon storage",
+     "from_year": 2022,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"kelp forest carbon storage\": 1) Estimating carbon storage and flux in sea urchin barrens following kelp forest collapse (Laura Rogers-Bennett et al., 2026), doi:10.2139/ssrn.6128382; 2) Invisible Kelp Forest (Melody Jue et al., 2024, Plant Perspectives), doi:10.3197/whppp.63845494909712; 3) In the Kelp Forest (Katrina Naomi, 2022, The Keats-Shelley Review), doi:10.1080/09524142.2022.2075584; 4) Climate‐driven shifts in kelp forest composition reduce carbon sequestration potential (Luka Seamus Wright et al., 2022, Global Change Biology), doi:10.1111/gcb.16299; 5) Beijing Forest Carbon Storage Potential Capacity (Jiqin Ren et al., 2024, Észak-magyarországi Stratégiai Füzetek), doi:10.32976/stratfuz.2024.14."
+   }
+  },
+  {
+   "id": "d17",
+   "ok": true,
+   "ms": 4265,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "5 papers on \"sleep deprivation and working memory\": 1) Effect of sleep deprivation on emotional working memory (Andreas Gerhardsson et al., 2018, Journal of Sleep Research), doi:10.1111/jsr.12744; 2) 126 SLEEP DEPRIVATION SELECTIVELY AFFECTS WORKING MEMORY CAPACITY (G.E. Ginani et al., 2009, Sleep Medicine), doi:10.1016/s1389-9457(09)70128-5; 3) 0122 Total Sleep Deprivation Disrupts Working Memory Updating (Courtney Kurinec et al., 2025, SLEEP), doi:10.1093/sleep/zsaf090.0122; 4) Recovery sleep attenuates impairments in working memory following total sleep deprivation (Ziyi Peng et al., 2023, Frontiers in Neuroscience), doi:10.3389/fnins.2023.1056788; 5) Sleep Deprivation and Performance: The Role of Working Memory (2013, Working Memory), doi:10.4324/9780203094600-18.",
+    "paper_titles": [
+     "Effect of sleep deprivation on emotional working memory",
+     "126 SLEEP DEPRIVATION SELECTIVELY AFFECTS WORKING MEMORY CAPACITY",
+     "0122 Total Sleep Deprivation Disrupts Working Memory Updating",
+     "Recovery sleep attenuates impairments in working memory following total sleep deprivation",
+     "Sleep Deprivation and Performance: The Role of Working Memory"
+    ],
+    "dois": [
+     "10.1111/jsr.12744",
+     "10.1016/s1389-9457(09)70128-5",
+     "10.1093/sleep/zsaf090.0122",
+     "10.3389/fnins.2023.1056788",
+     "10.4324/9780203094600-18"
+    ],
+    "total_matches": 18,
+    "brief": "5 papers; first: Effect of sleep deprivation on emotional working memory",
+    "papers": [
+     {
+      "title": "Effect of sleep deprivation on emotional working memory",
+      "doi": "10.1111/jsr.12744",
+      "year": 2018,
+      "authors": [
+       "Andreas Gerhardsson",
+       "Torbjörn Åkerstedt",
+       "John Axelsson"
+      ],
+      "venue": "Journal of Sleep Research",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1111/jsr.12744",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 52,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "126 SLEEP DEPRIVATION SELECTIVELY AFFECTS WORKING MEMORY CAPACITY",
+      "doi": "10.1016/s1389-9457(09)70128-5",
+      "year": 2009,
+      "authors": [
+       "G.E. Ginani",
+       "J.G. Borges",
+       "R.C.S. Martins"
+      ],
+      "venue": "Sleep Medicine",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s1389-9457(09)70128-5",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "0122 Total Sleep Deprivation Disrupts Working Memory Updating",
+      "doi": "10.1093/sleep/zsaf090.0122",
+      "year": 2025,
+      "authors": [
+       "Courtney Kurinec",
+       "Anthony Stenson",
+       "John Hinson"
+      ],
+      "venue": "SLEEP",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1093/sleep/zsaf090.0122",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Recovery sleep attenuates impairments in working memory following total sleep deprivation",
+      "doi": "10.3389/fnins.2023.1056788",
+      "year": 2023,
+      "authors": [
+       "Ziyi Peng",
+       "Yanhong Hou",
+       "Lin Xu"
+      ],
+      "venue": "Frontiers in Neuroscience",
+      "type": "journal-article",
+      "url": "https://doi.org/10.3389/fnins.2023.1056788",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 14,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     },
+     {
+      "title": "Sleep Deprivation and Performance: The Role of Working Memory",
+      "doi": "10.4324/9780203094600-18",
+      "year": 2013,
+      "authors": [],
+      "venue": "Working Memory",
+      "type": "book-chapter",
+      "url": "https://doi.org/10.4324/9780203094600-18",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 0,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "sleep deprivation and working memory",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "5 papers on \"sleep deprivation and working memory\": 1) Effect of sleep deprivation on emotional working memory (Andreas Gerhardsson et al., 2018, Journal of Sleep Research), doi:10.1111/jsr.12744; 2) 126 SLEEP DEPRIVATION SELECTIVELY AFFECTS WORKING MEMORY CAPACITY (G.E. Ginani et al., 2009, Sleep Medicine), doi:10.1016/s1389-9457(09)70128-5; 3) 0122 Total Sleep Deprivation Disrupts Working Memory Updating (Courtney Kurinec et al., 2025, SLEEP), doi:10.1093/sleep/zsaf090.0122; 4) Recovery sleep attenuates impairments in working memory following total sleep deprivation (Ziyi Peng et al., 2023, Frontiers in Neuroscience), doi:10.3389/fnins.2023.1056788; 5) Sleep Deprivation and Performance: The Role of Working Memory (2013, Working Memory), doi:10.4324/9780203094600-18."
+   }
+  },
+  {
+   "id": "d18",
+   "ok": true,
+   "ms": 10577,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "answer": "No paper matching \"zorbulated quintessence flarnwidgets\" was found.",
+    "paper_titles": [],
+    "dois": [],
+    "total_matches": 0,
+    "brief": "No matching paper was found.",
+    "papers": [],
+    "searched": {
+     "text": "zorbulated quintessence flarnwidgets",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "No paper matching \"zorbulated quintessence flarnwidgets\" was found."
+   }
+  },
+  {
+   "id": "d19",
+   "ok": true,
+   "ms": 4524,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "3 papers on \"weak gravitational lensing\": 1) Weak Gravitational Lensing (Matthias Bartelmann et al., 1999, arXiv), doi:10.48550/arxiv.astro-ph/9912508; 2) Weak gravitational lensing (Matthias Bartelmann et al., 2001, Physics Reports), doi:10.1016/s0370-1573(00)00082-x [published version]; 3) Weak gravitational lensing (Matthias Bartelmann et al., 2016, arXiv), doi:10.48550/arxiv.1612.06535 [possible re-registration].",
+    "paper_titles": [
+     "Weak Gravitational Lensing",
+     "Weak gravitational lensing",
+     "Weak gravitational lensing"
+    ],
+    "dois": [
+     "10.48550/arxiv.astro-ph/9912508",
+     "10.1016/s0370-1573(00)00082-x",
+     "10.48550/arxiv.1612.06535"
+    ],
+    "total_matches": 24,
+    "brief": "3 papers; first: Weak Gravitational Lensing",
+    "papers": [
+     {
+      "title": "Weak Gravitational Lensing",
+      "doi": "10.48550/arxiv.astro-ph/9912508",
+      "year": 1999,
+      "authors": [
+       "Matthias Bartelmann",
+       "Peter Schneider"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.astro-ph/9912508",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": null
+     },
+     {
+      "title": "Weak gravitational lensing",
+      "doi": "10.1016/s0370-1573(00)00082-x",
+      "year": 2001,
+      "authors": [
+       "Matthias Bartelmann",
+       "Peter Schneider"
+      ],
+      "venue": "Physics Reports",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/s0370-1573(00)00082-x",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 2131,
+      "sources": [
+       "Crossref"
+      ],
+      "label": "published version"
+     },
+     {
+      "title": "Weak gravitational lensing",
+      "doi": "10.48550/arxiv.1612.06535",
+      "year": 2016,
+      "authors": [
+       "Matthias Bartelmann",
+       "Matteo Maturi"
+      ],
+      "venue": "arXiv",
+      "type": "preprint",
+      "url": "https://doi.org/10.48550/arxiv.1612.06535",
+      "retracted": null,
+      "retraction_notice_doi": null,
+      "cited_by": null,
+      "sources": [
+       "arXiv"
+      ],
+      "label": "possible re-registration"
+     }
+    ],
+    "searched": {
+     "text": "weak gravitational lensing",
+     "from_year": null,
+     "direct_lookup": false
+    },
+    "reason": "3 papers on \"weak gravitational lensing\": 1) Weak Gravitational Lensing (Matthias Bartelmann et al., 1999, arXiv), doi:10.48550/arxiv.astro-ph/9912508; 2) Weak gravitational lensing (Matthias Bartelmann et al., 2001, Physics Reports), doi:10.1016/s0370-1573(00)00082-x [published version]; 3) Weak gravitational lensing (Matthias Bartelmann et al., 2016, arXiv), doi:10.48550/arxiv.1612.06535 [possible re-registration]."
+   }
+  },
+  {
+   "id": "d20",
+   "ok": true,
+   "ms": 1051,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "answer": "Gradient-based learning applied to document recognition (Y. Lecun et al., 1998, Proceedings of the IEEE), doi:10.1109/5.726791. The sources do not mark it retracted.",
+    "paper_titles": [
+     "Gradient-based learning applied to document recognition"
+    ],
+    "dois": [
+     "10.1109/5.726791"
+    ],
+    "total_matches": 1,
+    "brief": "Not marked retracted: Gradient-based learning applied to document recognition",
+    "papers": [
+     {
+      "title": "Gradient-based learning applied to document recognition",
+      "doi": "10.1109/5.726791",
+      "year": 1998,
+      "authors": [
+       "Y. Lecun",
+       "L. Bottou",
+       "Y. Bengio"
+      ],
+      "venue": "Proceedings of the IEEE",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/5.726791",
+      "retracted": false,
+      "retraction_notice_doi": null,
+      "cited_by": 49717,
+      "sources": [
+       "Crossref"
+      ],
+      "label": null
+     }
+    ],
+    "searched": {
+     "text": "10.1109/5.726791",
+     "from_year": null,
+     "direct_lookup": true
+    },
+    "reason": "Gradient-based learning applied to document recognition (Y. Lecun et al., 1998, Proceedings of the IEEE), doi:10.1109/5.726791. The sources do not mark it retracted."
+   }
+  }
+ ]
+}

@@ -23,3 +23,7 @@ id = "e66e475713af4c29994cdafa026b5020"
 binding = "CVE_LOG"
 database_name = "osuwon-cve-log"
 database_id = "543045f0-24ce-47c0-8df7-d6219c894249"
+
+# Type check and all tests run before every deploy; a failure stops it.
+[build]
+command = "node ../../tools/deploy-gate.mjs"

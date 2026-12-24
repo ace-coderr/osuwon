@@ -65,6 +65,25 @@ export function build({ links, cases, rewind, audit }) {
       });
     }
   }
+  // Suppliers of those suppliers, two and three steps up. Each says only that one sells to another: no report
+  // about them was searched for, so they carry no effect and no "not found" record.
+  let level = new Map(direct.filter((l) => l.customer === org && l.status !== "historical").map((l) => [l.supplier, [org]]));
+  const reached = new Set([org, ...level.keys()]);
+  for (const order of [2, 3]) {
+    const next = new Map();
+    for (const l of links.links) {
+      const through = level.get(l.customer);
+      if (!through || reached.has(l.supplier) || l.status === "historical" || !l.document_date || l.document_date >= cutoff) continue;
+      reached.add(l.supplier);
+      next.set(l.supplier, [l.customer, ...through]);
+      add({
+        id: `${WOOLWORTHS}:link:${l.id}`, incident: WOOLWORTHS, order, organisation: l.supplier, relation: `sells to ${l.customer}`,
+        through: [l.customer, ...through.slice(0, -1)], kind: "link", claim: `${l.supplier} sells to ${l.customer}: ${l.supplies}.`,
+        claim_type: "fact", quote: l.quote, source_type: l.source_type, source_url: l.url, ...dated(l.url, l.document_date), checked,
+      });
+    }
+    level = next;
+  }
   const own = found.company_reported;
   // Later notices from the organisation itself: each sentence is its own dated statement.
   const updates = (found.company_updates ?? []).flatMap((u) => u.quotes.map((quote, i) => {
@@ -138,7 +157,7 @@ export function build({ links, cases, rewind, audit }) {
       sources: "Quotations and linked pages keep their owners' terms. Common Crawl records are used under Common Crawl's terms of use.",
     },
     fields: {
-      order: "Links away from the organisation the incident happened to: 1 is direct. No record of order 2 or 3 is held for these incidents.",
+      order: "Links away from the organisation the incident happened to: 1 is direct; 2 and 3 are suppliers of suppliers, held for Woolworths only, with through naming the organisations between. An order 2 or 3 record says only that one sells to another: nothing says the attack reached it.",
       claim_type: "fact: the source states it. estimate: the source gives an approximate or forecast figure. unknown: no source says.",
       published: "The day the claim can be replayed from: the latest publication or update date seen on the source.",
       replay: "For a date D, use only records and incident statements with published <= D. Incident names, cut-offs, labels and scores are written with hindsight; do not feed them into a replay.",
@@ -147,6 +166,11 @@ export function build({ links, cases, rewind, audit }) {
     counts: { records: records.length, statements: incidents.reduce((n, i) => n + i.statements.length, 0), incidents: incidents.length, by_incident: count("incident"), by_kind: count("kind"), by_claim_type: count("claim_type") },
     incidents,
     records,
+    // Every link held, for any incident: not part of the records above.
+    links: links.links.map((l) => ({
+      id: l.id, supplier: l.supplier, customer: l.customer, supplies: l.supplies, status: l.status, published: l.document_date,
+      source_type: l.source_type, source_url: l.url, quote: l.quote, checked: l.checked,
+    })),
   };
 }
 
@@ -154,7 +178,11 @@ export function page(pack) {
   const woolworths = pack.records.filter((r) => r.incident === WOOLWORTHS);
   const [money, ...updates] = pack.incidents[0].statements;
   const link = (text, url) => `[${text}](${url.replaceAll(" ", "%20")})`;
-  const rows = woolworths.filter((r) => r.kind === "link").map((l) => {
+  const further = woolworths.filter((r) => r.kind === "link" && r.order > 1)
+    .map((l) => `| ${l.order} | ${l.organisation} | ${[l.relation, ...l.through.slice(1).map((n) => `which sells to ${n}`), "which sells to Woolworths Group"].join(", ")} | ${link(l.published, l.source_url)} |`);
+  const cell = (text) => String(text).replaceAll("|", "/");
+  const all = pack.links.map((l) => `| ${l.supplier} | ${l.customer} | ${cell(l.supplies)} | ${l.status} | ${link(l.published ?? "undated", l.source_url)} |`);
+  const rows = woolworths.filter((r) => r.kind === "link" && r.order === 1).map((l) => {
     const after = woolworths.filter((r) => r.organisation === l.organisation && r.kind !== "link");
     const said = after.map((r) => (r.kind === "no_report" ? "effect unknown" : `${r.measure}: ${link(r.published, r.source_url)}`)).join("; ");
     return `| ${l.organisation} | ${l.relation} | ${link(l.published, l.source_url)} | ${said} |`;
@@ -207,7 +235,23 @@ ${rows.join("\n")}
 
 Sales, earnings and "no material financial impact" are different measures; do not add or compare them.
 
+### Further up the chain
+
+Suppliers of Woolworths' suppliers, from documents published before the attack. Each step says only that one sells to another; no source says the attack reached any of them.
+
+| Step | Organisation | Chain | Document |
+|---|---|---|---|
+${further.join("\n")}
+
 ${shops.join("\n\n")}
+
+## Every link held
+
+All ${pack.links.length} supplier and customer links the Footing miner serves, for use outside these three incidents. The quote behind each is in the JSON.
+
+| Supplier | Customer | What is supplied | Status | Document |
+|---|---|---|---|---|
+${all.join("\n")}
 
 ## Limits
 

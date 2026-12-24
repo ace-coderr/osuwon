@@ -6,7 +6,7 @@ Written for builders of tools that map who depends on what, and what a disruptio
 
 ## Footing: shared providers, simulated outage, disclosed links
 
-`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039): live, not yet graded** (the node "could not be validated on our side within 24h0m0s (last cause: grade_error)"). We have called it once by name through Telegraph ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 13). Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
+`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039): live.** The node made it routable without a graded question ("could not be validated on our side within 24h0m0s (last cause: grade_error)"); the network has scored it since (epoch 266). We have called it once by name through Telegraph ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 13). Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
 
 ### A DNS record
 Inputs: `name`, `record_type`.
@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 207,
- "read_at": "2026-12-24T07:36:04.786Z"
+ "ttl": 300,
+ "read_at": "2026-12-24T17:51:07.022Z"
 }
 ```
 
@@ -82,12 +82,12 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "unknown",
-    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 104.97.14.136 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.153 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
    },
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 619 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -185,7 +185,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%2
 ```
 ```json
 {
- "reason": "Woolworths Group. Relies on it: Endeavour Group (technology systems and other key services). Sells to it: RELEX Solutions (replenishment planning software), Pine Labs (gift card technology platform (Qwikcilver)), KNAPP (warehouse automation), Inghams (poultry), Google Cloud (agentic AI shopping platform (Gemini Enterprise for Custo...). A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
+ "reason": "Woolworths Group. Relies on it: Endeavour Group (technology systems and other key services). Sells to it: RELEX Solutions (replenishment planning software), Pine Labs (gift card technology platform (Qwikcilver)), KNAPP (warehouse automation), Inghams (poultry), Google Cloud (agentic AI shopping platform (Gemini Enterprise for Custo...), Americold (temperature-controlled warehousing). Further along the same direction: Aviagen (2 steps, through Inghams), Amcor (2 steps, through Inghams), Visy (2 steps, through Inghams), Multiquip Transport (2 steps, through Inghams), Lodestone Energy (2 steps, through Inghams), Coupa (2 steps, through Inghams), JD Refrigerated Transport (2 steps, through Inghams), Trina Solar (3 steps, through Inghams, then Lodestone Energy). A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
  "relies_on_it": [
   {
    "order": 1,
@@ -233,10 +233,10 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%2
   }
  ],
  "coverage": {
-  "links_held": 40,
-  "organisations": 40,
-  "current": 34,
-  "unclear": 5,
+  "links_held": 93,
+  "organisations": 93,
+  "current": 85,
+  "unclear": 7,
   "historical": 1
  }
 }
@@ -244,41 +244,56 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%2
 
 `map` in every dependency reply is `{"nodes": [{"id","type","name"}], "links": [{"from","to","relation","strength"}]}`, ready to draw. The whole list of links is [`miners/osuwon-footing/src/links.json`](../miners/osuwon-footing/src/links.json).
 
-### Who runs a container terminal, as of 2022 (`result.operates_at`)
-Inputs: `organisation` (a terminal operator or a capital city port). An operator gets its ports, a port gets its operators; anything else gets an empty list.
-
-It is a field of its own. **It is not a supplier or customer link:** it never appears in `relies_on_it`, `sells_to_it` or `map`, and no chain passes through it. It is how things stood **as of 2022**; operators, owners and terminals may have changed since.
+### A second and third step
+`depth` is 3 unless you ask for less. Each entry has `order` (1 to 3) and `path`, one recorded link for each step, with its quote, URL, document date and status. To draw a chain, follow `path` from the organisation you asked about outwards.
 
 ```
-GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Port%20of%20Melbourne
+GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths
 ```
-`operates_at` is cut to two of its 3 entries below.
 ```json
 {
- "operates_at": [
+ "order": 3,
+ "organisation": "Trina Solar",
+ "path": [
   {
-   "operator": "DP World Australia",
-   "port": "Port of Melbourne",
-   "city": "Melbourne",
-   "quote": "DP World Australia operates terminals in Brisbane, Sydney, Melbourne and Fremantle, as well as DP World Logistics and AWH warehousing.",
-   "as_of": "2022",
-   "source_url": "https://assets.pc.gov.au/inquiries/completed/maritime-logistics/report/maritime-logistics.pdf"
+   "reads": "Inghams sells to Woolworths Group",
+   "supplies": "poultry",
+   "document_date": "2025-08-22",
+   "status": "current",
+   "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf"
   },
   {
-   "operator": "Patrick Terminals",
-   "port": "Port of Melbourne",
-   "city": "Melbourne",
-   "quote": "Patrick Terminals is an Australian based business with terminals in Brisbane, Sydney, Melbourne and Fremantle.",
-   "as_of": "2022",
-   "source_url": "https://assets.pc.gov.au/inquiries/completed/maritime-logistics/report/maritime-logistics.pdf"
+   "reads": "Lodestone Energy sells to Inghams",
+   "supplies": "renewable electricity for New Zealand-operated sites",
+   "document_date": "2026-05-19",
+   "status": "current",
+   "source_url": "https://inghams.com.au/lodestone-energy-partnership-expands-across-the-nz-grower-network/"
+  },
+  {
+   "reads": "Trina Solar sells to Lodestone Energy",
+   "supplies": "solar panels for a solar farm being built in Hawke's Bay",
+   "document_date": "2026-06-03",
+   "status": "current",
+   "source_url": "https://lodestone.co.nz/construction-set-to-begin-on-hawkes-bays-first-utility-scale-solar-farm/"
   }
- ],
- "relies_on_it": [],
- "sells_to_it": []
+ ]
 }
 ```
 
-**Anthony** (Countersign) collected the sentences. Source: Productivity Commission 2022, *Lifting productivity at Australia's container ports*, Inquiry report no. 99. © Commonwealth of Australia 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sentences are quoted unchanged; the fields around them are ours, and the Commission does not endorse this use.
+That chain is a true chain of supply statements, not one of goods: Lodestone Energy supplies Inghams' **New Zealand** sites, so it says nothing about what reaches Woolworths in Australia. Read `supplies` on every step before drawing a conclusion from a chain.
+
+What each name returns today:
+
+| `organisation` | Relies on it | Sells to it | Longest chain (steps) |
+|---|---|---|---|
+| `Woolworths` | 1 | 14 | 3 |
+| `Inghams` | 20 | 8 | 2 |
+| `Coles` | 0 | 15 | 1 |
+| `Metcash` | 14 | 12 | 3 |
+
+- `status` is `current`, `unclear` or `historical`. A historical link is never followed; it is listed in `ended_links_not_followed`. An unclear one is followed and keeps its mark: decide for yourself whether to draw it.
+- A name is matched exactly or by a listed alias (`Woolworths`, `Coles`, `Inghams`). A name that is not held is answered with `recognised: false`, which means unknown, not no dependency.
+- To take everything at once, [`cascade-pack.json`](cascade-pack.json) has `links`, every link held with its quote and URL, and `records`, the three incidents with Woolworths' second and third steps (`order`, `through`). The same as tables: [`cascade-pack.md`](cascade-pack.md).
 
 ### Rewind: what could have been seen before an incident
 Inputs: `incident`, `as_of` (a date; only what was published by then is shown). Saved results only; an unknown incident gets "not available".
@@ -330,13 +345,13 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?incident=woolworths-2026-
 ```
 ```json
 {
- "reason": "Woolworths, December 2026. Not blind. These links were collected after the attack; the documents were published before it. As of 2026-12-04, documents already public recorded these relying on Woolworths Group: 1 (Endeavour Group); and selling to it: 5 (RELEX Solutions, Pine Labs, KNAPP, Inghams, Google Cloud). Reported afterwards: Endeavour Group (affected systems, 2026-12-10); Inghams (an earnings estimate, 2026-12-15). No later report was found for RELEX Solutions, Pine Labs, KNAPP, Google Cloud: unknown. No accuracy score.",
+ "reason": "Woolworths, December 2026. Not blind. These links were collected after the attack; the documents were published before it. As of 2026-12-04, documents already public recorded these relying on Woolworths Group: 1 (Endeavour Group); and selling to it: 6 (RELEX Solutions, Pine Labs, KNAPP, Inghams, Google Cloud, Americold). Reported afterwards: Endeavour Group (affected systems, 2026-12-10); Inghams (an earnings estimate, 2026-12-15). No later report was found for RELEX Solutions, Pine Labs, KNAPP, Google Cloud, Americold: unknown. No accuracy score.",
  "label": "Not blind. These links were collected after the attack; the documents were published before it.",
  "scored": false
 }
 ```
 
-**Limits.** Public DNS shows only part of what an organisation uses. The link list holds 40 links and is far from complete: a missing link does not mean no dependency. A chain of links does not show that a problem passes along it. An effect is `unknown` unless a source states one. Names are matched exactly or by a listed alias. 30 requests a minute.
+**Limits.** Public DNS shows only part of what an organisation uses. The link list holds 93 links and is far from complete: a missing link does not mean no dependency. A chain of links does not show that a problem passes along it. An effect is `unknown` unless a source states one. Names are matched exactly or by a listed alias. 30 requests a minute.
 
 ## Threat: is a domain or address listed
 `https://osuwon-threat.ace-won.workers.dev/threat` · input `indicator` (IPv4, domain, URL, file hash or CVE id) · Telegraph id 6719.

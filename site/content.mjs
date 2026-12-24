@@ -97,9 +97,9 @@ export const MINERS = [
     differs: "Other miners on this Intent return the records. Osuwon Footing also says which of them several organisations share, shows the record behind each claim with its time to live, and keeps public-DNS findings apart from disclosed supplier links.",
     evidence: ["evidence/footing.md", "How it was checked"],
   },
-  // Built on 24 December and not registered: no number, no ranking, nothing from the node.
+  // Built and registered on 24 December, with the numbers the node gave. Their state is read from the node like the others.
   {
-    key: "registry", name: "Registry", intent: "CORPORATE_REGISTRY_LOOKUP_GENERAL", ai: false, path: "/registry", param: "company",
+    key: "registry", name: "Registry", id: 7088, intent: "CORPORATE_REGISTRY_LOOKUP_GENERAL", ai: false, path: "/registry", param: "company",
     does: "Looks a company up in GLEIF’s identifier records: legal name, LEI, register number, jurisdiction, address and whether it is active.",
     sources: [["GLEIF LEI records API", "CC0 1.0"]],
     limits: ["Only organisations that hold a Legal Entity Identifier. Not being there does not mean a company does not exist.", "An index of identifiers, not the company register: no directors or owners.", "A similar name is only listed, and two live companies of one name are not chosen between.", "A lapsed record may be out of date."],
@@ -108,7 +108,7 @@ export const MINERS = [
     evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
   },
   {
-    key: "almanac", name: "Almanac", intent: "WEATHER_CHECK_TEMPERATURE", ai: false, path: "/almanac", param: "location",
+    key: "almanac", name: "Almanac", id: 7089, intent: "WEATHER_CHECK_TEMPERATURE", ai: false, path: "/almanac", param: "location",
     does: "Gives the air temperature now for a city or a pair of coordinates, with the hour it is for.",
     sources: [["MET Norway, Locationforecast 2.0", "CC BY 4.0; data from The Norwegian Meteorological Institute"], ["Photon place search", "OpenStreetMap data, ODbL 1.0, © OpenStreetMap contributors"]],
     limits: ["A forecast model’s value, not a weather station reading.", "Where several places share a name, the best known is used and the others are listed.", "A country or state is not answered: name a city."],
@@ -117,7 +117,7 @@ export const MINERS = [
     evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
   },
   {
-    key: "citation", name: "Citation", intent: "ACADEMIC_SEARCH_GENERAL", ai: false, path: "/citation", param: "query",
+    key: "citation", name: "Citation", id: 7118, intent: "ACADEMIC_SEARCH_GENERAL", ai: false, path: "/citation", param: "query",
     does: "Finds papers on a topic or by title, or looks up a DOI or arXiv id, with titles and DOIs exactly as the sources give them, and marks retractions.",
     sources: [["Crossref REST API, with Retraction Watch notices", "Bibliographic facts, free to reuse"], ["arXiv API", "Metadata CC0 1.0. Thank you to arXiv for use of its open access interoperability."], ["DataCite REST API", "CC0 1.0"], ["doi.org resolver", "Public DOI resolution"]],
     limits: ["A new topic search can take 5 to 10 seconds; a lookup about one.", "Relevance is judged by the words of the title; no paper is read.", "Only works with a DOI in Crossref, or on arXiv. “Not marked retracted” is not “sound”."],
@@ -126,7 +126,7 @@ export const MINERS = [
     evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
   },
   {
-    key: "mailguard", name: "Mailguard", intent: "EMAIL_SECURITY_GENERAL", ai: false, path: "/mailguard", param: "domain",
+    key: "mailguard", name: "Mailguard", id: 7090, intent: "EMAIL_SECURITY_GENERAL", ai: false, path: "/mailguard", param: "domain",
     does: "Reads an email domain’s SPF, DMARC and MX records and says what they ask a receiver to do.",
     sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them"]],
     limits: ["DKIM cannot be checked without the sender’s selector.", "SPF includes are not followed.", "What a policy asks is not what every receiver does."],

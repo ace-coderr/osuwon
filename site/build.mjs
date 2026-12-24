@@ -45,7 +45,7 @@ const poolTotal = states.reduce((n, p) => n + p.states.reduce((a, [, c]) => a + 
 const poolEligible = count(states, "eligible");
 const poolAdmitted = count(states, "admitted");
 
-const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for evaluation", deregistered: "Withdrawn" };
+const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for validation", deregistered: "Withdrawn" };
 const chip = (m) => m.id
   ? `<span class="status s-${m.node.status}" data-status="${m.id}"${m.parked ? " data-parked" : ""}>${m.parked && m.node.status === "rejected" ? "Rejected, parked" : WORDS[m.node.status] ?? esc(m.node.status)}</span>`
   : m.submitted
@@ -333,7 +333,7 @@ page("404.html", { title: "Page not found: Osuwon", description: "This page does
 // ---------- rewind
 if (REWIND) {
   const cases = Object.entries(CASES).map(([id, found]) => [id, found, linkCase(id, found, found.cutoff.slice(0, 10)).rewind]);
-  page("rewind/", rewindPage({ incidents: REWINDS, cases, still: JSON.parse(read("site/data/still-there.json")) }, { esc, link, table, section, head }));
+  page("rewind/", rewindPage({ incidents: REWINDS, cases, still: JSON.parse(read("site/data/still-there.json")), price: JSON.parse(read("site/data/wow-price.json")) }, { esc, link, table, section, head }));
 }
 
 // ---------- files

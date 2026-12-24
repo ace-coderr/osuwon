@@ -1,0 +1,35 @@
+// A registered miner.yaml is pinned: the node holds its hash at the file's public address, so no byte of it may change.
+// Fix behaviour in code instead. These hashes are the ones the node held on 24 December 2026.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+
+const REGISTERED = {
+  "osuwon-almanac": [7089, "d8595fb8e865b1713c3a2c8255cbd2ddcb0e1b5fef91daaf57ffb08ad7ffe2ab"],
+  "osuwon-cert": [6896, "eb97bb73c6bc059744098594e4968300fd7c5c4c55cb8f08f48c73d20914203b"],
+  "osuwon-citation": [7118, "865ba88a33226b87ab7a38c7694d515af0652b508a40b5583914b102b3f47927"],
+  "osuwon-classify": [6717, "da47c858ff208945ee1b6732c8f7c741c8c55cc2458e8c7f6877d6be152543fe"],
+  "osuwon-covenant": [6718, "c886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa"],
+  "osuwon-cve": [6665, "cb99bd08632a54818232dce868c5ebefe53f9ddef31751d81a28df2de9b7831a"],
+  "osuwon-extract": [6716, "0947719373539d85c2b7d1171cfaab932dc9181891ffaee45ac2032340e43a35"],
+  "osuwon-footing": [7039, "9d3f01531a11e5655c38dcb04d4a83743fc0aaa04167340fec7dc48de91b9270"],
+  "osuwon-krona": [6897, "466d691420398ccdda1ef78e2bc984104c63c6fb45464939d250e4d210f4a130"],
+  "osuwon-mailguard": [7090, "5886efcf1da5fc1de7ae2759cfc01a45d7bd37548a9c36a0a1926a4c0a11cf5e"],
+  "osuwon-registry": [7088, "d189a87f60f4ee014d4e4d69dd1e9dd73f99501b2f0592146e964909ec0804ad"],
+  "osuwon-threat": [6719, "9b32598a99a1f9bd2e621d51fe5c0247556026eec3ecdebd3fb145689ef0605f"],
+  "osuwon-url": [6720, "b3ac63f2e5f10351d5f7b2ca8c7ef577da3180241390c34f36c84cf6d676ebbd"],
+};
+const miners = new URL("../../miners/", import.meta.url);
+
+for (const [name, [registration, hash]] of Object.entries(REGISTERED)) {
+  test(`${name}/miner.yaml is the file registered as ${registration}`, () => {
+    const bytes = readFileSync(new URL(`${name}/miner.yaml`, miners));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), hash, "a registered miner.yaml has changed: restore it and change the code instead");
+  });
+}
+
+test("every miner.yaml here is on the frozen list", () => {
+  const found = readdirSync(miners).filter((name) => existsSync(new URL(`${name}/miner.yaml`, miners)));
+  assert.deepEqual(found.filter((name) => !(name in REGISTERED)), []);
+});

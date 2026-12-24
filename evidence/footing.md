@@ -19,7 +19,7 @@ Expected answers were written and committed before the first run (`tools/footing
 The first run named no wrong provider (`blind-first-22dec.json`). The remaining misses in those runs were AI vendors' verification records. Those vendors were added to the provider list afterwards; the scores above are left as they were measured.
 
 ## Disclosed links
-36 links: 22 government contract notices, 10 official statements, 2 annual reports, 2 supplier pages. 31 current, 4 unclear, 1 historical.
+As first published (the list has grown since: 93 links on 24 December, in links.json). 36 links: 22 government contract notices, 10 official statements, 2 annual reports, 2 supplier pages. 31 current, 4 unclear, 1 historical.
 
 | Organisation | Its recorded suppliers | Recorded as supplying |
 |---|---|---|

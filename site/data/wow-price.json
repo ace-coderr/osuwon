@@ -1,0 +1,27 @@
+{
+ "about": "One paid call through the Telegraph MCP server, kept as answered. It is the price when asked: the miner gives no past prices.",
+ "miner": {
+  "registration": 7052,
+  "slug": "truvian-asx-price",
+  "name": "Truvian ASX Share Price",
+  "by": "MrNetwork"
+ },
+ "call": {
+  "endpoint": "/price",
+  "ticker": "WOW",
+  "asked_at": "2026-12-24T17:48:48Z",
+  "cost_usdc": 0.01,
+  "epoch": 267,
+  "receipt_hash": "0xa13e69fe086294460d52e3c726527a455a735f833e822ee2183309f36944c984",
+  "signal_hash": "0x81bb3c6f94e5ada506d87bedaeca3faf6db0d1030dca87919f85fa4b8486834e"
+ },
+ "answer": {
+  "asx_code": "WOW",
+  "company": "WOOLWORTHS GROUP LIMITED",
+  "price_aud": 36.6,
+  "previous_close_aud": 36.49,
+  "day_change_pct": 0.3,
+  "closing_date": "2026-12-24",
+  "market_status": "closed"
+ }
+}

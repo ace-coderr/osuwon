@@ -314,8 +314,16 @@ test("an organisation on both sides is listed in both, each with its own path", 
 test("Woolworths shows who relies on it and who sells to it", () => {
   const r = impact("Woolworths Group");
   assert.deepEqual(r.relies_on_it.map((d) => d.organisation), ["Endeavour Group"]);
-  assert.deepEqual(r.sells_to_it.map((d) => d.organisation).sort(), ["Google Cloud", "Inghams", "KNAPP", "Pine Labs", "RELEX Solutions"]);
+  assert.deepEqual(r.sells_to_it.filter((d) => d.order === 1).map((d) => d.organisation).sort(), ["Americold", "Google Cloud", "Inghams", "KNAPP", "Pine Labs", "RELEX Solutions"]);
   assert.match(r.reason, /Inghams \(poultry\)/);
+});
+
+test("Woolworths has a third step, each step a recorded link, and nothing is visited twice", () => {
+  const r = impact("Woolworths Group");
+  const third = r.sells_to_it.find((d) => d.order === 3)!;
+  assert.deepEqual(third.path.map((p) => p.reads), ["Inghams sells to Woolworths Group", "Lodestone Energy sells to Inghams", "Trina Solar sells to Lodestone Energy"]);
+  for (const list of [r.relies_on_it, r.sells_to_it]) assert.equal(new Set(list.map((d) => d.organisation)).size, list.length);
+  assert.ok(r.sells_to_it.every((d) => d.organisation !== "Woolworths Group" && d.effect === "unknown"));
 });
 
 test("an unknown or merely similar name is not matched", () => {
@@ -428,8 +436,8 @@ test("the Woolworths case is labelled, unscored, and shows the links with no lat
   assert.match(r.reason, /^Woolworths, December 2026\. Not blind\./);
   assert.equal(r.rewind.as_of, "2026-12-04");
   const all = [...r.rewind.relies_on_it, ...r.rewind.sells_to_it];
-  assert.equal(all.length, 6);
-  assert.deepEqual(all.filter((x) => x.reported_later === "unknown").map((x) => x.organisation).sort(), ["Google Cloud", "KNAPP", "Pine Labs", "RELEX Solutions"]);
+  assert.equal(all.length, 7);
+  assert.deepEqual(all.filter((x) => x.reported_later === "unknown").map((x) => x.organisation).sort(), ["Americold", "Google Cloud", "KNAPP", "Pine Labs", "RELEX Solutions"]);
   assert.ok(all.every((x) => x.document_date! < "2026-12-04" && x.quote && x.source_url));
   assert.equal(r.rewind.relies_on_it[0].document_date, "2026-08-24");
   assert.equal(r.rewind.sells_to_it.find((x) => x.organisation === "Inghams")!.document_date, "2025-08-22");

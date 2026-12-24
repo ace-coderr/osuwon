@@ -55,7 +55,7 @@ ${section("How to check it", `<ul class="plain"><li>${link(incident.rules, "Rule
 }
 
 /** The unscored case: recorded links published before the attack, and what each company reported afterwards. */
-function linked(id, found, result, { esc, link, table, section }) {
+function linked(id, found, result, { esc, link, table, section }, price) {
   const cutoff = found.cutoff.slice(0, 10);
   const rows = [...result.relies_on_it, ...result.sells_to_it];
   const first = "2025-01-01";
@@ -69,6 +69,7 @@ function linked(id, found, result, { esc, link, table, section }) {
   const c = result.disrupted_company_reported;
   return `<div data-case id="woolworths">
 ${section(`${esc(found.name)}: not scored`, `<p><strong>${esc(found.label)}</strong></p><p>Recorded links whose documents were public before the attack, and what each company reported afterwards. No accuracy score is given.</p>${slider("asof-woolworths", first, last)}${table(["Link", "What is supplied", "Published before", "Reported afterwards"], cells, { cls: "answers" })}<p class="note">${esc(found.cutoff_basis)} A link does not show that a disruption reaches the other side.</p>`)}
+${price ? section("Share price, as context", `<p>Asked on ${long(price.call.asked_at.slice(0, 10))} for ${esc(price.answer.asx_code)}, MrNetwork's ${esc(price.miner.name)} miner (Telegraph ${price.miner.registration}) answered <strong>A$${price.answer.price_aud.toFixed(2)}</strong>: the closing price on ${long(price.answer.closing_date)}, ${price.answer.day_change_pct >= 0 ? "up" : "down"} ${Math.abs(price.answer.day_change_pct).toFixed(2)}% from A$${price.answer.previous_close_aud.toFixed(2)} at the close before.</p><p><strong>This is not the price on the day of the attack.</strong> The miner gives the current price only, so it says nothing about how the shares moved then. A price move would not by itself show what caused it.</p><p class="note">Paid ${price.call.cost_usdc} test USDC in epoch ${price.call.epoch}. Receipt<code class="hash">${price.call.receipt_hash}</code></p>`) : ""}
 ${section("Sales and earnings, kept apart", `<p><strong>Sales, reported by ${esc(c.by)}:</strong> “${esc(c.quote)}” ${link(c.url, "Announcement")}, ${long(c.date)}.${c.also_listed ? ` MrNetwork's Truvian Filings (Telegraph miner 6479) also lists a Woolworths announcement of that date, titled “${esc(c.also_listed.title)}” (read ${long(c.also_listed.read)}). That confirms ${esc(c.also_listed.confirms)}.` : ""}</p><p><strong>Earnings, estimated by Inghams:</strong> the quotation is in the table above. The two are different measures, from different companies, and are not added or compared.</p><p class="note">Ask the miner<code class="hash">/footing?incident=${id}</code></p>`)}
 </div>`;
 }
@@ -82,7 +83,7 @@ function together(incidents, { esc, section }) {
   return section("The blind tests together", `<p><strong>${found} of ${confirmed} confirmed shops found across ${incidents.length === 2 ? "two" : incidents.length} incidents${confirmed < 10 ? "; still too few to judge" : ""}.</strong></p>${misses.length ? `<ul class="plain">${misses.join("")}</ul>` : ""}`, "together");
 }
 
-export function rewindPage({ incidents, cases, still }, helpers) {
+export function rewindPage({ incidents, cases, still, price }, helpers) {
   const { head, link } = helpers;
   return {
     title: "Rewind: what could have been seen before an incident",
@@ -92,6 +93,6 @@ export function rewindPage({ incidents, cases, still }, helpers) {
 <nav class="wrap onpage" aria-label="On this page">${incidents.map(([, i]) => `<a href="#${i.supplier.toLowerCase()}">${helpers.esc(i.supplier)}, scored</a>`).join("")}<a href="#woolworths">Woolworths, not scored</a></nav>
 ${together(incidents, helpers)}
 ${incidents.map(([id, incident]) => scored(id, incident, helpers, still)).join("\n")}
-${cases.map(([id, found, result]) => linked(id, found, result, helpers)).join("\n")}`,
+${cases.map(([id, found, result]) => linked(id, found, result, helpers, price)).join("\n")}`,
   };
 }

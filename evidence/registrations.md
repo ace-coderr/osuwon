@@ -11,3 +11,17 @@ a per-intent `state`, `reason` and `decided_at`.
 | 6716 | osuwon-extract | **active (LIVE)** | approved, routable true, attempts 1 | passed 4 of 5 graded questions; needed 3 | 2026-12-21T07:11:26Z |
 
 Raw responses: `evidence/registration-6665.json`, `evidence/registration-6716.json`.
+
+## 24 December 2026: five later registrations, read about 17:00 UTC
+
+Same endpoint. A rank is not given here: it changes every epoch.
+
+| Registration | Miner | activation_status | Intent state | Reason (as returned) | decided_at |
+|---|---|---|---|---|---|
+| 7039 | osuwon-footing | **active (LIVE)** | inconclusive, routable true, attempts 1 | made routable without a graded question (grade_error) | 2026-12-24T02:22:45Z |
+| 7088 | osuwon-registry | pending | queued (position 58), routable false | none yet | none yet |
+| 7089 | osuwon-almanac | **active (LIVE)** | approved, routable true, attempts 1 | passed 3 of 3 graded questions; needed 2 | 2026-12-24T11:46:17Z |
+| 7090 | osuwon-mailguard | pending | queued (position 62), routable false | none yet | none yet |
+| 7118 | osuwon-citation | pending | queued (position 96), routable false | none yet | none yet |
+
+The `miner.yaml` hash the node holds for each matches the file in this repository.

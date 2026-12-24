@@ -69,7 +69,7 @@
   });
 
   const NODE = "https://devnode.telegraphprotocol.com/api/miners/", BASE = "/osuwon/";
-  const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for evaluation", deregistered: "Withdrawn" };
+  const WORDS = { active: "Live", rejected: "Rejected by the node", pending: "Registered, waiting for validation", deregistered: "Withdrawn" };
   // The rank, from the node's table of the epoch now running. An Intent not yet ranked in it keeps the reading the page was
   // built with, which says its epoch and date.
   const ranks = $("[data-rank]");

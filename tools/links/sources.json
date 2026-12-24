@@ -1,5 +1,5 @@
 {
-  "read": "2026-12-23",
+  "read": "2026-12-24",
   "hosts": {
     "api.tenders.gov.au": { "terms": "https://creativecommons.org/licenses/by/3.0/au/", "note": "Documented public API of the Department of Finance; the data states CC BY 3.0 AU." },
     "www.relexsolutions.com": { "terms": "https://www.relexsolutions.com/policy/terms-of-use-website/", "note": "No clause on automated access found." },
@@ -15,7 +15,16 @@
     "cloud.google.com": { "terms": "https://policies.google.com/terms", "note": "Forbids automated access only against robots.txt, which is followed." },
     "www.mirakl.com": { "terms": "https://www.mirakl.com/terms-of-service/", "note": "No clause on automated access found." },
     "www.googlecloudpresscorner.com": { "terms": "https://policies.google.com/terms", "note": "Forbids automated access only against robots.txt, which is followed." },
-    "www.nab.com.au": { "terms": "https://www.nab.com.au/common/website-disclaimer", "note": "No clause on automated access found. It limits reproduction; only a short quoted phrase is kept." }
+    "www.nab.com.au": { "terms": "https://www.nab.com.au/common/website-disclaimer", "note": "No clause on automated access found. It limits reproduction; only a short quoted phrase is kept." },
+    "www.colesgroup.com.au": { "terms": "https://www.colesgroup.com.au/public/?page=terms---conditions", "note": "No clause on automated access found." },
+    "newsroom.colesgroup.com.au": { "terms": "https://www.colesgroup.com.au/public/?page=terms---conditions", "note": "Coles Group's newsroom. No clause on automated access found." },
+    "www.ocadogroup.com": { "terms": "https://www.ocadogroup.com/about-us/terms-of-use", "note": "No clause on automated access found." },
+    "ir.coveo.com": { "terms": null, "note": "Its robots.txt allows the path. No terms page was found." },
+    "lodestone.co.nz": { "terms": "https://lodestone.co.nz/terms/", "note": "No clause on automated access found." },
+    "www.endeavourgroup.com.au": { "terms": "https://www.endeavourgroup.com.au/terms-conditions", "note": "No clause on automated access found." },
+    "www.metcash.com": { "terms": "https://www.metcash.com/legal/", "note": "No clause on automated access found. Its robots.txt asks for ten seconds between requests." },
+    "axima.com.au": { "terms": null, "note": "Its robots.txt allows the path. No terms page was found." },
+    "www.americold.com": { "terms": "https://www.americold.com/terms-of-use/", "note": "No clause on automated access found. Its robots.txt asks for ten seconds between requests." }
   },
   "not_used": {
     "www.dpworld.com": "Terms bar commercial use of page content without a licence, so its pages are not quoted. Their statements that it runs a terminal at four ports would also not be supplier and customer links: a port is not shown to be its customer.",
@@ -30,6 +39,12 @@
     "www.woolworthsgroup.com.au": "Refuses scripted access.",
     "news.nab.com.au": "Refuses scripted access.",
     "www.bunnings.com.au": "Shows a bot check; not worked around.",
-    "investors.inghams.com.au": "robots.txt disallows its files."
+    "investors.inghams.com.au": "robots.txt disallows its files.",
+    "kathmandu001.cdn.prismic.io": "Its robots.txt disallows PDF files, so KMD Brands' reports are not quoted.",
+    "www.mcdonalds.com": "Refuses automated reading (403).",
+    "www.mcdonalds.com.au": "Refuses automated reading (403).",
+    "witron.de": "Its news pages answer with a bot check.",
+    "www.uber.com": "Refuses automated reading (406).",
+    "www.defence.gov.au": "Drops automated requests, so the contract register is quoted instead."
   }
 }

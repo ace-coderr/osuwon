@@ -85,6 +85,41 @@
   "https://www.marketindex.com.au/asx/wow/announcements/further-update-on-criminal-cyber-incidents-2A1717344": {
    "published": "2026-12-16",
    "basis": "the date on the announcement; read on 24 December from a copy of the ASX filing (ASX 2A1717344) saved by hand, as the site refuses automated requests"
+  },
+  "https://inghams.com.au/the-foundation-of-every-bird-our-genetics-partnership-with-aviagen/": {
+   "published": "2026-10-20",
+   "basis": "the date in the page's own metadata"
+  },
+  "https://inghams.com.au/how-inghams-and-amcor-are-working-together-on-innovative-sustainable-packaging/": {
+   "published": "2026-09-03",
+   "basis": "the date in the page's own metadata"
+  },
+  "https://inghams.com.au/creating-mutual-value-through-partnerships-inghams-first-anz-supplier-day/": {
+   "published": "2026-06-23",
+   "basis": "the date in the page's own metadata"
+  },
+  "https://inghams.com.au/lodestone-energy-partnership-expands-across-the-nz-grower-network/": {
+   "published": "2026-05-19",
+   "basis": "the date in the page's own metadata"
+  },
+  "https://inghams.com.au/home/supplier/": {
+   "published": "2026-10-15",
+   "basis": "the page's last update in its own metadata",
+   "first_published": "2026-05-07"
+  },
+  "https://inghams.com.au/wp-content/uploads/2024/10/INGHAMS-GROUP-LIMITED-2024-ANNUAL-REPORT-FINAL-ASX-FILE.pdf": {
+   "published": "2024-10-08",
+   "basis": "the file's last-modified date, later than the date of the results",
+   "first_published": "2024-08-23"
+  },
+  "https://lodestone.co.nz/construction-set-to-begin-on-hawkes-bays-first-utility-scale-solar-farm/": {
+   "published": "2026-06-08",
+   "basis": "the page's last update in its own metadata",
+   "first_published": "2026-06-03"
+  },
+  "https://www.americold.com/news/blog/delivering-reliable-cold-chain-performance-across-apac/": {
+   "published": "2026-05-20",
+   "basis": "the date in the page's own metadata"
   }
  },
  "wording": {

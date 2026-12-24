@@ -60,7 +60,7 @@ test("no shop appears that is not confirmed", () => {
   for (const r of pack.records.filter((x) => x.incident in data.rewind.incidents)) assert.ok(confirmed.has(r.organisation), r.id);
   // Any web address anywhere in the pack is a confirmed shop, a supplier's host or a source.
   const hosts = new Set();
-  for (const r of all) {
+  for (const r of [...all, ...pack.links]) {
     for (const url of [r.source_url, r.archive?.page_url]) if (url) hosts.add(new URL(url).hostname.replace(/^www\./, ""));
     if (r.archive) hosts.add(r.archive.host);
   }

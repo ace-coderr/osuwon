@@ -33,12 +33,19 @@ url = get("url", "/url-scan?url=https://www.iana.org/help/example-domains")
 cert = get("cert", "/cert?host=nab.com.au")
 cve = get("cve", "/cve?cve_id=CVE-2021-44228")
 
+inghams = get("footing", "/footing?organisation=Inghams")
+coles = get("footing", "/footing?organisation=Coles")
+metcash = get("footing", "/footing?organisation=Metcash")
 org = out["result"]["outage"]["organisations"][0]
 def brief(d):
     return {"order": d["order"], "organisation": d["organisation"], "path": [p["reads"] for p in d["path"]], "effect": d["effect"], "proof": {k: d["path"][-1][k] for k in ("supplies", "source_url", "document_date", "status")}}
 
 exposed = {"reason": imp["result"]["reason"], "relies_on_it": [brief(d) for d in imp["result"]["relies_on_it"]], "sells_to_it": [brief(d) for d in imp["result"]["sells_to_it"][:2]]}
 cov = imp["result"]["coverage"]
+third = next(d for d in imp["result"]["sells_to_it"] if d["order"] == 3)
+sizes = [(n, len(d["result"]["relies_on_it"]), len(d["result"]["sells_to_it"]), max((x["order"] for x in d["result"]["relies_on_it"] + d["result"]["sells_to_it"]), default=0))
+         for n, d in (("Woolworths", imp), ("Inghams", inghams), ("Coles", coles), ("Metcash", metcash))]
+reach = "\n".join(f"| `{n}` | {r} | {t} | {o} |" for n, r, t, o in sizes)
 
 doc = f"""# Osuwon miners for a dependency tool
 
@@ -48,7 +55,7 @@ Written for builders of tools that map who depends on what, and what a disruptio
 
 ## Footing: shared providers, simulated outage, disclosed links
 
-`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039): live, not yet graded** (the node "could not be validated on our side within 24h0m0s (last cause: grade_error)"). We have called it once by name through Telegraph ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 13). Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
+`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039): live.** The node made it routable without a graded question ("could not be validated on our side within 24h0m0s (last cause: grade_error)"); the network has scored it since (epoch 266). We have called it once by name through Telegraph ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 13). Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
 
 ### A DNS record
 Inputs: `name`, `record_type`.
@@ -80,6 +87,22 @@ Two lists, never mixed: `relies_on_it` (who buys from the organisation, then who
 
 {block("footing", "/footing?organisation=Woolworths%20Group", {**exposed, "coverage": {k: cov[k] for k in ("links_held", "organisations", "current", "unclear", "historical")}})}
 `map` in every dependency reply is `{{"nodes": [{{"id","type","name"}}], "links": [{{"from","to","relation","strength"}}]}}`, ready to draw. The whole list of links is [`miners/osuwon-footing/src/links.json`](../miners/osuwon-footing/src/links.json).
+
+### A second and third step
+`depth` is 3 unless you ask for less. Each entry has `order` (1 to 3) and `path`, one recorded link for each step, with its quote, URL, document date and status. To draw a chain, follow `path` from the organisation you asked about outwards.
+
+{block("footing", "/footing?organisation=Woolworths", {"order": third["order"], "organisation": third["organisation"], "path": [{k: p[k] for k in ("reads", "supplies", "document_date", "status", "source_url")} for p in third["path"]]})}
+That chain is a true chain of supply statements, not one of goods: Lodestone Energy supplies Inghams' **New Zealand** sites, so it says nothing about what reaches Woolworths in Australia. Read `supplies` on every step before drawing a conclusion from a chain.
+
+What each name returns today:
+
+| `organisation` | Relies on it | Sells to it | Longest chain (steps) |
+|---|---|---|---|
+{reach}
+
+- `status` is `current`, `unclear` or `historical`. A historical link is never followed; it is listed in `ended_links_not_followed`. An unclear one is followed and keeps its mark: decide for yourself whether to draw it.
+- A name is matched exactly or by a listed alias (`Woolworths`, `Coles`, `Inghams`). A name that is not held is answered with `recognised: false`, which means unknown, not no dependency.
+- To take everything at once, [`cascade-pack.json`](cascade-pack.json) has `links`, every link held with its quote and URL, and `records`, the three incidents with Woolworths' second and third steps (`order`, `through`). The same as tables: [`cascade-pack.md`](cascade-pack.md).
 
 ### Rewind: what could have been seen before an incident
 Inputs: `incident`, `as_of` (a date; only what was published by then is shown). Saved results only; an unknown incident gets "not available".

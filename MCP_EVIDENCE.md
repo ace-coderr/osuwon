@@ -620,3 +620,18 @@ from their own Anjoman account and gave us permission to cite it (24 December). 
 node; its ledger lists amounts charged per account, not receipts. We do not have the answer they received.
 
 One call by one user. It shows that someone else paid to use the miner, not that anyone relies on it.
+
+## 16. Almanac once it was live, and another team's price miner (2026-12-24, epoch 267)
+
+Two calls about 17:49 UTC, $0.02 in all, both with `telegraph_ask_miner` calling the miner's own endpoint. Client Claude Code
+2.1.355 with the Telegraph MCP server 2.4.3 as its connector; the same wallet, escrow and node as section 9.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|
+| M1 | truvian-asx-price (7052), MrNetwork | STOCK_PRICE_ASX_EQUITY | `GET /price`, ticker `WOW` | A$36.60, the closing price of 24 December; previous close A$36.49. Four market data services listed, each at 36.60 | $0.01 | `0xa13e69fe086294460d52e3c726527a455a735f833e822ee2183309f36944c984` | `0x81bb3c6f94e5ada506d87bedaeca3faf6db0d1030dca87919f85fa4b8486834e` | 267 |
+| A1 | osuwon-almanac (7089) | WEATHER_CHECK_TEMPERATURE | `GET /almanac`, location `Melbourne` | 13.6 °C in Melbourne, Victoria, for 18:00 UTC, from MET Norway's forecast model and not a station reading; other places of that name listed | $0.01 | `0xdaea19310db8f7bb1e75f6698446f25731d2456a9e1bda76a1e4b306521fb21d` | `0xdc3b4ed02c95a4119ddf27e3c2abee817c0e20acb7e791dbd4bcc6efe2c6badf` | 267 |
+
+- M1 is shown on the [Rewind page](https://ace-coderr.github.io/osuwon/rewind/#woolworths) as context. It is the price when
+  asked: the miner gives no past prices, so it is not the price on the day of the incident. A price move would not by itself
+  show what caused it.
+- A1 is our own miner. The figure is a model's forecast for the hour and was not checked against a station reading.

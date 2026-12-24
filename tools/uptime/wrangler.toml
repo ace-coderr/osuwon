@@ -16,3 +16,7 @@ enabled = true
 binding = "UPTIME"
 database_name = "osuwon-budget"
 database_id = "28e7a0fb-62af-4477-971d-18bf64aaf61d"
+
+# Type check and all tests run before every deploy; a failure stops it.
+[build]
+command = "node ../../tools/deploy-gate.mjs"

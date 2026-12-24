@@ -48,7 +48,7 @@ Written for builders of tools that map who depends on what, and what a disruptio
 
 ## Footing: shared providers, simulated outage, disclosed links
 
-`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039), waiting for evaluation**, so there is no Telegraph call for it yet. Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
+`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039): live, not yet graded** (the node "could not be validated on our side within 24h0m0s (last cause: grade_error)"). We have called it once by name through Telegraph ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 13). Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
 
 ### A DNS record
 Inputs: `name`, `record_type`.

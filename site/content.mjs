@@ -99,11 +99,13 @@ export const MINERS = [
   },
 ];
 
-/** The exact arguments of paid calls we made through the MCP on 22 December 2026 (receipts on the Evidence page). */
+/** The exact arguments of paid calls we made through the MCP from 22 to 24 December 2026 (receipts on the Evidence page). */
 export const MCP_CALLS = [
   { miner: "osuwon-threat", intent: "THREAT_INTELLIGENCE_INDICATOR", params: { indicator: "185.220.101.4" } },
   { miner: "osuwon-url", intent: "URL_SCAN_VERDICT", params: { url: "https://example.com/" } },
   { miner: "osuwon-extract", intent: "CONTENT_EXTRACTION_GENERAL", params: { content: "INVOICE\nHarbour Freight Ltd\nInvoice No: HF-20931\nDate: 12 December 2026\nBill to: Kestrel Foods Ltd\nSubtotal GBP 1,850.00\nVAT GBP 370.00\nTotal Due GBP 2,220.00\nDue date: 11 January 2027", fields: "invoice number, vendor, total, due date" } },
+  { miner: "osuwon-krona", intent: "FX_NOW_SEK", question: "What did one US dollar come to in Swedish kronor at the last central bank fixing, and does the European Central Bank's figure back it up?" },
+  { miner: "osuwon-footing", endpoint: "/footing", method: "GET", payload: { organisation: "Woolworths Group", depth: 2 } },
 ];
 
 /** What the node decided about each registration, oldest first. Sources: evidence/registrations.md, diagnosis-6718-6665.md, cve-6665-attempt3.md, yaml-schema-rule.md. */

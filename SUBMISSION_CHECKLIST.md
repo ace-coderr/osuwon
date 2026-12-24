@@ -2,34 +2,32 @@
 
 Written 2026-12-22 from [RULES.md](RULES.md), checked against the live [rules page](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules),
 [submission API](https://anjoman.ai/docs/using/hackathon-submission-api) and [Integrations page](https://anjoman.ai/dashboard/integrations) the same day.
-Node states, queue positions, ranks and pool counts below were read on 23 December about 08:24 UTC and will move. **Deadline: 1 January 2027, 23:59 UTC.**
+Miner states and ranks below were read on 24 December about 07:35 UTC and will move; pool counts the same. **Deadline: 1 January 2027, 23:59 UTC.**
 
 **Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
 
 ## Fix these first
 1. **Our pool rows and their answers were public** from 20 to 22 December and remain in git history. See "Disclosure" below. Judges exclude
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
-2. **6 of our 9 registrations are live.** Krona and Footing are registered, waiting for evaluation; CVE was rejected.
+2. **8 of our 9 registrations are live** (24 December). CVE was rejected and is parked. Footing is live, not yet graded.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and contact details are kept outside this repository.
-4. **Classify and Covenant have no graded question** (accepted as inconclusive). In epoch 256, 17 miners were ranked on Covenant's Intent and 15 scored 0,
-   ours among them; cause not established. [Classify](evidence/classify-score.md) also scored 0 in its first epoch (249) and 0.9964 in epoch 255.
-   A counted capability needs 24 of 35 on quality.
-5. **One Telegraph MCP call each is still needed** for the Krona and Footing drafts once they are live. Covenant and Cert have theirs
-   ([MCP_EVIDENCE.md](MCP_EVIDENCE.md) section 11).
+4. **Classify, Covenant and Footing have no graded question** (accepted as inconclusive). Covenant scored 0 in epoch 263, where the leader scored 0.93;
+   cause not established. [Classify](evidence/classify-score.md) scored 0 in its first epoch (249) and 0.97 in epoch 262. A counted capability needs 24 of 35 on quality.
+5. **Every live miner now has a Telegraph MCP call of ours** ([MCP_EVIDENCE.md](MCP_EVIDENCE.md)); Krona's and Footing's are in section 13.
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
 
 ### What can be counted
 | Miner | Registration | Intent | On the node | Node's test | Network rank and score | Counts today |
 |---|---|---|---|---|---|---|
-| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 3rd, 0.59 (epoch 255) | **yes** |
-| [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 3rd, 0.57 (epoch 255) | **yes** |
+| [url](miners/osuwon-url/SPEC.md) | 6720 | URL_SCAN_VERDICT | live | 3 of 3 | 3rd, 0.59 (epoch 263) | **yes** |
+| [extract](miners/osuwon-extract/SPEC.md) | 6716 | CONTENT_EXTRACTION_GENERAL | live | 4 of 5 | 5th, 0.80 (epoch 263) | **yes** |
 | [threat](miners/osuwon-threat/SPEC.md) | 6719 | THREAT_INTELLIGENCE_INDICATOR | live | 1 of 1 | 10th, 0.57 (epoch 249) | **yes** |
-| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 4th, 0.996 (epoch 255) | **yes, no graded question** |
-| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | live | **no question graded** (accepted as inconclusive) | **0** (epoch 256: 15 of 17 ranked miners scored 0) | **yes, no graded question** |
-| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | live | 1 of 1 | not ranked yet | **yes** |
-| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | registered, waiting for evaluation (queued at 361) | not asked | none | no |
-| [footing](miners/osuwon-footing/SPEC.md) | 7039 | DNS_RECORD_LOOKUP_GENERAL | registered, waiting for evaluation (queued at 293) | not asked | none | no |
+| [classify](miners/osuwon-classify/SPEC.md) | 6717 | TEXT_CLASSIFICATION_GENERAL | live | **no question graded** (accepted as inconclusive) | 8th, 0.97 (epoch 262) | **yes, no graded question** |
+| [covenant](miners/osuwon-covenant/SPEC.md) | 6718 | CONTRACT_OBLIGATION_AUDIT_GENERAL | live | **no question graded** (accepted as inconclusive) | 6th, **0** (epoch 263) | **yes, no graded question** |
+| [cert](miners/osuwon-cert/SPEC.md) | 6896 | SSL_VERIFICATION_CERT | live | 1 of 1 | 13th, 1.00 (epoch 263) | **yes** |
+| [krona](miners/osuwon-krona/SPEC.md) | 6897 | FX_NOW_SEK | live | 1 of 1 | 11th, 1.00 (epoch 263) | **yes** |
+| [footing](miners/osuwon-footing/SPEC.md) | 7039 | DNS_RECORD_LOOKUP_GENERAL | live, not yet graded | none graded (grade_error) | not ranked yet | **yes, no graded question** |
 | [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 12:40 UTC (third time on answers); **parked**, no resubmission | 1 of 2 | none | no |
 
 Rank and score come from `GET /api/miners` on the node. They are the network's figures, not the hackathon's scorecard.
@@ -39,7 +37,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 | Requirement | State | What we have | What is missing |
 |---|---|---|---|
 | Genuinely callable service for a canonical Intent | Have | [status page](https://ace-coderr.github.io/osuwon/), live Workers, registrations above | |
-| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the miners that use no model | One direct-call example, for Classify, in [limits](evidence/reviewer-limits.md), none for Extract or Covenant; no list of failure cases per miner for a reviewer; **paste the reviewer key into the private submission form** (never into the repository) |
+| Reviewers can test new inputs and failure cases | Partly | [Use it](https://ace-coderr.github.io/osuwon/use/) gives curl lines for the miners that use no model | The private drafts give one sample call and one error case per miner, and say the reviewer key is available on request; no fuller list of failure cases |
 | Quality, at least 24 of 35, on unseen inputs | Partly | Node tests above; our own cases, drafted with AI, in [tools/node-check](tools/node-check) | Our cases are not independent testing. Classify has no graded question |
 | Quality, availability and serving conditions stated | Partly | Limits in each SPEC and answer; rate limits in each YAML | Only `/health` since 22 December; no availability figure for real answers |
 | Sources, licences, reused components | Have | [LICENSES.md](LICENSES.md) | |
@@ -51,7 +49,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 |---|---|---|
 | Independently tested quality | 35 | Depends on the judges' own tests |
 | Reliability, uptime, capacity | 20 | **Weak**: an [uptime log](https://ace-coderr.github.io/osuwon/evidence/#uptime) of `/health` every 30 minutes starts on 22 December, taken from Cloudflare itself. [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
-| Coverage and consumer outcomes | 15 | Nine Intents built, six live |
+| Coverage and consumer outcomes | 15 | Nine Intents built, eight live |
 | Verified consumption through Telegraph | 10 | See below |
 | Cost, latency, serving economics | 10 | **Partly**: price and CPU time, no response-time summary |
 | Integration and documentation | 10 | Have: README, specs, schemas, site |
@@ -59,7 +57,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 Consumption points, once per entrant:
 | Point | State |
 |---|---|
-| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6, 8, 9 and 11 |
+| Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6, 8, 9, 11 and 13 |
 | Up to three independent consuming groups (3) | **Missing**: nobody else has used them |
 | Three distinct inputs (1) | Have: eight |
 | Use on two UTC dates (1) | Have for url, threat, extract and classify: 22 and 23 December (section 9) |
@@ -71,22 +69,22 @@ Consumption points, once per entrant:
 |---|---|---|
 | Installed from a platform on the Integrations page | Have | Claude Code, [section 6](MCP_EVIDENCE.md) |
 | Real mission-related request, result, client and version, network, receipt | Have for url, threat, extract, classify | Classify's calls of 22 December (section 8) came from our own small stdio client; section 9 repeats them from Claude Code |
-| The same for covenant, cert, krona and footing | Have for covenant and cert; **Missing** for krona and footing | Covenant and Cert: section 11. Krona and Footing: once live. CVE has none |
+| The same for covenant, cert, krona and footing | Have | Covenant and Cert: section 11. Krona and Footing: section 13. CVE has none |
 
 ### The entry form (one entry per registration, signed by the wallet that registered it, `0x935b…431e`)
 | Field | State | Value or gap |
 |---|---|---|
 | `contactName`, `contactEmail`, `discordUsername` | Have | kept outside this repository |
 | Anjoman account that has signed in once | **Unknown** | needed before any entry is accepted |
-| `projectName` | Partly | "Osuwon", if you agree |
+| `projectName` | Drafted | one name per miner ("Osuwon Krona: ..."), if you agree |
 | `githubUrl` (public) | Have | https://github.com/ace-coderr/osuwon |
 | `accessUrl` | Have | `https://osuwon-<name>.ace-won.workers.dev` |
-| `howToRun` | Partly | [README.md](README.md) covers tests, not how a reviewer calls each miner |
-| `evidence` | Partly | links exist; not written per miner |
-| `publicSummary` | **Missing** | |
-| `missions` (at least one) | Partly | suggestion: model-economy (threat, url, cert, cve), legal (covenant), business-commerce (extract, classify, footing), asset-management (krona) |
-| `details.pairs` | Partly | the table above; not written as an answer |
-| `details.mcp` | Partly | see MCP evidence |
+| `howToRun` | Drafted | one sample call and one error case per miner, in the private drafts |
+| `evidence` | Drafted | written per miner in the private drafts |
+| `publicSummary` | Drafted | per miner |
+| `missions` (at least one) | Drafted | one or two per miner; your choice to confirm |
+| `details.pairs` | Drafted | per miner, refreshed from the node |
+| `details.mcp` | Drafted | every draft carries at least one paid call with its receipt |
 | `demoUrl` | **Missing** | |
 
 Also asked by the rules: a complete contribution inventory (**Partly**: the README table, no single list), consent choices for public showcasing (**Missing**),

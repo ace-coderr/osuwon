@@ -554,3 +554,23 @@ node `devnode.telegraphprotocol.com`, the same wallet and escrow as section 6. W
 
 Used for the title and date only. It does not confirm the quoted sales figure, and the listing names asx.com.au as where it
 was read. The miner's registered YAML describes SEC EDGAR and UK Companies House only; this answer was about the ASX.
+
+## 13. Krona and Footing, on the day they became live (2026-12-24, epoch 263)
+
+The node made both live overnight: Krona after "passed 1 of 1 graded questions", Footing without a grade ("could not be
+validated on our side within 24h0m0s (last cause: grade_error)"), so Footing is live, not yet graded. One call to each at
+07:34 UTC, $0.02 in all. Tool `telegraph_ask_miner`; client Claude Code 2.1.355 with the Telegraph MCP server 2.4.3 as its
+connector; the same wallet, escrow and node as section 9, miners named by slug. K1 is a question in plain words, not one used in our tests or pool rows; F1 is a
+direct call.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Parse marks (`field_status`) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|---|
+| K1 | osuwon-krona (6897) | FX_NOW_SEK | question: `What did one US dollar come to in Swedish kronor at the last central bank fixing, and does the European Central Bank's figure back it up?` | `rate: 10.51086`. Full result also gives the date, 2026-12-23, and that the ECB figures of that day agree (0% apart) | rate `ok` | $0.01 | `0x38bc5354cf30340a8bcd4672a2de5da51508782f6cf4d82781bc4f8b1a6f675f` | `0x8ee6a9748f527762733bdcd96aa87b298df24508a710e4f8624cd3d15b30f9cb` | 263 |
+| F1 | osuwon-footing (7039) | DNS_RECORD_LOOKUP_GENERAL | organisation: `Woolworths Group`; depth: `2` (`GET /footing`) | Relies on it: Endeavour Group. Sells to it: RELEX Solutions, Pine Labs, KNAPP, Inghams, Google Cloud. Effect unknown for all six; no link two steps away is held | a direct call, so none | $0.01 | `0x00efbee932b917be5c15749b2ffbcb005649b1e8854654ccc21c298088d007ca` | `0x56af0b246d2ccb5a407701c7219b0a4f96d7f079c91591cdc9fcfe7f43617c20` | 263 |
+
+Checked the same day:
+- K1: the Riksbank's API gives 10.51086 for 23 December, and the ECB's file of that day gives 11.2235 SEK and 1.0678 USD to the
+  euro, which is 10.51086. The parsed answer carries the rate only, so the second half of the question, whether the ECB
+  backs it up, is answered in the full result and not in the parsed one.
+- F1: the six organisations are exactly those the published link list holds for Woolworths Group at two steps. This checks
+  the answer against our own list, not the list against the world.

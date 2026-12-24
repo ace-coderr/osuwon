@@ -1,12 +1,12 @@
 # Osuwon miners for a dependency tool
 
-Written for builders of tools that map who depends on what, and what a disruption could reach. Replies below were read from the live endpoints on 23 December 2026 and are cut to the fields named; each full reply also has `sources`, `limits`, `generated_at` and a `sha256` receipt. Browsers may call Footing directly (CORS).
+Written for builders of tools that map who depends on what, and what a disruption could reach. Replies below were read from the live endpoints on 24 December 2026 and are cut to the fields named; each full reply also has `sources`, `limits`, `generated_at` and a `sha256` receipt. Browsers may call Footing directly (CORS).
 
 **A dependency is possible exposure, not evidence of an attack, outage or loss.**
 
 ## Footing: shared providers, simulated outage, disclosed links
 
-`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039), waiting for evaluation**, so there is no Telegraph call for it yet. Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
+`https://osuwon-footing.ace-won.workers.dev/footing` (GET). **Registered on Telegraph (No. 7039): live, not yet graded** (the node "could not be validated on our side within 24h0m0s (last cause: grade_error)"). We have called it once by name through Telegraph ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 13). Its Telegraph question is the DNS record one; the dependency questions are extra parameters of the same endpoint.
 
 ### A DNS record
 Inputs: `name`, `record_type`.
@@ -20,8 +20,8 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
  "records": [
   "0 ."
  ],
- "ttl": 246,
- "read_at": "2026-12-23T21:16:08.331Z"
+ "ttl": 207,
+ "read_at": "2026-12-24T07:36:04.786Z"
 }
 ```
 
@@ -82,12 +82,12 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "unknown",
-    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.21.23.232 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 104.97.14.136 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
    },
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 619 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -117,11 +117,11 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
   {
    "hostname": "www.bunnings.com.au",
    "record_type": "A",
-   "record": "104.18.38.239",
+   "record": "172.64.149.17",
    "provider": "Cloudflare",
    "region": "edge",
    "range": {
-    "prefix": "104.16.0.0/13",
+    "prefix": "172.64.0.0/13",
     "service": "CLOUDFLARE",
     "region": null
    }
@@ -129,7 +129,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
   {
    "hostname": "www.bunnings.com.au",
    "record_type": "AAAA",
-   "record": "2a06:98c1:3101::6812:26ef",
+   "record": "2a06:98c1:3100::ac40:9511",
    "provider": "Cloudflare",
    "region": "edge",
    "range": {

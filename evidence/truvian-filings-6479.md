@@ -20,5 +20,8 @@ running session still held the failed start, so the call had still not been made
 
 **The paid call, 21:12 UTC.** Made once through the MCP, $0.01, and it succeeded: see section 12 of
 [MCP_EVIDENCE.md](../MCP_EVIDENCE.md). The case now cites it for the title and date of the 14 December notice, credited to
-MrNetwork. The match is by date and subject: of the four announcements listed for that day, only this one is about the cyber
-incidents, and the title in our own reading had not been recorded.
+MrNetwork. Of the four announcements listed for that day, only this one is about the cyber incidents.
+
+**Title compared, 24 December.** Our saved copy of the filing is headed "Woolworths Group provides further update on
+criminal cyber incidents". The listing's title is the same words without "Woolworths Group provides". So the two agree on
+subject and date, but not word for word.

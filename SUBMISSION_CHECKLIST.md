@@ -88,8 +88,8 @@ Consumption points, once per entrant:
 | `demoUrl` | **Missing** | |
 
 Also asked by the rules: a complete contribution inventory (**Partly**: the README table, no single list), consent choices for public showcasing (**Missing**),
-and progress on the mission's GitHub discussion (**Partly**: claimed and posted on 22 December on [mission #266](https://github.com/telegraphprotocol/bounties/issues/266#issuecomment-7956735768) and
-[mission #195](https://github.com/telegraphprotocol/bounties/issues/195#issuecomment-7956783976); the next `/progress` on each is due **25 December, 16:00 Lagos** (15:00 UTC), or the claim lapses).
+and progress on the mission's GitHub discussion (**Partly**: claimed on 22 December; `/progress` posted on 22 and 24 December on [mission #266](https://github.com/telegraphprotocol/bounties/issues/266#issuecomment-8027618882) and
+[mission #195](https://github.com/telegraphprotocol/bounties/issues/195#issuecomment-8027583912); the next on each is due **before 27 December, 10:00 Lagos** (09:00 UTC), or the claim lapses).
 
 ## Pool track (3 awards of $200; ranked by the count of distinct accepted items)
 

@@ -1,0 +1,265 @@
+{
+ "set": "set30.mjs",
+ "counts": {
+  "right": 15,
+  "unclear": 5,
+  "WRONG": 10
+ },
+ "rows": [
+  {
+   "id": "f01",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f02",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f03",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "collect: past due date, performance not stated, expected overdue",
+    "verdict Unclear, expected Non-compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f04",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f05",
+   "grade": "WRONG",
+   "wrong": [
+    "water: met, expected unclear",
+    "water: a report was attached (2026-11-04) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f06",
+   "grade": "WRONG",
+   "wrong": [
+    "print: met, expected unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f07",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f08",
+   "grade": "WRONG",
+   "wrong": [
+    "first: met, expected unclear",
+    "second: met, expected unclear",
+    "verdict Compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f09",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f10",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: partly met, expected met late"
+   ],
+   "unclear": [
+    "supply: open, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f11",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "certify: past due date, performance not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f12",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f13",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f14",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f15",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: done 2026-10-11, expected 2026-10-14",
+    "pay: due 2026-10-15, expected 2026-10-18"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f16",
+   "grade": "WRONG",
+   "wrong": [
+    "refund: partly met, expected overdue"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f17",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f18",
+   "grade": "WRONG",
+   "wrong": [
+    "first: partly met, expected met",
+    "second: partly met, expected overdue"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f19",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f20",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f21",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f22",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "sweep: open, expected overdue or partly met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f23",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f24",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f25",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f26",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "send: past due date, performance not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f27",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "feed: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f28",
+   "grade": "WRONG",
+   "wrong": [
+    "plough: met, expected unclear",
+    "plough: a report was attached (2026-10-20) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f29",
+   "grade": "WRONG",
+   "wrong": [
+    "1,000: met late, expected met",
+    "1,000: done 2026-08-15, expected 2026-06-01",
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "frame|fit|glaze: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f30",
+   "grade": "WRONG",
+   "wrong": [
+    "deliver: met, expected unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  }
+ ]
+}

@@ -27,14 +27,14 @@ export function splitSentences(text: string): Sentence[] {
   return out;
 }
 
-const HEADING = /^\W*(?:performance(?:\s+(?:record|history|notes?|log|report|to date))?|records?|facts?|status(?:\s+(?:update|report))?|delivery\s+(?:log|record|history)|payment\s+(?:history|record|log)|history|log|update|to date|so far|what happened|site\s+(?:diary|log))\s*[:—–]/i;
+const HEADING = /^\W*(?:performance(?:\s+(?:record|history|notes?|log|report|to date))?|records? of [\w ]{1,20}|records?|facts?|status(?:\s+(?:update|report))?|delivery\s+(?:log|record|history)|payment\s+(?:history|record|log)|history|log|update|to date|so far|what happened|site\s+(?:diary|log))\s*[:—–]/i;
 /** "May 2026" and "2 May" are dates, not the word "may". */
 const MONTH_MAY = /\b\d{1,2}(?:st|nd|rd|th)?\s+May\b|\bMay,?\s+\d{1,4}(?:st|nd|rd|th)?\b|\b(?:in|of|by|until|during|since)\s+May\b/g;
 const DUTY_MODAL = /\b(?:shall|must|will|should|may|might|can(?:not)?|agrees? to|undertakes? to|is to|are to|(?:is|are) (?:required|obliged) to)\b/i;
 const CONDITIONAL = /^\W*(?:\d{1,2}[.)]\s*)?(?:if|where|unless|once|when|whenever|in the event|provided that)\b/i;
 /** Words that state how things stand under the deal: "is payable", "are non-refundable". */
 const TERM_PRESENT = /\b(?:is|are)\s+(?:not\s+|only\s+)?(?:non-?refundable|refundable|due (?:on|within|at|by|in)|payable|required|deemed|entitled|liable|responsible|subject to|included|excluded|governed|limited|capped|binding|licensed|owned)\b/i;
-const PASSIVE = /\b(?:was|were|has been|have been|had been|has not been|have not been|had not been|has never been|have never been|is yet to be|are yet to be|wasn't|weren't|hasn't been|haven't been)\s+(?:\w+ly\s+|not\s+|never\s+|only\s+|all\s+|also\s+|both\s+)?(?:\w{2,}ed|paid|made|sent|built|done|given|held|met|shown|taken|begun|found|late|early|short|on time|in full)\b/i;
+const PASSIVE = /\b(?:was|were|has been|have been|had been|has not been|have not been|had not been|has never been|have never been|is yet to be|are yet to be|wasn't|weren't|hasn't been|haven't been)\s+(?:\w+ly\s+|not\s+|never\s+|only\s+|all\s+|also\s+|both\s+)?(?:\w{2,}ed|paid|made|sent|built|done|given|held|met|shown|taken|begun|found|late|early|short|on time|in full|shod|sewn|sown|flown|driven|fed|hung|dug|caught|cut|swept|mown|laid|drawn|written)\b/i;
 const STATE = /\b(?:is|are|remains?|still)\s+(?:\w+\s+){0,3}?(?:behind|in arrears|outstanding|unpaid|overdue|incomplete|undelivered|unfinished)\b/i;
 const GENERAL_STATE = /\b(?:any|sums?|amounts?|balances?)\b[^.]{0,30}\b(?:that|which)?\s*(?:is|are|remains?)\s+(?:outstanding|unpaid|overdue)/i;
 const NEGATIVE_PAST = /\b(?:did not|didn't|has not|have not|hasn't|haven't|never|failed to|has failed|refused to)\b/i;
@@ -49,6 +49,7 @@ function reportsWhatHappened(sentence: string): boolean {
   if (/^\W*(?:please|list|flag|summari[sz]e|audit|identify|extract|review|tell me)\b|\?\s*$/i.test(s)) return false;
   if (PASSIVE.test(s)) return true;
   if (/\b(?:at no (?:point|time)|on no occasion|not once)\b/i.test(s)) return true;
+  if (/\b(?:has|have|had) (?:still )?yet to\b|\bstill (?:has|have) not\b/i.test(s)) return true;
   if (/\b(?:was|were)\s+(?:[\w-]+\s+){0,3}?(?:short|late|early)\b|\b(?:was|were)\s+(?:shod|sewn|sown|flown|driven|fed|hung|dug|caught|cut|swept|mown|laid|drawn|written)\b/i.test(s)) return true;
   if (STATE.test(s) && !GENERAL_STATE.test(s)) return true;
   if (NEGATIVE_PAST.test(s) && PAST_VERB.test(s)) return true;
@@ -142,6 +143,7 @@ function ofDuty(duty: Duty, parties: string[]) {
   return {
     /** "install it": the thing is the one the duty before named. */
     pronoun: /^\s*(?:it|them)\b/i.test(rest),
+    words: roots(plain(`${duty.action} ${duty.wording}`)),
     bases,
     families,
     object: roots(rest.replace(/\b(?:invoice|payment|delivery)s?\b/gi, " "), skip),
@@ -175,6 +177,8 @@ function fit(act: Act, task: Task, vocabulary: Set<string>): number {
     if (mine === n) score += 2;
   }
   const amount = task.owed !== null && act.amounts.includes(task.owed);
+  // "The upper field" is not "the lower field": a word the duty never uses points to another thing.
+  if ([...act.object].some((r) => !task.words.has(r) && !/^(?:depos|balan|remain|instal|retain|advanc|fee|rent|bill|invoi)$/.test(r)) && !task.families.includes("pay")) return 0;
   // Object: what was acted on must be what the duty names. A sum of money is its own object.
   const object = [...act.object].filter((r) => !/^(?:depos|balan|remain|instal|retain|advanc|fee|rent)$/.test(r));
   const shared = object.filter((r) => task.object.has(r)).length;
@@ -196,7 +200,7 @@ function speaksOfAll(act: Act, tasks: Task[], fits: number[]): number[] | null {
 }
 
 const NEVER_BAD = /\b(?:no|none|never|not once|without|nothing)\b[^.]{0,40}?\b(?:late|missed|delay(?:s|ed)?|short|overdue)\b/i;
-const NOT_DONE = /\b(?:not|never|neither|nor|nothing|failed|failure|missed|refused|unpaid|outstanding|undelivered|incomplete|unfinished|in arrears|behind|yet to be)\b|n't\b|\bno (?:payment|deliver|report|work|notice|invoice|inspection|training|refund|backup)|\bno\s+\w+(?:\s+\w+)?\s+(?:has|have|was|were)\b/i;
+const NOT_DONE = /\b(?:not|never|neither|nor|nothing|failed|failure|missed|refused|unpaid|outstanding|undelivered|incomplete|unfinished|in arrears|behind|yet to)\b|n't\b|\bno (?:payment|deliver|report|work|notice|invoice|inspection|training|refund|backup)|\bno\s+\w+(?:\s+\w+)?\s+(?:has|have|was|were)\b/i;
 const NUMBER = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const value = (w: string) => (/^\d+$/.test(w) ? Number(w) : NUMBER.indexOf(w.toLowerCase()));
 
@@ -224,7 +228,7 @@ function saidOutcome(fact: string, duty: Duty): "onTime" | "done" | "late" | "no
   }
   if (/\b(?:late|delayed|behind schedule|after (?:the )?(?:deadline|due date))\b/i.test(fact)) return "late";
   if (NOT_DONE.test(fact)) return "notDone";
-  if (/\b(?:on time|in time|on schedule|punctually|by the (?:deadline|due date))\b/i.test(fact)) return "onTime";
+  if (/\b(?:on time|in time|on schedule|as (?:scheduled|agreed|planned)|throughout|punctually|by the (?:deadline|due date))\b/i.test(fact)) return "onTime";
   return "done";
 }
 
@@ -311,7 +315,9 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
   const parties = [...new Map(duties.map((d) => d.party).filter((p): p is string => Boolean(p)).map((p) => [keyOf(p), p])).values()];
   const tasks: Task[] = duties.map((d) => ({ ...ofDuty(d, parties), party: d.party ? parties.findIndex((p) => keyOf(p) === keyOf(d.party!)) : null }));
   tasks.forEach((t, i) => {
-    if (t.pronoun && i) t.object = new Set([...t.object, ...tasks[i - 1].object]);
+    if (!t.pronoun || !i) return;
+    t.object = new Set([...t.object, ...tasks[i - 1].object]);
+    t.words = new Set([...t.words, ...tasks[i - 1].words]);
   });
   const unplaced: string[] = [];
   const vocabulary = new Set(duties.flatMap((d) => [...roots(d.wording)]));
@@ -383,7 +389,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
         else if (deadline && !on) { outcome = "timing"; needs = "performance"; }
         else if (!deadline && needs && routine !== "kept") outcome = "timing";
         // A time of day in the duty, and none in the report.
-        else if (routine === null && /\b(?:by|before|no later than)\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)\b/i.test(duty.wording)) { outcome = "timing"; needs = "time"; }
+        else if (routine === null && new RegExp(`\\b(?:by|before|no later than)\\s+${TIME}`, "i").test(duty.wording)) { outcome = "timing"; needs = "time"; }
       }
       if (deadline && !duty.deadline) found.deadline = deadline;
       if (outcome === "timing") found.needs = needs;

@@ -1,0 +1,227 @@
+{
+ "set": "set30.mjs",
+ "counts": {
+  "right": 28,
+  "unclear": 2,
+  "WRONG": 0
+ },
+ "rows": [
+  {
+   "id": "f01",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "groom: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f02",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f03",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f04",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f05",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f06",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f07",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f08",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f09",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f10",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f11",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f12",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "deliver: past due date, performance not stated, expected partly met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "f13",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f14",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f15",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f16",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f17",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f18",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f19",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f20",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f21",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f22",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f23",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f24",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f25",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f26",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f27",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f28",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f29",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "f30",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  }
+ ]
+}

@@ -93,9 +93,9 @@ const UNPAID = /\bno (?:such )?payments? (?:of any kind )?(?:has|have) (?:yet )?
 
 /** Where one duty ends and the next begins: "... and shall", "... and the Client must". */
 // Space runs are bounded: an unbounded one makes splitting quadratic on text with thousands of spaces.
-const DUTY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:[Tt]he\s{1,4})?[A-Z][\w&'-]{0,30}(?:\s{1,4}[A-Z][\w&'-]{0,30}){0,3}\s{1,4})?(?:shall|must|will)\b)/;
+const DUTY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:the\s{1,4}[a-z][\w'-]{0,20}\s{1,4}|(?:[Tt]he\s{1,4})?[A-Z][\w&'-]{0,30}(?:\s{1,4}[A-Z][\w&'-]{0,30}){0,3}\s{1,4})?(?:shall|must|will)\b)/;
 /** Where an instalment starts under the same verb: "... on signature and the balance ... after delivery". */
-const INSTALMENT_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:the|a|an)\s{1,4})?(?:balance|remainder|remaining|rest|further|final)\b)/;
+const INSTALMENT_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:(?:the|a|an)\s{1,4})?(?:balance|remainder|remaining|rest|further|final|(?:second|third)\s{1,4}(?:instal|payment))|(?:(?:the|a|an)\s{1,4})?(?:balance|remainder)\b)/;
 /** Where a second amount with its own timing begins: "... EUR 900 within 5 days of booking and EUR 300 within 5 days of completion". */
 const MONEY_BREAK = /,?\s{1,4}and\s{1,4}(?=(?:[A-Z]{3}\s{0,2}|[$€£₦])\d[\d,.]{0,15}\s{1,4}(?:within|by|no later|on|upon|after)\b)/;
 const PART_BREAK = new RegExp(`${DUTY_BREAK.source}|${INSTALMENT_BREAK.source}|${MONEY_BREAK.source}`);
@@ -128,12 +128,21 @@ export function readByRule(clauses: Clause[], multiOnly = false): RawObligation[
         if (subject) party = subject.length <= 60 ? subject : null;
         let action = duty.slice(modal.index + modal[0].length, modal.index + 260).replace(/[.;]\s*$/, "");
         // "The fee shall be paid by the School": the School owes it, and what it owes is to pay the fee.
+        const paymentOf = /\bpayment of (.+?)\s*$/i.exec(subject);
+        const made = paymentOf && /^be\s+made\s+by\s+((?:[Tt]he\s+)?[A-Za-z][\w&'-]*?)(?=\s+(?:no|not|by|within|on|before)\b|[.,;]|$)/.exec(action);
+        if (made) {
+          party = made[1];
+          action = `pay ${paymentOf![1]}${action.slice(made[0].length)}`;
+        }
         const passive = /^be\s+(paid|delivered|completed|submitted|sent|provided|returned|installed|repaired|cleaned|inspected|collected|supplied|filed)\s+by\s+((?:[Tt]he\s+)?[A-Z][\w&'-]*(?:\s+[A-Z][\w&'-]*)*)/.exec(action);
         if (passive) {
           party = passive[2];
           action = `${passive[1] === "paid" ? "pay" : passive[1] === "sent" ? "send" : passive[1].replace(/(?<=suppli)ed$/, "").replace(/^suppli$/, "supply").replace(/(?<=submit)ted$/, "").replace(/(?<=(?:provid|complet|fil))ed$/, "e").replace(/ed$/, "")} ${subject.replace(/^The\b/, "the")}${action.slice(passive[0].length)}`;
         }
-        out.push({ clause: clause.id, party, action });
+        // "pay a deposit of X on ordering and the balance of Y after": two payments, each with its own date.
+        const sums = /^pay\b/i.test(action) ? action.split(INSTALMENT_BREAK) : [action];
+        if (sums.length > 1 && sums.every((x) => findMoney(plain(x)).length)) for (const [n, x] of sums.entries()) out.push({ clause: clause.id, party, action: n ? `pay ${x.trim()}` : x });
+        else out.push({ clause: clause.id, party, action });
         if (out.length === 150) return out;
       }
     }

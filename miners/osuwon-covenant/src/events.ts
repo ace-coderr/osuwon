@@ -96,7 +96,7 @@ export const roots = (text: string, skip: Set<string> = new Set()) =>
 /** The verbs a noun could be made from: "placement" from "place", "vaccination" from "vaccinate", "delivery" from "deliver". */
 export function verbsBehind(noun: string): string[] {
   const w = singular(noun);
-  const out = [w];
+  const out = [w, ...(w.endsWith("ification") ? [`${w.slice(0, -"ication".length)}y`] : [])];
   for (const end of ["ment", "ation", "ion", "ing", "al", "y", "ance", "ence"]) {
     if (w.length - end.length < 3 || !w.endsWith(end)) continue;
     const stem = w.slice(0, -end.length);
@@ -105,7 +105,7 @@ export function verbsBehind(noun: string): string[] {
   return out;
 }
 
-const IRREGULAR: Record<string, string> = { paid: "pay", repaid: "repay", sent: "send", built: "build", gave: "give", given: "give", took: "take", taken: "take", brought: "bring", sold: "sell", taught: "teach", held: "hold", made: "make", kept: "keep", left: "leave", did: "do", done: "do", ran: "run", shod: "shoe", worn: "wear", found: "find", got: "get", swept: "sweep", fed: "feed", grown: "grow", drew: "draw", drawn: "draw", wrote: "write", written: "write", drove: "drive", driven: "drive", flew: "fly", flown: "fly", mown: "mow", sewn: "sew", sown: "sow", shown: "show", bought: "buy", caught: "catch", laid: "lay", met: "meet", lent: "lend", spent: "spend", told: "tell", sang: "sing", sung: "sing", bound: "bind", ground: "grind", dug: "dig", hung: "hang", chose: "choose", chosen: "choose", began: "begin", begun: "begin", came: "come", went: "go" };
+const IRREGULAR: Record<string, string> = { paid: "pay", repaid: "repay", sent: "send", built: "build", gave: "give", given: "give", took: "take", taken: "take", brought: "bring", sold: "sell", taught: "teach", held: "hold", made: "make", kept: "keep", left: "leave", did: "do", done: "do", ran: "run", followed: "follow", shod: "shoe", worn: "wear", found: "find", got: "get", swept: "sweep", fed: "feed", grown: "grow", drew: "draw", drawn: "draw", wrote: "write", written: "write", drove: "drive", driven: "drive", flew: "fly", flown: "fly", mown: "mow", sewn: "sew", sown: "sow", shown: "show", bought: "buy", caught: "catch", laid: "lay", met: "meet", lent: "lend", spent: "spend", told: "tell", sang: "sing", sung: "sing", bound: "bind", ground: "grind", dug: "dig", hung: "hang", chose: "choose", chosen: "choose", began: "begin", begun: "begin", came: "come", went: "go" };
 /** The forms a past or present verb could come from. */
 export function baseForms(word: string): string[] {
   const w = word.toLowerCase();
@@ -193,6 +193,8 @@ export function partyWords(parties: string[]): string[][] {
   const all = parties.map((p) => [...new Set((p.toLowerCase().match(/\p{L}{2,}/gu) ?? []).filter((w) => !/^(?:the|and|of|ltd|pty|co|inc|llc|plc|limited|company|mr|mrs|ms|dr)$/.test(w)))]);
   return all.map((words, i) => words.filter((w) => !all.some((o, j) => j !== i && o.includes(w))));
 }
+/** "Muddy Paws Grooming" is not named by "the grooming" when grooming is a duty. */
+const withoutDoings = (parties: string[][], verbs: Set<string>) => parties.map((words) => words.filter((w) => !verbsBehind(w).some((v) => verbs.has(v))));
 const namedIn = (text: string, parties: string[][]) => {
   const found = parties.map((words, i) => ({ i, hit: words.some((w) => new RegExp(`\\b${w}(?:'s)?\\b`, "i").test(text)) })).filter((x) => x.hit);
   return found.length === 1 ? found[0].i : null;
@@ -230,7 +232,8 @@ export interface Told {
 }
 
 /** Every action of the record, in order. */
-export function actions(record: string[], told: Told): Act[] {
+export function actions(record: string[], given: Told): Act[] {
+  const told = { ...given, parties: withoutDoings(given.parties, given.verbs) };
   const out: Act[] = [];
   let lastThing = "";
   let lastOn: string | null = null;
@@ -238,7 +241,7 @@ export function actions(record: string[], told: Told): Act[] {
     let sentence = plain(raw)
       // "Neither the X nor the Y has been done" is two reports.
       .replace(/^\W*neither\s+(.+?)\s+nor\s+(.+?)\s+(have|has|was|were)\s+([^.;]+)/i, "$1 $3 not $4 and $2 $3 not $4")
-      .replace(/^\W*(?:[\w ]{0,28}(?:record|history|notes?|log|report|facts|status|update|to date|so far|happened|diary))\s*[:—–]\s*/i, "")
+      .replace(/^\W*(?:[\w ]{0,28}(?:record|history|notes?|log|report|facts|status|update|to date|so far|happened|diary))(?:\s+of\s+[\w ]{1,20})?\s*[:—–]\s*/i, "")
       .replace(new RegExp(`\\b(?:as of|as at|today is|dated)\\s+${DATE}\\s*,\\s*`, "gi"), "");
     // A date that opens the sentence speaks for every action in it that has none of its own.
     const opening = new RegExp(`^\\W*(?:(?:on|by)\\s+)?(?:(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday),?\\s+)?(${DATE})\\s*(?:[,:—–-]\\s*|\\s+(?=(?:[Tt]he\\s|[A-Z])))`, "i").exec(sentence);
@@ -262,7 +265,7 @@ export function actions(record: string[], told: Told): Act[] {
       if (verb && particle) rest = rest.replace(/^\s+\w+/, "");
       const bases = verb && !verb.state ? baseForms(verb.verb) : [];
       const phrase = verb?.verb ? `${verb.verb}${particle ? ` ${particle.toLowerCase()}` : ""}` : "";
-      const direct = rest.split(/\b(?:on|by|in|at|to|from|within|after|before|upon|until|since|late|early|and)\b|[.,;:]/i)[0].replace(ANY_DATE, "").trim();
+      const direct = rest.split(/\b(?:on|by|in|at|to|from|within|after|before|upon|until|since|late|early|and)\b|[;:]|[.,](?!\d)/i)[0].replace(ANY_DATE, "").trim();
       const byWhom = /\bby\s+(?!\d)([^.,;]+?)(?=\s+(?:on|in|at|before|after)\b|[.,;]|$)/i.exec(rest)?.[1] ?? "";
 
       let thing: string;
@@ -290,10 +293,12 @@ export function actions(record: string[], told: Told): Act[] {
       // "The walks took place", "no backup ran": the noun names the duty's own verb.
       const nominal: string[] = [];
       const soft = !phrase || bases.some((b) => LIGHT.test(b));
-      if (soft) {
+      const handsOver = bases.some((b) => /^(?:deliver|submit|send|provide|hand)$/.test(b));
+      if (soft || handsOver) {
         for (const w of thing.toLowerCase().match(/\p{L}{3,}/gu) ?? []) {
           const verbs = verbsBehind(w).filter((v) => told.verbs.has(v));
-          if (!verbs.length) continue;
+          // Handing over "the paint" is not painting; handing over "the design" or "the translation" is the work itself.
+          if (!verbs.length || (!soft && !/^(?:design|survey|audit|repair)s?$|(?:ation|ment)s?$/.test(w))) continue;
           nominal.push(w);
           bases.push(...verbs);
         }
@@ -314,6 +319,8 @@ export function actions(record: string[], told: Told): Act[] {
       const families =
         head === "invoice" && !verbFamilies.includes("pay") ? ["invoice"]
         : named_ === "pay" && !verbFamilies.includes("collect") ? ["pay"]
+        // "No refund had been issued": the noun says what was not done.
+        : named_ && head && ACTION_ONLY.test(head) && bases.some((b) => /^(?:issue|send|make|provide|give)$/.test(b)) ? [named_]
         : sum.length && (verbFamilies.includes("submit") || receives) && /^\s*(?:[A-Z]{3}\s?\d|[$€£₦]|\d[\d,.]*\s?(?:pounds|euros|dollars|naira))/.test(thing) ? ["pay"]
         : !verb || verb.state || !verbFamilies.length || bases.some((b) => LIGHT.test(b)) ? (named_ ? [named_] : receives && thing ? ["deliver"] : [...verbFamilies, ...nominal.flatMap((w) => verbsBehind(w).filter((v) => told.verbs.has(v)).flatMap(familiesOfVerb))])
         : verbFamilies;

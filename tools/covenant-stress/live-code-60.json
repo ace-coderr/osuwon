@@ -1,0 +1,556 @@
+{
+ "set": "set60.mjs",
+ "counts": {
+  "right": 26,
+  "unclear": 11,
+  "WRONG": 23
+ },
+ "rows": [
+  {
+   "id": "s01",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s02",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s03",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: met, expected met late"
+   ],
+   "unclear": [
+    "place: open, expected met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s04",
+   "grade": "WRONG",
+   "wrong": [
+    "deliver: done 2026-06-02, expected 2026-05-14",
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "install: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s05",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s06",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s07",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s08",
+   "grade": "WRONG",
+   "wrong": [
+    "250,000: partly met, expected met"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s09",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s10",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s11",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s12",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s13",
+   "grade": "WRONG",
+   "wrong": [
+    "treat: met, expected unclear",
+    "treat: a report was attached (2026-06-28) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s14",
+   "grade": "WRONG",
+   "wrong": [
+    "east: met, expected unclear",
+    "west: met, expected unclear",
+    "verdict Compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s15",
+   "grade": "WRONG",
+   "wrong": [
+    "extra duty \"be paid by the School within 21 days of the invoic\": done, timing not stated"
+   ],
+   "unclear": [
+    "pay: no duty read",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s16",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: past due date, performance not stated, expected overdue",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s17",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: partly met, expected unclear",
+    "pay: a report was attached (2026-07-31) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s18",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: partly met, expected unclear",
+    "verdict Partially compliant, expected Unclear or Compliant"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s19",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s20",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s21",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s22",
+   "grade": "WRONG",
+   "wrong": [
+    "collect: met late, expected met",
+    "collect: done 2026-03-09, expected 2026-03-02",
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "deliver it: past due date, performance not stated, expected met late",
+    "pay: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s23",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: open, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s24",
+   "grade": "WRONG",
+   "wrong": [
+    "ship 500 jumpers by 1 October: partly met, expected met"
+   ],
+   "unclear": [
+    "pay: done, timing not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s25",
+   "grade": "WRONG",
+   "wrong": [
+    "file: met, expected unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s26",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s27",
+   "grade": "WRONG",
+   "wrong": [
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "pay: done, timing not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s28",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s29",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: open, expected overdue",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s30",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: done, timing not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s31",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s32",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s33",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s34",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "certificate(?!.*pay)|issue: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s35",
+   "grade": "WRONG",
+   "wrong": [
+    "perform: met, expected unclear or overdue"
+   ],
+   "unclear": [
+    "refund: done, timing not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s36",
+   "grade": "WRONG",
+   "wrong": [
+    "clean: met, expected unclear",
+    "clean: a report was attached (2026-11-06) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s37",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "shoe: past due date, performance not stated, expected met",
+    "pay: open, expected overdue",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s38",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s39",
+   "grade": "WRONG",
+   "wrong": [
+    "31 March: met late, expected unclear",
+    "30 September: met, expected unclear",
+    "verdict Partially compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s40",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s41",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s42",
+   "grade": "WRONG",
+   "wrong": [
+    "fix: met, expected met late",
+    "fix: done 2026-03-03, expected 2026-03-10"
+   ],
+   "unclear": [
+    "verdict Unclear, expected Non-compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s43",
+   "grade": "WRONG",
+   "wrong": [
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "rewire: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s44",
+   "grade": "WRONG",
+   "wrong": [
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "pay: done, timing not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s45",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "vaccinate: past due date, performance not stated, expected overdue"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s46",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "supply: past due date, performance not stated, expected partly met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s47",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "dispatch: past due date, performance not stated, expected met late",
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s48",
+   "grade": "WRONG",
+   "wrong": [
+    "drawings by: partly met, expected met",
+    "drawings by: done 2026-06-01, expected 2026-02-27",
+    "2,000: disputed, expected met or unclear"
+   ],
+   "unclear": [
+    "6,000: open, expected overdue"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s49",
+   "grade": "WRONG",
+   "wrong": [
+    "return: done 2026-11-05, expected 2026-11-10"
+   ],
+   "unclear": [
+    "return: done, timing not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s50",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s51",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s52",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s53",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s54",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s55",
+   "grade": "WRONG",
+   "wrong": [
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "install: done, timing not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s56",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: met, expected unclear",
+    "pay: a report was attached (2026-10-02) where none belongs"
+   ],
+   "unclear": [
+    "deliver: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s57",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "s58",
+   "grade": "WRONG",
+   "wrong": [
+    "notice: met, expected overdue or unclear or met late or partly met",
+    "verdict Compliant, expected Partially compliant or Unclear or Non-compliant"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s59",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "s60",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  }
+ ]
+}

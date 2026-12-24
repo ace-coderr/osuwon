@@ -151,12 +151,9 @@
   },
   {
    "id": "s21",
-   "grade": "unclear",
+   "grade": "right",
    "wrong": [],
-   "unclear": [
-    "mow: done, timing not stated, expected met",
-    "verdict Unclear, expected Compliant"
-   ],
+   "unclear": [],
    "risk": null
   },
   {
@@ -333,9 +330,12 @@
   },
   {
    "id": "s46",
-   "grade": "right",
+   "grade": "unclear",
    "wrong": [],
-   "unclear": [],
+   "unclear": [
+    "supply: timing unclear, expected partly met",
+    "verdict Unclear, expected Partially compliant"
+   ],
    "risk": null
   },
   {

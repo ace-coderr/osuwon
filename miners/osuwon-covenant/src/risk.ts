@@ -1,7 +1,7 @@
 import { askJson, MISTRAL, parseJsonObject, type Ai } from "../../../packages/core/src/llm.ts";
 import { grounded } from "./claims.ts";
 import { cannotBeOpen, reasonFor, statedKinds } from "./stated.ts";
-import type { Clause } from "./logic.ts";
+import type { Clause, Pair } from "./logic.ts";
 
 /*
  * The risk level is a language model's judgement against a short, general checklist. Every risk it names must quote the words
@@ -23,6 +23,15 @@ export const RISK_TASK =
   "Judge what the words themselves impose, not what might follow if a duty were broken. " +
   'Return {"risks":[{"quote":<words copied exactly from the contract>,"level":<"unlimited" if a party can have to pay with no maximum, else "high"; where a limit does not apply to some cases, those cases have no maximum, so "unlimited">,"why":<the exposure in at most 12 words>}]}; ' +
   'return {"risks":[]} if there is none.';
+
+/*
+ * Asked in the same call, and only when the text reports what happened: which words report on which duty. The answer is a
+ * pair of quotations and nothing else; the code checks them and does every date and status itself.
+ */
+export const SEEN_TASK =
+  ' The contract also reports what happened. In the same object, after "risks", add ' +
+  '"seen":[{"report":<the words, copied exactly, that say one thing was done or not done>,"duty":<the words, copied exactly, of the duty it reports on>}]: ' +
+  "one entry for each duty reported on, nothing for a report about no duty.";
 
 export type Level = "low" | "high" | "unlimited" | "not assessed";
 
@@ -129,16 +138,17 @@ export const riskSentence = (risk: Risk): string => {
 };
 
 /** Ask the model. Any failure, an unusable reply included, gives "not assessed". */
-export async function assessRisk(ai: Ai, contract: string, clauses: Clause[]): Promise<{ risk: Risk; model: string | null }> {
+export async function assessRisk(ai: Ai, contract: string, clauses: Clause[], reports = 0): Promise<{ risk: Risk; model: string | null; seen: Pair[] }> {
+  type Reply = { risks: unknown[]; seen: unknown[] };
   try {
-    const { value, model } = await askJson<unknown[]>(ai, {
-      task: RISK_TASK,
+    const { value, model } = await askJson<Reply>(ai, {
+      task: reports ? RISK_TASK + SEEN_TASK : RISK_TASK,
       data: { contract },
-      maxTokens: 350,
+      maxTokens: 350 + 60 * Math.min(reports, 8),
       timeoutMs: 25_000,
       // Only the model this was measured with: no smaller model and no backup provider.
       models: [MISTRAL],
-      check: (v) => (Array.isArray(v.risks) ? v.risks : null),
+      check: (v) => (Array.isArray(v.risks) ? { risks: v.risks, seen: Array.isArray(v.seen) ? v.seen : [] } : null),
       // A reply cut off at the token limit still holds its earlier entries; with none, it is unusable.
       salvage: (text) => {
         const found: unknown[] = [];
@@ -146,12 +156,16 @@ export async function assessRisk(ai: Ai, contract: string, clauses: Clause[]): P
           const entry = parseJsonObject(text.slice(at));
           if (entry) found.push(entry);
         }
-        return found.length ? found : null;
+        const risks = found.filter((e) => typeof (e as { quote?: unknown }).quote === "string");
+        // An empty list that was written out stands, even when the reply was cut off after it.
+        return risks.length || /"risks"\s*:\s*\[\s*\]/.test(text) ? { risks, seen: found.filter(isPair) } : null;
       },
     });
-    return { risk: judge(value, clauses, contract), model };
+    return { risk: judge(value.risks, clauses, contract), model, seen: value.seen.filter(isPair) };
   } catch (error) {
     console.warn("covenant: risk not assessed", (error as Error)?.message);
-    return { risk: notAssessed(), model: null };
+    return { risk: notAssessed(), model: null, seen: [] };
   }
 }
+
+const isPair = (e: unknown): e is Pair => typeof (e as Pair)?.duty === "string" && typeof (e as Pair)?.report === "string";

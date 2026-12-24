@@ -11,6 +11,7 @@ import {
   asOfDate, blank, citeClauses, findInjected, groundObligations, INJECTED_FLAG, leadInLength, missingClauses, obligationSentence, missingFacts, proseSummary, readByRulesFirst, splitClauses, verdictFor, withoutRecord,
   type Clause, type RawObligation,
 } from "./logic.ts";
+import { factSentences } from "./facts.ts";
 import { assessRisk } from "./risk.ts";
 
 export interface Env extends CoreEnv {
@@ -71,8 +72,9 @@ export const miner = createMiner<Env>({
     // The record of what happened is kept out of the reading: it says how duties went, and is not one.
     const terms = withoutRecord(clauses, body);
     const reading = readByRulesFirst(terms);
-    // The risk judgement is its own model call, made alongside.
-    const judging = assessRisk(env.AI, body.trim(), clauses);
+    // The risk judgement is its own model call, made alongside. Where the text reports what happened, the same call also
+    // says which words report on which duty; the rules check that and do the dates and statuses.
+    const judging = assessRisk(env.AI, body.trim(), clauses, factSentences(body).length);
     let value: RawObligation[] = [...reading.ruled];
     let model: string | null = null;
     let modelFailed = false;
@@ -117,10 +119,10 @@ export const miner = createMiner<Env>({
     // Clauses with substance that no duty was read from, by rule or by the model, stand for themselves.
     const named = new Set(value.map((o) => Number(o.clause)));
     value.push(...reading.restated(terms).filter((o) => !named.has(Number(o.clause))));
-    const obligations = groundObligations(value, clauses, body, asOf.iso);
+    const { risk, model: judge, seen } = await judging;
+    const obligations = groundObligations(value, clauses, body, asOf.iso, seen);
     const verdict = verdictFor(obligations);
     const missing = missingClauses(terms.map((c) => c.text).join(" "));
-    const { risk, model: judge } = await judging;
     // Blanked wording inside a clause would otherwise show as a long gap in its quotation.
     const cited = citeClauses(clauses, obligations, risk).map((c) => ({ ...c, text: injected.length ? c.text.replace(/ {3,}/g, " ") : c.text }));
     const ignored = injected.map((s) => ({ location: `characters ${s.start}-${s.end}`, flags: [INJECTED_FLAG] }));
@@ -129,7 +131,7 @@ export const miner = createMiner<Env>({
       if (risk.level !== "not assessed") risk.reasons.push("the text carries wording that gives orders to an AI reader, which was ignored");
     }
     if (model) sources.push({ name: model, licence: licenceOf(model), note: `${noteOf(model)}; reads obligations` });
-    if (judge) sources.push({ name: judge, licence: licenceOf(judge), note: `${noteOf(judge)}; judges risk` });
+    if (judge) sources.push({ name: judge, licence: licenceOf(judge), note: `${noteOf(judge)}; judges risk${seen.length ? " and says which sentence reports on which duty" : ""}` });
 
     const limits = [
       "Reads only the text sent. It is not legal advice.",
@@ -144,7 +146,7 @@ export const miner = createMiner<Env>({
     return {
       inputs: { contract: params.contract.trim() },
       sources,
-      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
+      method: "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties by rule and by the same model call that judges risk (left open where the two differ), and dates, amounts, status, verdict and summary computed by rule.",
       result: {
         verdict,
         obligations: obligations.map(obligationSentence),

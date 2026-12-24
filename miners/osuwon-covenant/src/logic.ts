@@ -1,6 +1,6 @@
 import { findDates, findMoney, isGrounded, normalise, type FoundDate } from "../../../packages/core/src/text.ts";
 import { riskSentence, type Risk } from "./risk.ts";
-import { factSentences, settle, weigh, type Duty } from "./facts.ts";
+import { factSentences, settle, weigh, type Duty, type Seen } from "./facts.ts";
 import { plain } from "./events.ts";
 
 export interface Clause {
@@ -133,6 +133,11 @@ export function readByRule(clauses: Clause[], multiOnly = false): RawObligation[
         if (made) {
           party = made[1];
           action = `pay ${paymentOf![1]}${action.slice(made[0].length)}`;
+        }
+        const paidSum = /^be\s+paid\s+((?:[A-Z]{3}\s?|[$€£₦])\d[\d,]*(?:\.\d+)?)\s+by\s+((?:[Tt]he\s+)?[A-Z][\w&'-]*(?:\s+[A-Z][\w&'-]*)*)/.exec(action);
+        if (paidSum && subject) {
+          party = paidSum[2];
+          action = `pay ${subject.replace(/^The\b/, "the")} ${paidSum[1]}${action.slice(paidSum[0].length)}`;
         }
         const passive = /^be\s+(paid|delivered|completed|submitted|sent|provided|returned|installed|repaired|cleaned|inspected|collected|supplied|filed)\s+by\s+((?:[Tt]he\s+)?[A-Z][\w&'-]*(?:\s+[A-Z][\w&'-]*)*)/.exec(action);
         if (passive) {
@@ -330,7 +335,7 @@ function setsATask(wording: string, deadline: string | null, payment: string | n
  * Turn the model's reading into obligations that are anchored in the text: every one points at a real clause,
  * dates and money come from that clause by rule, and anything not found in the contract is dropped.
  */
-export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], contract: string, asOf: string): Obligation[] {
+export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], contract: string, asOf: string, pairs: Pair[] = []): Obligation[] {
   const raw = [...modelRaw, ...missingDuties(modelRaw, clauses)];
   const nothing = NOTHING_DELIVERED.test(contract);
   const out: Obligation[] = [];
@@ -406,7 +411,7 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
   const kept = withoutRestatements(out, quoted);
   // What the record says is weighed once, over the duties that stand.
   const at = kept.map((o) => out.indexOf(o));
-  const found = weigh(at.map((i) => duties[i]), record, Number((findDates(contract)[0]?.iso ?? asOf).slice(0, 4)), asOf);
+  const found = weigh(at.map((i) => duties[i]), record, Number((findDates(contract)[0]?.iso ?? asOf).slice(0, 4)), asOf, seenDuties(pairs, at.map((i) => duties[i]), record));
   kept.forEach((o, k) => {
     // "Nothing has been delivered" and "no payment has been made" speak for every such duty at once; a delivery that did not come says nothing of money.
     if ((nothing && !(/^pay/i.test(o.action) && /delivered/i.test(NOTHING_DELIVERED.exec(contract)![0]))) || (unpaid && o.payment)) {
@@ -430,7 +435,29 @@ export function groundObligations(modelRaw: RawObligation[], clauses: Clause[], 
     if (status === "done, timing not stated" && f.needs) o.timing_needs = f.needs;
     if (status === "timing unclear") o.timing_needs = f.unsure ?? f.maybe[0]?.why;
   });
-  return Object.assign(kept, { unplaced: found.unplaced });
+  return Object.assign(kept, { unplaced: found.unplaced, unmatched: found.unmatched });
+}
+
+/** A pair a model gave: the words of a duty, and the words that report on it. */
+export interface Pair {
+  duty: string;
+  report: string;
+}
+
+const bareWords = (s: string) => ` ${(plain(s).toLowerCase().match(/[\p{L}\d]+/gu) ?? []).join(" ")} `;
+
+/** Each pair put against one duty that stands, when both quotations are really in the text: the report in the record, the duty outside it. */
+function seenDuties(pairs: Pair[], duties: Duty[], record: string[]): Seen[] {
+  const told = record.map(bareWords);
+  return pairs.slice(0, 20).flatMap(({ duty, report }) => {
+    const wanted = bareWords(duty);
+    const said = bareWords(report);
+    if (wanted.trim().split(" ").length < 2 || !told.some((r) => r.includes(said) || said.includes(r)) || told.some((r) => r.includes(wanted))) return [];
+    const mine = duties.flatMap((d, i) => (bareWords(d.wording).includes(wanted) || wanted.includes(bareWords(d.wording)) ? [{ i, score: overlap(duty, new Set(stems(d.action))) + overlap(d.action, new Set(stems(duty))) }] : []));
+    const best = Math.max(0, ...mine.map((m) => m.score));
+    const top = mine.filter((m) => m.score === best);
+    return top.length === 1 ? [{ duty: top[0].i, report }] : [];
+  });
 }
 
 /**
@@ -471,6 +498,8 @@ export function verdictFor(obligations: Obligation[]): Verdict {
   return "Unclear";
 }
 
+const unmatchedOf = (obligations: Obligation[]) => (obligations as { unmatched?: string[] }).unmatched ?? [];
+
 /** For an "Unclear" verdict: which facts the text does not give. */
 export function missingFacts(obligations: Obligation[]): string[] {
   const counted = obligations.filter((o) => !o.term_only);
@@ -483,6 +512,9 @@ export function missingFacts(obligations: Obligation[]): string[] {
     : o.status === "timing unclear" ? [`${o.timing_needs ?? "which report is about it"}, to settle “${what(o)}”`]
     : o.status === "open" || o.status === "past due date, performance not stated" ? [`whether “${what(o)}” was done`]
     : [])];
+  const unmatched = unmatchedOf(obligations);
+  // What was reported and matched to nothing is named, so that nothing reads as if the text were silent.
+  if (unmatched.length && !unplaced.length) gaps.unshift(`which duty “${unmatched[0].replace(/[.;\s]+$/, "").slice(0, 90)}” is about`);
   return gaps.length ? gaps : ["nothing is due yet, and the text reports no performance"];
 }
 
@@ -615,7 +647,7 @@ export function proseSummary(verdict: Verdict, obligations: Obligation[], clause
   }
   const shown = [...items.filter((i) => i.urgent), ...items.filter((i) => !i.urgent)].slice(0, 3).sort((a, b) => a.clause - b.clause);
   const more = items.length - shown.length;
-  const reported = obligations.some((o) => o.performed_on || ["met", "met late", "partly met", "overdue", "disputed", "done, timing not stated", "timing unclear"].includes(o.status));
+  const reported = unmatchedOf(obligations).length > 0 || obligations.some((o) => o.performed_on || ["met", "met late", "partly met", "overdue", "disputed", "done, timing not stated", "timing unclear"].includes(o.status));
   const gaps = verdict === "Unclear" && obligations.length ? missingFacts(obligations) : [];
   const lead = verdict !== "Unclear" ? `${verdict} as of ${asOf}: `
     : !gaps.length ? ""

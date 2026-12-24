@@ -38,7 +38,7 @@ const PASSIVE = /\b(?:was|were|has been|have been|had been|has not been|have not
 const STATE = /\b(?:is|are|remains?|still)\s+(?:\w+\s+){0,3}?(?:behind|in arrears|outstanding|unpaid|overdue|incomplete|undelivered|unfinished)\b/i;
 const GENERAL_STATE = /\b(?:any|sums?|amounts?|balances?)\b[^.]{0,30}\b(?:that|which)?\s*(?:is|are|remains?)\s+(?:outstanding|unpaid|overdue)/i;
 const NEGATIVE_PAST = /\b(?:did not|didn't|has not|have not|hasn't|haven't|never|failed to|has failed|refused to)\b/i;
-const PAST_VERB = /\b(?:paid|delivered|arrived|completed|submitted|sent|filed|lodged|received|installed|repaired|fixed|missed|failed|refused|stopped|signed|issued|raised|handed|shipped|supplied|provided|cleaned|inspected|serviced|notified|replied|responded|finished|returned|refunded|collected|attended|reported|invoiced|dispatched|settled|remitted|built|made|did|came|left|started|began|brought|took|gave|ran|held|met|answered|tested|trained|taught|mowed|painted|published|transferred|reached|put|settled|locked|handed|shipped)\b/i;
+const PAST_VERB = /\b(?:paid|delivered|arrived|completed|submitted|sent|filed|lodged|received|installed|repaired|fixed|missed|failed|refused|stopped|signed|issued|raised|handed|shipped|supplied|provided|cleaned|inspected|serviced|notified|replied|responded|finished|returned|refunded|collected|attended|reported|invoiced|dispatched|settled|remitted|built|made|did|came|left|started|began|brought|took|gave|went|fell|sat|stood|ran|held|met|answered|tested|trained|taught|mowed|painted|published|transferred|reached|put|settled|locked|handed|shipped)\b/i;
 const WHEN_OR_HOW = /\b(?:january|february|march|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\d|\b(?:on time|late|early|in full|only|nothing|all|every|already|yesterday|last (?:week|month|year)|so far|to date|twice|once|never)\b/i;
 const PRESENT_VERB = /\b(?:passes|applies|bears|accrues|belongs|expires|ends|starts|renews|continues|includes|covers|costs|means|pays|delivers|provides|supplies|owes|grants|keeps|charges)\b/i;
 
@@ -48,6 +48,7 @@ function reportsWhatHappened(sentence: string): boolean {
   // A question or an order to the reader is not a report.
   if (/^\W*(?:please|list|flag|summari[sz]e|audit|identify|extract|review|tell me)\b|\?\s*$/i.test(s)) return false;
   if (PASSIVE.test(s)) return true;
+  if (/\b(?:was|were|had|went)\b/i.test(s) && findDates(plain(sentence)).length > 0 && !PRESENT_VERB.test(s)) return true;
   if (/\b(?:at no (?:point|time)|on no occasion|not once)\b/i.test(s)) return true;
   if (/\b(?:has|have|had) (?:still )?yet to\b|\bstill (?:has|have) not\b/i.test(s)) return true;
   if (/\b(?:was|were)\s+(?:[\w-]+\s+){0,3}?(?:short|late|early)\b|\b(?:was|were)\s+(?:shod|sewn|sown|flown|driven|fed|hung|dug|caught|cut|swept|mown|laid|drawn|written)\b/i.test(s)) return true;
@@ -158,9 +159,15 @@ function ofDuty(duty: Duty, parties: string[]) {
 }
 type Task = ReturnType<typeof ofDuty> & { party: number | null };
 
+/** "Paid their florist GBP 3,600": the one named between the verb and the sum got it, and is no party. */
+function paidElsewhere(said: string, parties: string[]): boolean {
+  const to = /\b(?:paid|pays|sent|gave|transferred)\s+(?:their|his|her|its|the|a|an)\s+([a-z]+)\s+(?=(?:[A-Z]{3}\s?|[$€£₦])\d)/.exec(said)?.[1]?.toLowerCase();
+  return Boolean(to && !NOUN_FAMILY[singular(to)] && !/^(?:full|sum|whole|same|rest|agreed|total|driver)$/.test(to) && !partyWords(parties).flat().includes(to));
+}
+
 /** How well an action of the record fits a duty; 0 unless the party, the action and the object all agree. */
-function fit(act: Act, task: Task, vocabulary: Set<string>): number {
-  if (!task.takes) return 0;
+function fit(act: Act, task: Task, vocabulary: Set<string>, parties: string[]): number {
+  if (!task.takes || (task.families.includes("pay") && paidElsewhere(plain(act.text), parties))) return 0;
   const sameVerb = act.bases.some((b) => task.bases.includes(b) && !LIGHT_VERB.test(b) && b !== "receive");
   const sameKind = act.families.some((f) => task.families.includes(f));
   if (!sameKind && !sameVerb) return 0;
@@ -184,14 +191,73 @@ function fit(act: Act, task: Task, vocabulary: Set<string>): number {
   const amount = task.owed !== null && act.amounts.includes(task.owed);
   // "The upper field" is not "the lower field": a word the duty never uses points to another thing.
   if ([...act.object].some((r) => !task.words.has(r) && !/^(?:depos|balan|remain|instal|retain|advanc|fee|rent|bill|invoi)$/.test(r)) && !task.families.includes("pay")) return 0;
-  // Object: what was acted on must be what the duty names. A sum of money is its own object.
-  const object = [...act.object].filter((r) => !/^(?:depos|balan|remain|instal|retain|advanc|fee|rent)$/.test(r));
+  // Object: what was acted on must be what the duty names. A sum of money is its own object, and so is how it travelled.
+  const money_ = task.families.includes("pay") && act.families.includes("pay");
+  const object = [...act.object].filter((r) => !/^(?:depos|balan|remain|instal|retain|advanc|fee|rent)$/.test(r) && !(money_ && /^(?:bank|trans|money|fund|chequ|cash|card|onlin)$/.test(r)));
   const shared = object.filter((r) => task.object.has(r)).length;
   if (object.length && !shared) {
     const unnamed = task.families.includes("pay") && !task.object.size && (amount || object.some((r) => vocabulary.has(r)));
     if (!unnamed) return 0;
   }
   return score + shared + (amount ? 3 : 0) + (parts.some((p) => task.parts.includes(p)) ? 2 : 0) + (act.actor !== null && task.party !== null ? 1 : 0) + (noun && noun === task.noun ? 2 : 0);
+}
+
+/**
+ * What a language model said: these words report on this duty. It names a pair and nothing else; dates, amounts, lateness
+ * and status are still worked out here.
+ */
+export interface Seen {
+  duty: number;
+  report: string;
+}
+
+const wordsOf = (s: string) => plain(s).toLowerCase().match(/[\p{L}\d]+/gu) ?? [];
+/** Whether the quoted words are this action's. */
+function quotes(report: string, act: Act): boolean {
+  const q = wordsOf(report);
+  const whole = ` ${wordsOf(act.sentence).join(" ")} `;
+  const all = ` ${q.join(" ")} `;
+  if (q.length < 3 || !(whole.includes(all) || all.includes(whole))) return false;
+  const mine = wordsOf(act.text);
+  const share = (a: string[], b: string[]) => a.filter((w) => b.includes(w)).length / (a.length || 1);
+  return share(mine, q) >= 0.6 || share(q, mine) >= 0.8;
+}
+
+/** Words that tell one thing from another of its kind. */
+const CONTRASTS = [["north", "south", "east", "west"], ["upper", "lower", "middle", "top", "bottom"], ["front", "back", "rear", "side"], ["first", "second", "third", "fourth", "final"], ["inner", "outer"], ["left", "right"]];
+
+/** Whether the model's pair stands up: nothing in the words themselves may speak against it. */
+function holds(act: Act, task: Task, rivals: Task[], parties: string[]): boolean {
+  if (!task.takes) return false;
+  const said = plain(act.text);
+  // A plan is not a doing, and a thing still where it was has not been moved.
+  if (/\b(?:would|will|shall|plans?|planned|intends?|expects?|hopes?|going to|next (?:week|month))\b/i.test(plain(act.sentence))) return false;
+  if (/\b(?:still|remain\w*|stay\w*|sitting|waiting|awaiting|yet)\b/i.test(said) && !NOT_DONE.test(said)) return false;
+  // Party: someone else did it, unless the words name the party that owes it ("a Vertex engineer").
+  // Where no verb was read, a party named may only be the place or the owner ("was back at the hotel").
+  if (act.bases.length && act.actor !== null && task.party !== null) {
+    const receiving = act.receives && !task.families.includes("collect");
+    if (receiving ? act.actor === task.party : act.actor !== task.party && !(act.actor === -1 && partyWords(parties)[task.party].some((w) => new RegExp(`\\b${w}\\b`, "i").test(said)))) return false;
+  }
+  // Money answers a duty to pay, and only that; a bill being sent is not its payment.
+  const paying = task.families.includes("pay");
+  if (paying ? !(act.families.includes("pay") || act.amounts.length) : act.families.includes("pay")) return false;
+  if (paying && act.head === "invoice" && act.bases.some((b) => /^(?:send|issue|raise|submit)$/.test(b))) return false;
+  if (paying && paidElsewhere(said, parties)) return false;
+  const parts = partsNamed(said);
+  if (parts.length && task.parts.length && !parts.some((p) => task.parts.includes(p))) return false;
+  const noun = MONEY_NOUN.exec(said)?.[1]?.toLowerCase().replace(/s$/, "");
+  if (noun && task.noun && noun !== task.noun) return false;
+  for (const [name, n] of numbered(act.text)) if (task.numbers.has(name) && task.numbers.get(name) !== n) return false;
+  const has = (text: string, w: string) => new RegExp(`\\b${w}\\b`, "i").test(text);
+  if (CONTRASTS.some((set) => set.some((w) => has(said, w) && !has(task.said, w) && set.some((o) => o !== w && has(task.said, o) && !has(said, o))))) return false;
+  // The same verb done to another thing is another doing.
+  const things = [...act.object].filter((r) => !/^(?:depos|balan|remain|instal|retain|advanc|fee|rent|bank|trans|money|fund|chequ|cash|card)$/.test(r));
+  if (!paying && task.object.size && things.length && act.bases.some((b) => task.bases.includes(b) && !LIGHT_VERB.test(b)) && !things.some((r) => task.words.has(r))) return false;
+  // Between duties that fit alike, the words must say which.
+  const others = rivals.filter((t) => t !== task);
+  if (others.length && ![...roots(said)].some((r) => task.words.has(r) && !others.every((t) => t.words.has(r)))) return false;
+  return true;
 }
 
 /** "all payments", "both instalments", "each delivery": the sentence speaks of every duty of the kind it names. */
@@ -294,16 +360,17 @@ function eventDates(word: string, acts: Act[], act: Act | null): string[] {
 }
 
 const clock = (h: string, m: string | undefined, half: string | undefined) => ((Number(h) % (half ? 12 : 24)) + (half?.toLowerCase().startsWith("p") ? 12 : 0)) * 60 + Number(m ?? 0);
-const TIME = "(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|a\\.m\\.|p\\.m\\.)";
+const TIME = "(?:(noon|midday)|(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|a\\.m\\.|p\\.m\\.)|([01]?\\d|2[0-3]):([0-5]\\d))(?![\\w:])";
+const minutes = (m: RegExpExecArray) => (m[1] ? 720 : m[2] ? clock(m[2], m[3], m[4]) : Number(m[5]) * 60 + Number(m[6]));
 
 /** A time of day or a day of the month that the duty sets, against what the sentence says: "late", "kept" or nothing to go on. */
 function againstRoutine(duty: Duty, fact: string, on: string | null): "late" | "kept" | null {
   const limit = new RegExp(`\\b(?:by|before|no later than)\\s+${TIME}`, "i").exec(duty.wording);
   if (limit) {
-    const max = clock(limit[1], limit[2], limit[3]);
+    const max = minutes(limit);
     const after = new RegExp(`\\bafter\\s+${TIME}`, "i").exec(fact);
     const at = new RegExp(`\\b(?:at|by|before)\\s+${TIME}`, "i").exec(fact);
-    if ((after && clock(after[1], after[2], after[3]) >= max) || (at && clock(at[1], at[2], at[3]) > max)) return "late";
+    if ((after && minutes(after) >= max) || (at && minutes(at) > max)) return "late";
     if (at) return "kept";
   }
   const day = /\bby the (\d{1,2})(?:st|nd|rd|th)(?: day)? of (?:each|every|the(?: following)?) month\b/i.exec(duty.wording);
@@ -316,7 +383,7 @@ const KEY = new RegExp(`${DATE}|\\b(?:january|february|march|april|june|july|aug
 const quoted = (s: string) => `“${s.replace(/[.;\s]+$/, "").slice(0, 90)}”`;
 
 /** For each duty, what the record says about it. */
-export function weigh(duties: Duty[], record: string[], year: number, asOf = "9999-12-31"): Finding[] & { unplaced: string[] } {
+export function weigh(duties: Duty[], record: string[], year: number, asOf = "9999-12-31", seen: Seen[] = []): Finding[] & { unplaced: string[]; unmatched: string[] } {
   const findings: Finding[] = duties.map(() => ({ outcomes: [], deadline: null, doneOn: null, needs: null, unsure: null, maybe: [] }));
   // "The Library" and "the Library" are one party.
   const keyOf = (p: string) => p.toLowerCase().replace(/^the\s+/, "").trim();
@@ -332,16 +399,23 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
   const acts = actions(record.slice(0, 60), { parties: partyWords(parties), verbs: new Set(tasks.flatMap((t) => t.bases)), year });
   const paid = duties.map(() => [] as { sum: number; on: string | null }[]);
   let previous: number[] = [];
+  /** Which actions were put against which duties, before any of them is weighed. */
+  const matched: { act: Act; chosen: number[] }[] = [];
+  const covered = new Set<number>();
+  const used = new Set<string>();
 
   for (const act of acts) {
     const all = EVERYTHING.test(act.sentence);
-    const scores = tasks.map((t) => (all ? (t.takes ? 1 : 0) : fit(act, t, vocabulary)));
+    const scores = tasks.map((t) => (all ? (t.takes ? 1 : 0) : fit(act, t, vocabulary, parties)));
     // A duty whose amount the report states beats one whose amount it contradicts.
     const fitsSum = (i: number) => tasks[i].owed === null || !act.amounts.length || act.amounts.includes(tasks[i].owed!);
     if (scores.some((x, i) => x > 0 && fitsSum(i))) scores.forEach((x, i) => !fitsSum(i) && (scores[i] = 0));
     const fits = scores.map((x, i) => (x > 0 ? i : -1)).filter((i) => i >= 0);
     // "The Owner disputes this and says nothing was done" is about what the sentence before was about.
     let chosen: number[] = [];
+    /** What is noted where the rules settle on no duty, and the model names none that stands up either. */
+    let doubt = () => {};
+    let tied: number[] = [];
     if (!fits.length && /\b(?:this|that|it|nothing)\b/i.test(act.text) && NOT_DONE.test(act.text)) chosen = previous;
     else if (fits.length) {
       const best = Math.max(...scores);
@@ -350,23 +424,46 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
       const nth = ["first", "second", "third", "fourth"].findIndex((w) => new RegExp(`\\b${w}\\b`, "i").test(act.text.replace(ANY_DATE, " ")));
       chosen = all ? fits : (speaksOfAll(act, tasks, fits) ?? (top.length === 1 ? top : nth >= 0 && top[nth] !== undefined ? [top[nth]] : []));
       if (!chosen.length) {
-        const said = saidOutcome(act.text, duties[top[0]]);
-        for (const i of top) findings[i].maybe.push({ bad: said === "late" || said === "notDone" || said === "short", why: `which duty ${quoted(act.text)} is about` });
-        continue;
+        tied = top;
+        doubt = () => {
+          const said = saidOutcome(act.text, duties[top[0]]);
+          for (const i of top) findings[i].maybe.push({ bad: said === "late" || said === "notDone" || said === "short", why: `which duty ${quoted(act.text)} is about` });
+        };
       }
-    } else {
+    } else doubt = () => {
       // Bad news that fits no duty squarely still stands against calling a duty of that kind met.
       if (NOT_DONE.test(act.text) && !NEVER_BAD.test(act.text) || /\b(?:late|short)\b/i.test(act.text) && !NEVER_BAD.test(act.text)) {
         tasks.forEach((t, i) => t.takes && act.families.some((f) => t.families.includes(f)) && findings[i].maybe.push({ bad: true, why: `which duty ${quoted(act.text)} is about` }));
       }
       // A report of some doing that found no duty: something may have been complied with.
       else if (!NEVER_BAD.test(act.text) && (act.bases.some((b) => /^(?:take|do|make|carry|happen|go|run)$/.test(b)) || tasks.some((t) => t.takes && (act.families.some((f) => t.families.includes(f)) || act.bases.some((b) => t.bases.includes(b) && b !== "a"))))) unplaced.push(act.sentence);
+    };
+
+    // The model's pairs for these words, kept only where nothing speaks against them.
+    let picked = [...new Set(seen.filter((s) => tasks[s.duty] && quotes(s.report, act)).map((s) => s.duty))].filter((i) => holds(act, tasks[i], tied.map((k) => tasks[k]), parties));
+    if (picked.length > 1 && !/\b(?:all|both|each|every)\b/i.test(act.text)) picked = picked.filter((i) => chosen.includes(i));
+    if (picked.length && !chosen.length) chosen = picked;
+    else if (picked.length && !picked.some((i) => chosen.includes(i))) {
+      // Two readings that disagree settle nothing.
+      for (const i of [...chosen, ...picked]) findings[i].maybe.push({ bad: true, why: `which duty ${quoted(act.text)} is about, as two readings differ` });
+      used.add(act.sentence);
+      previous = [];
+      continue;
+    }
+    if (!chosen.length) {
+      doubt();
       continue;
     }
     // "Nothing further has been paid" is about what no report has covered.
-    if (/\b(?:nothing (?:further|else|more)|no (?:other|further))\b/i.test(act.text)) chosen = fits.filter((i) => !findings[i].outcomes.length);
+    if (/\b(?:nothing (?:further|else|more)|no (?:other|further))\b/i.test(act.text)) chosen = chosen.filter((i) => !covered.has(i));
     previous = chosen;
+    for (const i of chosen) covered.add(i);
+    used.add(act.sentence);
+    matched.push({ act, chosen });
+  }
 
+  for (const { act, chosen } of matched) {
+    const all = EVERYTHING.test(act.sentence);
     for (const i of chosen) {
       const duty = duties[i];
       const task = tasks[i];
@@ -382,12 +479,23 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
       let needs: string | null = null;
       const counting = deadline ? null : countsFrom(duty.wording);
       if (counting) {
-        const dates = eventDates(counting.word, acts.filter((a) => (a !== act || act.about.length) && (!counting.received || reaches(a))), act);
+        let dates = eventDates(counting.word, acts.filter((a) => (a !== act || act.about.length) && (!counting.received || reaches(a))), act);
+        // "Within 14 days of launch" where the record says the site went live: the date of the duty that the word names.
+        if (!dates.length && !counting.received) {
+          const keys = new Set(verbsBehind(counting.word).map(root));
+          const others = tasks.flatMap((t, j) => (j !== i && t.takes && !t.families.includes("pay") ? [j] : []));
+          let named = others.filter((j) => tasks[j].bases.some((b) => keys.has(root(b))) || tasks[j].object.has(root(counting.word)));
+          // "The work", "their return": where only one thing is to be done, that is what is meant.
+          if (!named.length && others.length === 1 && /^(?:work|job|service|performance|completion|return|delivery)$/i.test(counting.word)) named = others;
+          dates = [...new Set(matched.filter((m) => m.act !== act && m.chosen.some((j) => named.includes(j))).map((m) => m.act.on).filter((d): d is string => Boolean(d)))];
+        }
         if (dates.length === 1) deadline = counting.from(dates[0]);
         else if (dates.length > 1) needs = `which ${counting.word} ${quoted(act.text)} answers`;
         else needs = counting.word;
       }
-      const routine = againstRoutine(duty, act.text, on);
+      // Before the day it was due, the hour on that day says nothing.
+      const early = Boolean(deadline && on && on < deadline);
+      const routine = early ? null : againstRoutine(duty, act.text, on);
       if (!deadline && !needs && !counting && routine === null && LIMIT.test(plain(duty.wording))) needs = "limit";
       let outcome: Outcome = said === "short" ? "short" : said === "late" ? "late" : said === "notDone" ? "missed" : "met";
       if (outcome === "met" && said !== "onTime") {
@@ -396,7 +504,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
         else if (deadline && !on) { outcome = "timing"; needs = "performance"; }
         else if (!deadline && needs && routine !== "kept") outcome = "timing";
         // A time of day in the duty, and none in the report.
-        else if (routine === null && new RegExp(`\\b(?:by|before|no later than)\\s+${TIME}`, "i").test(duty.wording)) { outcome = "timing"; needs = "time"; }
+        else if (!early && routine === null && new RegExp(`\\b(?:by|before|no later than)\\s+${TIME}`, "i").test(duty.wording)) { outcome = "timing"; needs = "time"; }
       }
       if (deadline && !duty.deadline) found.deadline = deadline;
       if (outcome === "timing") found.needs = needs;
@@ -410,6 +518,10 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
   duties.forEach((duty, i) => {
     const found = findings[i];
     const task = tasks[i];
+    // One side's own word, with a denial elsewhere in the record, settles nothing.
+    if (found.outcomes.length && found.outcomes.every((o) => o.claim && o.outcome !== "missed") && record.some((s) => NOT_DONE.test(s) && (CLAIM.test(s) || !used.has(s)))) {
+      found.unsure ??= "which account is right, as one side's claim is all that reports it done";
+    }
     // Sums that differ from what is owed settle it only when they add up to it exactly.
     if (paid[i].length) {
       const total = paid[i].reduce((n, p) => n + p.sum, 0);
@@ -426,7 +538,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
     const dates = counting ? eventDates(counting.word, counting.received ? acts.filter(reaches) : acts, null) : [];
     if (counting && dates.length === 1) found.deadline = counting.from(dates[0]);
   });
-  return Object.assign(findings, { unplaced });
+  return Object.assign(findings, { unplaced, unmatched: record.filter((s) => !used.has(s)) });
 }
 
 /** One status from everything the record says about a duty; null when it says nothing. */
@@ -443,7 +555,8 @@ export function settle(found: Finding, deadline: string | null, asOf: string): "
     return apart && !all.some((x) => x.claim) ? "partly met" : "disputed";
   }
   if (all.some((x) => x.claim) && good.length && has("late")) return "disputed";
-  if (has("short")) return "partly met";
+  // Part done before the day it is due is not yet a failure.
+  if (has("short")) return deadline && deadline >= asOf ? "not yet due" : "partly met";
   if (good.length && has("late")) return "partly met";
   if (none.length) return deadline && deadline >= asOf && !has("late") ? "not yet due" : "overdue";
   if (has("late")) return "met late";

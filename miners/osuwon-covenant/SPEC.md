@@ -23,7 +23,7 @@ The text is split into numbered clauses with character positions. The model list
 keeps only those tied to a real clause, with a party, penalty and trigger that appear in the text. Dates and amounts
 are read from the clause by rule. The verdict, overdue flags and missing-clause checklist are rules.
 
-**Terms and record** (`src/facts.ts` and `src/events.ts`, rules, no model). A sentence that reports what happened ("Quay
+**Terms and record** (`src/facts.ts` and `src/events.ts`). A sentence that reports what happened ("Quay
 Cafe paid the 2 November invoice on 25 November") is not a term and is never listed as an obligation. It is cut into single
 actions, and an action is attached to a duty only when the party, the kind of act and the thing acted on all agree (a number,
 a named instalment and the amount are checked too). If two duties could be meant and nothing picks one, or two dates or an
@@ -34,6 +34,18 @@ late, partly met, overdue, disputed (the accounts contradict each other), timing
 reported. The verdict follows: a late, missed or part-done duty is a breach; `Unclear` is said only when something needed is
 not in the text, and `missing_facts` names it. Rights, prohibitions and boilerplate need no report. These are English wording
 patterns: a record worded unusually can be read as a term, left unattached, or matched to the wrong duty.
+
+**Model pairing.** Where the text reports what happened, the same model call that judges risk also says which words report on
+which duty, as two exact quotations. It names a pair and nothing else: it never gives a date, a status or the verdict. The
+rules check both quotations are in the text and that nothing in the words speaks against the pair (another payer, a plan
+rather than a doing, a different amount of money, a different thing or number). If rules and model agree, or only one of them
+finds a match that passes, it is used; if they differ, the duty is `timing unclear`. Without the model the rules stand alone.
+
+**How often it is wrong on text it has not seen.** In our last test, 30 new contracts committed with their answers and run
+once with no change afterwards: **19 right, 7 with something left open, 4 stating something wrong (about 1 in 8)**. The code
+live before that round, on the same 30: 7, 19 and 4. The same author wrote the rules and the contracts, drafted with AI, so
+this is not independent testing ([record](../../evidence/covenant-stress-24dec.md)). Check anything that matters against the
+text.
 
 Checked 2026-12-23 on 20 contracts with expected verdicts committed first: 12 right on the first run (the earlier code: 9),
 20 after general fixes, on contracts no longer unseen ([record](../../evidence/covenant-verdict-run.txt)).
@@ -82,8 +94,8 @@ low ([record](../../evidence/covenant-blind-run.txt)). Higher scores recorded be
 rows we submitted to the evaluation pool.
 
 ## Limits
-- At most 6000 characters. A typical short contract takes 16 to 19 neurons; one of 5,958 characters took 121. Text that is
-  mostly figures costs more.
+- At most 6000 characters. A typical short contract takes 16 to 19 neurons, and about 24 when it also reports what happened;
+  one of 5,958 characters with no report took 121. Text that is mostly figures costs more.
 - A linked page too large to read whole is refused (422), never audited in part.
 - Answers within 55 s or returns a labelled 504; each model attempt has 25 s.
 - The model sometimes lists only one of two instalments written under one verb.
@@ -105,8 +117,8 @@ rows we submitted to the evaluation pool.
   separate 2,000; the node is held only to the day's 10,000, Cloudflare's whole free allowance, so at least 6,000 are
   left for it. A full share is a 429 `daily_budget_reached`, which resets at 00:00 UTC. A call Cloudflare itself refuses
   with error 4006 spent nothing and is not counted.
-- At 16 to 19 neurons a contract, the public share of 2,000 is about 105 to 125 contracts a day (16 at the length limit),
-  and one address's 500 about 26 to 31.
+- At 16 to 24 neurons a contract, the public share of 2,000 is about 80 to 125 contracts a day (16 at the length limit),
+  and one address's 500 about 20 to 31.
 - For duties, where a model is needed it is the small Granite model first (Apache-2.0, about 20 times cheaper per input token); the
   larger Mistral model reads only what the small one could not. Rules go before both: see "Model use" below.
 - If the optional Worker secret `BACKUP_AI_KEY` (a free Groq key) is set, a call that Cloudflare refuses with 4006 is
@@ -116,7 +128,8 @@ rows we submitted to the evaluation pool.
   database, never its content, and no route serves them.
 
 ## Model use
-Two calls at most. Every contract gets one to judge its risk (Mistral, at most 350 tokens of reply). "Shall", "must" and
+Two calls at most. Every contract gets one to judge its risk (Mistral, at most 350 tokens of reply; where the text reports
+what happened, the same call also pairs each report with its duty, and the reply may run to 830). "Shall", "must" and
 "will" duties are read by rule; a second call is made only for clauses that word a duty some other way ("is due", "pays",
 "renews"), shown only those clauses, with at most 450 tokens of reply. If that one cannot answer, those clauses are restated
 from the text and the answer still comes, saying so in `limits`.

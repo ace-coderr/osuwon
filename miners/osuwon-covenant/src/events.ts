@@ -207,10 +207,10 @@ function only(text: string, words: string[]): boolean {
 }
 /** Words that say when, not who: "six days later the studio", "as of 20 April the firm". */
 const WHEN = new RegExp(`\\b(?:(?:as of|as at|by|on|since)\\s+)?${DATE}|\\b(?:\\d+|a|one)\\s+(?:days?|weeks?|months?)\\s+(?:later|after(?:wards)?)\\b|\\b(?:the (?:next|following) day|that day|the same day|today|to date|so far)\\b|\\b(?:each|every|on)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|month|day)\\b`, "gi");
-const doer = (said: string, parties: string[][]) => {
+const doer = (said: string, parties: string[][], names: string[][]) => {
   const text = said.replace(WHEN, " ");
   const i = namedIn(text, parties);
-  return i === null ? null : only(text, parties[i]) ? i : -1;
+  return i === null ? null : only(text, names[i]) ? i : -1;
 };
 
 const hasAction = (text: string, duties: Set<string>) => mainVerb(text, duties) !== null || (ACTION_NOUN.test(text) && (new RegExp(DATE, "i").test(text) || findMoney(text).length > 0));
@@ -285,7 +285,7 @@ export function actions(record: string[], given: Told): Act[] {
 
       let thing: string;
       let who: number | null;
-      const named = doer(subject, told.parties);
+      const named = doer(subject, told.parties, given.parties);
       const receives = bases.some((b) => b === "receive" || b === "get") || /\breceived?\b/i.test(phrase);
       const thingSubject = named === null && (ACTION_NOUN.test(subject) || findMoney(subject).length > 0 || (bases.some((b) => INTRANSITIVE.test(b) || b === "reach" || b === "arrive")));
       if (!verb) {
@@ -293,7 +293,7 @@ export function actions(record: string[], given: Told): Act[] {
         who = namedIn(text, told.parties);
       } else if (verb.passive || thingSubject || (named === null && subject && !direct && !/^(?:he|she|they|it|we|i|and|then)$/i.test(subject) && /(?:ed|wn|en|shod|paid|sent|made|built)$/.test(verb.verb))) {
         thing = subject;
-        who = byWhom ? (doer(byWhom, told.parties) ?? -1) : null;
+        who = byWhom ? (doer(byWhom, told.parties, given.parties) ?? -1) : null;
         // "The payment reached Quillon": the one named after the verb takes it, and did not do it.
         if (bases.includes("reach")) who = null;
       } else {

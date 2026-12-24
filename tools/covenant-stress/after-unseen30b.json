@@ -1,0 +1,408 @@
+{
+ "set": "unseen30b.mjs",
+ "counts": {
+  "right": 19,
+  "unclear": 7,
+  "WRONG": 4
+ },
+ "rows": [
+  {
+   "id": "k01",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 22.6,
+   "assessed": true
+  },
+  {
+   "id": "k02",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 23.8,
+   "assessed": true
+  },
+  {
+   "id": "k03",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 29.6,
+   "assessed": true
+  },
+  {
+   "id": "k04",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 19.7,
+   "assessed": true
+  },
+  {
+   "id": "k05",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 24,
+   "assessed": true
+  },
+  {
+   "id": "k06",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 20.6,
+   "assessed": true
+  },
+  {
+   "id": "k07",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 30.1,
+   "assessed": true
+  },
+  {
+   "id": "k08",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 26.8,
+   "assessed": true
+  },
+  {
+   "id": "k09",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 26.6,
+   "assessed": true
+  },
+  {
+   "id": "k10",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "deliver: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 25.9,
+   "assessed": true
+  },
+  {
+   "id": "k11",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "fix: past due date, performance not stated, expected overdue",
+    "verdict Unclear, expected Non-compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 18.7,
+   "assessed": true
+  },
+  {
+   "id": "k12",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "print: done, timing not stated, expected partly met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 25,
+   "assessed": true
+  },
+  {
+   "id": "k13",
+   "grade": "WRONG",
+   "wrong": [
+    "rebuild: met, expected unclear",
+    "rebuild: a report was attached (2026-04-20) where none belongs",
+    "verdict Compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 22.4,
+   "assessed": true
+  },
+  {
+   "id": "k14",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 13.7,
+   "assessed": true
+  },
+  {
+   "id": "k15",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 23.4,
+   "assessed": true
+  },
+  {
+   "id": "k16",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: due 2026-10-03, expected 2026-10-17"
+   ],
+   "unclear": [
+    "drive: past due date, performance not stated, expected met",
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 23.5,
+   "assessed": true
+  },
+  {
+   "id": "k17",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "supply: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 22.8,
+   "assessed": true
+  },
+  {
+   "id": "k18",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "grind: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 22.7,
+   "assessed": true
+  },
+  {
+   "id": "k19",
+   "grade": "WRONG",
+   "wrong": [
+    "shampoo: met, expected disputed or unclear"
+   ],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 22.5,
+   "assessed": true
+  },
+  {
+   "id": "k20",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 21.2,
+   "assessed": true
+  },
+  {
+   "id": "k21",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "choose: open, expected met late"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 21.9,
+   "assessed": true
+  },
+  {
+   "id": "k22",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 26.1,
+   "assessed": true
+  },
+  {
+   "id": "k23",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 27.2,
+   "assessed": true
+  },
+  {
+   "id": "k24",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 23.8,
+   "assessed": true
+  },
+  {
+   "id": "k25",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 18.9,
+   "assessed": true
+  },
+  {
+   "id": "k26",
+   "grade": "WRONG",
+   "wrong": [
+    "provide: disputed, expected overdue"
+   ],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 21.2,
+   "assessed": true
+  },
+  {
+   "id": "k27",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 22.5,
+   "assessed": true
+  },
+  {
+   "id": "k28",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 21.5,
+   "assessed": true
+  },
+  {
+   "id": "k29",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "high",
+    "reasons": [
+     "GBP 60 not paid: “The boat owner shall pay GBP 260 on completion”"
+    ]
+   },
+   "neurons": 24,
+   "assessed": true
+  },
+  {
+   "id": "k30",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 19.2,
+   "assessed": true
+  }
+ ]
+}

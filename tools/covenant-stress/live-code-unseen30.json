@@ -1,0 +1,461 @@
+{
+ "set": "unseen30.mjs",
+ "counts": {
+  "right": 6,
+  "unclear": 22,
+  "WRONG": 2
+ },
+ "rows": [
+  {
+   "id": "h01",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "service: past due date, performance not stated, expected met",
+    "pay: open, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.8,
+   "assessed": true
+  },
+  {
+   "id": "h02",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 27.9,
+   "assessed": true
+  },
+  {
+   "id": "h03",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "clear: past due date, performance not stated, expected overdue",
+    "verdict Unclear, expected Non-compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.1,
+   "assessed": true
+  },
+  {
+   "id": "h04",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "deliver: done, timing not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.5,
+   "assessed": true
+  },
+  {
+   "id": "h05",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "attend: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 15,
+   "assessed": true
+  },
+  {
+   "id": "h06",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "erect: past due date, performance not stated, expected met",
+    "dismantle: past due date, performance not stated, expected met",
+    "pay: open, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 15.8,
+   "assessed": true
+  },
+  {
+   "id": "h07",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "fell: past due date, performance not stated, expected met"
+   ],
+   "risk": {
+    "level": "high",
+    "reasons": [
+     "College must pay even if work not done: “The college shall pay GBP 640 by 31 May 2026”",
+     "The contract does not state whether College can get money back: “The college transferred GBP 460 to Greenleaf”"
+    ]
+   },
+   "neurons": 19.2,
+   "assessed": true
+  },
+  {
+   "id": "h08",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: open, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 17.1,
+   "assessed": true
+  },
+  {
+   "id": "h09",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.1,
+   "assessed": true
+  },
+  {
+   "id": "h10",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "vaccinate: past due date, performance not stated, expected met",
+    "tag: past due date, performance not stated, expected met late",
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 15.6,
+   "assessed": true
+  },
+  {
+   "id": "h11",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "replace: past due date, performance not stated, expected met",
+    "pay: open, expected overdue",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 16.8,
+   "assessed": true
+  },
+  {
+   "id": "h12",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "photograph: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 16,
+   "assessed": true
+  },
+  {
+   "id": "h13",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.2,
+   "assessed": true
+  },
+  {
+   "id": "h14",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: met, expected unclear",
+    "pay: a report was attached (2026-09-10) where none belongs",
+    "verdict Compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 17.4,
+   "assessed": true
+  },
+  {
+   "id": "h15",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14,
+   "assessed": true
+  },
+  {
+   "id": "h16",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "reupholster: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 17,
+   "assessed": true
+  },
+  {
+   "id": "h17",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "collect: past due date, performance not stated, expected met",
+    "return: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 17.6,
+   "assessed": true
+  },
+  {
+   "id": "h18",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "move: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "high",
+    "reasons": [
+     "charges for paying late: “5% interest a month on late sums”"
+    ]
+   },
+   "neurons": 17,
+   "assessed": true
+  },
+  {
+   "id": "h19",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "supply: past due date, performance not stated, expected partly met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 17.5,
+   "assessed": true
+  },
+  {
+   "id": "h20",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "collect: past due date, performance not stated, expected met",
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 18.5,
+   "assessed": true
+  },
+  {
+   "id": "h21",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "patrol: open, expected overdue or partly met"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 13.4,
+   "assessed": true
+  },
+  {
+   "id": "h22",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "carry: past due date, performance not stated, expected overdue"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 13.9,
+   "assessed": true
+  },
+  {
+   "id": "h23",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.4,
+   "assessed": true
+  },
+  {
+   "id": "h24",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "photograph: past due date, performance not stated, expected met",
+    "hand: past due date, performance not stated, expected met late",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 17.6,
+   "assessed": true
+  },
+  {
+   "id": "h25",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 13.3,
+   "assessed": true
+  },
+  {
+   "id": "h26",
+   "grade": "WRONG",
+   "wrong": [
+    "sweep: partly met, expected not yet due or unclear",
+    "verdict Partially compliant, expected Unclear or Compliant"
+   ],
+   "unclear": [],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 13.8,
+   "assessed": true
+  },
+  {
+   "id": "h27",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "launch: past due date, performance not stated, expected met late",
+    "pay: open, expected met",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.3,
+   "assessed": true
+  },
+  {
+   "id": "h28",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "catalogue: past due date, performance not stated, expected met",
+    "pay: past due date, performance not stated, expected met late",
+    "verdict Unclear, expected Partially compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.6,
+   "assessed": true
+  },
+  {
+   "id": "h29",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14.3,
+   "assessed": true
+  },
+  {
+   "id": "h30",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "take: past due date, performance not stated, expected overdue",
+    "verdict Unclear, expected Non-compliant"
+   ],
+   "risk": {
+    "level": "low",
+    "reasons": []
+   },
+   "neurons": 14,
+   "assessed": true
+  }
+ ]
+}

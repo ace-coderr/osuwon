@@ -41,3 +41,37 @@ that set had its currency changed after the run, because seven of its words matc
   (rule run). The risk code was not changed.
 - Real model, six contracts, locally and then live: 6 of 6 as expected (`tools/covenant-stress/model-check.mjs`).
 - 287 unit tests pass. Deployed as version `1a882a43`; `miner.yaml` unchanged.
+
+## The last round: the model also pairs reports with duties
+
+Later the same day. Two live answers were wrong or unread: a company called "Finch Tuning" lost the word "Tuning" from its
+name because tuning was also the duty, and "will be paid ... by Alder Schools" made the wrong side the payer, after which
+the answer said the text reported no performance. Both are fixed, and both now answer as expected with the real model.
+
+The change: the model call that already judges risk also returns, for each report, the exact words of the report and of the
+duty. The rules check the quotations and do all dates and statuses. Where rules and model differ, the duty is left open.
+
+All runs in this section use the real model on the same date, live code against new
+(`run.mjs <set> --model <pass-through> --cache <file>`). Both sets were committed with their answers before being run.
+
+| Set | Version | Right | Unclear | WRONG |
+|---|---|---|---|---|
+| first new thirty (`unseen30.mjs`) | live code | 6 | 22 | 2 |
+| | new code, first run | 20 | 7 | 3 |
+| | new code after fixes made from that run (tuned) | 27 | 2 | 1 |
+| **last thirty (`unseen30b.mjs`), no change after it was run** | live code | 7 | 19 | 4 |
+| | **new code** | **19** | **7** | **4** |
+
+**On text it has not seen, expect about 1 answer in 8 to state something wrong and 1 in 4 to leave something open.** The
+model pairing mostly turns "unclear" into "right"; it did not make wrong answers rarer. On the first new thirty its first run
+was wrong once more than the live code, and that run was not deployed.
+
+After the last thirty had run, two regressions seen on the older sets were fixed (a noon deadline met the day before, and
+writing a draft counted as receiving it). The last thirty scored the same before and after. The older sets, by rule only,
+are now no worse than the live code on any count: 53 / 7 / 0, 27 / 3 / 0 and 26 / 3 / 1.
+
+- Risk: on eight contracts that carry both a report and one risk or none, live and new both gave 8 of 8 the expected level
+  (`tools/covenant-stress/risk-pairs.mjs`).
+- AI cost per answer, counted from the model's own usage: about 15 to 16 neurons before, 23 to 24 after, on contracts that
+  report events (up about 8). A contract with no report sends the same question as before.
+- 287 unit tests pass. Deployed as version `79fc855b`; `miner.yaml` unchanged.

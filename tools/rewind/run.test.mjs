@@ -35,4 +35,7 @@ test("only confirmed shops are named, and the score counts misses", () => {
   assert.deepEqual(named.map((s) => s.shop), ["a.example", "b.example", "c.example"]);
   assert.throws(() => summarise(result, [c("z.example")]), /neither list/);
   assert.throws(() => summarise(result, [{ ...c("a.example"), date: "2026-12-01" }]), /after the cut-off/);
+  const undated = summarise(result, [{ ...c("a.example"), date: null, read: "2026-12-24" }]).named[0].confirmation;
+  assert.deepEqual([undated.date, undated.read], [null, "2026-12-24"]);
+  assert.throws(() => summarise(result, [{ ...c("a.example"), date: null }]), /after the cut-off/);
 });

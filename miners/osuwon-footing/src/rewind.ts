@@ -10,7 +10,8 @@ export interface Shop {
   /** Null where no page captured before the cut-off showed the supplier. */
   evidence: { crawl: string; captured: string; url: string; host: string } | null;
   usable: boolean;
-  confirmation: { by: string; url: string; date: string };
+  /** `date` is null where the page shows none; `read` is then the day it was read. `date_is` marks a last-updated date. */
+  confirmation: { by: string; url: string; date: string | null; date_is?: "updated"; read?: string; note?: string };
 }
 export interface Group {
   shops: number;

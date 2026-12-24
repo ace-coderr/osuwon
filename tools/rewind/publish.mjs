@@ -43,10 +43,11 @@ export function summarise(result, confirmations, stamp = INCIDENTS["yotpo-2026-1
     };
     for (const s of confirmed) {
       const c = stateOf.get(s.domain);
-      if (!/^https:\/\//.test(c.url) || !(c.date >= after)) throw new Error("a confirmation needs a link and a date after the cut-off");
+      // A page that shows no date keeps none: the day it was read stands in for the check, and is shown as that.
+      if (!/^https:\/\//.test(c.url) || !((c.date ?? c.read) >= after)) throw new Error("a confirmation needs a link and a date after the cut-off");
       const e = s.evidence ?? null;
       if (e && !(e.captured < stamp && CRAWLS.includes(e.crawl))) throw new Error("evidence from after the cut-off");
-      named.push({ shop: s.domain, group, usable: s.pages_read > 0, evidence: e && { crawl: e.crawl, captured: e.captured, url: e.url, host: e.hosts[0] }, confirmation: { by: c.by, url: c.url, date: c.date } });
+      named.push({ shop: s.domain, group, usable: s.pages_read > 0, evidence: e && { crawl: e.crawl, captured: e.captured, url: e.url, host: e.hosts[0] }, confirmation: { by: c.by, url: c.url, date: c.date, ...(c.date_is && { date_is: c.date_is }), ...(c.read && { read: c.read }), ...(c.note && { note: c.note }) } });
     }
   }
   return { groups, named: named.sort((a, b) => a.group.localeCompare(b.group) || a.shop.localeCompare(b.shop)) };

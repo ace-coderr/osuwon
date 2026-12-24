@@ -38,7 +38,7 @@ function scored(id, incident, { esc, link, table, section }, still) {
     const shown = !s.usable ? "No page captured before the cut-off"
       : !e ? "Not seen on the pages read (missed)"
         : `<span data-before="${day}" hidden>Not published yet</span><span data-since="${day}">${link(e.url, "Page")} captured ${long(`${e.captured.slice(0, 4)}-${e.captured.slice(4, 6)}-${e.captured.slice(6, 8)}`)}, loading <code>${esc(e.host)}</code></span>`;
-    return [esc(s.shop), s.group === "trial" ? "Trial, not blind" : "Blind", shown, `${link(s.confirmation.url, esc(s.confirmation.by))}, ${long(s.confirmation.date)}`, esc(stillNow(still?.shops[id]?.[s.shop]))];
+    return [esc(s.shop), s.group === "trial" ? "Trial, not blind" : "Blind", shown, `${link(s.confirmation.url, esc(s.confirmation.by))}, ${s.confirmation.date ? `${s.confirmation.date_is === "updated" ? "updated " : ""}${long(s.confirmation.date)}` : `page undated, read ${long(s.confirmation.read)}`}`, esc(stillNow(still?.shops[id]?.[s.shop]))];
   });
   const seen = Object.values(b.seen_by_crawl).reduce((n, x) => n + x, 0);
   const t = incident.trial;

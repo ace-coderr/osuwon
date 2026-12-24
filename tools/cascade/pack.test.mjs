@@ -51,7 +51,7 @@ test("a replay before the cut-off sees only what was public before it", () => {
 
 test("a confirmation or a report is never dated earlier than the data says", () => {
   for (const [id, incident] of Object.entries(data.rewind.incidents)) {
-    for (const s of incident.confirmed_shops) assert.ok(pack.records.find((r) => r.id === `${id}:confirmation:${s.shop}`).published >= s.confirmation.date, s.shop);
+    for (const s of incident.confirmed_shops) assert.ok(pack.records.find((r) => r.id === `${id}:confirmation:${s.shop}`).published >= (s.confirmation.date ?? s.confirmation.read), s.shop);
   }
 });
 

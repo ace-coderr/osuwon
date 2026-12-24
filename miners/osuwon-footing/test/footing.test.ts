@@ -8,7 +8,7 @@ import { buildRanges, findRange, readRanges } from "../src/ranges.ts";
 import { isSubdomain, parseDomain, parseDomains, parseSpf } from "../src/logic.ts";
 import { findProviders, matchRecord } from "../src/providers.ts";
 import { DATASET, impact, type Dataset, type Link } from "../src/impact.ts";
-import { CASES, findCase, findIncident, linkCase, rewind, type Incident } from "../src/rewind.ts";
+import { CASES, SAVED, findCase, findIncident, linkCase, rewind, type Incident } from "../src/rewind.ts";
 
 type Zone = Record<string, string[]>;
 
@@ -588,4 +588,33 @@ test("no recorded link names a terminal operator or port", async () => {
   const { OPERATES_NAMES } = await import("../src/operates.ts");
   const linked = new Set(DATASET.links.flatMap((l) => [l.supplier, l.customer]));
   assert.deepEqual(OPERATES_NAMES.filter((n) => linked.has(n)), []);
+});
+
+test("a confirmation page that shows no date is given none", () => {
+  const all = Object.values(SAVED.incidents).flatMap((i) => i.confirmed_shops);
+  const briscoes = all.find((s) => s.shop === "briscoes.co.nz")!.confirmation;
+  assert.deepEqual([briscoes.date, briscoes.read], [null, "2026-12-24"]);
+  assert.ok(all.every((s) => s.confirmation.date !== null || s.confirmation.read), "an undated page says when it was read");
+});
+
+test("short everyday names are matched, with or without an apostrophe", () => {
+  const is = { "Domino's": "Domino's Pizza", Dominos: "Domino's Pizza", "Ingham's": "Inghams", Woolies: "Woolworths Group", Coles: "Coles Group", "Nestl\u00e9": "Nestle", Colgate: "Colgate Palmolive", CommBank: "Commonwealth Bank", ATO: "Australian Taxation Office" };
+  for (const [asked, name] of Object.entries(is)) assert.equal(impact(asked).name, name, asked);
+});
+
+test("a name that could mean someone else is offered, never picked", () => {
+  const maybe = { Toll: "Toll Remote Logistics", Treasury: "Treasury Wine Estates", Endeavour: "Endeavour Group", Compass: "Compass Group", SPAR: "SPAR Australia", Trina: "Trina Solar", Lodestone: "Lodestone Energy", Google: "Google Cloud", Uber: "Uber Eats", NEMA: "National Emergency Management Agency", JD: "JD Refrigerated Transport", "Tax Office": "Australian Taxation Office" };
+  for (const [asked, name] of Object.entries(maybe)) {
+    const r = impact(asked);
+    assert.equal(r.recognised, false, asked);
+    assert.ok(r.similar_names.includes(name), asked);
+    assert.deepEqual([r.relies_on_it, r.sells_to_it], [[], []], asked);
+  }
+});
+
+test("a namesake is pointed out and not merged", () => {
+  const r = impact("Asahi");
+  assert.deepEqual([r.name, r.similar_names], ["Asahi", ["Asahi Beverages"]]);
+  assert.match(r.reason, /not assumed to be the same: Asahi Beverages\./);
+  assert.deepEqual(impact("Suntory").similar_names, ["Suntory Oceania"]);
 });

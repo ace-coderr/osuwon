@@ -135,7 +135,7 @@ export function build({ links, cases, rewind, audit }) {
         claim: audit.wording[`confirmation:${s.shop}`] ?? (own_notice
           ? `${s.shop}'s own notice says customer information was involved in the ${supplier} incident.`
           : `${c.by} listed ${s.shop} among retailers affected by the ${supplier} incident.`),
-        claim_type: "fact", confirmed_by: own_notice ? "the shop" : c.by, source_url: c.url, ...dated(c.url, c.date), checked,
+        claim_type: "fact", confirmed_by: own_notice ? "the shop" : c.by, source_url: c.url, ...dated(c.url, c.date ?? c.read), checked,
       });
     }
     const score = (g) => ({ confirmed: g.confirmed, found: g.found, missed: g.missed, no_usable_pages: g.no_usable_pages });

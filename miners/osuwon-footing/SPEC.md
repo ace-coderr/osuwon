@@ -47,6 +47,8 @@ The website is answered for each web name apart. `provider` also takes one regio
 - `relies_on_it`: who buys from it, then who buys from them.
 - `sells_to_it`: who sells to it, then who sells to them. Their orders may be affected; what each one supplies is stated, and nothing says they all lose business.
 
+Names are matched whole: the name held or a listed everyday one (`Woolies`, `Domino's`, `Ingham's`), with apostrophes and accents ignored. A short name that could mean someone else (`Toll`, `Treasury`, `Uber`) is never matched; the names held are offered in `similar_names`. Two names that may or may not be one company (`Asahi`, `Asahi Beverages`) are kept apart and each points to the other.
+
 A path keeps one direction and each step reads it out ("A relies on B", or "A sells to B"). A supplier's other customers and a customer's other suppliers are not followed. Ended links are listed, not followed. The effect of a disruption is `unknown` unless a source states it, with the question that needs answering. Every answer shows how many links are held. For a named service only `relies_on_it` is answered.
 
 An organisation carries an optional `lei` where one has been checked against GLEIF's own API (LEI data is CC0, read through that API as GLEIF's terms ask): Woolworths Group, Endeavour Group and Inghams Group, whose registration GLEIF lists as lapsed, which the answer says. The three identifiers were suggested by Anthony (Countersign).

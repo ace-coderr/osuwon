@@ -101,7 +101,7 @@ What each name returns today:
 {reach}
 
 - `status` is `current`, `unclear` or `historical`. A historical link is never followed; it is listed in `ended_links_not_followed`. An unclear one is followed and keeps its mark: decide for yourself whether to draw it.
-- A name is matched exactly or by a listed alias (`Woolworths`, `Coles`, `Inghams`). A name that is not held is answered with `recognised: false`, which means unknown, not no dependency.
+- A name is matched whole, by the name held or a listed everyday one (`Woolies`, `Coles`, `Domino's`); apostrophes and accents are ignored. A short name that could mean someone else (`Toll`, `Treasury`, `Uber`) is answered with `recognised: false` and the candidates in `similar_names`: choose one yourself. A name that is not held is also `recognised: false`, which means unknown, not no dependency.
 - To take everything at once, [`cascade-pack.json`](cascade-pack.json) has `links`, every link held with its quote and URL, and `records`, the three incidents with Woolworths' second and third steps (`order`, `through`). The same as tables: [`cascade-pack.md`](cascade-pack.md).
 
 ### Rewind: what could have been seen before an incident

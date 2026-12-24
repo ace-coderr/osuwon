@@ -225,7 +225,7 @@ function rewindAnswer(params: Record<string, string>) {
     sources: [
       { name: "Common Crawl", url: "https://commoncrawl.org/terms-of-use", licence: "Common Crawl terms of use; only facts about each capture are kept, never a page" },
       { name: "Rewind rules", url: incident.rules, licence: "MIT" },
-      ...incident.confirmed_shops.map((s) => ({ name: `Confirmation: ${s.confirmation.by}`, url: s.confirmation.url, date: s.confirmation.date, licence: "Linked, not copied" })),
+      ...incident.confirmed_shops.map((s) => ({ name: `Confirmation: ${s.confirmation.by}`, url: s.confirmation.url, ...(s.confirmation.date ? { date: s.confirmation.date } : { read: s.confirmation.read }), licence: "Linked, not copied" })),
     ],
     method,
     result: rewind(id, incident, asOf ?? incident.cutoff.slice(0, 10)),

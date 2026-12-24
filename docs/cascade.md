@@ -21,7 +21,7 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_t
   "0 ."
  ],
  "ttl": 300,
- "read_at": "2026-12-24T17:51:07.022Z"
+ "read_at": "2026-12-24T18:24:47.011Z"
 }
 ```
 
@@ -82,12 +82,12 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=nab.com.au,homeaf
    {
     "service": "website",
     "exposure": "unknown",
-    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.153 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
+    "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.226 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told."
    },
    {
     "service": "website",
     "exposure": "full",
-    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read)."
+    "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1552 seconds left in the resolver's cache when read)."
    },
    {
     "service": "incoming email",
@@ -117,11 +117,11 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?domains=bunnings.com.au
   {
    "hostname": "www.bunnings.com.au",
    "record_type": "A",
-   "record": "172.64.149.17",
+   "record": "104.18.38.239",
    "provider": "Cloudflare",
    "region": "edge",
    "range": {
-    "prefix": "172.64.0.0/13",
+    "prefix": "104.16.0.0/13",
     "service": "CLOUDFLARE",
     "region": null
    }
@@ -292,7 +292,7 @@ What each name returns today:
 | `Metcash` | 14 | 12 | 3 |
 
 - `status` is `current`, `unclear` or `historical`. A historical link is never followed; it is listed in `ended_links_not_followed`. An unclear one is followed and keeps its mark: decide for yourself whether to draw it.
-- A name is matched exactly or by a listed alias (`Woolworths`, `Coles`, `Inghams`). A name that is not held is answered with `recognised: false`, which means unknown, not no dependency.
+- A name is matched whole, by the name held or a listed everyday one (`Woolies`, `Coles`, `Domino's`); apostrophes and accents are ignored. A short name that could mean someone else (`Toll`, `Treasury`, `Uber`) is answered with `recognised: false` and the candidates in `similar_names`: choose one yourself. A name that is not held is also `recognised: false`, which means unknown, not no dependency.
 - To take everything at once, [`cascade-pack.json`](cascade-pack.json) has `links`, every link held with its quote and URL, and `records`, the three incidents with Woolworths' second and third steps (`order`, `through`). The same as tables: [`cascade-pack.md`](cascade-pack.md).
 
 ### Rewind: what could have been seen before an incident

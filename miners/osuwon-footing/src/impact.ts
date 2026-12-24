@@ -24,6 +24,8 @@ export interface Dataset {
   version: string;
   checked?: string;
   entities?: Record<string, string[]>;
+  /** Short names that could mean another organisation: offered back with the names held, never matched. */
+  suggest?: Record<string, string[]>;
   /** Legal Entity Identifiers, by organisation name, each checked at GLEIF's API on the date given. */
   lei?: Record<string, Lei>;
   links: Link[];
@@ -40,7 +42,8 @@ export const DATASET = dataset as unknown as Dataset;
 export const MAX_DEPTH = 3;
 export const CHAIN_NOTE = "Each link says only what its source says. A chain of links does not show that a problem passes along it.";
 
-const key = (s: string) => s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9@]+/g, " ").replace(/\b(pty|ltd|limited)\b/g, "").replace(/^ *the /, "").replace(/\s+/g, " ").trim();
+// Apostrophes and accents are dropped first, so "Domino's" and "Nestlé" are read as they are usually typed.
+const key = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f'\u2019]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9@]+/g, " ").replace(/\b(pty|ltd|limited)\b/g, "").replace(/^ *the /, "").replace(/\s+/g, " ").trim();
 
 function names(data: Dataset): Map<string, string> {
   const out = new Map<string, string>();
@@ -97,7 +100,9 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   const organisation = known.get(k) ?? null;
   // A service is matched by its words in a link, for example Bank@Post or gift card.
   // A named service belongs to one supplier. Words that fit several suppliers' links (software, cloud) name no service.
-  const fitting = organisation || k.length < 4 ? [] : data.links.filter((l) => ` ${key(`${l.supplies} ${l.service ?? ""}`)} `.includes(` ${k} `));
+  // A word out of an organisation's name ("Uber", "Treasury") is someone trying to name it, not a service: offer, do not pick.
+  const partOfName = !organisation && (data.suggest?.[k] !== undefined || [...known.keys()].some((n) => ` ${n} `.includes(` ${k} `)));
+  const fitting = organisation || partOfName || k.length < 4 ? [] : data.links.filter((l) => ` ${key(`${l.supplies} ${l.service ?? ""}`)} `.includes(` ${k} `));
   const providers = [...new Set(fitting.map((l) => l.supplier))];
   const serving = providers.length === 1 ? fitting : [];
   const matched_as = organisation ? "organisation" : serving.length ? "service" : null;
@@ -150,7 +155,11 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   // Read from its own list, after both walks, and never fed back into them.
   const operates = operatesAt(key, asked);
   const candidates = [...known, ...OPERATES_NAMES.map((n) => [key(n), n] as const)];
-  const close = matched_as || operates.name || k.length < 3 ? [] : [...new Set(candidates.filter(([other]) => other.includes(k) || (other.length > 3 && k.includes(other))).map(([, n]) => n))].slice(0, 5);
+  const offered = data.suggest?.[k] ?? [];
+  const similar = k.length < 3 ? [] : candidates.filter(([other]) => ` ${other}`.includes(` ${k}`) || (other.length > 3 && ` ${k} `.includes(` ${other} `))).map(([, n]) => n);
+  // A name held in full can still have a namesake beside it (Asahi, Asahi Beverages): said, and not merged.
+  const namesakes = !organisation ? [] : [...new Set(known.values())].filter((n) => n !== organisation && (key(n).startsWith(`${key(organisation)} `) || key(organisation).startsWith(`${key(n)} `)));
+  const close = matched_as ? namesakes : operates.name ? [] : [...new Set([...offered, ...similar])].slice(0, 5);
   const listed = (list: Exposed[]) => {
     const names = list.slice(0, 8).map((d) => `${d.organisation} (${d.supplies.length > 60 ? `${d.supplies.slice(0, 57)}...` : d.supplies})`);
     return `${names.join(", ")}${list.length > 8 ? ` and ${list.length - 8} more` : ""}`;
@@ -168,7 +177,8 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
       ? `No organisation is recorded as relying on or selling to ${name} now.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
       : `${name}. ${words("Relies on it", relies)}${matched_as === "service" ? "" : ` ${words("Sells to it", sells)}`} A link does not show that a disruption reaches either side; its effect is unknown where no source says.`;
 
-  const reason = [linked, operatesWords(operates)].filter(Boolean).join(" ");
+  const beside = namesakes.length ? `Also held under its own name, and not assumed to be the same: ${namesakes.join(", ")}.` : "";
+  const reason = [linked, beside, operatesWords(operates)].filter(Boolean).join(" ");
 
   const ids = new Set<string>();
   const nodes: { id: string; type: "organisation" | "service"; name: string; lei?: string }[] = [];

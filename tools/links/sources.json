@@ -40,7 +40,7 @@
     "news.nab.com.au": "Refuses scripted access.",
     "www.bunnings.com.au": "Shows a bot check; not worked around.",
     "investors.inghams.com.au": "robots.txt disallows its files.",
-    "kathmandu001.cdn.prismic.io": "Its robots.txt disallows PDF files, so KMD Brands' reports are not quoted.",
+    "kathmandu001.cdn.prismic.io": "Its robots.txt disallows PDF files, so KMD Brands is left out for good: its reports are not to be fetched or downloaded for this list.",
     "www.mcdonalds.com": "Refuses automated reading (403).",
     "www.mcdonalds.com.au": "Refuses automated reading (403).",
     "witron.de": "Its news pages answer with a bot check.",

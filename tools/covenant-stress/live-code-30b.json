@@ -1,0 +1,286 @@
+{
+ "set": "set30b.mjs",
+ "counts": {
+  "right": 10,
+  "unclear": 6,
+  "WRONG": 14
+ },
+ "rows": [
+  {
+   "id": "g01",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: done 2026-02-18, expected 2026-02-24"
+   ],
+   "unclear": [
+    "reline: past due date, performance not stated, expected met",
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g02",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g03",
+   "grade": "WRONG",
+   "wrong": [
+    "seal: met, expected unclear",
+    "seal: a report was attached (2026-09-20) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g04",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g05",
+   "grade": "WRONG",
+   "wrong": [
+    "interpret|attend: met, expected unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g06",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "return: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g07",
+   "grade": "WRONG",
+   "wrong": [
+    "north: met, expected unclear",
+    "south: met, expected unclear",
+    "verdict Compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g08",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g09",
+   "grade": "WRONG",
+   "wrong": [
+    "service: met late, expected overdue"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g10",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "walk: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g11",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g12",
+   "grade": "WRONG",
+   "wrong": [
+    "check|test: met, expected unclear",
+    "check|test: a report was attached (2026-11-05) where none belongs"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g13",
+   "grade": "WRONG",
+   "wrong": [
+    "deliver: met, expected overdue or partly met",
+    "verdict Compliant, expected Partially compliant"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g14",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g15",
+   "grade": "WRONG",
+   "wrong": [
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "assemble: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g16",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "return: past due date, performance not stated, expected overdue",
+    "pay: past due date, performance not stated, expected overdue",
+    "verdict Unclear, expected Non-compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g17",
+   "grade": "WRONG",
+   "wrong": [
+    "collect: met, expected disputed",
+    "pay: overdue, expected unclear",
+    "verdict Partially compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g18",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: done, timing not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g19",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g20",
+   "grade": "WRONG",
+   "wrong": [
+    "pay: partly met, expected unclear"
+   ],
+   "unclear": [
+    "dig: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g21",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "vaccinate: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g22",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g23",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g24",
+   "grade": "WRONG",
+   "wrong": [
+    "unblock|clear: met, expected met late"
+   ],
+   "unclear": [
+    "verdict Unclear, expected Non-compliant or Partially compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g25",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g26",
+   "grade": "WRONG",
+   "wrong": [
+    "store: not yet due, expected unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g27",
+   "grade": "WRONG",
+   "wrong": [
+    "verdict Non-compliant, expected Partially compliant"
+   ],
+   "unclear": [
+    "write: past due date, performance not stated, expected met"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g28",
+   "grade": "WRONG",
+   "wrong": [
+    "bake: met, expected unclear",
+    "pay: met late, expected unclear",
+    "verdict Partially compliant, expected Unclear"
+   ],
+   "unclear": [],
+   "risk": null
+  },
+  {
+   "id": "g29",
+   "grade": "unclear",
+   "wrong": [],
+   "unclear": [
+    "pay: open, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
+   "risk": null
+  },
+  {
+   "id": "g30",
+   "grade": "right",
+   "wrong": [],
+   "unclear": [],
+   "risk": null
+  }
+ ]
+}

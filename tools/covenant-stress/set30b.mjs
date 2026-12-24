@@ -24,7 +24,7 @@ export const SET = [
   c("g09", N, [d(/service/i, "O"), d(/pay/i, "U", { none: true })],
     "BoilerCare shall service the chapel boiler before 30 September 2026. The trustees shall pay GBP 125 within 14 days of the service. By 15 October 2026 nobody had serviced the boiler."),
   c("g10", `${U}|${C}`, [d(/walk/i, "M"), d(/pay/i, "M", { on: "2026-10-30" })],
-    "The guide shall lead a walking tour for the school on 22 October 2026. The school shall pay ZAR 1,900 by 31 October 2026. The tour was led on 22 October 2026. Payment was received by the guide on 30 October 2026."),
+    "The guide shall lead a walking tour for the school on 22 October 2026. The school shall pay NPR 1,900 by 31 October 2026. The tour was led on 22 October 2026. Payment was received by the guide on 30 October 2026."),
   c("g11", P, [d(/engrave/i, "L", { on: "2026-11-09", due: "2026-11-06" }), d(/pay/i, "M", { on: "2026-11-09" })],
     "Trophy Works shall engrave the twelve medals by 6 November 2026. The club shall pay GBP 96 on collection. The medals were engraved three days late, on 9 November 2026. The club paid GBP 96 when it collected them that day."),
   c("g12", U, [d(/check|test/i, "U", { none: true }), d(/pay/i, "U", { none: true })],

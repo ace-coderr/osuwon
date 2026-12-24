@@ -51,7 +51,7 @@ export const SET = [
   c("k22", C, [d(/bottle/i, "M", { on: "2026-02-11" }), d(/take/i, "M", { on: "2026-02-27" }), d(/pay/i, "M", { on: "2026-03-13", due: "2026-03-15" })],
     "The vintner shall bottle the estate red by 15 February 2026. The wine society shall take delivery by 1 March 2026 and shall pay EUR 1,980 by 15 March 2026. Bottling finished on 11 February 2026. The cases reached the wine society on 27 February 2026. The society's transfer of EUR 1,980 cleared on 13 March 2026."),
   c("k23", P, [d(/connect/i, "M", { on: "2026-01-19" }), d(/pay/i, "POU")],
-    "The installer shall connect the inverter by 20 January 2026. The bungalow's owner shall pay GBP 2,750 no later than five days after connection. The inverter went live on 19 January 2026. The owner paid GBP 1,000 on 22 January 2026 and has paid nothing since."),
+    "The solar fitter shall connect the inverter to the meter by 20 January 2026. The bungalow's owner shall pay GBP 2,750 no later than five days after connection. The inverter went live on 19 January 2026. The owner paid GBP 1,000 on 22 January 2026 and no more after that."),
   c("k24", P, [d(/deliver/i, "L"), d(/pay/i, "M", { on: "2026-04-28", due: "2026-04-30" })],
     "The florist shall deliver the altar arrangements by 4 April 2026. The church shall pay GBP 220 by 30 April 2026. The arrangements were brought round three days late. The church paid GBP 220 on 28 April 2026."),
   c("k25", `${U}|${C}`, [d(/take/i, "MU"), d(/pay/i, "U", { none: true })],

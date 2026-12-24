@@ -1,0 +1,1051 @@
+{
+ "miner": "mailguard",
+ "at": "2026-12-24T10:06:09.504Z",
+ "score": "20 of 20",
+ "results": [
+  {
+   "id": "m01",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "google.com",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "10 smtp.google.com."
+    ],
+    "ttl": 106,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:_spf.google.com ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com",
+     "policy": "reject",
+     "subdomain_policy": null,
+     "percent": null,
+     "reports_to": "mailto:mailauth-reports@google.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "smtp.google.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:34.238Z",
+    "reason": "google.com: SPF ends ~all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m02",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "gmail.com",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "yahoo-verification-key=dKYwfVbaxatmcXiXy6LDAxMRirqpOq5tj98iJv9qWVk=",
+     "globalsign-smime-dv=CDYX+XFHUw2wml6/Gb8+59BsH31KzUr6c1l2BPvqKX8=",
+     "yahoo-verification-key=+eZwIPSgRxkAUzDtqT8Qhk+j4A1JF6V/wtGoyGTkELY=",
+     "v=spf1 redirect=_spf.google.com",
+     "_n365txknyxaxmmyyn7czzugzuiap479"
+    ],
+    "ttl": 28,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 redirect=_spf.google.com",
+     "all": "redirect",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=none; sp=quarantine; rua=mailto:mailauth-reports@google.com",
+     "policy": "none",
+     "subdomain_policy": "quarantine",
+     "percent": null,
+     "reports_to": "mailto:mailauth-reports@google.com",
+     "inherited_from": null,
+     "problems": [
+      "p=none only asks for reports: failing mail is not to be blocked."
+     ]
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 5,
+       "host": "gmail-smtp-in.l.google.com"
+      },
+      {
+       "priority": 10,
+       "host": "alt1.gmail-smtp-in.l.google.com"
+      },
+      {
+       "priority": 20,
+       "host": "alt2.gmail-smtp-in.l.google.com"
+      },
+      {
+       "priority": 30,
+       "host": "alt3.gmail-smtp-in.l.google.com"
+      },
+      {
+       "priority": 40,
+       "host": "alt4.gmail-smtp-in.l.google.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "partial",
+    "read_at": "2026-12-24T10:05:36.100Z",
+    "reason": "gmail.com: SPF redirects to another record; DMARC p=none; 5 MX hosts. Protection against forged mail: partial."
+   }
+  },
+  {
+   "id": "m03",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "example.com",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "v=spf1 -all",
+     "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+    ],
+    "ttl": 300,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 -all",
+     "all": "-all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+     "policy": "reject",
+     "subdomain_policy": "reject",
+     "percent": null,
+     "reports_to": null,
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 0,
+       "host": "."
+      }
+     ],
+     "null_mx": true
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:37.866Z",
+    "reason": "example.com: SPF ends -all; DMARC p=reject; a null MX: it accepts no mail. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m04",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "microsoft.com",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "10 microsoft-com.mail.protection.outlook.com."
+    ],
+    "ttl": 766,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:_spf-a.microsoft.com include:_spf-b.microsoft.com include:_spf-ssg-a.msft.net include:_spf1-meo.microsoft.com -all",
+     "all": "-all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=reject; pct=100; rua=mailto:itex-rua@microsoft.com; ruf=mailto:itex-ruf@microsoft.com; fo=1",
+     "policy": "reject",
+     "subdomain_policy": null,
+     "percent": 100,
+     "reports_to": "mailto:itex-rua@microsoft.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "microsoft-com.mail.protection.outlook.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:39.601Z",
+    "reason": "microsoft.com: SPF ends -all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m05",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "github.com",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "00Dd0000000hHE0=1TBKg000000TN2r",
+     "MS=6BF03E6AF5CB689E315FB6199603BABF2C88D805",
+     "MS=ms44452932",
+     "MS=ms58704441",
+     "TAILSCALE-xOzoDvFUzZr5YYVCQFuD",
+     "adobe-idp-site-verification=b92c9e999aef825edc36e0a3d847d2dbad5b2fc0e05c79ddd7a16139b48ecf4b",
+     "anthropic-domain-verification-4az7qn=if8YWuRRqwLycGJDooumzHtxm",
+     "apple-domain-verification=RyQhdzTl6Z6x8ZP4",
+     "atlassian-domain-verification=jjgw98AKv2aeoYFxiL/VFaoyPkn3undEssTRuMg6C/3Fp/iqhkV4HVV7WjYlVeF8",
+     "calendly-site-verification=at0DQARi7IZvJtXQAWhMqpmIzpvoBNF7aam5VKKxP",
+     "cursor-domain-verification-gtfwmt=1rfLOtiTngX5QSxD5HvNKTvm3",
+     "docusign=087098e3-3d46-47b7-9b4e-8a23028154cd",
+     "facebook-domain-verification=39xu4jzl7roi7x0n93ldkxjiaarx50",
+     "google-site-verification=82Le34Flgtd15ojYhHlGF_6g72muSjamlMVThBOJpks",
+     "google-site-verification=UTM-3akMgubp6tQtgEuAkYNYLyYAvpTnnSrDMWoDR3o",
+     "jamf-site-verification=XtaPNIYghF_e_xRDI8CjgQ",
+     "krisp-domain-verification=ZlyiK7XLhnaoUQb2hpak1PLY7dFkl1WE",
+     "loom-site-verification=f3787154f1154b7880e720a511ea664d",
+     "miro-verification=d2e174fdb00c71e0bcf58f8e58c3da2dd80dcfa9",
+     "openai-domain-verification=dv-3nh33eQwdkotMIAzLrIDVZo1",
+     "serval-domain-verification-ydryhj=qbkiEakpwEpTvHh5fIiCqtaue",
+     "shopify-verification-code=t1YPwcmvnxZyBycaCpk1MPyWoFs72o",
+     "stripe-verification=f88ef17321660a01bab1660454192e014defa29ba7b8de9633c69d6b4912217f",
+     "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all"
+    ],
+    "ttl": 300,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28 include:spf.protection.outlook.com include:_netblocks.google.com include:_netblocks2.google.com include:mail.zendesk.com include:_spf.salesforce.com include:servers.mcsv.net include:mktomail.com include:sendgrid.net ip4:62.253.227.114 ip4:166.78.69.169 ip4:166.78.69.170 ip4:166.78.71.131 ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=quarantine; sp=reject; pct=100; rua=mailto:dmarc@github.com; ruf=mailto:dmarc@github.com; fo=1",
+     "policy": "quarantine",
+     "subdomain_policy": "reject",
+     "percent": 100,
+     "reports_to": "mailto:dmarc@github.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 0,
+       "host": "github-com.mail.protection.outlook.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:41.334Z",
+    "reason": "github.com: SPF ends ~all; DMARC p=quarantine; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m06",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "proton.me",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "10 mail.protonmail.ch.",
+     "20 mailsec.protonmail.ch."
+    ],
+    "ttl": 900,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:_spf.protonmail.ch ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=quarantine; fo=1; aspf=s; adkim=s;",
+     "policy": "quarantine",
+     "subdomain_policy": null,
+     "percent": null,
+     "reports_to": null,
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "mail.protonmail.ch"
+      },
+      {
+       "priority": 20,
+       "host": "mailsec.protonmail.ch"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:43.143Z",
+    "reason": "proton.me: SPF ends ~all; DMARC p=quarantine; 2 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m07",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "bbc.co.uk",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "v=spf1 ip4:212.58.224.0/19 ip4:132.185.0.0/16 +include:spf.sis.bbc.co.uk +include:spf.messagelabs.com ~all",
+     "docusign=50f10407-e3e4-4f6a-aae4-712d4eb31329",
+     "docusign=a10ad7b6-cf7e-472d-8157-23061f5b5116",
+     "AqhruG504x81J/Xfsr7HTj4H/GbgcSiCDh6vzEb+x2RvclAu9VyYzaxkjgsnVnzT5P3qGwbGYXOE/FeVU5SUog==",
+     "google-site-verification=Rhy5gpa1LeMjUY6gxrds3K4bhB_SUv-fYU9D3kpeAc8",
+     "google-site-verification=g4yTjpPOOs0WodzDuZ19ElG4j-r0Ipc1FW8fsUTmGVo",
+     "dropbox-domain-verification=l5djk65wpy3z",
+     "adobe-idp-site-verification=9b850a4a56e3fac19aea1e0ac5db302e5cefab444cd73519dce1c72ccd4db058",
+     "google-site-verification=RaiMXJBIiFvqXHd43kv_ekzmXT2l8ibq5Xy0mulndvU",
+     "atlassian-domain-verification=SQsgJ5h/FqwMTXuSG/G4Nd1Gx6uX2keREOsZSa22D5XT46EsEuyaic8Aej4cR4Tr",
+     "Huddle",
+     "J0kgGm0XqA3/6pLD4DHeC5x/dAduzT809P1Iwx/PRCYvVS32rv75RIHKC2aVz47dJxKhPlxGf3h3KXiL6+dyXw==",
+     "apple-domain-verification=jFFO0rdS9IrxgWUR",
+     "msfpkey=3e29l8m08bqxp19k63t73fj5b",
+     "docker-verification=aab67462-78f7-4ade-a86b-358645923430",
+     "slack-domain-verification=wMCDUxtzgNFdmaVVeB6w6mDT8srz7ZIWqzV31zPu",
+     "asv=0f1cb0a74a95764aafe8161309533029",
+     "access-domain-verification=d2445ac4134b4b6322bf8d546458c73e00100ee3eca47fa1a8646350ea2c18bb",
+     "mongodb-site-verification=XEpCXFkFHrAUlb6oIEIe3hJz6NjerLhU",
+     "yahoo-verification-key=+1K3fj4MM7tT8erFBTbBdDwhSGqBf37fO60f7R7MHbE=",
+     "jamf-site-verification=4q3gnFlazt-0uiCXTEJsgw",
+     "neat-pulse-domain-verification-2XpRg7N=1b9fcaeb-2f3b-4386-bf30-4f5efd9b222a"
+    ],
+    "ttl": 3600,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 ip4:212.58.224.0/19 ip4:132.185.0.0/16 +include:spf.sis.bbc.co.uk +include:spf.messagelabs.com ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1;p=reject;aspf=s;adkim=s;pct=100;fo=0;ri=86400; rua=mailto:dmarc_agg@vali.email;",
+     "policy": "reject",
+     "subdomain_policy": null,
+     "percent": 100,
+     "reports_to": "mailto:dmarc_agg@vali.email",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "cluster1.eu.messagelabs.com"
+      },
+      {
+       "priority": 20,
+       "host": "cluster1a.eu.messagelabs.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:44.877Z",
+    "reason": "bbc.co.uk: SPF ends ~all; DMARC p=reject; 2 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m08",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "wikipedia.org",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "10 mx-in1001.wikimedia.org.",
+     "10 mx-in2001.wikimedia.org."
+    ],
+    "ttl": 300,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:_cidrs.wikimedia.org ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=reject; rua=mailto:dmarc-rua@wikimedia.org;",
+     "policy": "reject",
+     "subdomain_policy": null,
+     "percent": null,
+     "reports_to": "mailto:dmarc-rua@wikimedia.org",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "mx-in1001.wikimedia.org"
+      },
+      {
+       "priority": 10,
+       "host": "mx-in2001.wikimedia.org"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:46.647Z",
+    "reason": "wikipedia.org: SPF ends ~all; DMARC p=reject; 2 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m09",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "apple.com",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "_eht2v8yfz1agpq7o4zdkkz3k0k86fyr",
+     "_khcec23xgc5b2lb981hup1csjb4cdnz",
+     "77a4a6de-da14-449c-83c4-85366e0f55f9",
+     "apple-domain-verification=X5Jt76bn3Dnmgzjj",
+     "lucidlink-verification=SCDW9V44GJHAVXKFS6ZY6EZ2YR",
+     "cerner-client-id=22dd1d8a-5e8b-4e1e-80ef-39bcdfd42798",
+     "cerner-client-id=ce3abf18-ee87-43b9-9927-9eb24b4bac4a",
+     "ValidationTokenValue=77a4a6de-da14-449c-83c4-85366e0f55f9",
+     "miro-verification=2494d255c4c50b1e521650a0659cbf3fa08b0072",
+     "facebook-domain-verification=n6cqjfucq6plswmtfbwnbbeu1qiq3v",
+     "v=spf1 include:_spf.apple.com include:_spf-txn.apple.com ~all",
+     "adobe-idp-site-verification=6bd5e74c-a3a0-4781-b2e1-e95399b5e11c",
+     "webexdomainverification.8C462=b728ec3f-dfc9-42f9-92cb-9ba8853cbee8",
+     "yahoo-verification-key=Ay+djyw0qWQgXKWGA/jstjYryTMrKb+PBXI5l8u5/jw=",
+     "google-site-verification=8M6XjQCzydT62jk8HY3VXPAG-nKDllTRV-JpA3-Ktyw",
+     "google-site-verification=L5kkMdiFI8npvb6KlHui84fJaCw5G64DWhaDRIAT4_c",
+     "google-site-verification=zBSq1mG5ssu2If-C17UAz_MzSZDcx03MVxmeDwMNc5w",
+     "Dynatrace-site-verification=7d881a7c-c13f-4146-9d27-2731459e2509__iqls0105tagglcsaul0m16ibrf",
+     "cisco-ci-domain-verification=6f3bfb849796a518061f8e8c4356f687a138502d86db742791685059176547dd",
+     "atlassian-domain-verification=mLabq99iaT8kquJechF6l31FAYoNUe3WB7tLpLFUiUYVJCse9SKq83hOJzFkwqrh",
+     "atlassian-domain-verification=qZD4TfnCAoAjCFQgafhoKQpOs9tviekNK4wYE4a5eK3XoRP06hXAvEp8SLU0v7fI",
+     "json:eyJ3aHkiOiJUaGlzIGlzIHRvIHRydW5jYXRlIFVEUCByZXNwb25zZXMgZm9yIFRYVCBxdWVyaWVzIHRvIGFwcGxlLmNvbSIsInBhZGRpbmciOiJpZW4wYWVHaGF0aG9oNmhhaHZpZWphaTNlYXkwYWh2YWhjaGFocXVhZWxlZTBZdWw0cGhpZXRoMHNvNXZpZXllZWNvaDRpZThzaGVlcGllVDNwYWVjaGVpVjZqb2h3aWVwaG82In0K",
+     "json:eyJ3aHkiOiJUaGlzIGlzIHRvIHRydW5jYXRlIFVEUCByZXNwb25zZXMgZm9yIFRYVCBxdWVyaWVzIHRvIGFwcGxlLmNvbSIsInBhZGRpbmciOiJxdWFoMGVpamFhNGVlajh0aWVkYWlnaG9jZWljaGFlOGVUb3ppZTVmdTVhaFRoMldlaU00aWsyaHVxdThpZXBoaWVxdW9oc2hlaXBhZWdoOUthZWw3b2NoaWVuZ2llem9lc2g1In0K"
+    ],
+    "ttl": 3600,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:_spf.apple.com include:_spf-txn.apple.com ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=quarantine; sp=reject; rua=mailto:d@rua.agari.com; ruf=mailto:d@ruf.agari.com;",
+     "policy": "quarantine",
+     "subdomain_policy": "reject",
+     "percent": null,
+     "reports_to": "mailto:d@rua.agari.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "mx-in.g.apple.com"
+      },
+      {
+       "priority": 20,
+       "host": "mx-in-ma.apple.com"
+      },
+      {
+       "priority": 20,
+       "host": "mx-in-rn.apple.com"
+      },
+      {
+       "priority": 20,
+       "host": "mx-in-sg.apple.com"
+      },
+      {
+       "priority": 20,
+       "host": "mx-in-hfd.apple.com"
+      },
+      {
+       "priority": 20,
+       "host": "mx-in-vib.apple.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:48.391Z",
+    "reason": "apple.com: SPF ends ~all; DMARC p=quarantine; 6 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m10",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "amazon.com",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "5 amazon-smtp.amazon.com."
+    ],
+    "ttl": 846,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:spf1.amazon.com include:spf2.amazon.com include:amazonses.com -all",
+     "all": "-all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1;p=quarantine;pct=100;rua=mailto:report@dmarc.amazon.com;ruf=mailto:report@dmarc.amazon.com",
+     "policy": "quarantine",
+     "subdomain_policy": null,
+     "percent": 100,
+     "reports_to": "mailto:report@dmarc.amazon.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 5,
+       "host": "amazon-smtp.amazon.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:50.161Z",
+    "reason": "amazon.com: SPF ends -all; DMARC p=quarantine; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m11",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "nhs.uk",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "apple-domain-verification=NiFUi4F53AsxfAxv",
+     "facebook-domain-verification=lv7tnthk77oqcuocg7u86rnoafjj3z",
+     "google-site-verification=dwWXwcFQckdoNrWU_5siMlG_aXHlXMhkddd7xDehP5c",
+     "v=spf1 ip4:195.104.77.0/23 ip4:10.176.129.120 ip4:10.228.178.230 ip4:194.72.83.215 ip4:194.72.83.216 ip4:194.155.93.52/31 include:esa1.hc1668-91.c3s2.iphmx.com include:esa2.hc1668-91.c3s2.iphmx.com include:spf.protection.outlook.com include:_spf.nhs.net include:spf.mandrillapp.com -all"
+    ],
+    "ttl": 3600,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 ip4:195.104.77.0/23 ip4:10.176.129.120 ip4:10.228.178.230 ip4:194.72.83.215 ip4:194.72.83.216 ip4:194.155.93.52/31 include:esa1.hc1668-91.c3s2.iphmx.com include:esa2.hc1668-91.c3s2.iphmx.com include:spf.protection.outlook.com include:_spf.nhs.net include:spf.mandrillapp.com -all",
+     "all": "-all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=reject; sp=none;adkim=s;aspf=s;fo=1; rua=mailto:A-NE.postmaster@nhs.net,mailto:dmarc-rua@dmarc.service.gov.uk",
+     "policy": "reject",
+     "subdomain_policy": "none",
+     "percent": null,
+     "reports_to": "mailto:A-NE.postmaster@nhs.net,mailto:dmarc-rua@dmarc.service.gov.uk",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 50,
+       "host": "mail.nhs.uk"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:51.957Z",
+    "reason": "nhs.uk: SPF ends -all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m12",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "gov.uk",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [],
+    "ttl": null,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 -all",
+     "all": "-all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1;p=reject;sp=none;np=reject;adkim=s;aspf=s;fo=1;rua=mailto:dmarc-rua@dmarc.service.gov.uk",
+     "policy": "reject",
+     "subdomain_policy": "none",
+     "percent": null,
+     "reports_to": "mailto:dmarc-rua@dmarc.service.gov.uk",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": false,
+     "hosts": [],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:53.703Z",
+    "reason": "gov.uk: SPF ends -all; DMARC p=reject; no MX record. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m13",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "python.org",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [
+     "888acb5757da46ad83b7e341ec544c64",
+     "MS=73147F1EC0843C399CF17F586EC6B8EAF8C57961",
+     "_globalsign-domain-verification=B57sRQpmte4G4w-gavZbVNmmNsMxGp5kcL19UP2599",
+     "anthropic-domain-verification-x3xt87=cFLP3aL71pAYPZLQR7JKvRhcF",
+     "google-site-verification=9852CbTRhQ51-9gCUayPbGYqJeBle_MXLb6E4AL_qQk",
+     "google-site-verification=QALZObrGl2OVG8lWUE40uVSMCAka316yADn9ZfCU5OA",
+     "google-site-verification=dqhMiMzpbkSyEhgjGKyEOMlEg2tF0MSHD7UN-MYfD-M",
+     "google-site-verification=w3b8mU3wU6cZ8uSrj3E_5f1frPejJskDpSp_nMWJ99o",
+     "libera-1298aas",
+     "openai-domain-verification=dv-VgeNijVDgW7g56UZyGIVyKNr",
+     "status-page-domain-verification=9y2klhzbxsgk",
+     "twilio-domain-verification=1c295667813cc0aaae819ed7657818f8",
+     "v=spf1 mx ip4:188.166.95.178/32 ip6:2a03:b0c0:2:d0::71:1 include:stspg-customer.com include:_spf.google.com include:mailgun.org ~all"
+    ],
+    "ttl": 300,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 mx ip4:188.166.95.178/32 ip6:2a03:b0c0:2:d0::71:1 include:stspg-customer.com include:_spf.google.com include:mailgun.org ~all",
+     "all": "~all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=none; pct=100; rua=mailto:re+shb8ybr70a3@dmarc.postmarkapp.com; sp=none; aspf=r;",
+     "policy": "none",
+     "subdomain_policy": "none",
+     "percent": 100,
+     "reports_to": "mailto:re+shb8ybr70a3@dmarc.postmarkapp.com",
+     "inherited_from": null,
+     "problems": [
+      "p=none only asks for reports: failing mail is not to be blocked."
+     ]
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 50,
+       "host": "mail.python.org"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "partial",
+    "read_at": "2026-12-24T10:05:55.555Z",
+    "reason": "python.org: SPF ends ~all; DMARC p=none; 1 MX host. Protection against forged mail: partial."
+   }
+  },
+  {
+   "id": "m14",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "anjoman.ai",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [],
+    "ttl": null,
+    "spf": {
+     "present": false,
+     "record": null,
+     "all": null,
+     "valid": false,
+     "problems": [
+      "No SPF record: receivers cannot tell which servers may send for this domain."
+     ]
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+     "policy": "quarantine",
+     "subdomain_policy": null,
+     "percent": null,
+     "reports_to": "mailto:dmarc_rua@onsecureserver.net",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": false,
+     "hosts": [],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "partial",
+    "read_at": "2026-12-24T10:05:57.368Z",
+    "reason": "anjoman.ai: no SPF; DMARC p=quarantine; no MX record. Protection against forged mail: partial."
+   }
+  },
+  {
+   "id": "m15",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "yahoo.com",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "1 mta6.am0.yahoodns.net.",
+     "1 mta5.am0.yahoodns.net.",
+     "1 mta7.am0.yahoodns.net."
+    ],
+    "ttl": 1561,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 redirect=_spf.mail.yahoo.com",
+     "all": "redirect",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=reject; pct=100; rua=mailto:d@rua.agari.com; ruf=mailto:d@ruf.agari.com;",
+     "policy": "reject",
+     "subdomain_policy": null,
+     "percent": 100,
+     "reports_to": "mailto:d@rua.agari.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 1,
+       "host": "mta6.am0.yahoodns.net"
+      },
+      {
+       "priority": 1,
+       "host": "mta5.am0.yahoodns.net"
+      },
+      {
+       "priority": 1,
+       "host": "mta7.am0.yahoodns.net"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:05:59.121Z",
+    "reason": "yahoo.com: SPF redirects to another record; DMARC p=reject; 3 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m16",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": false,
+    "domain": "no-such-domain-qx7z3k.com",
+    "record_type": "MX",
+    "status": "NXDOMAIN",
+    "records": [],
+    "ttl": null,
+    "spf": {
+     "present": false,
+     "record": null,
+     "all": null,
+     "valid": false,
+     "problems": [
+      "No SPF record: receivers cannot tell which servers may send for this domain."
+     ]
+    },
+    "dmarc": {
+     "present": false,
+     "record": null,
+     "policy": null,
+     "subdomain_policy": null,
+     "percent": null,
+     "reports_to": null,
+     "inherited_from": null,
+     "problems": [
+      "No DMARC record: receivers get no instruction for mail that fails the checks."
+     ]
+    },
+    "mx": {
+     "present": false,
+     "hosts": [],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": null,
+    "read_at": "2026-12-24T10:06:00.866Z",
+    "reason": "no-such-domain-qx7z3k.com does not exist in DNS (NXDOMAIN), so it has no mail records."
+   }
+  },
+  {
+   "id": "m17",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "ace-won.workers.dev",
+    "record_type": "TXT",
+    "status": "NOERROR",
+    "records": [],
+    "ttl": null,
+    "spf": {
+     "present": false,
+     "record": null,
+     "all": null,
+     "valid": false,
+     "problems": [
+      "No SPF record: receivers cannot tell which servers may send for this domain."
+     ]
+    },
+    "dmarc": {
+     "present": false,
+     "record": null,
+     "policy": null,
+     "subdomain_policy": null,
+     "percent": null,
+     "reports_to": null,
+     "inherited_from": null,
+     "problems": [
+      "No DMARC record: receivers get no instruction for mail that fails the checks."
+     ]
+    },
+    "mx": {
+     "present": false,
+     "hosts": [],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "none",
+    "read_at": "2026-12-24T10:06:02.571Z",
+    "reason": "ace-won.workers.dev: no SPF; no DMARC; no MX record. Protection against forged mail: none."
+   }
+  },
+  {
+   "id": "m18",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "lookup_ok": true,
+    "domain": "zoho.com",
+    "record_type": "MX",
+    "status": "NOERROR",
+    "records": [
+     "10 smtpin.zoho.com.",
+     "20 smtpin2.zoho.com.",
+     "50 smtpin3.zoho.com."
+    ],
+    "ttl": 300,
+    "spf": {
+     "present": true,
+     "record": "v=spf1 include:spf.zoho.com include:zcsend.net include:spf.zohomail.com include:popspf.zohomail.com include:spf2.zoho.com -all",
+     "all": "-all",
+     "valid": true,
+     "problems": []
+    },
+    "dmarc": {
+     "present": true,
+     "record": "v=DMARC1; p=reject; sp=reject; fo=0; rua=mailto:dmarcaggregation@zoho.com; ruf=mailto:dmarcaggregation@zoho.com",
+     "policy": "reject",
+     "subdomain_policy": "reject",
+     "percent": null,
+     "reports_to": "mailto:dmarcaggregation@zoho.com",
+     "inherited_from": null,
+     "problems": []
+    },
+    "mx": {
+     "present": true,
+     "hosts": [
+      {
+       "priority": 10,
+       "host": "smtpin.zoho.com"
+      },
+      {
+       "priority": 20,
+       "host": "smtpin2.zoho.com"
+      },
+      {
+       "priority": 50,
+       "host": "smtpin3.zoho.com"
+      }
+     ],
+     "null_mx": false
+    },
+    "dkim": {
+     "checked": false,
+     "reason": "A DKIM key sits under a selector the sender chooses. Without the selector its presence cannot be checked, and nothing here shows that DKIM is missing."
+    },
+    "protection": "enforced",
+    "read_at": "2026-12-24T10:06:04.331Z",
+    "reason": "zoho.com: SPF ends -all; DMARC p=reject; 3 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "id": "m19",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "code": "invalid_input",
+    "message": "domain is required",
+    "retryable": false
+   }
+  },
+  {
+   "id": "m20",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "code": "invalid_input",
+    "message": "record_type must be one of A, NS, CNAME, SOA, PTR, MX, TXT, AAAA, SRV, CAA",
+    "retryable": false
+   }
+  }
+ ]
+}

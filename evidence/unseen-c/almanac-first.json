@@ -1,0 +1,657 @@
+{
+ "miner": "almanac",
+ "at": "2026-12-24T10:06:55.774Z",
+ "score": "20 of 20",
+ "results": [
+  {
+   "id": "w01",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 9.6,
+    "temperature_f": 49.3,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:30Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "London",
+     "region": "England",
+     "country": "United Kingdom",
+     "country_code": "GB",
+     "latitude": 51.5074,
+     "longitude": -0.1278
+    },
+    "other_places": [
+     {
+      "name": "London",
+      "region": "Ontario",
+      "country": "Canada",
+      "country_code": "CA",
+      "latitude": 42.9837,
+      "longitude": -81.2496
+     },
+     {
+      "name": "London",
+      "region": "Kentucky",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 37.1283,
+      "longitude": -84.0836
+     },
+     {
+      "name": "London",
+      "region": "Ohio",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 39.8864,
+      "longitude": -83.4483
+     },
+     {
+      "name": "London",
+      "region": "Arkansas",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 35.329,
+      "longitude": -93.253
+     },
+     {
+      "name": "London",
+      "region": "California",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 36.4761,
+      "longitude": -119.4432
+     }
+    ],
+    "reason": "9.6 °C (49.3 °F) in London, England, United Kingdom for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include London, Ontario, Canada; London, Kentucky, United States; London, Ohio, United States."
+   }
+  },
+  {
+   "id": "w02",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 23.6,
+    "temperature_f": 74.5,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:30Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Karachi",
+     "region": "Sindh",
+     "country": "Pakistan",
+     "country_code": "PK",
+     "latitude": 24.8547,
+     "longitude": 67.0207
+    },
+    "other_places": [
+     {
+      "name": "Karachi",
+      "region": "Punjab",
+      "country": "Pakistan",
+      "country_code": "PK",
+      "latitude": 33.2027,
+      "longitude": 72.7941
+     }
+    ],
+    "reason": "23.6 °C (74.5 °F) in Karachi, Sindh, Pakistan for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include Karachi, Punjab, Pakistan."
+   }
+  },
+  {
+   "id": "w03",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 10.3,
+    "temperature_f": 50.5,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:07Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Tokyo",
+     "region": null,
+     "country": "Japan",
+     "country_code": "JP",
+     "latitude": 35.6769,
+     "longitude": 139.7639
+    },
+    "other_places": [],
+    "reason": "10.3 °C (50.5 °F) in Tokyo, Japan for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w04",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 8,
+    "temperature_f": 46.4,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:04Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Paris",
+     "region": "Île-de-France",
+     "country": "France",
+     "country_code": "FR",
+     "latitude": 48.8535,
+     "longitude": 2.3484
+    },
+    "other_places": [
+     {
+      "name": "Paris",
+      "region": "Texas",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 33.6618,
+      "longitude": -95.5555
+     },
+     {
+      "name": "Paris",
+      "region": "Kentucky",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 38.2132,
+      "longitude": -84.2492
+     },
+     {
+      "name": "Paris",
+      "region": "Arkansas",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 35.2925,
+      "longitude": -93.7294
+     },
+     {
+      "name": "Paris",
+      "region": "Tennessee",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 36.3019,
+      "longitude": -88.3259
+     },
+     {
+      "name": "Paris",
+      "region": "Illinois",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 39.6111,
+      "longitude": -87.6961
+     }
+    ],
+    "reason": "8 °C (46.4 °F) in Paris, Île-de-France, France for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include Paris, Texas, United States; Paris, Kentucky, United States; Paris, Arkansas, United States."
+   }
+  },
+  {
+   "id": "w05",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": -0.7,
+    "temperature_f": 30.7,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:31Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Paris",
+     "region": "Texas",
+     "country": "United States",
+     "country_code": "US",
+     "latitude": 33.6618,
+     "longitude": -95.5555
+    },
+    "other_places": [],
+    "reason": "-0.7 °C (30.7 °F) in Paris, Texas, United States for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w06",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 11.6,
+    "temperature_f": 52.9,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:07Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "London",
+     "region": "Ontario",
+     "country": "Canada",
+     "country_code": "CA",
+     "latitude": 42.9837,
+     "longitude": -81.2496
+    },
+    "other_places": [],
+    "reason": "11.6 °C (52.9 °F) in London, Ontario, Canada for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w07",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": -3.9,
+    "temperature_f": 25,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:30Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Springfield",
+     "region": "Illinois",
+     "country": "United States",
+     "country_code": "US",
+     "latitude": 39.799,
+     "longitude": -89.644
+    },
+    "other_places": [],
+    "reason": "-3.9 °C (25 °F) in Springfield, Illinois, United States for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w08",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 26.3,
+    "temperature_f": 79.3,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:31Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "São Paulo",
+     "region": "São Paulo",
+     "country": "Brazil",
+     "country_code": "BR",
+     "latitude": -23.5507,
+     "longitude": -46.6334
+    },
+    "other_places": [],
+    "reason": "26.3 °C (79.3 °F) in São Paulo, Brazil for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w09",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 2.6,
+    "temperature_f": 36.7,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:30Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Reykjavik",
+     "region": "Capital Region",
+     "country": "Iceland",
+     "country_code": "IS",
+     "latitude": 64.146,
+     "longitude": -21.9422
+    },
+    "other_places": [],
+    "reason": "2.6 °C (36.7 °F) in Reykjavik, Capital Region, Iceland for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w10",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 30.7,
+    "temperature_f": 87.3,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:07Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Lagos",
+     "region": "Lagos",
+     "country": "Nigeria",
+     "country_code": "NG",
+     "latitude": 6.4551,
+     "longitude": 3.3942
+    },
+    "other_places": [
+     {
+      "name": "Lagos",
+      "region": "Nouvelle-Aquitaine",
+      "country": "France",
+      "country_code": "FR",
+      "latitude": 43.2083,
+      "longitude": -0.2252
+     },
+     {
+      "name": "Lagos",
+      "region": "Faro",
+      "country": "Portugal",
+      "country_code": "PT",
+      "latitude": 37.1028,
+      "longitude": -8.6729
+     },
+     {
+      "name": "Lagos",
+      "region": "Borno",
+      "country": "Nigeria",
+      "country_code": "NG",
+      "latitude": 10.5741,
+      "longitude": 12.0037
+     },
+     {
+      "name": "Lagos",
+      "region": "Andalusia",
+      "country": "Spain",
+      "country_code": "ES",
+      "latitude": 36.7443,
+      "longitude": -4.0221
+     },
+     {
+      "name": "Lagos",
+      "region": null,
+      "country": "Chad",
+      "country_code": "TD",
+      "latitude": 12.1993,
+      "longitude": 14.9011
+     }
+    ],
+    "reason": "30.7 °C (87.3 °F) in Lagos, Nigeria for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include Lagos, Nouvelle-Aquitaine, France; Lagos, Faro, Portugal; Lagos, Borno, Nigeria."
+   }
+  },
+  {
+   "id": "w11",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 12.4,
+    "temperature_f": 54.3,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:31Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Lagos",
+     "region": "Faro",
+     "country": "Portugal",
+     "country_code": "PT",
+     "latitude": 37.1028,
+     "longitude": -8.6729
+    },
+    "other_places": [
+     {
+      "name": "Lagos",
+      "region": "Azores",
+      "country": "Portugal",
+      "country_code": "PT",
+      "latitude": 37.0008,
+      "longitude": -25.0754
+     },
+     {
+      "name": "Lagos",
+      "region": "Aveiro",
+      "country": "Portugal",
+      "country_code": "PT",
+      "latitude": 40.8597,
+      "longitude": -8.4133
+     }
+    ],
+    "reason": "12.4 °C (54.3 °F) in Lagos, Faro, Portugal for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include Lagos, Azores, Portugal; Lagos, Aveiro, Portugal."
+   }
+  },
+  {
+   "id": "w12",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 12.7,
+    "temperature_f": 54.9,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:30Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Cambridge",
+     "region": "Massachusetts",
+     "country": "United States",
+     "country_code": "US",
+     "latitude": 42.3656,
+     "longitude": -71.104
+    },
+    "other_places": [],
+    "reason": "12.7 °C (54.9 °F) in Cambridge, Massachusetts, United States for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w13",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 4.9,
+    "temperature_f": 40.8,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:29:47Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "59.91,10.75",
+     "region": null,
+     "country": null,
+     "country_code": null,
+     "latitude": 59.91,
+     "longitude": 10.75
+    },
+    "other_places": [],
+    "reason": "4.9 °C (40.8 °F) in the area of 59.91,10.75 for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w14",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 15.8,
+    "temperature_f": 60.4,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:04Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "-33.87, 151.21",
+     "region": null,
+     "country": null,
+     "country_code": null,
+     "latitude": -33.87,
+     "longitude": 151.21
+    },
+    "other_places": [],
+    "reason": "15.8 °C (60.4 °F) in the area of -33.87, 151.21 for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w15",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": -27.3,
+    "temperature_f": -17.1,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:31Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Ulaanbaatar",
+     "region": null,
+     "country": "Mongolia",
+     "country_code": "MN",
+     "latitude": 47.9185,
+     "longitude": 106.9177
+    },
+    "other_places": [],
+    "reason": "-27.3 °C (-17.1 °F) in Ulaanbaatar, Mongolia for 10:00 UTC, from MET Norway's forecast model, not a station reading."
+   }
+  },
+  {
+   "id": "w16",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 22.9,
+    "temperature_f": 73.2,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:04Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Nairobi",
+     "region": "Nairobi County",
+     "country": "Kenya",
+     "country_code": "KE",
+     "latitude": -1.289,
+     "longitude": 36.8173
+    },
+    "other_places": [
+     {
+      "name": "Nairobi",
+      "region": "Nakuru",
+      "country": "Kenya",
+      "country_code": "KE",
+      "latitude": -0.0364,
+      "longitude": 36.1206
+     },
+     {
+      "name": "Nairobi",
+      "region": "Nakuru",
+      "country": "Kenya",
+      "country_code": "KE",
+      "latitude": -0.3689,
+      "longitude": 36.0025
+     },
+     {
+      "name": "Nairobi",
+      "region": "Nakuru",
+      "country": "Kenya",
+      "country_code": "KE",
+      "latitude": -0.1628,
+      "longitude": 35.6754
+     },
+     {
+      "name": "Nairobi",
+      "region": "Tanga Region",
+      "country": "Tanzania",
+      "country_code": "TZ",
+      "latitude": -4.9586,
+      "longitude": 38.94
+     }
+    ],
+    "reason": "22.9 °C (73.2 °F) in Nairobi, Nairobi County, Kenya for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include Nairobi, Nakuru, Kenya; Nairobi, Nakuru, Kenya; Nairobi, Nakuru, Kenya."
+   }
+  },
+  {
+   "id": "w17",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": true,
+    "temperature_c": 12.9,
+    "temperature_f": 55.2,
+    "time": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T09:21:04Z",
+    "value_kind": "forecast model",
+    "location": {
+     "name": "Springfield",
+     "region": "Massachusetts",
+     "country": "United States",
+     "country_code": "US",
+     "latitude": 42.1019,
+     "longitude": -72.5887
+    },
+    "other_places": [
+     {
+      "name": "Springfield",
+      "region": "Illinois",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 39.799,
+      "longitude": -89.644
+     },
+     {
+      "name": "Springfield",
+      "region": "Missouri",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 37.2082,
+      "longitude": -93.2923
+     },
+     {
+      "name": "Springfield",
+      "region": "Ohio",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 39.9234,
+      "longitude": -83.8101
+     },
+     {
+      "name": "Springfield",
+      "region": "Oregon",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 44.0462,
+      "longitude": -123.022
+     },
+     {
+      "name": "Springfield",
+      "region": "Vermont",
+      "country": "United States",
+      "country_code": "US",
+      "latitude": 43.2988,
+      "longitude": -72.4818
+     }
+    ],
+    "reason": "12.9 °C (55.2 °F) in Springfield, Massachusetts, United States for 10:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include Springfield, Illinois, United States; Springfield, Missouri, United States; Springfield, Ohio, United States."
+   }
+  },
+  {
+   "id": "w18",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "found": false,
+    "temperature_c": null,
+    "temperature_f": null,
+    "time": null,
+    "updated_at": null,
+    "value_kind": "forecast model",
+    "location": null,
+    "other_places": [],
+    "reason": "No city, town or village named \"Zzqxv Plorthmere\" was found, so no temperature is given."
+   }
+  },
+  {
+   "id": "w19",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "code": "invalid_input",
+    "message": "location is required",
+    "retryable": false
+   }
+  },
+  {
+   "id": "w20",
+   "ok": true,
+   "wrong": [],
+   "result": {
+    "code": "invalid_input",
+    "message": "latitude must be -90 to 90 and longitude -180 to 180",
+    "retryable": false
+   }
+  }
+ ]
+}

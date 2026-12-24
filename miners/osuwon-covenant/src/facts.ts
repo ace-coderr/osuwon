@@ -374,7 +374,6 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
       const said = saidOutcome(act.text, duty);
       const on = act.on;
       if (act.twoDates && !task.recurs) found.unsure ??= `which of the dates in ${quoted(act.text)} is right`;
-      if (on && on > asOf) found.unsure ??= `the right date, as ${quoted(act.text)} is dated after ${asOf}`;
       const amountOff = !all && task.owed !== null && act.amounts.length > 0 && !act.amounts.includes(task.owed);
       if (amountOff && said !== "short" && said !== "notDone") {
         paid[i].push({ sum: act.amounts[0], on });

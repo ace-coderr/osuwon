@@ -144,6 +144,7 @@ function ofDuty(duty: Duty, parties: string[]) {
     /** "install it": the thing is the one the duty before named. */
     pronoun: /^\s*(?:it|them)\b/i.test(rest),
     words: roots(plain(`${duty.action} ${duty.wording}`)),
+    said: plain(duty.action),
     bases,
     families,
     object: roots(rest.replace(/\b(?:invoice|payment|delivery)s?\b/gi, " "), skip),
@@ -170,6 +171,10 @@ function fit(act: Act, task: Task, vocabulary: Set<string>): number {
   if (parts.length && task.parts.length && !parts.some((p) => task.parts.includes(p))) return 0;
   const noun = MONEY_NOUN.exec(said)?.[1]?.toLowerCase().replace(/s$/, "");
   if (noun && task.noun && noun !== task.noun) return 0;
+  // "A two-tier cake" is not the three-tier one.
+  for (const [, n, kind] of said.matchAll(/\b(\d+)-([a-z]{3,})/gi)) {
+    if ([...task.said.matchAll(/\b(\d+)-([a-z]{3,})/gi)].some((m) => m[2].toLowerCase() === kind.toLowerCase() && m[1] !== n)) return 0;
+  }
   let score = 2 + (sameVerb ? 1 : 0);
   for (const [name, n] of numbered(act.text)) {
     const mine = task.numbers.get(name);
@@ -200,7 +205,7 @@ function speaksOfAll(act: Act, tasks: Task[], fits: number[]): number[] | null {
 }
 
 const NEVER_BAD = /\b(?:no|none|never|not once|without|nothing)\b[^.]{0,40}?\b(?:late|missed|delay(?:s|ed)?|short|overdue)\b/i;
-const NOT_DONE = /\b(?:not|never|neither|nor|nothing|failed|failure|missed|refused|unpaid|outstanding|undelivered|incomplete|unfinished|in arrears|behind|yet to)\b|n't\b|\bno (?:payment|deliver|report|work|notice|invoice|inspection|training|refund|backup)|\bno\s+\w+(?:\s+\w+)?\s+(?:has|have|was|were)\b/i;
+const NOT_DONE = /\b(?:not|never|neither|nor|nothing|failed|failure|missed|refused|unpaid|outstanding|undelivered|incomplete|unfinished|in arrears|behind|yet to)\b|n't\b|\bno (?:payment|deliver|report|work|notice|invoice|inspection|training|refund|backup)|\bno\s+\w+(?:\s+\w+)?\s+(?:has|have|was|were)\b|\b(?:nobody|no[- ]one|none)\b|^\W*no\s+(?!later|more|less|longer)\w+(?:\s+\w+){0,2}?\s+(?:\w+ed|came|ran|took|went)\b/i;
 const NUMBER = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const value = (w: string) => (/^\d+$/.test(w) ? Number(w) : NUMBER.indexOf(w.toLowerCase()));
 
@@ -234,7 +239,7 @@ function saidOutcome(fact: string, duty: Duty): "onTime" | "done" | "late" | "no
 
 const EVENT = /(?:\b(?:of|after|from|following)\s+)(?:(?:each|every|the|an?|its|such|that)\s+)?(?:date of (?:the |each )?|receipt of (?:the |an |a |each )?)?([a-z]+(?:\s+[a-z]+){0,2})/i;
 /** "a written report", "each monthly statement": the event is the noun at the end. */
-const eventWord = (phrase: string | undefined) => phrase?.replace(/\s+(?:of|to|and|the|a|an|in|on|by|for|is|are|shall|will|must|being)\b.*$/i, "").trim().split(/\s+/).at(-1);
+const eventWord = (phrase: string | undefined) => phrase?.replace(/\s+(?:them|it|these|those)\b.*$/i, "").replace(/\s+(?:of|to|and|the|a|an|in|on|by|for|is|are|shall|will|must|being)\b.*$/i, "").trim().split(/\s+/).at(-1);
 const PERIOD = /\b(\d{1,3}|one|a)\s*(?:\(\d+\)\s*)?(business |working |calendar |clear )?(hour|day|week|month|fortnight)s?\b/i;
 const AT_EVENT = /\b(?:on|upon)\s+(?:the\s+)?(delivery|signature|signing|completion|acceptance|collection|arrival|receipt of (?:the |an? |each )?[a-z]+)\b/i;
 
@@ -247,7 +252,7 @@ function addPeriod(iso: string, n: number, unit: string, working: boolean): stri
 }
 
 /** How the duty counts its time from an event the record may date. */
-function countsFrom(wording: string): { word: string; from: (iso: string) => string } | null {
+function countsFrom(wording: string): { word: string; from: (iso: string) => string; received?: boolean } | null {
   const text = plain(wording);
   const net = /\bnet\s+(\d{1,3})\b/i.exec(text);
   if (net) return { word: "invoice", from: (iso) => addDays(iso, Number(net[1])) };
@@ -257,7 +262,7 @@ function countsFrom(wording: string): { word: string; from: (iso: string) => str
     // "within 21 days of receiving the deposit": the date wanted is when the deposit came.
     const received = /\b(?:of|after|from|following)\s+(?:receiving|receipt of)\s+(?:(?:the|a|an|each|its)\s+)?([a-z]+)/i.exec(after)?.[1];
     const word = received ?? eventWord(EVENT.exec(after)?.[1]);
-    if (word) return { word, from: (iso) => addPeriod(iso, Number(period[1]) || 1, period[3].toLowerCase(), /business|working/i.test(period[2] ?? "")) };
+    if (word) return { word, received: Boolean(received), from: (iso) => addPeriod(iso, Number(period[1]) || 1, period[3].toLowerCase(), /business|working/i.test(period[2] ?? "")) };
   }
   // "If a show is cancelled, ... within 10 days": the period runs from what the condition names.
   const cond = period && /\b(?:if|when|once)\b[^,]*?\b(?:is|are|was|were|has been)\s+(\w+ed)\b/i.exec(text);
@@ -266,6 +271,9 @@ function countsFrom(wording: string): { word: string; from: (iso: string) => str
   if (!at) return null;
   return { word: eventWord(at[1].replace(/^receipt of (?:the |an? |each )?/i, "")) ?? at[1], from: (iso) => iso };
 }
+
+/** Whether an action puts something in the other side's hands. */
+const reaches = (a: Act) => a.receives || a.families.some((f) => /^(?:deliver|submit|pay|return|collect)$/.test(f));
 
 /** The dates the record gives for the event a period counts from. */
 function eventDates(word: string, acts: Act[], act: Act | null): string[] {
@@ -352,7 +360,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
         tasks.forEach((t, i) => t.takes && act.families.some((f) => t.families.includes(f)) && findings[i].maybe.push({ bad: true, why: `which duty ${quoted(act.text)} is about` }));
       }
       // A report of some doing that found no duty: something may have been complied with.
-      else if (!NEVER_BAD.test(act.text) && (act.bases.some((b) => /^(?:take|do|make|carry|happen|go|run)$/.test(b)) || tasks.some((t) => t.takes && act.families.some((f) => t.families.includes(f))))) unplaced.push(act.sentence);
+      else if (!NEVER_BAD.test(act.text) && (act.bases.some((b) => /^(?:take|do|make|carry|happen|go|run)$/.test(b)) || tasks.some((t) => t.takes && (act.families.some((f) => t.families.includes(f)) || act.bases.some((b) => t.bases.includes(b) && b !== "a"))))) unplaced.push(act.sentence);
       continue;
     }
     // "Nothing further has been paid" is about what no report has covered.
@@ -375,7 +383,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
       let needs: string | null = null;
       const counting = deadline ? null : countsFrom(duty.wording);
       if (counting) {
-        const dates = eventDates(counting.word, acts.filter((a) => a !== act || act.about.length), act);
+        const dates = eventDates(counting.word, acts.filter((a) => (a !== act || act.about.length) && (!counting.received || reaches(a))), act);
         if (dates.length === 1) deadline = counting.from(dates[0]);
         else if (dates.length > 1) needs = `which ${counting.word} ${quoted(act.text)} answers`;
         else needs = counting.word;
@@ -416,7 +424,7 @@ export function weigh(duties: Duty[], record: string[], year: number, asOf = "99
     // A period counted from an event the record dates gives a deadline even when nothing says the duty was done.
     if (duty.deadline || found.deadline || found.outcomes.length) return;
     const counting = countsFrom(duty.wording);
-    const dates = counting ? eventDates(counting.word, acts, null) : [];
+    const dates = counting ? eventDates(counting.word, counting.received ? acts.filter(reaches) : acts, null) : [];
     if (counting && dates.length === 1) found.deadline = counting.from(dates[0]);
   });
   return Object.assign(findings, { unplaced });

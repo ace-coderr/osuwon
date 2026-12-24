@@ -1,8 +1,8 @@
 {
  "set": "set30.mjs",
  "counts": {
-  "right": 28,
-  "unclear": 2,
+  "right": 27,
+  "unclear": 3,
   "WRONG": 0
  },
  "rows": [
@@ -148,9 +148,12 @@
   },
   {
    "id": "f20",
-   "grade": "right",
+   "grade": "unclear",
    "wrong": [],
-   "unclear": [],
+   "unclear": [
+    "pay: past due date, performance not stated, expected met",
+    "verdict Unclear, expected Compliant"
+   ],
    "risk": null
   },
   {

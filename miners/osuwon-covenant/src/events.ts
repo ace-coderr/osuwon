@@ -89,7 +89,7 @@ export const nounFamily = (w: string) => NOUN_FAMILY[singular(w)];
 
 const STOP = new Set("visit visits session sessions round rounds occasion occasions further nothing neither nor the and for its their his her was were has have had with that this these those from into onto over under than then also not but all both each every any some one per them they he she it will shall must may day days week weeks month months year years time date same full other whole part now yet still only just goods item items thing things everything order amount sum money january february march april june july august september october november december monday tuesday wednesday thursday friday saturday sunday first second third fourth last next final agreed said today".split(" "));
 /** A word cut to its root, so "tuning" meets "tune" and "cleaned" meets "cleaning". */
-export const root = (w: string) => singular(w).replace(/(?:ing|ed)$/, "").replace(/e$/, "").slice(0, 5);
+export const root = (w: string) => singular(w).replace(/(?<=\p{L}{3})(?:ing|ed)$/u, "").replace(/e$/, "").slice(0, 5);
 export const roots = (text: string, skip: Set<string> = new Set()) =>
   new Set((text.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((w) => !STOP.has(w) && !STOP.has(singular(w)) && !skip.has(w) && !/[a-z]{3}ly$/.test(w) && !/^(?:usd|eur|gbp|ngn|cad|aud|chf|jpy|pounds?|euros?|dollars?|naira)$/.test(w)).map(root).filter((r) => r.length >= 3));
 
@@ -105,7 +105,7 @@ export function verbsBehind(noun: string): string[] {
   return out;
 }
 
-const IRREGULAR: Record<string, string> = { paid: "pay", repaid: "repay", sent: "send", built: "build", gave: "give", given: "give", took: "take", taken: "take", brought: "bring", sold: "sell", taught: "teach", held: "hold", made: "make", kept: "keep", left: "leave", did: "do", done: "do", ran: "run", followed: "follow", shod: "shoe", worn: "wear", found: "find", got: "get", swept: "sweep", fed: "feed", grown: "grow", drew: "draw", drawn: "draw", wrote: "write", written: "write", drove: "drive", driven: "drive", flew: "fly", flown: "fly", mown: "mow", sewn: "sew", sown: "sow", shown: "show", bought: "buy", caught: "catch", laid: "lay", met: "meet", lent: "lend", spent: "spend", told: "tell", sang: "sing", sung: "sing", bound: "bind", ground: "grind", dug: "dig", hung: "hang", chose: "choose", chosen: "choose", began: "begin", begun: "begin", came: "come", went: "go" };
+const IRREGULAR: Record<string, string> = { paid: "pay", repaid: "repay", sent: "send", built: "build", gave: "give", given: "give", took: "take", taken: "take", brought: "bring", sold: "sell", taught: "teach", held: "hold", made: "make", kept: "keep", left: "leave", did: "do", done: "do", ran: "run", followed: "follow", led: "lead", shod: "shoe", worn: "wear", found: "find", got: "get", swept: "sweep", fed: "feed", grown: "grow", drew: "draw", drawn: "draw", wrote: "write", written: "write", drove: "drive", driven: "drive", flew: "fly", flown: "fly", mown: "mow", sewn: "sew", sown: "sow", shown: "show", bought: "buy", caught: "catch", laid: "lay", met: "meet", lent: "lend", spent: "spend", told: "tell", sang: "sing", sung: "sing", bound: "bind", ground: "grind", dug: "dig", hung: "hang", chose: "choose", chosen: "choose", began: "begin", begun: "begin", came: "come", went: "go" };
 /** The forms a past or present verb could come from. */
 export function baseForms(word: string): string[] {
   const w = word.toLowerCase();
@@ -200,6 +200,19 @@ const namedIn = (text: string, parties: string[][]) => {
   return found.length === 1 ? found[0].i : null;
 };
 
+/** Whether a subject or a "by ..." is the party itself: any other word in it means someone else. */
+function only(text: string, words: string[]): boolean {
+  const left = (text.toLowerCase().replace(/'s\b/g, " ").match(/\p{L}{2,}/gu) ?? []).filter((w) => !words.includes(w) && !/^(?:the|and|of|ltd|pty|co|inc|llc|plc|limited|company|mr|mrs|ms|dr|both|itself|himself|herself|themselves|already|finally|so|but|which|who|that)$|ly$/.test(w));
+  return left.length === 0;
+}
+/** Words that say when, not who: "six days later the studio", "as of 20 April the firm". */
+const WHEN = new RegExp(`\\b(?:(?:as of|as at|by|on|since)\\s+)?${DATE}|\\b(?:\\d+|a|one)\\s+(?:days?|weeks?|months?)\\s+(?:later|after(?:wards)?)\\b|\\b(?:the (?:next|following) day|that day|the same day|today|to date|so far)\\b|\\b(?:each|every|on)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|month|day)\\b`, "gi");
+const doer = (said: string, parties: string[][]) => {
+  const text = said.replace(WHEN, " ");
+  const i = namedIn(text, parties);
+  return i === null ? null : only(text, parties[i]) ? i : -1;
+};
+
 const hasAction = (text: string, duties: Set<string>) => mainVerb(text, duties) !== null || (ACTION_NOUN.test(text) && (new RegExp(DATE, "i").test(text) || findMoney(text).length > 0));
 const BOUNDARY = /\s*;\s*|,?\s+(?:but|whereas|while|although|then|and then|and)\s+|,\s+(?=[A-Za-z])|\s+(?=(?:after|before|once|when|which)\s)/gi;
 
@@ -240,9 +253,11 @@ export function actions(record: string[], given: Told): Act[] {
   for (const raw of record) {
     let sentence = plain(raw)
       // "Neither the X nor the Y has been done" is two reports.
+      .replace(/\b(has|have|had)\s+neither\s+([^.;]+?)\s+nor\s+/i, "$1 not $2 and $1 not ")
       .replace(/^\W*neither\s+(.+?)\s+nor\s+(.+?)\s+(have|has|was|were)\s+([^.;]+)/i, "$1 $3 not $4 and $2 $3 not $4")
       .replace(/^\W*(?:[\w ]{0,28}(?:record|history|notes?|log|report|facts|status|update|to date|so far|happened|diary))(?:\s+of\s+[\w ]{1,20})?\s*[:—–]\s*/i, "")
-      .replace(new RegExp(`\\b(?:as of|as at|today is|dated)\\s+${DATE}\\s*,\\s*`, "gi"), "");
+      .replace(/^\W*[A-Za-z][A-Za-z ]{0,30}:\s+/, "")
+      .replace(new RegExp(`\\b(?:as of|as at|today is|dated)\\s+${DATE}\\s*,?\\s*`, "gi"), "");
     // A date that opens the sentence speaks for every action in it that has none of its own.
     const opening = new RegExp(`^\\W*(?:(?:on|by)\\s+)?(?:(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday),?\\s+)?(${DATE})\\s*(?:[,:—–-]\\s*|\\s+(?=(?:[Tt]he\\s|[A-Z])))`, "i").exec(sentence);
     const leading = opening ? isoDate(opening[1], told.year) : null;
@@ -270,7 +285,7 @@ export function actions(record: string[], given: Told): Act[] {
 
       let thing: string;
       let who: number | null;
-      const named = namedIn(subject, told.parties);
+      const named = doer(subject, told.parties);
       const receives = bases.some((b) => b === "receive" || b === "get") || /\breceived?\b/i.test(phrase);
       const thingSubject = named === null && (ACTION_NOUN.test(subject) || findMoney(subject).length > 0 || (bases.some((b) => INTRANSITIVE.test(b) || b === "reach" || b === "arrive")));
       if (!verb) {
@@ -278,12 +293,13 @@ export function actions(record: string[], given: Told): Act[] {
         who = namedIn(text, told.parties);
       } else if (verb.passive || thingSubject || (named === null && subject && !direct && !/^(?:he|she|they|it|we|i|and|then)$/i.test(subject) && /(?:ed|wn|en|shod|paid|sent|made|built)$/.test(verb.verb))) {
         thing = subject;
-        who = byWhom ? (namedIn(byWhom, told.parties) ?? -1) : null;
+        who = byWhom ? (doer(byWhom, told.parties) ?? -1) : null;
         // "The payment reached Quillon": the one named after the verb takes it, and did not do it.
         if (bases.includes("reach")) who = null;
       } else {
         thing = direct;
-        who = !subject ? actor : /^(?:he|she|they|it|we|i|both|all)$/i.test(subject) ? null : named ?? (/^(?:and|then)?$/i.test(subject) ? actor : -1);
+        const bare = subject.replace(WHEN, " ").trim();
+        who = !bare ? actor : /^(?:he|she|they|it|we|i|both|all|nobody|no one|nothing|none)$/i.test(bare) ? null : named ?? (/^(?:and|then)?$/i.test(bare) ? actor : -1);
       }
       if (verb && !verb.passive && !thingSubject && who !== null) actor = who;
       // "it", "them", "this" and "which" stand for what was spoken of just before.
@@ -345,7 +361,7 @@ export function actions(record: string[], given: Told): Act[] {
       let on: string | null = dates[0] ?? null;
       if (!on) {
         const later = /\b(\d{1,3}|a|one)\s+days?\s+(?:later|afterwards)\b/i.exec(text);
-        if (lastOn && /\b(?:the )?same day\b/i.test(text)) on = lastOn;
+        if (lastOn && /\b(?:(?:the )?same|that) day\b/i.test(text)) on = lastOn;
         else if (lastOn && /\bthe (?:next|following) day\b/i.test(text)) on = addDays(lastOn, 1);
         else if (lastOn && later) on = addDays(lastOn, Number(later[1]) || 1);
         else if (!/\b(?:later|afterwards|the day after|the week after)\b/i.test(text)) on = leading;

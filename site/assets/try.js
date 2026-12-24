@@ -2,15 +2,10 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ticket = $("[data-ticket]"), empty = $("[data-empty]");
-  let recorded = null, receipt = null, tampered = false, turn = 0;
+  let recorded = null;
+  const { el, weigher } = window.Receipt;
+  const receipt = weigher(ticket);
 
-  /** The same rule the miners use: sorted keys, no spaces. */
-  const canonical = (v) => v === null || typeof v !== "object" ? JSON.stringify(v)
-    : Array.isArray(v) ? `[${v.map((x) => canonical(x ?? null)).join(",")}]`
-    : `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
-  const sha256 = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-
-  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
   const list = (title, items) => { if (!items.length) return []; const u = el("ul"); u.append(...items.map((t) => { const li = el("li"); li.append(...[].concat(t)); return li; })); return [el("h3", title), u]; };
 
   const HEAD = {
@@ -26,8 +21,9 @@
     almanac: (r) => [r.temperature_c == null ? "No temperature" : `${r.temperature_c} °C`, r.reason],
     citation: (r) => [r.found ? `${r.dois.length} paper${r.dois.length === 1 ? "" : "s"}` : "Nothing found", r.brief],
     mailguard: (r) => [r.lookup_ok ? "The lookup succeeded" : "The lookup found no such domain", r.reason],
-    footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: "Who is exposed" }[r.query], r.reason],
+    footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: r.recognised ? "Who sells to it and who relies on it" : "Not in the list" }[r.query], r.reason],
   };
+  const mapLink = (name) => { const p = el("p"), a = el("a", `See ${name} on the supplier map`); a.href = `/osuwon/map/?company=${encodeURIComponent(name)}`; p.append(a); return p; };
   const BODY = {
     threat: (r) => list("What each source said", r.evidence.map((e) => `${e.source}: ${e.checked ? e.detail : "not checked"}`)),
     url: (r) => list("Checks", r.checks.map((c) => `${c.check}: ${c.ran ? c.detail : "did not run"}`)),
@@ -41,6 +37,8 @@
       return [...list("Certificate", facts), ...list("Checks", r.checks.map((k) => `${k.check}: ${k.detail}`))];
     },
     footing: (r) => [
+      ...(r.query === "impact" && r.recognised ? [mapLink(r.name)] : []),
+      ...list("Similar names, not assumed to be the same", r.query === "impact" ? r.similar_names : []),
       ...list("By domain", (r.organisations || []).map((o) => `${o.domain}: ${o.services ? o.services.map((s) => `${s.service}${s.hostname && s.hostname !== o.domain ? ` at ${s.hostname}` : ""} ${s.exposure}`).join(", ")
         : ([...new Set(r.map.links.filter((l) => l.from === `org:${o.domain}`).map((l) => r.map.nodes.find((n) => n.id === l.to)?.name))].join(", ") || "no known provider seen")}`)),
       ...list("Shared by more than one", (r.shared || []).map((s) => `${s.provider}: ${s.domains.join(", ")} (${s.strength})`)),
@@ -58,42 +56,7 @@
     krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),
   };
 
-  /** A SHA-256 drawn as 8 by 8 cells, one per hex digit. Cells that differ from the other hash are outlined. */
-  function draw(box, hex, other) {
-    box.textContent = "";
-    if (!/^[0-9a-f]{64}$/.test(hex)) return;
-    const paths = ["", "", "", ""];
-    let differ = "";
-    for (let i = 0; i < 64; i++) {
-      const d = `M${(i % 8) * 10} ${Math.floor(i / 8) * 10}h9v9h-9z`;
-      paths[parseInt(hex[i], 16) >> 2] += d;
-      if (other && other[i] !== hex[i]) differ += d;
-    }
-    const make = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
-    const svg = make("svg", { class: "hashcells", viewBox: "0 0 79 79", "aria-hidden": "true" });
-    svg.append(...paths.map((d, i) => make("path", { class: `l${i}`, d })), make("path", { class: "differ", d: differ }));
-    box.append(svg);
-  }
-
-  async function weigh() {
-    const mine = ++turn;
-    const { sha256: claimed, ...rest } = receipt;
-    if (tampered) rest.method = rest.method.replace(/\S+/, "Altered");
-    const worked = await sha256(canonical(rest));
-    if (mine !== turn) return;
-    const same = worked === claimed, v = $("[data-verdict]");
-    $("[data-claimed]").textContent = claimed;
-    $("[data-worked]").textContent = worked;
-    draw($('[data-grid="claimed"]'), claimed);
-    draw($('[data-grid="worked"]'), worked, claimed);
-    v.textContent = same ? "Yes. The two hashes are the same." : "No. The content no longer matches its hash.";
-    v.className = same ? "ok" : "bad";
-    $("[data-tamper]").textContent = tampered ? "Put the word back" : "Change one word and check again";
-    $("[data-json]").textContent = JSON.stringify({ ...rest, sha256: claimed }, null, 2);
-  }
-
   function show(miner, r, from) {
-    receipt = r; tampered = false;
     const [answer, why] = HEAD[miner](r.result);
     $("[data-from]").textContent = from;
     $("[data-answer]").textContent = answer;
@@ -105,9 +68,9 @@
     });
     $("[data-rows]").replaceChildren(...BODY[miner](r.result), ...(sources.length ? list("Sources", sources) : [el("h3", "Sources"), el("p", "Only the text that was sent, read by rule. No model was used.")]), ...list("Limits of this answer", r.limits || []));
     empty.hidden = true; ticket.hidden = false;
-    weigh();
+    receipt.show(r);
   }
-  const say = (text) => { turn++; ticket.hidden = true; empty.hidden = false; empty.replaceChildren(el("p", text)); };
+  const say = (text) => { receipt.stop(); ticket.hidden = true; empty.hidden = false; empty.replaceChildren(el("p", text)); };
 
   function open(key) {
     if (!$(`[data-tab="${key}"]`)) key = "threat";
@@ -135,6 +98,16 @@
       button.disabled = false;
     });
     for (const b of $$("[data-example]", f)) b.addEventListener("click", () => { f.elements.q.value = b.textContent; f.requestSubmit(); });
+    // Two kinds of question: the choice changes what is sent, the label and the examples.
+    for (const c of $$("[data-label]", f)) c.addEventListener("change", () => {
+      f.dataset.param = c.value;
+      $(`label[for="${f.elements.q.id}"]`, f).textContent = c.dataset.label;
+      for (const e of $$("[data-for]", f)) e.hidden = e.dataset.for !== c.value;
+      f.elements.q.value = $(`[data-for="${c.value}"] [data-example]`, f).textContent;
+      asking++;
+      $("button.button", f).disabled = false;
+      say("Ask a question and the receipt appears here.");
+    });
   }
   for (const b of $$("[data-row]")) b.addEventListener("click", async () => {
     const panel = b.closest("[data-miner]"), key = panel.dataset.miner;
@@ -146,6 +119,5 @@
     const asked = el("details"); asked.append(el("summary", "What was sent"), el("pre", Object.entries(row.params).map(([k, v]) => `${k}: ${v}`).join("\n\n")));
     $("[data-rows]").prepend(asked);
   });
-  $("[data-tamper]").addEventListener("click", () => { tampered = !tampered; weigh(); });
   open(location.hash.slice(1) || "threat");
 })();

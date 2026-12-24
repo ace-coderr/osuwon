@@ -63,7 +63,7 @@ const zone = (to) => `<div class="zone to-${to}" aria-hidden="true"></div>`;
 
 const REWINDS = Object.entries(json("miners/osuwon-footing/src/rewind.json").incidents);
 const REWIND = REWINDS.length > 0;
-const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ...(REWIND ? [["rewind/", "Rewind"]] : []), ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
+const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ...(REWIND ? [["rewind/", "Rewind"]] : []), ["map/", "Supplier map"], ["evidence/", "Evidence"], ["sources/", "Sources"], ["use/", "Use it"]];
 const mark = (cls = "mark") => `<svg class="${cls}" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges">${markRects("currentColor")}</svg>`;
 
 // Runs before the page is drawn, so the intro and the arrival dissolve never flash. Allowed by its hash in the security policy.
@@ -97,7 +97,7 @@ function page(path, { title, description, body, script = false, home = false }) 
 <link rel="preload" href="${BASE}assets/fonts/martian-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${version("site.css")}">
 <script>${EARLY}</script>
-<script src="${version("site.js")}" defer></script>${script ? `\n<script src="${version(script === true ? "try.js" : script)}" defer></script>` : ""}
+<script src="${version("site.js")}" defer></script>${[].concat(script || []).map((f) => `\n<script src="${version(f)}" defer></script>`).join("")}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>${home ? intro : ""}
@@ -136,13 +136,28 @@ function poolTable() {
 }
 
 // ---------- the miners' own records, used on the home page and the console
+const MAP_EXAMPLES = ["Woolworths", "Inghams", "Metcash", "Coles", "Endeavour Group"];
+const FOOTING = "https://osuwon-footing.ace-won.workers.dev/footing";
+
+/** The check of a receipt against its own hash, on Try it and on the supplier map. */
+const WEIGH = `<section class="weigh"><h4>Does the receipt match its hash?</h4><div class="grids"><figure><div data-grid="claimed"></div><figcaption>On the receipt</figcaption></figure><figure><div data-grid="worked"></div><figcaption>Worked out in your browser</figcaption></figure></div><p data-verdict></p><dl><dt>Hash on the receipt</dt><dd><code data-claimed></code></dd><dt>Hash worked out here</dt><dd><code data-worked></code></dd></dl><button type="button" data-tamper>Change one word and check again</button><p class="note">A match shows the answer has not been altered since it was issued. It does not show that the answer is correct.</p></section>
+<details><summary>Full receipt (JSON)</summary><pre tabindex="0" data-json></pre></details>`;
+
+/** One miner's live form. A miner with two kinds of question offers the choice first. */
+function form(m) {
+  const t = TRY[m.key], ways = t.other ? [{ param: m.param, choice: t.choice, label: t.label, examples: t.examples }, t.other] : [];
+  const examples = (list, attrs = "") => `<div class="examples"${attrs}><span>Examples</span>${list.map((e) => `<button type="button" data-example>${esc(e)}</button>`).join("")}</div>`;
+  const choice = ways.length ? `<fieldset class="choice"><legend>Ask by</legend>${ways.map((w, i) => `<label><input type="radio" name="by-${m.key}" value="${w.param}" data-label="${esc(w.label)}"${i ? "" : " checked"}> ${w.choice}</label>`).join("")}</fieldset>` : "";
+  return `<form data-miner="${m.key}" data-url="https://${m.slug}.ace-won.workers.dev${m.path}" data-param="${m.param}"${m.key === "threat" ? "" : " hidden"}>${choice}<label for="q-${m.key}">${t.label}</label><div class="field"><input id="q-${m.key}" name="q" required maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(t.examples[0])}"><button class="button">Ask ${m.name}</button></div>${ways.length ? ways.map((w, i) => examples(w.examples, ` data-for="${w.param}"${i ? " hidden" : ""}`)).join("") : examples(t.examples)}</form>`;
+}
+
 const TRY = {
   threat: { label: "Address, domain, file hash or CVE", examples: ["185.220.101.4", "8.8.8.8", "malware.wicar.org", "CVE-2024-3094"] },
   url: { label: "Link", examples: ["https://example.com/", "http://malware.wicar.org/data/eicar.com", "http://paypal.com@example.net/"] },
   cve: { label: "CVE identifier", examples: ["CVE-2024-3094", "CVE-2014-0160", "CVE-2021-44228"] },
   cert: { label: "Domain name", examples: ["expired.badssl.com", "github.com", "self-signed.badssl.com", "google.com"] },
   krona: { label: "Currency", examples: ["SEK", "USD/SEK"] },
-  footing: { label: "1 to 6 domain names, with commas", examples: ["nab.com.au,auspost.com.au", "homeaffairs.gov.au", "bunnings.com.au,coles.com.au"] },
+  footing: { label: "1 to 6 domain names, with commas", examples: ["nab.com.au,auspost.com.au", "homeaffairs.gov.au", "bunnings.com.au,coles.com.au"], choice: "Domain names", other: { param: "organisation", choice: "Company name", label: "Company name", examples: MAP_EXAMPLES } },
   registry: { label: "Company name, LEI or register number", examples: ["Tesco PLC", "Nestlé SA", "HWUPKR0MPOU8FGXBT394"] },
   almanac: { label: "City, or latitude,longitude", examples: ["London", "Paris, Texas", "59.91,10.75"] },
   citation: { label: "Topic, title or DOI", examples: ["graph neural networks for drug discovery", "10.1016/S0140-6736(97)11096-0"] },
@@ -153,12 +168,11 @@ const TRY = {
 function consoleHtml(full) {
   const shown = MINERS.filter((m) => full || !m.ai);
   return `<div class="try"><div class="ask"><div class="tabs" role="group" aria-label="Miner">${shown.map((m) => `<button type="button" data-tab="${m.key}" aria-pressed="${m.key === "threat"}">${m.name}<span>${m.ai ? "recorded" : "live"}</span></button>`).join("")}</div>
-${shown.filter((m) => !m.ai).map((m) => `<form data-miner="${m.key}" data-url="https://${m.slug}.ace-won.workers.dev${m.path}" data-param="${m.param}"${m.key === "threat" ? "" : " hidden"}><label for="q-${m.key}">${TRY[m.key].label}</label><div class="field"><input id="q-${m.key}" name="q" required maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(TRY[m.key].examples[0])}"><button class="button">Ask ${m.name}</button></div><div class="examples"><span>Examples</span>${TRY[m.key].examples.map((e) => `<button type="button" data-example>${esc(e)}</button>`).join("")}</div></form>`).join("")}
+${shown.filter((m) => !m.ai).map(form).join("")}
 ${shown.filter((m) => m.ai).map((m) => `<div data-miner="${m.key}" hidden><p>Recorded on ${stamp(m.rows[0].receipt.generated_at)}. Choose a question.</p><div class="recorded">${m.rows.map((r, i) => `<button type="button" data-row="${i}">${esc(r.question.replace(/ \(incumbent trap\)/, ""))}</button>`).join("")}</div></div>`).join("")}
 <p class="note">A live question goes straight from your browser to the miner on Cloudflare. We keep the time, your IP address, the result code and your browser's name for a week. CVE instead keeps the time, IP address, CVE asked and score for 30 days.</p></div>
 <div class="result" aria-live="polite"><div class="empty step" data-empty><p>Ask a question and the receipt appears here.</p></div><article class="ticket step" data-ticket hidden><header><p data-from></p><h3 data-answer></h3><p data-why></p></header><div data-rows></div>
-<section class="weigh"><h4>Does the receipt match its hash?</h4><div class="grids"><figure><div data-grid="claimed"></div><figcaption>On the receipt</figcaption></figure><figure><div data-grid="worked"></div><figcaption>Worked out in your browser</figcaption></figure></div><p data-verdict></p><dl><dt>Hash on the receipt</dt><dd><code data-claimed></code></dd><dt>Hash worked out here</dt><dd><code data-worked></code></dd></dl><button type="button" data-tamper>Change one word and check again</button><p class="note">A match shows the answer has not been altered since it was issued. It does not show that the answer is correct.</p></section>
-<details><summary>Full receipt (JSON)</summary><pre tabindex="0" data-json></pre></details></article></div></div>`;
+${WEIGH}</article></div></div>`;
 }
 
 // ---------- the paid calls, from the record of them
@@ -227,7 +241,7 @@ page("", {
   description: "Small services for AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash that shows whether it was altered after it was issued.",
   body: `<div class="band dark hero"><div class="wrap herogrid"><div><h1>Every answer says what it rests on.</h1>
 <p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. ${Word(ALL)} small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
-<p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
+<p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}map/">Open the supplier map</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
 <div class="strip"><h2 class="hide">The ${word(ALL)} kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
 ${MINERS.map(feature).join("\n")}
 <section class="wall" aria-labelledby="wall-h"><div class="wrap wallhead"><div><h2 id="wall-h">Receipts from paid calls</h2><p>${Word(own.length)} paid calls we made to ${word(ownMiners)} of our miners from 22 to 24 December, in test USDC, shown on a loop.</p></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
@@ -257,6 +271,7 @@ for (const m of MINERS) {
     description: m.does,
     body: `${head(m.name, m.does)}<div class="wrap detail"><div>${chip(m)}${score(m)}${facts(m)}${history(m)}${m.id ? readNote : ""}</div>${reason}</div>
 ${m.parked ? section("Parked", `<p>${m.parked}</p>`) : ""}
+${m.key === "footing" ? section("Supplier map", `<p>Who sells to a company and who relies on it, up to three steps, drawn from this miner's live answer, with the quotation behind each link.</p><p>${link(`${BASE}map/`, "Open the supplier map")}, or start at ${andList(["Woolworths", "Inghams", "Metcash"].map((c) => link(`${BASE}map/?company=${c}`, c)))}.</p>`) : ""}
 ${section(m.checks.title, `<p>${m.checks.note} Recorded on ${stamp(m.rows[0].receipt.generated_at)} from the running miner.</p>${table(m.checks.head, m.rows.map((r) => m.checks.row(r).map((c) => esc(c))), { cls: "answers" })}<p>${link(`${BASE}try/#${m.key}`, m.ai ? "Open the full recorded receipts" : "Ask it something yourself")}</p>`)}
 ${section("How it differs", `<p>${m.differs}</p><p>${link(blob(m.evidence[0]), m.evidence[1])}</p>`)}
 <div class="wrap two"><section><h2>Sources and licences</h2>${sourceList(m)}</section><section><h2>Limits</h2><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul></section></div>
@@ -268,10 +283,33 @@ ${section("Files", `<ul class="plain"><li>${link(blob(`miners/${m.slug}/SPEC.md`
 page("try/", {
   title: "Try an Osuwon miner and check its receipt",
   description: "Ask a miner a live question from your browser, or open recorded answers from the others, and recompute each receipt's hash.",
-  script: true,
+  script: ["receipt.js", "try.js"],
   body: `${head("Try it", `${OPEN} answer live. ${MODELLED} may use an AI model on a small free allowance, so this page shows answers recorded earlier instead.`)}
 <div class="wrap" data-console><h2 class="hide">Console</h2>${consoleHtml(true)}</div>
 <noscript><p class="wrap">This page needs JavaScript. The ${link(`${BASE}use/`, "Use it page")} has commands you can run instead.</p></noscript>`,
+});
+
+// ---------- supplier map
+page("map/", {
+  title: "Supplier map: who sells to a company and who relies on it",
+  description: "Type a company and see who sells to it and who relies on it, up to three steps, drawn from Osuwon Footing's live answer, with the quotation and source behind each link.",
+  script: ["receipt.js", "map.js"],
+  body: `${head("Supplier map", "Type a company and see who sells to it and who relies on it, up to three steps, as Footing answers now. Each link carries the words of a public document.")}
+<div data-mapapp>
+<div class="wrap mapask"><form data-url="${FOOTING}"><label for="q-map">Company</label><div class="field"><input id="q-map" name="company" required maxlength="120" autocomplete="off" spellcheck="false" value="${MAP_EXAMPLES[0]}"><button class="button">Show the map</button></div><div class="examples"><span>Examples</span>${MAP_EXAMPLES.map((c) => `<a data-example href="?company=${encodeURIComponent(c)}">${c}</a>`).join("")}</div></form>
+<p class="caveat">A link does not show that a disruption reaches either side, and a missing link does not mean there is no dependency.</p>
+<p data-state role="status"></p></div>
+<div class="wrap" data-similar></div>
+<section class="wrap" data-result hidden>
+<div data-view><h2 data-title></h2><p data-summary></p>
+<div data-mapwrap><p class="legend"><span><i class="key current" aria-hidden="true"></i>Current</span><span><i class="key unclear" aria-hidden="true"></i>Unclear, marked “?”</span><span>Arrows point the way the supply goes. Select a company, or the square on a link, to read the words behind it.</span></p><div class="mapbox" data-map></div><p><button type="button" class="offer" data-replay>Draw it again</button></p></div>
+<div data-listmain></div>
+<details data-textbox><summary>Text version of this map</summary><div data-listtext></div></details>
+<div data-ended></div>
+<div class="dock" data-dock><p>A link does not show that a disruption reaches either side. A missing link does not mean there is no dependency.</p></div></div>
+<div class="proofbox" data-receipt><h3>This answer's receipt</h3><p class="note" data-stamp></p>${WEIGH}</div>
+</section></div>
+<noscript><p class="wrap">The map needs JavaScript. The same answer comes from <code>${FOOTING}?organisation=Woolworths&amp;depth=3</code>.</p></noscript>`,
 });
 
 // ---------- evidence
@@ -344,7 +382,7 @@ for (const [name, fill, seed] of [["to-paper", COLOR.paper, 1], ["to-black", COL
 layers(COLOR.black).forEach((svg, i) => writeFileSync(new URL(`assets/px/veil${i + 1}.svg`, dist), svg));
 mkdirSync(new URL("data/", dist), { recursive: true });
 for (const f of ["status.json", "recorded.json"]) writeFileSync(new URL(`data/${f}`, dist), JSON.stringify(json(`site/data/${f}`)));
-const paths = ["", "miners/", ...MINERS.map((m) => `miners/${m.key}/`), "try/", ...(REWIND ? ["rewind/"] : []), "evidence/", "sources/", "use/"];
+const paths = ["", "miners/", ...MINERS.map((m) => `miners/${m.key}/`), "try/", ...(REWIND ? ["rewind/"] : []), "map/", "evidence/", "sources/", "use/"];
 writeFileSync(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${ORIGIN}${BASE}${p}</loc></url>`).join("")}</urlset>\n`);
 writeFileSync(new URL("site.webmanifest", dist), JSON.stringify({ name: "Osuwon", short_name: "Osuwon", start_url: BASE, scope: BASE, display: "browser", background_color: COLOR.black, theme_color: COLOR.black, icons: [192, 512].flatMap((s) => [{ src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `${BASE}assets/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }));
 writeFileSync(new URL(".nojekyll", dist), "");

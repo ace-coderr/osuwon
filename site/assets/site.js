@@ -55,9 +55,12 @@
   if (console_ && !document.querySelector('script[src*="try.js"]')) watch([console_], (e, io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    const s = document.createElement("script");
-    s.src = document.querySelector('script[src*="site.js"]').src.replace(/site\.js.*/, "try.js");
-    document.head.append(s);
+    for (const file of ["receipt.js", "try.js"]) {
+      const s = document.createElement("script");
+      s.src = document.querySelector('script[src*="site.js"]').src.replace(/site\.js.*/, file);
+      s.async = false;
+      document.head.append(s);
+    }
   }, "700px");
 
   // The style sheet skips what is off screen at first. Once the page has loaded, lay the rest out one piece at a time, so screenshots and searches see it all.

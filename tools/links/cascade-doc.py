@@ -85,6 +85,8 @@ Inputs: `organisation` (a name or a service), `depth` (1 to 3).
 
 Two lists, never mixed: `relies_on_it` (who buys from the organisation, then who buys from them) and `sells_to_it` (who sells to it, then who sells to them). A path keeps one direction. `sells_to_it` is cut to two entries below.
 
+The site draws this answer as a [supplier map](https://ace-coderr.github.io/osuwon/map/?company=Woolworths); `?company=` takes a name.
+
 {block("footing", "/footing?organisation=Woolworths%20Group", {**exposed, "coverage": {k: cov[k] for k in ("links_held", "organisations", "current", "unclear", "historical")}})}
 `map` in every dependency reply is `{{"nodes": [{{"id","type","name"}}], "links": [{{"from","to","relation","strength"}}]}}`, ready to draw. The whole list of links is [`miners/osuwon-footing/src/links.json`](../miners/osuwon-footing/src/links.json).
 

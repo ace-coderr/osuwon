@@ -4,6 +4,8 @@ Thirteen miners for AI agents on the Telegraph (Anjoman) test network, Season II
 
 **Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
 
+**Supplier map: https://ace-coderr.github.io/osuwon/map/** — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link.
+
 On 24 December 2026 nine were live, three (Registry, Mailguard, Citation) were registered and waiting for validation, and CVE had been rejected and is parked. Footing was made routable without a graded question, and the network has scored it since (epoch 266).
 
 | Miner | Intent | Registration |

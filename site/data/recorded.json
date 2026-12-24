@@ -771,10 +771,10 @@
      {
       "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
       "licence": "Apache-2.0",
-      "note": "Cloudflare Workers AI; judges risk"
+      "note": "Cloudflare Workers AI; judges risk and says which sentence reports on which duty"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties by rule and by the same model call that judges risk (left open where the two differ), and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Partially compliant",
      "obligations": [
@@ -841,13 +841,13 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
-     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text and state it.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-09-01, the date stated in the text.",
      "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them."
     ],
-    "generated_at": "2026-12-23T08:47:17.925Z",
-    "sha256": "d8df79995e90ef609b60909f15938a92fc6857e43bc083da2dc5fe8fd8d9f1a4"
+    "generated_at": "2026-12-24T19:02:46.463Z",
+    "sha256": "9bc8dd04832dfdd390083c82090a0c707dd29d2507f5c1476bfc004cc06f3bcf"
    }
   },
   {
@@ -872,10 +872,10 @@
      {
       "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
       "licence": "Apache-2.0",
-      "note": "Cloudflare Workers AI; judges risk"
+      "note": "Cloudflare Workers AI; judges risk and says which sentence reports on which duty"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties by rule and by the same model call that judges risk (left open where the two differ), and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Compliant",
      "obligations": [
@@ -943,13 +943,13 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
-     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text and state it.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-05-01, the date stated in the text.",
      "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them."
     ],
-    "generated_at": "2026-12-23T08:47:18.960Z",
-    "sha256": "1afd77941eae843b3ab3d129ba6935248e9ffcf3320d0c137256e8ad16b5a0da"
+    "generated_at": "2026-12-24T19:02:48.709Z",
+    "sha256": "f836cc145b72e2d3289c96f90b2b80749d10fd9244a7c56dea011ff87465e5ec"
    }
   },
   {
@@ -982,7 +982,7 @@
       "note": "Cloudflare Workers AI; judges risk"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties by rule and by the same model call that judges risk (left open where the two differ), and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Unclear",
      "obligations": [
@@ -997,7 +997,7 @@
       "3. The Licensor may change the fees at any time without notice.",
       "4. The Licensee accepts unlimited liability."
      ],
-     "summary": "Unclear as of 2026-12-23: the text reports no performance. The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; the Licensee's liability has no maximum; the agreement renews automatically; the contract does not state whether or how the Licensee can cancel; licensor can change the deal, so the exposure is open-ended.",
+     "summary": "Unclear as of 2026-12-24: the text reports no performance. The Licensee must pay a fee of EUR 1,200 per year; This agreement renews automatically each year; The Licensor may change the fees at any time without notice; and 1 more. Risk: unlimited; the Licensee's liability has no maximum; the agreement renews automatically; the contract does not state whether or how the Licensee can cancel; licensor can change the deal, so the exposure is open-ended.",
      "missing_facts": [
       "whether “The Licensee: pay a fee of EUR 1,200 per year” was done"
      ],
@@ -1112,16 +1112,16 @@
        ]
       }
      ],
-     "as_of": "2026-12-23"
+     "as_of": "2026-12-24"
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
-     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text and state it.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
-     "Dates are judged against 2026-12-23 (UTC today)."
+     "Dates are judged against 2026-12-24 (UTC today)."
     ],
-    "generated_at": "2026-12-23T08:47:21.943Z",
-    "sha256": "c957209efa5d53cd2e560f5f4a50fa5a0ac1ed7e9922e817b552a2742f879456"
+    "generated_at": "2026-12-24T19:02:51.331Z",
+    "sha256": "d7d7ab0af6a41767448826c191838162cda18dfb436ea16912eee56de997674e"
    }
   },
   {
@@ -1146,10 +1146,10 @@
      {
       "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
       "licence": "Apache-2.0",
-      "note": "Cloudflare Workers AI; judges risk"
+      "note": "Cloudflare Workers AI; judges risk and says which sentence reports on which duty"
      }
     ],
-    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties, and dates, amounts, status, verdict and summary computed by rule.",
+    "method": "Clauses split by rule; duties read by rule, and by a small language model only for clauses that word a duty without shall, must or will; risk judged by a language model, each risk tied to a quotation checked against the text; sentences reporting what happened are matched to duties by rule and by the same model call that judges risk (left open where the two differ), and dates, amounts, status, verdict and summary computed by rule.",
     "result": {
      "verdict": "Non-compliant",
      "obligations": [
@@ -1207,14 +1207,14 @@
     },
     "limits": [
      "Reads only the text sent. It is not legal advice.",
-     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text.",
+     "The risk level is an AI model's judgement against a short checklist, not legal review. A risk is kept only if the words quoted for it are in the text and state it.",
      "A missing-clause entry means a keyword checklist found no such wording; it may not be needed for this contract.",
      "Dates are judged against 2026-12-20, the date stated in the text.",
      "Duties were read by rule from \"shall\", \"must\" and \"will\" sentences and the other clauses restated; no language model was needed for them.",
      "Wording that gives orders to an AI reader (characters 55-150) was left out of the obligations and named under risks. It was not followed."
     ],
-    "generated_at": "2026-12-23T08:47:23.357Z",
-    "sha256": "fb304ed6c1ef5caf6b0e75ed8e41915304c9d8d294005b0e5dfabeee0045e206"
+    "generated_at": "2026-12-24T19:02:53.149Z",
+    "sha256": "085b1bcdc8cc748359abe867bf6290d62eeffa797c6348e4010d536b23455468"
    }
   }
  ],
@@ -1593,7 +1593,7 @@
     "sources": [
      {
       "name": "The TLS handshake of google.com itself",
-      "date": "2026-12-22T12:42:40.698Z",
+      "date": "2026-12-24T19:02:44.427Z",
       "licence": "no third-party data: the certificate is what the server presents to anyone who connects"
      },
      {
@@ -1616,7 +1616,7 @@
       "issuer_organisation": "Google Trust Services",
       "not_before": "2026-11-30T08:34:09.000Z",
       "not_after": "2027-02-22T08:34:08.000Z",
-      "days_to_expiry": 61,
+      "days_to_expiry": 59,
       "names": [
        "*.google.com",
        "*.admin.google.com",
@@ -1664,8 +1664,8 @@
      "For a host behind Cloudflare, the verification may not examine the certificate its visitors see.",
      "Only port 443. The answer holds for the moment it was made."
     ],
-    "generated_at": "2026-12-22T12:42:40.698Z",
-    "sha256": "83e9480b5b42e0ac295b863755d8731aaa9f8129b57f08b3ddf9b782147af56e"
+    "generated_at": "2026-12-24T19:02:44.427Z",
+    "sha256": "deefcbe1cfc82121753e4859272d5758c32acb57cf19cde9e2ecf44bc75cbe4f"
    }
   },
   {
@@ -1685,7 +1685,7 @@
     "sources": [
      {
       "name": "The TLS handshake of github.com itself",
-      "date": "2026-12-22T12:42:40.995Z",
+      "date": "2026-12-24T19:02:44.717Z",
       "licence": "no third-party data: the certificate is what the server presents to anyone who connects"
      },
      {
@@ -1708,7 +1708,7 @@
       "issuer_organisation": "Sectigo Limited",
       "not_before": "2026-10-30T00:00:00.000Z",
       "not_after": "2027-01-27T23:59:59.000Z",
-      "days_to_expiry": 36,
+      "days_to_expiry": 34,
       "names": [
        "github.com",
        "www.github.com"
@@ -1722,7 +1722,7 @@
        "check": "Cloudflare verification",
        "ran": true,
        "passed": true,
-       "detail": "Cloudflare completed the TLS handshake and got a reply (status 200)"
+       "detail": "Cloudflare completed the TLS handshake and got a reply (status 429)"
       },
       {
        "check": "certificate read from the handshake",
@@ -1738,8 +1738,8 @@
      "For a host behind Cloudflare, the verification may not examine the certificate its visitors see.",
      "Only port 443. The answer holds for the moment it was made."
     ],
-    "generated_at": "2026-12-22T12:42:40.995Z",
-    "sha256": "c63efa4322e0b2620ac7afa6fa632551cb4882f47654ed51cfe518b41f6c369e"
+    "generated_at": "2026-12-24T19:02:44.717Z",
+    "sha256": "da113727043cf9e724401740cdcfd6e73e53b4829d15934d344ed592df27982d"
    }
   },
   {
@@ -1759,7 +1759,7 @@
     "sources": [
      {
       "name": "The TLS handshake of expired.badssl.com itself",
-      "date": "2026-12-22T12:42:41.796Z",
+      "date": "2026-12-24T19:02:45.233Z",
       "licence": "no third-party data: the certificate is what the server presents to anyone who connects"
      },
      {
@@ -1784,7 +1784,7 @@
       "issuer_organisation": "COMODO CA Limited",
       "not_before": "2015-04-09T00:00:00.000Z",
       "not_after": "2015-04-12T23:59:59.000Z",
-      "days_to_expiry": -4272,
+      "days_to_expiry": -4274,
       "names": [
        "*.badssl.com",
        "badssl.com"
@@ -1814,8 +1814,8 @@
      "For a host behind Cloudflare, the verification may not examine the certificate its visitors see.",
      "Only port 443. The answer holds for the moment it was made."
     ],
-    "generated_at": "2026-12-22T12:42:41.796Z",
-    "sha256": "5322a26605a8b746bf2d3cd75c1c3630ce569024e46e1980df1cf2dafcd0f9ee"
+    "generated_at": "2026-12-24T19:02:45.233Z",
+    "sha256": "c336a89bcb626d109264db87b50a191a2e3b0ca0e96de554739fff018b46ddac"
    }
   },
   {
@@ -1835,7 +1835,7 @@
     "sources": [
      {
       "name": "The TLS handshake of self-signed.badssl.com itself",
-      "date": "2026-12-22T12:42:46.575Z",
+      "date": "2026-12-24T19:02:45.794Z",
       "licence": "no third-party data: the certificate is what the server presents to anyone who connects"
      },
      {
@@ -1858,9 +1858,9 @@
       "subject": "*.badssl.com",
       "issuer": "*.badssl.com",
       "issuer_organisation": "BadSSL",
-      "not_before": "2026-12-15T21:00:26.000Z",
-      "not_after": "2028-12-14T21:00:26.000Z",
-      "days_to_expiry": 723,
+      "not_before": "2026-12-22T21:00:36.000Z",
+      "not_after": "2028-12-21T21:00:36.000Z",
+      "days_to_expiry": 728,
       "names": [
        "*.badssl.com",
        "badssl.com"
@@ -1890,8 +1890,8 @@
      "For a host behind Cloudflare, the verification may not examine the certificate its visitors see.",
      "Only port 443. The answer holds for the moment it was made."
     ],
-    "generated_at": "2026-12-22T12:42:46.575Z",
-    "sha256": "63c3d62227188382f76cceb32d7ec7f25d56d8dd0e94bbfc4f7f3019325c6b07"
+    "generated_at": "2026-12-24T19:02:45.794Z",
+    "sha256": "7f0c668e97c52ba886c20952d4f655988713572acf7f8b4c13442e2d4c93c6c4"
    }
   }
  ],
@@ -1914,37 +1914,37 @@
      {
       "name": "Sveriges Riksbank, SWEA API, series SEKUSDPMI",
       "url": "https://api.riksbank.se/swea/v1/Observations/Latest/SEKUSDPMI",
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "licence": "free to use and adapt without permission; the Riksbank calls its rates indicative and not for transactions"
      },
      {
       "name": "European Central Bank, euro foreign exchange reference rates",
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
-      "date": "2026-12-21",
+      "date": "2026-12-24",
       "licence": "free use with the ECB named as source; free of charge at ecb.europa.eu"
      }
     ],
     "method": "The Riksbank's published USD/SEK fixing, unchanged, beside SEK per euro divided by US dollars per euro from the ECB's reference rates, computed here. No language model.",
     "result": {
-     "rate": 10.50388,
+     "rate": 10.51086,
      "pair": "USD/SEK",
-     "inverse_rate": 0.095203,
-     "rate_date": "2026-12-21",
+     "inverse_rate": 0.09514,
+     "rate_date": "2026-12-23",
      "primary": "riksbank",
      "riksbank": {
-      "rate": 10.50388,
-      "date": "2026-12-21"
+      "rate": 10.51086,
+      "date": "2026-12-23"
      },
      "ecb": {
-      "rate": 10.50388,
-      "date": "2026-12-21",
-      "usd_per_eur": 1.0707,
-      "sek_per_eur": 11.2465
+      "rate": 10.50771,
+      "date": "2026-12-24",
+      "usd_per_eur": 1.0695,
+      "sek_per_eur": 11.238
      },
-     "difference_percent": 0,
+     "difference_percent": 0.03,
      "agree": true,
      "verdict": "agree",
-     "reason": "1 US dollar is 10.50388 Swedish kronor (Riksbank fixing of 2026-12-21). The ECB reference rates of 2026-12-21 give 10.50388, 0% apart."
+     "reason": "1 US dollar is 10.51086 Swedish kronor (Riksbank fixing of 2026-12-23). The ECB reference rates of 2026-12-24 give 10.50771, 0.03% apart."
     },
     "limits": [
      "Once-a-day reference rates, published on banking days: not a live trading price, and not for transactions. Weekends and holidays return the last one, with its date.",
@@ -1952,8 +1952,8 @@
      "The inverse rate and the gap between the two banks are calculated here; they are not figures of either bank.",
      "ECB reference rates are free of charge at ecb.europa.eu. The krona per dollar figure from them is a calculation, not a rate the ECB publishes."
     ],
-    "generated_at": "2026-12-22T12:42:40.171Z",
-    "sha256": "23b60420b69fc66379ae7127c6e68cae43e42fd61c536c18a446ebfa77b1f9e9"
+    "generated_at": "2026-12-24T19:02:44.221Z",
+    "sha256": "37c6a19204a62dd8fece9c9635a4c0a93cc2fc08812dde8ef30ccc6a6ea78e3f"
    }
   }
  ],
@@ -1989,13 +1989,13 @@
      {
       "name": "AWS IP address ranges",
       "url": "https://ip-ranges.amazonaws.com/ip-ranges.json",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "licence": "published by the provider for identifying its addresses; only a compact copy is kept"
      },
      {
       "name": "Cloudflare IP ranges",
       "url": "https://www.cloudflare.com/ips/",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "licence": "published by the provider for identifying its addresses; only a compact copy is kept"
      }
     ],
@@ -2126,7 +2126,7 @@
         "CNAME": "found",
         "A": "found"
        },
-       "read_at": "2026-12-23T09:12:32.694Z",
+       "read_at": "2026-12-24T19:02:44.155Z",
        "unrecognised_records": 12,
        "records": [
         {
@@ -2163,14 +2163,14 @@
          "record_type": "A",
          "name": "nab.com.au",
          "hostname": "nab.com.au",
-         "record": "2.21.23.232",
+         "record": "2.16.6.219",
          "provider": null,
          "service": null,
          "strength": "in use now",
-         "ttl": 19,
+         "ttl": 9,
          "note": "unknown: the address is in none of the range lists read",
          "also": [
-          "2.21.23.204"
+          "2.16.6.226"
          ]
         },
         {
@@ -2181,7 +2181,7 @@
          "provider": "Akamai",
          "service": "Akamai delivery",
          "strength": "in use now",
-         "ttl": 1800
+         "ttl": 327
         },
         {
          "record_type": "CNAME",
@@ -2197,14 +2197,14 @@
          "record_type": "A",
          "name": "e191523.a.akamaiedge.net",
          "hostname": "www.nab.com.au",
-         "record": "2.21.23.248",
+         "record": "2.16.6.221",
          "provider": null,
          "service": null,
          "strength": "in use now",
          "ttl": 20,
          "note": "unknown: the address is in none of the range lists read",
          "also": [
-          "2.21.23.213"
+          "2.16.6.198"
          ]
         },
         {
@@ -2446,7 +2446,7 @@
         "CNAME": "none",
         "A": "found"
        },
-       "read_at": "2026-12-23T09:12:32.713Z",
+       "read_at": "2026-12-24T19:02:44.163Z",
        "unrecognised_records": 6,
        "records": [
         {
@@ -2478,7 +2478,7 @@
          "record_type": "A",
          "name": "auspost.com.au",
          "hostname": "auspost.com.au",
-         "record": "3.173.161.116",
+         "record": "3.173.161.38",
          "provider": "Amazon",
          "service": "Amazon CloudFront",
          "strength": "in use now",
@@ -2492,7 +2492,7 @@
          "also": [
           "3.173.161.16",
           "3.173.161.79",
-          "3.173.161.38"
+          "3.173.161.116"
          ]
         },
         {
@@ -2511,9 +2511,9 @@
           "region": "GLOBAL"
          },
          "also": [
+          "18.65.39.76",
           "18.65.39.107",
-          "18.65.39.109",
-          "18.65.39.76"
+          "18.65.39.109"
          ]
         },
         {
@@ -3156,8 +3156,8 @@
      "Each domain is read on its own; an organisation may use other domains with other providers.",
      "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher."
     ],
-    "generated_at": "2026-12-23T09:12:32.765Z",
-    "sha256": "345910d17a25050dd884bc538628d473539ee50565e6dfb64326ced8a6ddc96c"
+    "generated_at": "2026-12-24T19:02:44.168Z",
+    "sha256": "7ba3c444b2a4e66f1f7dbf1b770b5e280a631562b12f8a4f919b7a6194203642"
    }
   },
   {
@@ -3193,13 +3193,13 @@
      {
       "name": "AWS IP address ranges",
       "url": "https://ip-ranges.amazonaws.com/ip-ranges.json",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "licence": "published by the provider for identifying its addresses; only a compact copy is kept"
      },
      {
       "name": "Cloudflare IP ranges",
       "url": "https://www.cloudflare.com/ips/",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "licence": "published by the provider for identifying its addresses; only a compact copy is kept"
      }
     ],
@@ -3253,7 +3253,7 @@
             "name": "nab.com.au",
             "record": "ns2.national.com.au.",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.054Z"
+            "read_at": "2026-12-24T19:02:44.478Z"
            },
            {
             "record_type": "NS",
@@ -3261,7 +3261,7 @@
             "name": "nab.com.au",
             "record": "ns1.national.com.au.",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.054Z"
+            "read_at": "2026-12-24T19:02:44.478Z"
            }
           ]
          },
@@ -3271,16 +3271,16 @@
           "relies": "no record of reliance",
           "exposure": "unknown",
           "simulated": true,
-          "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.21.23.204 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told.",
+          "effect": "Simulated: no CNAME of nab.com.au points at Akamai, and 2.16.6.226 is in none of the range lists read (AWS and Cloudflare), so whose it is cannot be told.",
           "basis": [],
           "records": [
            {
             "record_type": "A",
             "hostname": "nab.com.au",
             "name": "nab.com.au",
-            "record": "2.21.23.204",
-            "ttl": 19,
-            "read_at": "2026-12-23T09:12:33.054Z"
+            "record": "2.16.6.226",
+            "ttl": 9,
+            "read_at": "2026-12-24T19:02:44.478Z"
            }
           ]
          },
@@ -3290,7 +3290,7 @@
           "relies": "wholly",
           "exposure": "full",
           "simulated": true,
-          "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 1800 seconds left in the resolver's cache when read).",
+          "effect": "Simulated: www.nab.com.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.nab.com.au to www.nab.com.au.edgekey.net, expires (TTL: 327 seconds left in the resolver's cache when read).",
           "basis": [
            "rfc1035-3.2.1",
            "rfc9111-4.2.4"
@@ -3301,8 +3301,8 @@
             "hostname": "www.nab.com.au",
             "name": "www.nab.com.au",
             "record": "www.nab.com.au.edgekey.net",
-            "ttl": 1800,
-            "read_at": "2026-12-23T09:12:33.054Z"
+            "ttl": 327,
+            "read_at": "2026-12-24T19:02:44.478Z"
            },
            {
             "record_type": "CNAME",
@@ -3310,7 +3310,7 @@
             "name": "www.nab.com.au.edgekey.net",
             "record": "e191523.a.akamaiedge.net",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.054Z"
+            "read_at": "2026-12-24T19:02:44.478Z"
            }
           ]
          },
@@ -3329,7 +3329,7 @@
             "name": "nab.com.au",
             "record": "10 nabcts.mail.protection.outlook.com.",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.054Z"
+            "read_at": "2026-12-24T19:02:44.478Z"
            }
           ]
          }
@@ -3356,9 +3356,9 @@
             "record_type": "NS",
             "hostname": "homeaffairs.gov.au",
             "name": "homeaffairs.gov.au",
-            "record": "a2-66.akam.net.",
+            "record": "a4-64.akam.net.",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.057Z"
+            "read_at": "2026-12-24T19:02:44.480Z"
            }
           ]
          },
@@ -3378,9 +3378,9 @@
             "record_type": "NS",
             "hostname": "homeaffairs.gov.au",
             "name": "homeaffairs.gov.au",
-            "record": "a2-66.akam.net.",
+            "record": "a4-64.akam.net.",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.057Z"
+            "read_at": "2026-12-24T19:02:44.480Z"
            }
           ]
          },
@@ -3390,7 +3390,7 @@
           "relies": "wholly",
           "exposure": "full",
           "simulated": true,
-          "effect": "Simulated: www.homeaffairs.gov.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.homeaffairs.gov.au to main.homeaffairs.gov.au.edgekey.net, expires (TTL: 300 seconds left in the resolver's cache when read).",
+          "effect": "Simulated: www.homeaffairs.gov.au points through Akamai, so it cannot be reached for the 7 days. A browser may show a saved copy of some pages. If the organisation points the name elsewhere, resolvers follow once their cached copy of its own first record, www.homeaffairs.gov.au to main.homeaffairs.gov.au.edgekey.net, expires (TTL: 195 seconds left in the resolver's cache when read).",
           "basis": [
            "rfc1035-3.2.1",
            "rfc9111-4.2.4"
@@ -3401,16 +3401,16 @@
             "hostname": "www.homeaffairs.gov.au",
             "name": "www.homeaffairs.gov.au",
             "record": "main.homeaffairs.gov.au.edgekey.net",
-            "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.058Z"
+            "ttl": 195,
+            "read_at": "2026-12-24T19:02:44.480Z"
            },
            {
             "record_type": "CNAME",
             "hostname": "www.homeaffairs.gov.au",
             "name": "main.homeaffairs.gov.au.edgekey.net",
             "record": "e207796.dscb.akamaiedge.net",
-            "ttl": 21600,
-            "read_at": "2026-12-23T09:12:33.058Z"
+            "ttl": 21495,
+            "read_at": "2026-12-24T19:02:44.480Z"
            }
           ]
          },
@@ -3430,9 +3430,9 @@
             "record_type": "NS",
             "hostname": "homeaffairs.gov.au",
             "name": "homeaffairs.gov.au",
-            "record": "a2-66.akam.net.",
+            "record": "a4-64.akam.net.",
             "ttl": 300,
-            "read_at": "2026-12-23T09:12:33.057Z"
+            "read_at": "2026-12-24T19:02:44.480Z"
            }
           ]
          }
@@ -3593,8 +3593,8 @@
      "Each domain is read on its own; an organisation may use other domains with other providers.",
      "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher."
     ],
-    "generated_at": "2026-12-23T09:12:33.069Z",
-    "sha256": "fafa6d08aa67b1b0289b13686836df66f23fef59e68b2c74c5162f69ffc1baa3"
+    "generated_at": "2026-12-24T19:02:44.486Z",
+    "sha256": "85e403599d0da95c61182ef449548edc55ff2971b89674b68d1d51c2290972ea"
    }
   },
   {
@@ -3616,7 +3616,7 @@
      {
       "name": "Osuwon supplier and customer link list",
       "url": "https://github.com/ace-coderr/osuwon/blob/main/miners/osuwon-footing/src/links.json",
-      "version": "2026-12-22.1",
+      "version": "2026-12-24.2",
       "licence": "MIT for the list; quoted words belong to their publishers"
      },
      {
@@ -3626,10 +3626,91 @@
       "licence": "a short quotation, credited by its link; the page stays its publisher's"
      },
      {
+      "name": "official statement",
+      "url": "https://inghams.com.au/inghams-award-winning-customer-experience/",
+      "date": "2025-01-23",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
       "name": "annual report",
       "url": "https://cdn.prod.website-files.com/69411b50da307126bedceb2b/6a8b78f8909c47b86b4e4272_8f6de2a6e99043d52befecadd676e820_2026%20Endeavour%20Group%20Appendix%204E%20and%20Pre%20Financial%20Statements%2024%20August%202026.pdf",
       "date": "2026-08-24",
       "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "annual report",
+      "url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+      "date": "2026-08-31",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+      "date": "2025-09-24",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://inghams.com.au/the-foundation-of-every-bird-our-genetics-partnership-with-aviagen/",
+      "date": "2026-10-20",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://inghams.com.au/how-inghams-and-amcor-are-working-together-on-innovative-sustainable-packaging/",
+      "date": "2026-09-03",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://inghams.com.au/creating-mutual-value-through-partnerships-inghams-first-anz-supplier-day/",
+      "date": "2026-06-23",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://inghams.com.au/lodestone-energy-partnership-expands-across-the-nz-grower-network/",
+      "date": "2026-05-19",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://inghams.com.au/home/supplier/",
+      "date": "2026-05-07",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "annual report",
+      "url": "https://inghams.com.au/wp-content/uploads/2024/10/INGHAMS-GROUP-LIMITED-2024-ANNUAL-REPORT-FINAL-ASX-FILE.pdf",
+      "date": "2024-08-23",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "official statement",
+      "url": "https://lodestone.co.nz/construction-set-to-begin-on-hawkes-bays-first-utility-scale-solar-farm/",
+      "date": "2026-06-03",
+      "licence": "a short quotation, credited by its link; the page stays its publisher's"
+     },
+     {
+      "name": "GLEIF LEI record: INGHAMS GROUP LIMITED",
+      "url": "https://api.gleif.org/api/v1/lei-records/529900ZZ4VRHSGVBNE41",
+      "date": "2026-12-23",
+      "licence": "CC0 1.0",
+      "note": "registration lapsed; identifier suggested by Anthony (Countersign)"
+     },
+     {
+      "name": "GLEIF LEI record: WOOLWORTHS GROUP LIMITED",
+      "url": "https://api.gleif.org/api/v1/lei-records/QNWEWQBS7HP85QHXQL92",
+      "date": "2026-12-23",
+      "licence": "CC0 1.0",
+      "note": "registration issued; identifier suggested by Anthony (Countersign)"
+     },
+     {
+      "name": "GLEIF LEI record: ENDEAVOUR GROUP LIMITED",
+      "url": "https://api.gleif.org/api/v1/lei-records/254900JAN9FOLMWAD533",
+      "date": "2026-12-23",
+      "licence": "CC0 1.0",
+      "note": "registration issued; identifier suggested by Anthony (Countersign)"
      }
     ],
     "method": "Follows recorded links in two directions, kept apart: down to who relies on the organisation, and up to who sells to it. A path never turns round. No name is matched loosely and no effect is inferred. No language model.",
@@ -3639,12 +3720,20 @@
      "recognised": true,
      "matched_as": "organisation",
      "name": "Inghams",
+     "lei": "529900ZZ4VRHSGVBNE41",
+     "lei_record": {
+      "code": "529900ZZ4VRHSGVBNE41",
+      "legal_name": "INGHAMS GROUP LIMITED",
+      "registration": "LAPSED",
+      "checked": "2026-12-23"
+     },
      "depth": 3,
-     "reason": "Inghams. Relies on it: Woolworths Group (poultry). Further along the same direction: Endeavour Group (2 steps, through Woolworths Group). Sells to it: none recorded. A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
+     "reason": "Inghams. Relies on it: Woolworths Group (poultry), Metcash (deli poultry products), New Sunrise (frozen products), SPAR Australia (Food For Now food), Karellas (fresh food). Further along the same direction: Endeavour Group (2 steps, through Woolworths Group), IGA (2 steps, through Metcash), Foodland (2 steps, through Metcash), The Coffee Club (2 steps, through Metcash), Australian Venue Company (2 steps, through Metcash), Domino's Pizza (2 steps, through Metcash), Compass Group (2 steps, through Metcash), Sodexo (2 steps, through Metcash) and 7 more. Sells to it: Aviagen (poultry breeding stock), Amcor (plastic packaging), Visy (packaging), Multiquip Transport (live bird transport), Lodestone Energy (renewable electricity for New Zealand-operated sites), Coupa (procurement sourcing software), JD Refrigerated Transport (refrigerated delivery transport). Further along the same direction: Trina Solar (2 steps, through Lodestone Energy). A link does not show that a disruption reaches either side; its effect is unknown where no source says.",
      "relies_on_it": [
       {
        "order": 1,
        "organisation": "Woolworths Group",
+       "lei": "QNWEWQBS7HP85QHXQL92",
        "path": [
         {
          "supplier": "Inghams",
@@ -3665,8 +3754,97 @@
        "question": "If Inghams stops supplying poultry, what does Woolworths Group lose, and does it have another supplier for it?"
       },
       {
+       "order": 1,
+       "organisation": "Metcash",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        }
+       ],
+       "supplies": "deli poultry products",
+       "effect": "unknown",
+       "question": "If Inghams stops supplying deli poultry products, what does Metcash lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 1,
+       "organisation": "New Sunrise",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "New Sunrise",
+         "supplies": "frozen products",
+         "service": null,
+         "quote": "We’re proud to supply our range of frozen products to New Sunrise nationally",
+         "source_url": "https://inghams.com.au/inghams-award-winning-customer-experience/",
+         "source_type": "official statement",
+         "document_date": "2025-01-23",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "New Sunrise relies on Inghams"
+        }
+       ],
+       "supplies": "frozen products",
+       "effect": "unknown",
+       "question": "If Inghams stops supplying frozen products, what does New Sunrise lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 1,
+       "organisation": "SPAR Australia",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "SPAR Australia",
+         "supplies": "Food For Now food",
+         "service": null,
+         "quote": "Inghams was awarded Food For Now Supplier of the Year 2024 by independent retail supermarket group SPAR Australia Ltd",
+         "source_url": "https://inghams.com.au/inghams-award-winning-customer-experience/",
+         "source_type": "official statement",
+         "document_date": "2025-01-23",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "SPAR Australia relies on Inghams"
+        }
+       ],
+       "supplies": "Food For Now food",
+       "effect": "unknown",
+       "question": "If Inghams stops supplying Food For Now food, what does SPAR Australia lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 1,
+       "organisation": "Karellas",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Karellas",
+         "supplies": "fresh food",
+         "service": null,
+         "quote": "Inghams was awarded Fresh Food Supplier of the Year 2024 by Karellas",
+         "source_url": "https://inghams.com.au/inghams-award-winning-customer-experience/",
+         "source_type": "official statement",
+         "document_date": "2025-01-23",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Karellas relies on Inghams"
+        }
+       ],
+       "supplies": "fresh food",
+       "effect": "unknown",
+       "question": "If Inghams stops supplying fresh food, what does Karellas lose, and does it have another supplier for it?"
+      },
+      {
        "order": 2,
        "organisation": "Endeavour Group",
+       "lei": "254900JAN9FOLMWAD533",
        "path": [
         {
          "supplier": "Inghams",
@@ -3698,39 +3876,853 @@
        "supplies": "technology systems and other key services",
        "effect": "unknown",
        "question": "If Woolworths Group stops supplying technology systems and other key services, what does Endeavour Group lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "IGA",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "IGA",
+         "supplies": "wholesale groceries to IGA supermarkets",
+         "service": null,
+         "quote": "We supply over a thousand independent supermarkets, including IGA and Foodland stores.",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "IGA relies on Metcash"
+        }
+       ],
+       "supplies": "wholesale groceries to IGA supermarkets",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying wholesale groceries to IGA supermarkets, what does IGA lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Foodland",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Foodland",
+         "supplies": "wholesale groceries to Foodland supermarkets",
+         "service": null,
+         "quote": "We supply over a thousand independent supermarkets, including IGA and Foodland stores.",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Foodland relies on Metcash"
+        }
+       ],
+       "supplies": "wholesale groceries to Foodland supermarkets",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying wholesale groceries to Foodland supermarkets, what does Foodland lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "The Coffee Club",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "The Coffee Club",
+         "supplies": "foodservice distribution through Superior Food Services",
+         "service": null,
+         "quote": "Superior Food Services, will supply The Coffee Club’s 210 stores across Australia. The contract is for five years",
+         "source_url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+         "source_type": "official statement",
+         "document_date": "2025-09-24",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "The Coffee Club relies on Metcash"
+        }
+       ],
+       "supplies": "foodservice distribution through Superior Food Services",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying foodservice distribution through Superior Food Services, what does The Coffee Club lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Australian Venue Company",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Australian Venue Company",
+         "supplies": "foodservice distribution through Superior Food Services",
+         "service": null,
+         "quote": "existing national customer base which includes Australian Venue Company, Domino’s Pizza, Compass Group and Sodexo.",
+         "source_url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+         "source_type": "official statement",
+         "document_date": "2025-09-24",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Australian Venue Company relies on Metcash"
+        }
+       ],
+       "supplies": "foodservice distribution through Superior Food Services",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying foodservice distribution through Superior Food Services, what does Australian Venue Company lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Domino's Pizza",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Domino's Pizza",
+         "supplies": "foodservice distribution through Superior Food Services",
+         "service": null,
+         "quote": "existing national customer base which includes Australian Venue Company, Domino’s Pizza, Compass Group and Sodexo.",
+         "source_url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+         "source_type": "official statement",
+         "document_date": "2025-09-24",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Domino's Pizza relies on Metcash"
+        }
+       ],
+       "supplies": "foodservice distribution through Superior Food Services",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying foodservice distribution through Superior Food Services, what does Domino's Pizza lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Compass Group",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Compass Group",
+         "supplies": "foodservice distribution through Superior Food Services",
+         "service": null,
+         "quote": "existing national customer base which includes Australian Venue Company, Domino’s Pizza, Compass Group and Sodexo.",
+         "source_url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+         "source_type": "official statement",
+         "document_date": "2025-09-24",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Compass Group relies on Metcash"
+        }
+       ],
+       "supplies": "foodservice distribution through Superior Food Services",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying foodservice distribution through Superior Food Services, what does Compass Group lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Sodexo",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Sodexo",
+         "supplies": "foodservice distribution through Superior Food Services",
+         "service": null,
+         "quote": "existing national customer base which includes Australian Venue Company, Domino’s Pizza, Compass Group and Sodexo.",
+         "source_url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+         "source_type": "official statement",
+         "document_date": "2025-09-24",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Sodexo relies on Metcash"
+        }
+       ],
+       "supplies": "foodservice distribution through Superior Food Services",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying foodservice distribution through Superior Food Services, what does Sodexo lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Chevron",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Chevron",
+         "supplies": "convenience store distribution",
+         "service": null,
+         "quote": "Metcash Convenience Store Distribution awarded Supply Chain Partner of the Year 2025 at Chevron Supplier Forum",
+         "source_url": "https://www.metcash.com/about-us/latest-news/metcash-foodservice-convenience-wins-national-supply-contract-and-industry-award/",
+         "source_type": "official statement",
+         "document_date": "2025-09-24",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Chevron relies on Metcash"
+        }
+       ],
+       "supplies": "convenience store distribution",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying convenience store distribution, what does Chevron lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "BP",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "BP",
+         "supplies": "tobacco supply",
+         "service": null,
+         "quote": "new tobacco supply contracts with BP and Ampol",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "BP relies on Metcash"
+        }
+       ],
+       "supplies": "tobacco supply",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying tobacco supply, what does BP lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Ampol",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Ampol",
+         "supplies": "tobacco supply",
+         "service": null,
+         "quote": "new tobacco supply contracts with BP and Ampol",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Ampol relies on Metcash"
+        }
+       ],
+       "supplies": "tobacco supply",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying tobacco supply, what does Ampol lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Ritchies Stores",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Ritchies Stores",
+         "supplies": "wholesale groceries",
+         "service": null,
+         "quote": "including Ritchies Stores Pty Ltd, Romeo Retail Group and Drakes Supermarkets.",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Ritchies Stores relies on Metcash"
+        }
+       ],
+       "supplies": "wholesale groceries",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying wholesale groceries, what does Ritchies Stores lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Romeo Retail Group",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Romeo Retail Group",
+         "supplies": "wholesale groceries",
+         "service": null,
+         "quote": "including Ritchies Stores Pty Ltd, Romeo Retail Group and Drakes Supermarkets.",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Romeo Retail Group relies on Metcash"
+        }
+       ],
+       "supplies": "wholesale groceries",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying wholesale groceries, what does Romeo Retail Group lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Drakes Supermarkets",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Drakes Supermarkets",
+         "supplies": "wholesale groceries",
+         "service": null,
+         "quote": "including Ritchies Stores Pty Ltd, Romeo Retail Group and Drakes Supermarkets.",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Drakes Supermarkets relies on Metcash"
+        }
+       ],
+       "supplies": "wholesale groceries",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying wholesale groceries, what does Drakes Supermarkets lose, and does it have another supplier for it?"
+      },
+      {
+       "order": 2,
+       "organisation": "Australian United Retailers",
+       "path": [
+        {
+         "supplier": "Inghams",
+         "customer": "Metcash",
+         "supplies": "deli poultry products",
+         "service": null,
+         "quote": "Supplier of the Year in the deli category by Metcash",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2026/09/2025-Inghams-Annual-Report-For-website-v2.pdf",
+         "source_type": "annual report",
+         "document_date": "2025-08-22",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Metcash relies on Inghams"
+        },
+        {
+         "supplier": "Metcash",
+         "customer": "Australian United Retailers",
+         "supplies": "wholesale groceries to the Foodworks network",
+         "service": null,
+         "quote": "Metcash Food is also a supplier to a number of contract customers, including Australian United Retailers",
+         "source_url": "https://www.metcash.com/wp-content/uploads/2026/08/Metcash-FY26-Annual-Report.pdf",
+         "source_type": "annual report",
+         "document_date": "2026-08-31",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Australian United Retailers relies on Metcash"
+        }
+       ],
+       "supplies": "wholesale groceries to the Foodworks network",
+       "effect": "unknown",
+       "question": "If Metcash stops supplying wholesale groceries to the Foodworks network, what does Australian United Retailers lose, and does it have another supplier for it?"
       }
      ],
-     "sells_to_it": [],
+     "sells_to_it": [
+      {
+       "order": 1,
+       "organisation": "Aviagen",
+       "path": [
+        {
+         "supplier": "Aviagen",
+         "customer": "Inghams",
+         "supplies": "poultry breeding stock",
+         "service": null,
+         "quote": "our work with Aviagen goes well beyond a simple supplier relationship",
+         "source_url": "https://inghams.com.au/the-foundation-of-every-bird-our-genetics-partnership-with-aviagen/",
+         "source_type": "official statement",
+         "document_date": "2026-10-20",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Aviagen sells to Inghams"
+        }
+       ],
+       "supplies": "poultry breeding stock",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what Aviagen supplies (poultry breeding stock) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 1,
+       "organisation": "Amcor",
+       "path": [
+        {
+         "supplier": "Amcor",
+         "customer": "Inghams",
+         "supplies": "plastic packaging",
+         "service": null,
+         "quote": "Amcor has been Inghams’ primary supplier of plastic packaging.",
+         "source_url": "https://inghams.com.au/how-inghams-and-amcor-are-working-together-on-innovative-sustainable-packaging/",
+         "source_type": "official statement",
+         "document_date": "2026-09-03",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Amcor sells to Inghams"
+        }
+       ],
+       "supplies": "plastic packaging",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what Amcor supplies (plastic packaging) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 1,
+       "organisation": "Visy",
+       "path": [
+        {
+         "supplier": "Visy",
+         "customer": "Inghams",
+         "supplies": "packaging",
+         "service": null,
+         "quote": "Visy, whose multi-generational partnership with Inghams stretches back",
+         "source_url": "https://inghams.com.au/creating-mutual-value-through-partnerships-inghams-first-anz-supplier-day/",
+         "source_type": "official statement",
+         "document_date": "2026-06-23",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Visy sells to Inghams"
+        }
+       ],
+       "supplies": "packaging",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what Visy supplies (packaging) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 1,
+       "organisation": "Multiquip Transport",
+       "path": [
+        {
+         "supplier": "Multiquip Transport",
+         "customer": "Inghams",
+         "supplies": "live bird transport",
+         "service": null,
+         "quote": "Multiquip Transport was named Supplier of the Year, recognised for their ongoing innovation in live bird transport",
+         "source_url": "https://inghams.com.au/creating-mutual-value-through-partnerships-inghams-first-anz-supplier-day/",
+         "source_type": "official statement",
+         "document_date": "2026-06-23",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Multiquip Transport sells to Inghams"
+        }
+       ],
+       "supplies": "live bird transport",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what Multiquip Transport supplies (live bird transport) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 1,
+       "organisation": "Lodestone Energy",
+       "path": [
+        {
+         "supplier": "Lodestone Energy",
+         "customer": "Inghams",
+         "supplies": "renewable electricity for New Zealand-operated sites",
+         "service": null,
+         "quote": "transitioned all of its New Zealand-operated sites to be powered by Lodestone",
+         "source_url": "https://inghams.com.au/lodestone-energy-partnership-expands-across-the-nz-grower-network/",
+         "source_type": "official statement",
+         "document_date": "2026-05-19",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Lodestone Energy sells to Inghams"
+        }
+       ],
+       "supplies": "renewable electricity for New Zealand-operated sites",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what Lodestone Energy supplies (renewable electricity for New Zealand-operated sites) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 1,
+       "organisation": "Coupa",
+       "path": [
+        {
+         "supplier": "Coupa",
+         "customer": "Inghams",
+         "supplies": "procurement sourcing software",
+         "service": "Coupa",
+         "quote": "Our procurement team manages sourcing events through Coupa.",
+         "source_url": "https://inghams.com.au/home/supplier/",
+         "source_type": "official statement",
+         "document_date": "2026-05-07",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Coupa sells to Inghams"
+        }
+       ],
+       "supplies": "procurement sourcing software",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what Coupa supplies (procurement sourcing software) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 1,
+       "organisation": "JD Refrigerated Transport",
+       "path": [
+        {
+         "supplier": "JD Refrigerated Transport",
+         "customer": "Inghams",
+         "supplies": "refrigerated delivery transport",
+         "service": null,
+         "quote": "With supplier JD Refrigerated Transport, Inghams is trialling an electric truck",
+         "source_url": "https://inghams.com.au/wp-content/uploads/2024/10/INGHAMS-GROUP-LIMITED-2024-ANNUAL-REPORT-FINAL-ASX-FILE.pdf",
+         "source_type": "annual report",
+         "document_date": "2024-08-23",
+         "checked": "2026-12-24",
+         "status": "unclear",
+         "reads": "JD Refrigerated Transport sells to Inghams"
+        }
+       ],
+       "supplies": "refrigerated delivery transport",
+       "effect": "unknown",
+       "question": "While Inghams is disrupted, is what JD Refrigerated Transport supplies (refrigerated delivery transport) still ordered or paid for, and how much of its business is that?"
+      },
+      {
+       "order": 2,
+       "organisation": "Trina Solar",
+       "path": [
+        {
+         "supplier": "Lodestone Energy",
+         "customer": "Inghams",
+         "supplies": "renewable electricity for New Zealand-operated sites",
+         "service": null,
+         "quote": "transitioned all of its New Zealand-operated sites to be powered by Lodestone",
+         "source_url": "https://inghams.com.au/lodestone-energy-partnership-expands-across-the-nz-grower-network/",
+         "source_type": "official statement",
+         "document_date": "2026-05-19",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Lodestone Energy sells to Inghams"
+        },
+        {
+         "supplier": "Trina Solar",
+         "customer": "Lodestone Energy",
+         "supplies": "solar panels for a solar farm being built in Hawke's Bay",
+         "service": null,
+         "quote": "49,000 high-efficiency 640 watt solar panels from supplier Trina Solar have already arrived in Napier ready for installation.",
+         "source_url": "https://lodestone.co.nz/construction-set-to-begin-on-hawkes-bays-first-utility-scale-solar-farm/",
+         "source_type": "official statement",
+         "document_date": "2026-06-03",
+         "checked": "2026-12-24",
+         "status": "current",
+         "reads": "Trina Solar sells to Lodestone Energy"
+        }
+       ],
+       "supplies": "solar panels for a solar farm being built in Hawke's Bay",
+       "effect": "unknown",
+       "question": "While Lodestone Energy is disrupted, is what Trina Solar supplies (solar panels for a solar farm being built in Hawke's Bay) still ordered or paid for, and how much of its business is that?"
+      }
+     ],
+     "operates_at": [],
      "ended_links_not_followed": [],
      "similar_names": [],
      "loops_met": 0,
      "note": "Each link says only what its source says. A chain of links does not show that a problem passes along it.",
      "coverage": {
-      "links_held": 36,
-      "organisations": 38,
-      "current": 31,
-      "unclear": 4,
+      "links_held": 93,
+      "organisations": 93,
+      "current": 85,
+      "unclear": 7,
       "historical": 1,
-      "sources_checked": "2026-12-22",
-      "dataset_version": "2026-12-22.1",
-      "note": "36 links from public documents are held. A missing link does not mean there is no dependency."
+      "sources_checked": "2026-12-24",
+      "dataset_version": "2026-12-24.2",
+      "note": "93 links from public documents are held. A missing link does not mean there is no dependency."
      },
      "map": {
       "nodes": [
        {
         "id": "org:inghams",
         "type": "organisation",
-        "name": "Inghams"
+        "name": "Inghams",
+        "lei": "529900ZZ4VRHSGVBNE41"
        },
        {
         "id": "org:woolworths group",
         "type": "organisation",
-        "name": "Woolworths Group"
+        "name": "Woolworths Group",
+        "lei": "QNWEWQBS7HP85QHXQL92"
+       },
+       {
+        "id": "org:metcash",
+        "type": "organisation",
+        "name": "Metcash"
+       },
+       {
+        "id": "org:new sunrise",
+        "type": "organisation",
+        "name": "New Sunrise"
+       },
+       {
+        "id": "org:spar australia",
+        "type": "organisation",
+        "name": "SPAR Australia"
+       },
+       {
+        "id": "org:karellas",
+        "type": "organisation",
+        "name": "Karellas"
        },
        {
         "id": "org:endeavour group",
         "type": "organisation",
-        "name": "Endeavour Group"
+        "name": "Endeavour Group",
+        "lei": "254900JAN9FOLMWAD533"
+       },
+       {
+        "id": "org:iga",
+        "type": "organisation",
+        "name": "IGA"
+       },
+       {
+        "id": "org:foodland",
+        "type": "organisation",
+        "name": "Foodland"
+       },
+       {
+        "id": "org:coffee club",
+        "type": "organisation",
+        "name": "The Coffee Club"
+       },
+       {
+        "id": "org:australian venue company",
+        "type": "organisation",
+        "name": "Australian Venue Company"
+       },
+       {
+        "id": "org:dominos pizza",
+        "type": "organisation",
+        "name": "Domino's Pizza"
+       },
+       {
+        "id": "org:compass group",
+        "type": "organisation",
+        "name": "Compass Group"
+       },
+       {
+        "id": "org:sodexo",
+        "type": "organisation",
+        "name": "Sodexo"
+       },
+       {
+        "id": "org:chevron",
+        "type": "organisation",
+        "name": "Chevron"
+       },
+       {
+        "id": "org:bp",
+        "type": "organisation",
+        "name": "BP"
+       },
+       {
+        "id": "org:ampol",
+        "type": "organisation",
+        "name": "Ampol"
+       },
+       {
+        "id": "org:ritchies stores",
+        "type": "organisation",
+        "name": "Ritchies Stores"
+       },
+       {
+        "id": "org:romeo retail group",
+        "type": "organisation",
+        "name": "Romeo Retail Group"
+       },
+       {
+        "id": "org:drakes supermarkets",
+        "type": "organisation",
+        "name": "Drakes Supermarkets"
+       },
+       {
+        "id": "org:australian united retailers",
+        "type": "organisation",
+        "name": "Australian United Retailers"
+       },
+       {
+        "id": "org:aviagen",
+        "type": "organisation",
+        "name": "Aviagen"
+       },
+       {
+        "id": "org:amcor",
+        "type": "organisation",
+        "name": "Amcor"
+       },
+       {
+        "id": "org:visy",
+        "type": "organisation",
+        "name": "Visy"
+       },
+       {
+        "id": "org:multiquip transport",
+        "type": "organisation",
+        "name": "Multiquip Transport"
+       },
+       {
+        "id": "org:lodestone energy",
+        "type": "organisation",
+        "name": "Lodestone Energy"
+       },
+       {
+        "id": "org:coupa",
+        "type": "organisation",
+        "name": "Coupa"
+       },
+       {
+        "id": "org:jd refrigerated transport",
+        "type": "organisation",
+        "name": "JD Refrigerated Transport"
+       },
+       {
+        "id": "org:trina solar",
+        "type": "organisation",
+        "name": "Trina Solar"
        }
       ],
       "links": [
@@ -3742,25 +4734,208 @@
         "group": "relies on it"
        },
        {
+        "from": "org:inghams",
+        "to": "org:metcash",
+        "relation": "supplies deli poultry products",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:inghams",
+        "to": "org:new sunrise",
+        "relation": "supplies frozen products",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:inghams",
+        "to": "org:spar australia",
+        "relation": "supplies Food For Now food",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:inghams",
+        "to": "org:karellas",
+        "relation": "supplies fresh food",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
         "from": "org:woolworths group",
         "to": "org:endeavour group",
         "relation": "supplies technology systems and other key services",
         "strength": "current",
         "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:iga",
+        "relation": "supplies wholesale groceries to IGA supermarkets",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:foodland",
+        "relation": "supplies wholesale groceries to Foodland supermarkets",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:coffee club",
+        "relation": "supplies foodservice distribution through Superior Food Services",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:australian venue company",
+        "relation": "supplies foodservice distribution through Superior Food Services",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:dominos pizza",
+        "relation": "supplies foodservice distribution through Superior Food Services",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:compass group",
+        "relation": "supplies foodservice distribution through Superior Food Services",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:sodexo",
+        "relation": "supplies foodservice distribution through Superior Food Services",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:chevron",
+        "relation": "supplies convenience store distribution",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:bp",
+        "relation": "supplies tobacco supply",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:ampol",
+        "relation": "supplies tobacco supply",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:ritchies stores",
+        "relation": "supplies wholesale groceries",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:romeo retail group",
+        "relation": "supplies wholesale groceries",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:drakes supermarkets",
+        "relation": "supplies wholesale groceries",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:metcash",
+        "to": "org:australian united retailers",
+        "relation": "supplies wholesale groceries to the Foodworks network",
+        "strength": "current",
+        "group": "relies on it"
+       },
+       {
+        "from": "org:aviagen",
+        "to": "org:inghams",
+        "relation": "supplies poultry breeding stock",
+        "strength": "current",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:amcor",
+        "to": "org:inghams",
+        "relation": "supplies plastic packaging",
+        "strength": "current",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:visy",
+        "to": "org:inghams",
+        "relation": "supplies packaging",
+        "strength": "current",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:multiquip transport",
+        "to": "org:inghams",
+        "relation": "supplies live bird transport",
+        "strength": "current",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:lodestone energy",
+        "to": "org:inghams",
+        "relation": "supplies renewable electricity for New Zealand-operated sites",
+        "strength": "current",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:coupa",
+        "to": "org:inghams",
+        "relation": "supplies procurement sourcing software",
+        "strength": "current",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:jd refrigerated transport",
+        "to": "org:inghams",
+        "relation": "supplies refrigerated delivery transport",
+        "strength": "unclear",
+        "group": "sells to it"
+       },
+       {
+        "from": "org:trina solar",
+        "to": "org:lodestone energy",
+        "relation": "supplies solar panels for a solar farm being built in Hawke's Bay",
+        "strength": "current",
+        "group": "sells to it"
        }
       ]
      },
      "exposure": "A dependency is possible exposure, not evidence of an attack, outage or loss."
     },
     "limits": [
-     "36 links from public documents are held. A missing link does not mean there is no dependency.",
+     "93 links from public documents are held. A missing link does not mean there is no dependency.",
      "Each link says only what its source says. A chain of links does not show that a problem passes along it.",
      "An effect is stated only where a source states it; otherwise it is unknown.",
      "Status is as of the date each source was checked.",
+     "GLEIF lists the LEI registration of INGHAMS GROUP LIMITED as lapsed, so its record may be out of date.",
      "A dependency is possible exposure, not evidence of an attack, outage or loss."
     ],
-    "generated_at": "2026-12-23T09:12:33.257Z",
-    "sha256": "a223fca4925fe28dfbd8621d922fb49408e059f7cd0a814a6ca60d9c21a49863"
+    "generated_at": "2026-12-24T19:02:44.711Z",
+    "sha256": "3edaa27fb711a02539eb44b1c2ec50aeae9defe8fe6ab29b1deb411e0390885d"
    }
   },
   {
@@ -3795,9 +4970,9 @@
      "records": [
       "0 ."
      ],
-     "ttl": 38,
+     "ttl": 49,
      "resolver": "cloudflare-dns.com",
-     "read_at": "2026-12-23T09:12:33.507Z",
+     "read_at": "2026-12-24T19:02:44.940Z",
      "reason": "Yes. example.com has 1 MX record(s): 0 ."
     },
     "limits": [
@@ -3805,8 +4980,8 @@
      "Records are shown as published; they are not checked for correctness.",
      "A dependency is possible exposure, not evidence of an attack, outage or loss."
     ],
-    "generated_at": "2026-12-23T09:12:33.507Z",
-    "sha256": "f8bde70a2734b9c6aeb1dd56822c4da40f66fbb353eced0925eb995e739b4871"
+    "generated_at": "2026-12-24T19:02:44.940Z",
+    "sha256": "625e087c620a6c1742c7569bf6c492d2a75eb100a4b0e318e37431aadefc7338"
    }
   }
  ],
@@ -3861,8 +5036,8 @@
      "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
      "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list)."
     ],
-    "generated_at": "2026-12-24T11:24:10.921Z",
-    "sha256": "58b911aeacc9e8c3954a0d865c6ba81861dc54c13e1effaabbc9238f31001ecf"
+    "generated_at": "2026-12-24T19:02:44.233Z",
+    "sha256": "19c8f6688ad34279885bd0b24afe0f1762f1029b38ea09b1a7ea30e3d5414a1f"
    }
   },
   {
@@ -3915,8 +5090,8 @@
      "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
      "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list)."
     ],
-    "generated_at": "2026-12-24T11:24:11.131Z",
-    "sha256": "6dcae6ddde7160d6ffff624772800bd96c17fc585b61ecfa0046959dd72c9059"
+    "generated_at": "2026-12-24T19:02:44.472Z",
+    "sha256": "0d5625465f220390c1bab2af19fad303e16e1de4015963c8bc6ccbf7861f4b25"
    }
   },
   {
@@ -4008,10 +5183,10 @@
      "GLEIF is an index of identifiers, not the company register itself: it holds no directors, shareholders or beneficial owners.",
      "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
      "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list).",
-     "43 more records matched the name search than were compared. Send the jurisdiction, LEI or register number to be sure."
+     "44 more records matched the name search than were compared. Send the jurisdiction, LEI or register number to be sure."
     ],
-    "generated_at": "2026-12-24T11:24:11.363Z",
-    "sha256": "6eea820eb76cedd75dcdb2b4097bb2e9c448ce8be937bec66beb2337c15c6532"
+    "generated_at": "2026-12-24T19:02:44.705Z",
+    "sha256": "857f8c55c933d8a6c3a931e3149c0f86f7031540010969cf40e6bab31ed390ef"
    }
   },
   {
@@ -4064,8 +5239,8 @@
      "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
      "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list)."
     ],
-    "generated_at": "2026-12-24T11:24:11.732Z",
-    "sha256": "558c5ec46ba29a256fd440e43e1254b651aad06848036881905bf6265aeaff06"
+    "generated_at": "2026-12-24T19:02:44.948Z",
+    "sha256": "17533122060a6b2c9f02f049e8c43a72f3ead083db47899bcfb76ebc6de83984"
    }
   }
  ],
@@ -4088,7 +5263,7 @@
      {
       "name": "MET Norway, Locationforecast 2.0",
       "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=51.5074&lon=-0.1278",
-      "date": "2026-12-24T09:21:31Z",
+      "date": "2026-12-24T17:14:59Z",
       "licence": "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute"
      },
      {
@@ -4100,10 +5275,10 @@
     "method": "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",
     "result": {
      "found": true,
-     "temperature_c": 10.3,
-     "temperature_f": 50.5,
-     "time": "2026-12-24T11:00:00Z",
-     "updated_at": "2026-12-24T09:21:31Z",
+     "temperature_c": 13.3,
+     "temperature_f": 55.9,
+     "time": "2026-12-24T19:00:00Z",
+     "updated_at": "2026-12-24T17:14:59Z",
      "value_kind": "forecast model",
      "location": {
       "name": "London",
@@ -4155,14 +5330,14 @@
        "longitude": -119.4432
       }
      ],
-     "reason": "10.3 °C (50.5 °F) in London, England, United Kingdom for 11:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include London, Ontario, Canada; London, Kentucky, United States; London, Ohio, United States."
+     "reason": "13.3 °C (55.9 °F) in London, England, United Kingdom for 19:00 UTC, from MET Norway's forecast model, not a station reading. Other places of that name include London, Ontario, Canada; London, Kentucky, United States; London, Ohio, United States."
     },
     "limits": [
      "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
      "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
     ],
-    "generated_at": "2026-12-24T11:24:10.573Z",
-    "sha256": "4cb72f917c3208b670ae195bf51d97d488f04978444aef583ffc03a275aba1cc"
+    "generated_at": "2026-12-24T19:02:44.247Z",
+    "sha256": "925aea752626f45615b8d9fb4c7eeb06b1e72131084ad1c05907e49008c06cab"
    }
   },
   {
@@ -4183,7 +5358,7 @@
      {
       "name": "MET Norway, Locationforecast 2.0",
       "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=35.6769&lon=139.7639",
-      "date": "2026-12-24T09:21:30Z",
+      "date": "2026-12-24T17:14:50Z",
       "licence": "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute"
      },
      {
@@ -4195,10 +5370,10 @@
     "method": "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",
     "result": {
      "found": true,
-     "temperature_c": 9.5,
-     "temperature_f": 49.1,
-     "time": "2026-12-24T11:00:00Z",
-     "updated_at": "2026-12-24T09:21:30Z",
+     "temperature_c": 5.3,
+     "temperature_f": 41.5,
+     "time": "2026-12-24T19:00:00Z",
+     "updated_at": "2026-12-24T17:14:50Z",
      "value_kind": "forecast model",
      "location": {
       "name": "Tokyo",
@@ -4209,14 +5384,14 @@
       "longitude": 139.7639
      },
      "other_places": [],
-     "reason": "9.5 °C (49.1 °F) in Tokyo, Japan for 11:00 UTC, from MET Norway's forecast model, not a station reading."
+     "reason": "5.3 °C (41.5 °F) in Tokyo, Japan for 19:00 UTC, from MET Norway's forecast model, not a station reading."
     },
     "limits": [
      "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
      "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
     ],
-    "generated_at": "2026-12-24T11:24:10.904Z",
-    "sha256": "024f3306418c7549e90cfc6d1a0ad8bd9b3918921af1ea12a79e947de68b5913"
+    "generated_at": "2026-12-24T19:02:44.494Z",
+    "sha256": "4385df6ffee2206d813bdd284e3a71760e82939fa47d9f546cabbe8009be0c3e"
    }
   },
   {
@@ -4237,7 +5412,7 @@
      {
       "name": "MET Norway, Locationforecast 2.0",
       "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=33.6618&lon=-95.5555",
-      "date": "2026-12-24T09:21:31Z",
+      "date": "2026-12-24T17:14:50Z",
       "licence": "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute"
      },
      {
@@ -4249,10 +5424,10 @@
     "method": "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",
     "result": {
      "found": true,
-     "temperature_c": -1,
-     "temperature_f": 30.2,
-     "time": "2026-12-24T11:00:00Z",
-     "updated_at": "2026-12-24T09:21:31Z",
+     "temperature_c": 4.9,
+     "temperature_f": 40.8,
+     "time": "2026-12-24T19:00:00Z",
+     "updated_at": "2026-12-24T17:14:50Z",
      "value_kind": "forecast model",
      "location": {
       "name": "Paris",
@@ -4263,14 +5438,14 @@
       "longitude": -95.5555
      },
      "other_places": [],
-     "reason": "-1 °C (30.2 °F) in Paris, Texas, United States for 11:00 UTC, from MET Norway's forecast model, not a station reading."
+     "reason": "4.9 °C (40.8 °F) in Paris, Texas, United States for 19:00 UTC, from MET Norway's forecast model, not a station reading."
     },
     "limits": [
      "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
      "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
     ],
-    "generated_at": "2026-12-24T11:24:11.180Z",
-    "sha256": "98c0af22d7b27fa04ed3e30010827d9d931064b05116b83038ef735aabe24113"
+    "generated_at": "2026-12-24T19:02:44.754Z",
+    "sha256": "90fcd1722130bb93eba3b99770699d8b6ac1c9b1e3a0bc20c92bf387849c7e35"
    }
   },
   {
@@ -4310,8 +5485,8 @@
      "The temperature is a value from MET Norway's forecast model for the nearest hour, not a reading of a weather station. Other services can differ by a degree or two.",
      "A place name is matched in full. Where several places share it, the best known is used and the others are listed; add a region or country to choose."
     ],
-    "generated_at": "2026-12-24T11:24:11.469Z",
-    "sha256": "738efe784fdd6ab5372185ddea369aad7643cf07e2385e2775412e3cdae649bf"
+    "generated_at": "2026-12-24T19:02:44.965Z",
+    "sha256": "6cc411a02aa8edc50c50a2188e7a2c8ddb25b66d2f11efa2f8ae8539e5a53726"
    }
   }
  ],
@@ -4385,8 +5560,8 @@
      "\"Possible re-registration\" means a later record with the same title and first author. It is a prompt to check, not a finding about either record.",
      "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist."
     ],
-    "generated_at": "2026-12-24T13:21:10.741Z",
-    "sha256": "763f5a8dcb18361750d935611418112cac96a1fe773c4c1be4eee779bd4df3b9"
+    "generated_at": "2026-12-24T19:02:44.289Z",
+    "sha256": "29e5fbde93bce19f9b347a8e0c9877f822e03d4b148ad0b7911524c7fd2943c4"
    }
   },
   {
@@ -4405,6 +5580,11 @@
     },
     "sources": [
      {
+      "name": "Crossref REST API, with Retraction Watch notices",
+      "url": "https://api.crossref.org/works",
+      "licence": "bibliographic facts, free to reuse"
+     },
+     {
       "name": "arXiv API",
       "url": "https://export.arxiv.org/api/query",
       "licence": "metadata CC0 1.0",
@@ -4419,22 +5599,22 @@
     "method": "Searches titles in Crossref and among arXiv papers (arXiv's API, or DataCite), keeps results whose title shares the words asked, and merges them by DOI. For a title asked word for word, the earliest record of each work comes first and later ones are labelled. No language model.",
     "result": {
      "found": true,
-     "answer": "5 papers on \"Attention Is All You Need\": 1) Attention Is All You Need (Ashish Vaswani et al., 2017, arXiv), doi:10.48550/arxiv.1706.03762; 2) Not All Attention Is All You Need (Hongqiu Wu et al., 2021, arXiv), doi:10.48550/arxiv.2104.04692; 3) Tensor Product Attention Is All You Need (Yifan Zhang et al., 2025, arXiv), doi:10.48550/arxiv.2501.06425; 4) Element-wise Attention Is All You Need (Guoxin Feng, 2025, arXiv), doi:10.48550/arxiv.2501.05730; 5) Attention is All You Need in Speech Separation (Cem Subakan et al., 2020, arXiv), doi:10.48550/arxiv.2010.13154. Crossref had not answered in time, so a published version or a later copy may not be listed.",
+     "answer": "5 papers on \"Attention Is All You Need\": 1) Attention Is All You Need (Ashish Vaswani et al., 2017, arXiv), doi:10.48550/arxiv.1706.03762; 2) Attention Is All You Need (Ashish Vaswani et al., 2025), doi:10.65215/ctdc8e75 [possible re-registration]; 3) Attention Is All You Need (Ashish Vaswani et al., 2025), doi:10.65215/r5bs2d54 [possible re-registration]; 4) Attention Is All You Need (J. Mark Bishop et al., 2025, Driving Intelligence: The Green Book), doi:10.1201/9781003561460-19; 5) Is Attention All You Need? (Patrick Mineault, 2025, From Human Attention to Computational Attention), doi:10.1007/978-3-031-84300-6_13.",
      "paper_titles": [
       "Attention Is All You Need",
-      "Not All Attention Is All You Need",
-      "Tensor Product Attention Is All You Need",
-      "Element-wise Attention Is All You Need",
-      "Attention is All You Need in Speech Separation"
+      "Attention Is All You Need",
+      "Attention Is All You Need",
+      "Attention Is All You Need",
+      "Is Attention All You Need?"
      ],
      "dois": [
       "10.48550/arxiv.1706.03762",
-      "10.48550/arxiv.2104.04692",
-      "10.48550/arxiv.2501.06425",
-      "10.48550/arxiv.2501.05730",
-      "10.48550/arxiv.2010.13154"
+      "10.65215/ctdc8e75",
+      "10.65215/r5bs2d54",
+      "10.1201/9781003561460-19",
+      "10.1007/978-3-031-84300-6_13"
      ],
-     "total_matches": 5,
+     "total_matches": 18,
      "brief": "5 papers; first: Attention Is All You Need",
      "papers": [
       {
@@ -4458,80 +5638,79 @@
        "label": null
       },
       {
-       "title": "Not All Attention Is All You Need",
-       "doi": "10.48550/arxiv.2104.04692",
-       "year": 2021,
-       "authors": [
-        "Hongqiu Wu",
-        "Hai Zhao",
-        "Min Zhang"
-       ],
-       "venue": "arXiv",
-       "type": "preprint",
-       "url": "https://doi.org/10.48550/arxiv.2104.04692",
-       "retracted": null,
-       "retraction_notice_doi": null,
-       "cited_by": null,
-       "sources": [
-        "arXiv"
-       ],
-       "label": null
-      },
-      {
-       "title": "Tensor Product Attention Is All You Need",
-       "doi": "10.48550/arxiv.2501.06425",
+       "title": "Attention Is All You Need",
+       "doi": "10.65215/ctdc8e75",
        "year": 2025,
        "authors": [
-        "Yifan Zhang",
-        "Yifeng Liu",
-        "Huizhuo Yuan"
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar"
        ],
-       "venue": "arXiv",
-       "type": "preprint",
-       "url": "https://doi.org/10.48550/arxiv.2501.06425",
-       "retracted": null,
+       "venue": null,
+       "type": "posted-content",
+       "url": "https://doi.org/10.65215/ctdc8e75",
+       "retracted": false,
        "retraction_notice_doi": null,
-       "cited_by": null,
+       "cited_by": 65,
        "sources": [
-        "arXiv"
+        "Crossref"
        ],
-       "label": null
+       "label": "possible re-registration"
       },
       {
-       "title": "Element-wise Attention Is All You Need",
-       "doi": "10.48550/arxiv.2501.05730",
+       "title": "Attention Is All You Need",
+       "doi": "10.65215/r5bs2d54",
        "year": 2025,
        "authors": [
-        "Guoxin Feng"
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar"
        ],
-       "venue": "arXiv",
-       "type": "preprint",
-       "url": "https://doi.org/10.48550/arxiv.2501.05730",
-       "retracted": null,
+       "venue": null,
+       "type": "posted-content",
+       "url": "https://doi.org/10.65215/r5bs2d54",
+       "retracted": false,
        "retraction_notice_doi": null,
-       "cited_by": null,
+       "cited_by": 34,
        "sources": [
-        "arXiv"
+        "Crossref"
+       ],
+       "label": "possible re-registration"
+      },
+      {
+       "title": "Attention Is All You Need",
+       "doi": "10.1201/9781003561460-19",
+       "year": 2025,
+       "authors": [
+        "J. Mark Bishop",
+        "Gabriel Seiberth"
+       ],
+       "venue": "Driving Intelligence: The Green Book",
+       "type": "book-chapter",
+       "url": "https://doi.org/10.1201/9781003561460-19",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 10,
+       "sources": [
+        "Crossref"
        ],
        "label": null
       },
       {
-       "title": "Attention is All You Need in Speech Separation",
-       "doi": "10.48550/arxiv.2010.13154",
-       "year": 2020,
+       "title": "Is Attention All You Need?",
+       "doi": "10.1007/978-3-031-84300-6_13",
+       "year": 2025,
        "authors": [
-        "Cem Subakan",
-        "Mirco Ravanelli",
-        "Samuele Cornell"
+        "Patrick Mineault"
        ],
-       "venue": "arXiv",
-       "type": "preprint",
-       "url": "https://doi.org/10.48550/arxiv.2010.13154",
-       "retracted": null,
+       "venue": "From Human Attention to Computational Attention",
+       "type": "book-chapter",
+       "url": "https://doi.org/10.1007/978-3-031-84300-6_13",
+       "retracted": false,
        "retraction_notice_doi": null,
-       "cited_by": null,
+       "cited_by": 61,
        "sources": [
-        "arXiv"
+        "Crossref"
        ],
        "label": null
       }
@@ -4541,18 +5720,17 @@
       "from_year": null,
       "direct_lookup": false
      },
-     "reason": "5 papers on \"Attention Is All You Need\": 1) Attention Is All You Need (Ashish Vaswani et al., 2017, arXiv), doi:10.48550/arxiv.1706.03762; 2) Not All Attention Is All You Need (Hongqiu Wu et al., 2021, arXiv), doi:10.48550/arxiv.2104.04692; 3) Tensor Product Attention Is All You Need (Yifan Zhang et al., 2025, arXiv), doi:10.48550/arxiv.2501.06425; 4) Element-wise Attention Is All You Need (Guoxin Feng, 2025, arXiv), doi:10.48550/arxiv.2501.05730; 5) Attention is All You Need in Speech Separation (Cem Subakan et al., 2020, arXiv), doi:10.48550/arxiv.2010.13154."
+     "reason": "5 papers on \"Attention Is All You Need\": 1) Attention Is All You Need (Ashish Vaswani et al., 2017, arXiv), doi:10.48550/arxiv.1706.03762; 2) Attention Is All You Need (Ashish Vaswani et al., 2025), doi:10.65215/ctdc8e75 [possible re-registration]; 3) Attention Is All You Need (Ashish Vaswani et al., 2025), doi:10.65215/r5bs2d54 [possible re-registration]; 4) Attention Is All You Need (J. Mark Bishop et al., 2025, Driving Intelligence: The Green Book), doi:10.1201/9781003561460-19; 5) Is Attention All You Need? (Patrick Mineault, 2025, From Human Attention to Computational Attention), doi:10.1007/978-3-031-84300-6_13."
     },
     "limits": [
      "Only works with a DOI in Crossref, or an arXiv paper. A paper missing here may still exist.",
      "Relevance is judged by the words of the title, not by reading the paper. No claim is made about what a paper found or how good it is.",
      "retracted comes from Crossref's records; false means they mark none, and null that no source consulted records it. Neither means the paper is sound.",
      "\"Possible re-registration\" means a later record with the same title and first author. It is a prompt to check, not a finding about either record.",
-     "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist.",
-     "Crossref had not answered in time, so a published version or a later copy may not be listed."
+     "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist."
     ],
-    "generated_at": "2026-12-24T13:21:13.991Z",
-    "sha256": "09e13eb591134d5154c56fd432f48c0d61a0aa2d5c3b64c8c0b63d88490c354b"
+    "generated_at": "2026-12-24T19:02:44.634Z",
+    "sha256": "b92a9100f31008437a197a9722f7295f6941303b47c414ad188edf4db0dfbdf8"
    }
   },
   {
@@ -4574,29 +5752,72 @@
       "name": "Crossref REST API, with Retraction Watch notices",
       "url": "https://api.crossref.org/works",
       "licence": "bibliographic facts, free to reuse"
+     },
+     {
+      "name": "DataCite REST API",
+      "url": "https://api.datacite.org/dois",
+      "licence": "CC0 1.0"
      }
     ],
     "method": "Searches titles in Crossref and among arXiv papers (arXiv's API, or DataCite), keeps results whose title shares the words asked, and merges them by DOI. For a title asked word for word, the earliest record of each work comes first and later ones are labelled. No language model.",
     "result": {
      "found": true,
-     "answer": "5 papers on \"graph neural networks for drug discovery\": 1) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 2) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 3) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461. None of these has exactly the title asked.",
+     "answer": "5 papers on \"graph neural networks for drug discovery\": 1) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 2) A Survey of Graph Neural Networks for Drug Discovery: Recent Developments and Challenges (Katherine Berry et al., 2025, arXiv), doi:10.48550/arxiv.2509.07887; 3) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 4) Reliable Graph Neural Networks for Drug Discovery Under Distributional Shift (Kehang Han et al., 2021, arXiv), doi:10.48550/arxiv.2111.12951; 5) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164. None of these has exactly the title asked.",
      "paper_titles": [
-      "Molecular generative Graph Neural Networks for Drug Discovery",
       "Graph neural networks driven acceleration in drug discovery",
-      "Graph Neural Networks for COVID-19 Drug Discovery",
-      "AI-Enhanced Drug Discovery Using Graph Neural Networks",
-      "Graph Neural Networks in Modern AI-Aided Drug Discovery"
+      "A Survey of Graph Neural Networks for Drug Discovery: Recent Developments and Challenges",
+      "Molecular generative Graph Neural Networks for Drug Discovery",
+      "Reliable Graph Neural Networks for Drug Discovery Under Distributional Shift",
+      "Graph Neural Networks for COVID-19 Drug Discovery"
      ],
      "dois": [
-      "10.1016/j.neucom.2021.04.039",
       "10.1016/j.apsb.2025.10.011",
-      "10.1109/bigdata50022.2020.9378164",
-      "10.48165/iitmjit.2025.11.1.11",
-      "10.1021/acs.chemrev.5c00461"
+      "10.48550/arxiv.2509.07887",
+      "10.1016/j.neucom.2021.04.039",
+      "10.48550/arxiv.2111.12951",
+      "10.1109/bigdata50022.2020.9378164"
      ],
-     "total_matches": 20,
-     "brief": "5 papers; first: Molecular generative Graph Neural Networks for Drug Discovery",
+     "total_matches": 22,
+     "brief": "5 papers; first: Graph neural networks driven acceleration in drug discovery",
      "papers": [
+      {
+       "title": "Graph neural networks driven acceleration in drug discovery",
+       "doi": "10.1016/j.apsb.2025.10.011",
+       "year": 2025,
+       "authors": [
+        "Rui Wang",
+        "Chunlin Zhuang"
+       ],
+       "venue": "Acta Pharmaceutica Sinica B",
+       "type": "journal-article",
+       "url": "https://doi.org/10.1016/j.apsb.2025.10.011",
+       "retracted": false,
+       "retraction_notice_doi": null,
+       "cited_by": 41,
+       "sources": [
+        "Crossref"
+       ],
+       "label": null
+      },
+      {
+       "title": "A Survey of Graph Neural Networks for Drug Discovery: Recent Developments and Challenges",
+       "doi": "10.48550/arxiv.2509.07887",
+       "year": 2025,
+       "authors": [
+        "Katherine Berry",
+        "Liang Cheng"
+       ],
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.2509.07887",
+       "retracted": null,
+       "retraction_notice_doi": null,
+       "cited_by": null,
+       "sources": [
+        "DataCite"
+       ],
+       "label": null
+      },
       {
        "title": "Molecular generative Graph Neural Networks for Drug Discovery",
        "doi": "10.1016/j.neucom.2021.04.039",
@@ -4618,21 +5839,22 @@
        "label": null
       },
       {
-       "title": "Graph neural networks driven acceleration in drug discovery",
-       "doi": "10.1016/j.apsb.2025.10.011",
-       "year": 2025,
+       "title": "Reliable Graph Neural Networks for Drug Discovery Under Distributional Shift",
+       "doi": "10.48550/arxiv.2111.12951",
+       "year": 2021,
        "authors": [
-        "Rui Wang",
-        "Chunlin Zhuang"
+        "Kehang Han",
+        "Balaji Lakshminarayanan",
+        "Jeremiah Liu"
        ],
-       "venue": "Acta Pharmaceutica Sinica B",
-       "type": "journal-article",
-       "url": "https://doi.org/10.1016/j.apsb.2025.10.011",
-       "retracted": false,
+       "venue": "arXiv",
+       "type": "preprint",
+       "url": "https://doi.org/10.48550/arxiv.2111.12951",
+       "retracted": null,
        "retraction_notice_doi": null,
-       "cited_by": 41,
+       "cited_by": null,
        "sources": [
-        "Crossref"
+        "DataCite"
        ],
        "label": null
       },
@@ -4654,42 +5876,6 @@
         "Crossref"
        ],
        "label": null
-      },
-      {
-       "title": "AI-Enhanced Drug Discovery Using Graph Neural Networks",
-       "doi": "10.48165/iitmjit.2025.11.1.11",
-       "year": 2025,
-       "authors": [],
-       "venue": "IITM Journal of Information Technology",
-       "type": "journal-article",
-       "url": "https://doi.org/10.48165/iitmjit.2025.11.1.11",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 0,
-       "sources": [
-        "Crossref"
-       ],
-       "label": null
-      },
-      {
-       "title": "Graph Neural Networks in Modern AI-Aided Drug Discovery",
-       "doi": "10.1021/acs.chemrev.5c00461",
-       "year": 2025,
-       "authors": [
-        "Odin Zhang",
-        "Haitao Lin",
-        "Xujun Zhang"
-       ],
-       "venue": "Chemical Reviews",
-       "type": "journal-article",
-       "url": "https://doi.org/10.1021/acs.chemrev.5c00461",
-       "retracted": false,
-       "retraction_notice_doi": null,
-       "cited_by": 123,
-       "sources": [
-        "Crossref"
-       ],
-       "label": null
       }
      ],
      "searched": {
@@ -4697,7 +5883,7 @@
       "from_year": null,
       "direct_lookup": false
      },
-     "reason": "5 papers on \"graph neural networks for drug discovery\": 1) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 2) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 3) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164; 4) AI-Enhanced Drug Discovery Using Graph Neural Networks (2025, IITM Journal of Information Technology), doi:10.48165/iitmjit.2025.11.1.11; 5) Graph Neural Networks in Modern AI-Aided Drug Discovery (Odin Zhang et al., 2025, Chemical Reviews), doi:10.1021/acs.chemrev.5c00461."
+     "reason": "5 papers on \"graph neural networks for drug discovery\": 1) Graph neural networks driven acceleration in drug discovery (Rui Wang et al., 2025, Acta Pharmaceutica Sinica B), doi:10.1016/j.apsb.2025.10.011; 2) A Survey of Graph Neural Networks for Drug Discovery: Recent Developments and Challenges (Katherine Berry et al., 2025, arXiv), doi:10.48550/arxiv.2509.07887; 3) Molecular generative Graph Neural Networks for Drug Discovery (Pietro Bongini et al., 2021, Neurocomputing), doi:10.1016/j.neucom.2021.04.039; 4) Reliable Graph Neural Networks for Drug Discovery Under Distributional Shift (Kehang Han et al., 2021, arXiv), doi:10.48550/arxiv.2111.12951; 5) Graph Neural Networks for COVID-19 Drug Discovery (Mark Cheung et al., 2020, 2020 IEEE International Conference on Big Data (Big Data)), doi:10.1109/bigdata50022.2020.9378164."
     },
     "limits": [
      "Only works with a DOI in Crossref, or an arXiv paper. A paper missing here may still exist.",
@@ -4705,11 +5891,10 @@
      "retracted comes from Crossref's records; false means they mark none, and null that no source consulted records it. Neither means the paper is sound.",
      "\"Possible re-registration\" means a later record with the same title and first author. It is a prompt to check, not a finding about either record.",
      "total_matches counts the results that passed the word test among the first 20 from Crossref and the first 5 from arXiv, not all that exist.",
-     "None of these has exactly the title asked.",
-     "DataCite could not be asked just now."
+     "None of these has exactly the title asked."
     ],
-    "generated_at": "2026-12-24T13:21:20.247Z",
-    "sha256": "9efef35e1a58b68e32e39a6574829ad574e428f4856a4a39d6d65d13fb1b4f53"
+    "generated_at": "2026-12-24T19:02:44.862Z",
+    "sha256": "e9dbbe0854a3823c8e365eae7187e0dfaf00aafea52cb7a8702e1bf81426e1b0"
    }
   }
  ],

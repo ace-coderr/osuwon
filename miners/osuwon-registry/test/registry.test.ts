@@ -75,3 +75,23 @@ test("a branch filed under the company's name is not a second company", async ()
   const { body } = await ask("?company=Acme%20Bank%20AG", holding(branch, record("E".repeat(20), "ACME BANK AG", { jurisdiction: "DE" })));
   assert.deepEqual([body.result.ambiguous, body.result.registration_id], [false, "E".repeat(20)]);
 });
+
+test("a name without its legal form lists the records that add one first, and picks none", async () => {
+  const noise = [record("A".repeat(18) + "01", "APPLE 12"), record("B".repeat(18) + "02", "APPLE INN")];
+  const formed = [record("C".repeat(18) + "03", "Apple Inc.", { jurisdiction: "US-CA" }), record("D".repeat(18) + "04", "Apple Ltd", { jurisdiction: "KY" }), record("E".repeat(18) + "05", "Apple Ford, Inc.")];
+  const searched = (several: boolean) => (url: string) => holding(...(url.includes("Apple%20Inc%2C") ? (several ? formed : formed.slice(0, 1)) : noise))();
+  const two = await ask("?company=Apple", searched(true));
+  assert.deepEqual([two.body.result.found, two.body.result.match, two.body.result.ambiguous], [false, "similar_only", true]);
+  assert.deepEqual(two.body.result.candidates.slice(0, 2).map((c: any) => c.legal_name), ["Apple Inc.", "Apple Ltd"]);
+  assert.match(two.body.result.reason, /none is picked/);
+  const one = await ask("?company=Apple", searched(false));
+  assert.deepEqual([one.body.result.found, one.body.result.ambiguous, one.body.result.candidates[0].legal_name], [false, false, "Apple Inc."]);
+});
+
+test("a record literally named by a bare name is not chosen over one that adds a legal form", async () => {
+  const bare = record("F".repeat(18) + "06", "Siemens", { jurisdiction: "ZA" });
+  const ag = record("G".repeat(18) + "07", "Siemens Aktiengesellschaft", { jurisdiction: "DE" });
+  const { body } = await ask("?company=Siemens", (url) => holding(...(url.includes("Siemens%20Inc%2C") ? [ag] : [bare]))());
+  assert.deepEqual([body.result.found, body.result.ambiguous, body.result.candidates.map((c: any) => c.legal_name)], [false, true, ["Siemens Aktiengesellschaft", "Siemens"]]);
+  assert.match(body.result.reason, /also others with a legal form/);
+});

@@ -598,3 +598,25 @@ call, two faults in `facts.ts`:
 sent to the live miner directly (no paid call), now reads both duties `met`, verdict `Compliant`, risk `high`. How it was tested:
 [evidence/covenant-stress-24dec.md](evidence/covenant-stress-24dec.md). The row above stays as it was answered.
 
+## 15. Independent use of #7039 (not our call)
+
+Everything above is our own use. This one is not: another participant, **RitaCryptoTips**, paid for a call to osuwon-footing (7039)
+from their own Anjoman account and gave us permission to cite it (24 December). Their project: <https://adversarialeval.vercel.app/>.
+
+| What | As RitaCryptoTips gave it |
+|---|---|
+| receipt_hash | `0x344d628a427cd54d993cfdcde4767844490f678fb93f493f2b21a0c060be8e3b` |
+| Time, epoch | 2026-12-24 09:23:22 UTC, epoch 264 |
+| Call | miner 7039 asked by name for `/footing`, incident `yotpo-2026-12` |
+| Price | $0.01 (testnet) |
+
+**What we could check** (24 December):
+
+- Our miner's call log has `GET /footing`, status 200, from the node's address (`13.237.89.59`, client `Go-http-client/1.1`) at
+  **09:23:22.209 UTC**, the same second as the receipt. The log keeps no query string and drops rows after a week, so this is the record of it.
+- It is not one of our calls: our paid calls that day were at 07:34 and 07:43 UTC (sections 13 and 14).
+
+**What we could not check:** the receipt hash itself, who paid and how much, and the incident asked. We found no public receipt lookup on the
+node; its ledger lists amounts charged per account, not receipts. We do not have the answer they received.
+
+One call by one user. It shows that someone else paid to use the miner, not that anyone relies on it.

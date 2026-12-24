@@ -244,6 +244,42 @@ GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Woolworths%2
 
 `map` in every dependency reply is `{"nodes": [{"id","type","name"}], "links": [{"from","to","relation","strength"}]}`, ready to draw. The whole list of links is [`miners/osuwon-footing/src/links.json`](../miners/osuwon-footing/src/links.json).
 
+### Who runs a container terminal, as of 2022 (`result.operates_at`)
+Inputs: `organisation` (a terminal operator or a capital city port). An operator gets its ports, a port gets its operators; anything else gets an empty list.
+
+It is a field of its own. **It is not a supplier or customer link:** it never appears in `relies_on_it`, `sells_to_it` or `map`, and no chain passes through it. It is how things stood **as of 2022**; operators, owners and terminals may have changed since.
+
+```
+GET https://osuwon-footing.ace-won.workers.dev/footing?organisation=Port%20of%20Melbourne
+```
+`operates_at` is cut to two of its 3 entries below.
+```json
+{
+ "operates_at": [
+  {
+   "operator": "DP World Australia",
+   "port": "Port of Melbourne",
+   "city": "Melbourne",
+   "quote": "DP World Australia operates terminals in Brisbane, Sydney, Melbourne and Fremantle, as well as DP World Logistics and AWH warehousing.",
+   "as_of": "2022",
+   "source_url": "https://assets.pc.gov.au/inquiries/completed/maritime-logistics/report/maritime-logistics.pdf"
+  },
+  {
+   "operator": "Patrick Terminals",
+   "port": "Port of Melbourne",
+   "city": "Melbourne",
+   "quote": "Patrick Terminals is an Australian based business with terminals in Brisbane, Sydney, Melbourne and Fremantle.",
+   "as_of": "2022",
+   "source_url": "https://assets.pc.gov.au/inquiries/completed/maritime-logistics/report/maritime-logistics.pdf"
+  }
+ ],
+ "relies_on_it": [],
+ "sells_to_it": []
+}
+```
+
+**Anthony** (Countersign) collected the sentences. Source: Productivity Commission 2022, *Lifting productivity at Australia's container ports*, Inquiry report no. 99. © Commonwealth of Australia 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sentences are quoted unchanged; the fields around them are ours, and the Commission does not endorse this use.
+
 ### Rewind: what could have been seen before an incident
 Inputs: `incident`, `as_of` (a date; only what was published by then is shown). Saved results only; an unknown incident gets "not available".
 

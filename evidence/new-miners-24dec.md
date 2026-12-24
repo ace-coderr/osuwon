@@ -41,3 +41,7 @@ OpenAlex was removed (it refused the keyless requests); arXiv, DataCite and the 
 - After the fix: 20 of 20 (`unseen-c/citation-2-after-fixes.json`). Not a fresh test, and the same questions had just been asked, so answers came from cache: it says nothing about speed, and the second miss passed only because Crossref's answer was cached by then.
 - Speed on ten questions never asked before: lookups 0.9 to 1.7 s, well-known papers by title 3.2 to 3.7 s (one 6.9 s), topic searches 4.6 to 7.9 s. Under 3 seconds is not reached for new searches.
 - Processor time on those: 5 to 22 ms, over the free plan's 10 ms on most; all succeeded.
+
+## Registry, names without their legal form (same day, code only)
+
+"Apple" listed "APPLE 12" and "APPLE INN" first. A bare name is now also asked for with each legal form; those records are listed first, none is chosen, and several make the answer `ambiguous`. A record literally named "Siemens" no longer stands alone beside Siemens Aktiengesellschaft. The twenty committed cases still pass (20 of 20); they were not new to this change. `miner.yaml` is unchanged.

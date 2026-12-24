@@ -107,11 +107,35 @@ export function otherSpelling(name: string): string | null {
   return other && other !== m[2] ? `${m[1]} ${other}` : null;
 }
 
+/** Legal forms as GLEIF names carry them, most familiar first. Compared with their punctuation removed. */
+const SUFFIXES = ["Inc", "Incorporated", "Aktiengesellschaft", "Public Limited Company", "Aktiebolag", "Corporation", "Corp", "Limited", "Ltd", "PLC", "LLC", "AG", "GmbH", "SA", "S.A.", "SE", "NV", "N.V.", "AB", "AS", "ASA", "A/S", "Oyj", "SpA", "S.p.A.", "BV", "B.V.", "SAS", "SARL", "SRL", "KK", "LP", "LLP", "Company", "Co", "Pty Ltd", "Co Ltd"];
+const suffixes = SUFFIXES.map((s) => plainName(s));
+
+/** The asked name followed by each legal form, to search for; null when the name already ends in one. */
+export function withForms(asked: string): string[] | null {
+  const name = asked.replace(/,/g, " ").replace(/\s+/g, " ").trim();
+  const plain = plainName(name);
+  return !plain || suffixes.some((f) => plain.endsWith(` ${f}`)) ? null : SUFFIXES.map((f) => `${name} ${f}`);
+}
+
+/** Records named as asked plus a legal form and nothing else: "Apple" meets "Apple Inc.", not "Apple Inn". */
+function formMatches(asked: string, here: Entity[]): Entity[] {
+  const want = plainName(asked);
+  const place = (e: Entity) => suffixes.indexOf(plainName(e.legal_name).slice(want.length + 1));
+  return here
+    .filter((e) => !e.branch && plainName(e.legal_name).startsWith(`${want} `) && place(e) >= 0)
+    .sort((a, b) => standing(b) - standing(a) || Number(b.lei_status === "ISSUED") - Number(a.lei_status === "ISSUED") || place(a) - place(b));
+}
+
 export interface Choice {
   match: "exact_name" | "similar_only" | "none";
   chosen: Entity | null;
   ambiguous: boolean;
   candidates: Entity[];
+  /** Candidates that are the asked name with a legal form; listed first, never chosen. */
+  with_form?: Entity[];
+  /** How many records are named exactly as asked, when those with a legal form stand beside them. */
+  literal?: number;
 }
 
 /** Records GLEIF itself marks as copies or mistakes never stand for a company. */
@@ -126,6 +150,12 @@ export function choose(asked: string, found: Entity[], jurisdiction: string | nu
   const named = byLegal.length ? byLegal : here.filter((e) => e.other_names.some((n) => sameName(n) === want));
   // A branch is not the company: it is chosen only when no record of the company itself has the name.
   const exact = named.some((e) => !e.branch) ? named.filter((e) => !e.branch) : named;
+  const formed = withForms(asked) ? formMatches(asked, here).slice(0, 10) : [];
+  // A bare name with a live namesake carrying a legal form is not settled by a record that is literally so named.
+  if (exact.length && formed.some((e) => standing(e) && !exact.includes(e))) {
+    const others = exact.filter((e) => !formed.includes(e)).slice(0, 5);
+    return { match: "exact_name", chosen: null, ambiguous: true, candidates: [...formed, ...others], with_form: formed, literal: exact.length };
+  }
   if (exact.length) {
     const best = Math.max(...exact.map(standing));
     const top = exact.filter((e) => standing(e) === best);
@@ -138,5 +168,6 @@ export function choose(asked: string, found: Entity[], jurisdiction: string | nu
     .filter((e) => [e.legal_name, ...e.other_names].some((n) => { const p = ` ${plainName(n)} `; return words.every((w) => p.includes(` ${w} `)); }))
     .sort((a, b) => standing(b) - standing(a) || a.legal_name.length - b.legal_name.length || (b.lei_status === "ISSUED" ? 1 : 0) - (a.lei_status === "ISSUED" ? 1 : 0))
     .slice(0, 5);
-  return { match: near.length ? "similar_only" : "none", chosen: null, ambiguous: false, candidates: near };
+  const candidates = [...formed, ...near.filter((e) => !formed.some((f) => f.lei === e.lei))].slice(0, Math.max(5, formed.length));
+  return { match: candidates.length ? "similar_only" : "none", chosen: null, ambiguous: formed.length > 1, candidates, with_form: formed };
 }

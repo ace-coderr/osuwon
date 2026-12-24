@@ -3,7 +3,7 @@ import { requireText } from "../../../packages/core/src/input.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { choose, inJurisdiction, isLei, isRegisterNumber, jurisdictionCode, otherSpelling, readRecord, type Choice, type Entity } from "./logic.ts";
+import { choose, inJurisdiction, isLei, isRegisterNumber, jurisdictionCode, otherSpelling, readRecord, withForms, type Choice, type Entity } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -73,6 +73,7 @@ export const miner = createMiner<Env>({
     let choice: Choice;
     let how: "lei" | "registry_number" | null = null;
     let unread = 0;
+    let formsUnasked = false;
     const code = company.toUpperCase().replace(/\s/g, "");
     if (isLei(code)) {
       const found = (await gleif(`/${code}`, env)).map(readRecord);
@@ -94,6 +95,15 @@ export const miner = createMiner<Env>({
           const all = [...new Map([...searched.found, ...again.found].map((e) => [e.lei, e])).values()];
           choice = choose(company, all, jurisdiction);
           unread += again.unread;
+          searched.found = all;
+        }
+        // "Apple" alone: ask for "Apple Inc", "Apple Ltd" and the rest, which a page of "Apple ..." names may not hold.
+        const forms = withForms(company);
+        if (forms) {
+          const narrowed: Record<string, string> = jurisdiction && jurisdiction !== "US" ? { "entity.jurisdiction": jurisdiction } : {};
+          const formed = await gleif(query({ "entity.legalName": forms.join(","), ...narrowed }, 100), env).catch(() => null);
+          if (formed) choice = choose(company, [...new Map([...searched.found, ...formed.map(readRecord)].map((e) => [e.lei, e])).values()], jurisdiction);
+          else formsUnasked = true;
         }
       }
     }
@@ -102,7 +112,11 @@ export const miner = createMiner<Env>({
     const match = how ?? choice.match;
     const at = jurisdiction ? ` in ${jurisdiction}` : "";
     const state = e && (e.entity_status === "ACTIVE" ? "active" : e.entity_status === "INACTIVE" ? "not active" : "of unstated status");
-    const reason = e
+    const formed = choice.with_form ?? [];
+    const named = formed.slice(0, 3).map((f) => `${f.legal_name} (${f.jurisdiction ?? "jurisdiction not stated"}, LEI ${f.lei}${f.entity_status === "ACTIVE" ? "" : ", not active"})`).join("; ");
+    const reason = formed.length
+      ? `${choice.literal ? `GLEIF has ${choice.literal} record${choice.literal === 1 ? "" : "s"}${at} named exactly "${company}", and also others with a legal form` : `GLEIF has no record${at} named exactly "${company}"`}. ${formed.length === 1 ? `One record is that name with a legal form: ${named}. It is listed first and is not assumed to be the company meant` : `${formed.length} records are that name with a legal form, among them ${named}. They are listed first and none is picked`}; send the full legal name, LEI or register number.`
+      : e
       ? `${e.legal_name} is ${state}. LEI ${e.lei}${e.registry_number ? `, register number ${e.registry_number}` : ""}, jurisdiction ${e.jurisdiction ?? "not stated"}.${e.lei_status === "ISSUED" ? "" : ` Its LEI record is ${e.lei_status.toLowerCase()}, so these details may be out of date.`}${how ? "" : match === "exact_name" && e.legal_name.toLowerCase() !== company.toLowerCase() ? ` Matched "${company}" ignoring case, accents, punctuation and how the legal form is written, or by another name GLEIF holds.` : ""}`
       : choice.ambiguous
         ? `Several records in GLEIF${at} are named "${company}" and none is singled out. They are listed as candidates; send the LEI or register number.`
@@ -142,6 +156,7 @@ export const miner = createMiner<Env>({
         "GLEIF is an index of identifiers, not the company register itself: it holds no directors, shareholders or beneficial owners.",
         "Details are as the LEI record was last updated. A lapsed record has not been renewed and may be out of date.",
         "register number and authority are as GLEIF records them; the authority is its registration authority code (RA list).",
+        ...(formsUnasked ? ["GLEIF could not be asked for this name with legal forms just now, so such a record may be missing from the candidates."] : []),
         ...(unread ? [`${unread} more records matched the name search than were compared. Send the jurisdiction, LEI or register number to be sure.`] : []),
       ],
     };

@@ -95,3 +95,8 @@ written. The descriptor cannot be withdrawn by the uploader. If the Shodan terms
 | Cloudflare's certificate verification of outbound requests | cert | a platform feature under Cloudflare's service terms | used as a check; no data is republished |
 | crt.sh (Sectigo) | **not used** | website terms: personal, non-commercial use only, no automated access | refused |
 | SSLMate Cert Spotter, unauthenticated | **not used** | personal or evaluation purposes only | refused |
+
+## Used by osuwon-footing's `operates_at` (2026-12-24)
+| Item | Used by | Licence | Condition met |
+|---|---|---|---|
+| Productivity Commission, *Lifting productivity at Australia's container ports*, Inquiry report no. 99 (2022) | footing | CC BY 4.0, except the Coat of Arms and third-party content (licence page of the report, read 24 December) | five sentences quoted unchanged, none third-party; attributed with the Commission's reference, the copyright line and the licence; our fields said to be ours; no endorsement suggested; the Coat of Arms is not used. Collected by Anthony (Countersign) |

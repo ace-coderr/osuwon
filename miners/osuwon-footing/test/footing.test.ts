@@ -556,3 +556,28 @@ test("an organisation carries its LEI where GLEIF confirmed one, and a lapsed re
   assert.equal(impact("Woolworths").map.nodes.find((n) => n.name === "Endeavour Group")!.lei, "254900JAN9FOLMWAD533");
   assert.equal("lei" in impact("Bunnings"), false);
 });
+
+test("terminal operators are listed apart and never become a supplier chain", async () => {
+  const ask = async (name: string) => (await (await worker.fetch(new Request(`https://x.test/footing?organisation=${encodeURIComponent(name)}`, from()), {})).json()) as any;
+  const operator = await ask("DP World Australia");
+  assert.deepEqual(operator.result.operates_at.map((o: any) => o.port), ["Port of Melbourne", "Port Botany (Sydney)", "Port of Brisbane", "Fremantle Port"]);
+  const port = await ask("Port of Melbourne");
+  assert.deepEqual(port.result.operates_at.map((o: any) => o.operator), ["DP World Australia", "Patrick Terminals", "Victoria International Container Terminal"]);
+  for (const answer of [operator, port]) {
+    const r = answer.result;
+    assert.deepEqual([r.relies_on_it, r.sells_to_it, r.map.nodes, r.map.links], [[], [], [], []]);
+    assert.ok(r.operates_at.every((o: any) => o.as_of === "2022" && o.quote && o.source_url.endsWith("maritime-logistics.pdf")));
+    assert.match(r.reason, /as of 2022: the Productivity Commission/);
+    assert.ok(answer.sources.some((s: any) => s.licence === "CC BY 4.0" && /Anthony \(Countersign\)/.test(s.note) && /Commonwealth of Australia 2022/.test(s.note)));
+  }
+  // A part of a name is offered, not assumed, and an unrelated organisation gets an empty list.
+  assert.deepEqual([(await ask("DP World")).result.operates_at, (await ask("DP World")).result.similar_names], [[], ["DP World Australia"]]);
+  assert.deepEqual((await ask("Woolworths Group")).result.operates_at, []);
+});
+
+test("no recorded link names a terminal operator or port", async () => {
+  const { DATASET } = await import("../src/impact.ts");
+  const { OPERATES_NAMES } = await import("../src/operates.ts");
+  const linked = new Set(DATASET.links.flatMap((l) => [l.supplier, l.customer]));
+  assert.deepEqual(OPERATES_NAMES.filter((n) => linked.has(n)), []);
+});

@@ -7,6 +7,7 @@ import { isDnsName } from "../../../packages/feeds/src/doh.ts";
 import { parseIpv4 } from "../../../packages/feeds/src/ipv4.ts";
 import { host, lookup, RESOLVER, TYPES, type RecordType } from "./dns.ts";
 import { CHAIN_NOTE, DATASET, impact, MAX_DEPTH } from "./impact.ts";
+import { OPERATES_CREDIT, OPERATES_SOURCE } from "./operates.ts";
 import { AAAA_DOMAINS, askProvider, EXPOSURE, parseDomains, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
 import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
 import { LIST_VERSION } from "./providers.ts";
@@ -174,13 +175,15 @@ function impactAnswer(params: Record<string, string>) {
   }));
   const leis = result.map.nodes.flatMap((n) => (n.lei ? [DATASET.lei![n.name]] : []));
   sources.push(...leis.map((l) => ({ name: `GLEIF LEI record: ${l.legal_name}`, url: `https://api.gleif.org/api/v1/lei-records/${l.code}`, date: l.checked, licence: "CC0 1.0", note: `registration ${l.registration.toLowerCase()}; identifier suggested by Anthony (Countersign)` })));
+  if (result.operates_at.length)
+    sources.push({ name: OPERATES_SOURCE.title, url: OPERATES_SOURCE.url, date: OPERATES_SOURCE.dated, licence: "CC BY 4.0", note: `${OPERATES_SOURCE.attribution} PDF page ${OPERATES_SOURCE.pdf_page}; released ${OPERATES_SOURCE.released}. Collected by ${OPERATES_CREDIT}; each sentence checked against the report on ${OPERATES_SOURCE.checked}.` });
   const lapsed = leis.filter((l) => l.registration !== "ISSUED").map((l) => `GLEIF lists the LEI registration of ${l.legal_name} as ${l.registration.toLowerCase()}, so its record may be out of date.`);
   return {
     inputs: { organisation, depth: String(depth) },
     sources: [{ name: "Osuwon supplier and customer link list", url: `${REPO}/blob/main/miners/osuwon-footing/src/links.json`, version: DATASET.version, licence: "MIT for the list; quoted words belong to their publishers" }, ...sources],
     method: "Follows recorded links in two directions, kept apart: down to who relies on the organisation, and up to who sells to it. A path never turns round. No name is matched loosely and no effect is inferred. No language model.",
     result: { ...result, exposure: EXPOSURE },
-    limits: [result.coverage.note, CHAIN_NOTE, "An effect is stated only where a source states it; otherwise it is unknown.", "Status is as of the date each source was checked.", ...lapsed, EXPOSURE],
+    limits: [result.coverage.note, CHAIN_NOTE, "An effect is stated only where a source states it; otherwise it is unknown.", "Status is as of the date each source was checked.", ...lapsed, ...(result.operates_at.length ? [`operates_at is as of ${result.operates_at[0]!.as_of}: operators, owners and terminals may have changed since. It is not a supplier or customer link.`] : []), EXPOSURE],
   };
 }
 

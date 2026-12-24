@@ -1,0 +1,131 @@
+{
+ "note": "Container terminal operators at Australia's capital city ports, as the Productivity Commission described them in 2022. These are not supplier or customer links and are never followed as a chain. The quoted sentences name cities; the port names are ours, Sydney being Port Botany as the report says.",
+ "as_of": "2022",
+ "source": {
+  "title": "Productivity Commission 2022, Lifting productivity at Australia's container ports: between water, wharf and warehouse, Report no. 99, Canberra",
+  "url": "https://assets.pc.gov.au/inquiries/completed/maritime-logistics/report/maritime-logistics.pdf",
+  "pdf_page": 94,
+  "dated": "2022-12-21",
+  "released": "2023-01-09",
+  "released_source": "https://www.pc.gov.au/inquiries-and-research/maritime-logistics/",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "© Commonwealth of Australia 2022. Productivity Commission, CC BY 4.0. The sentences are quoted unchanged; the fields around them are ours. The Commission does not endorse this use.",
+  "checked": "2026-12-24"
+ },
+ "collected_by": "Anthony (Countersign)",
+ "aliases": {
+  "DP World Australia": [
+   "DP World Australia"
+  ],
+  "Patrick Terminals": [
+   "Patrick Terminals"
+  ],
+  "Hutchison Ports Australia": [
+   "Hutchison Ports Australia"
+  ],
+  "Victoria International Container Terminal": [
+   "Victoria International Container Terminal",
+   "VICT"
+  ],
+  "Flinders Adelaide Container Terminal": [
+   "Flinders Adelaide Container Terminal",
+   "FACT"
+  ],
+  "Port of Melbourne": [
+   "Port of Melbourne"
+  ],
+  "Port Botany (Sydney)": [
+   "Port Botany",
+   "Port Botany (Sydney)"
+  ],
+  "Port of Brisbane": [
+   "Port of Brisbane"
+  ],
+  "Fremantle Port": [
+   "Fremantle Port",
+   "Port of Fremantle"
+  ],
+  "Port Adelaide": [
+   "Port Adelaide",
+   "Port of Adelaide"
+  ]
+ },
+ "records": [
+  {
+   "operator": "DP World Australia",
+   "port": "Port of Melbourne",
+   "city": "Melbourne",
+   "quote": "DP World Australia operates terminals in Brisbane, Sydney, Melbourne and Fremantle, as well as DP World Logistics and AWH warehousing."
+  },
+  {
+   "operator": "DP World Australia",
+   "port": "Port Botany (Sydney)",
+   "city": "Sydney",
+   "quote": "DP World Australia operates terminals in Brisbane, Sydney, Melbourne and Fremantle, as well as DP World Logistics and AWH warehousing."
+  },
+  {
+   "operator": "DP World Australia",
+   "port": "Port of Brisbane",
+   "city": "Brisbane",
+   "quote": "DP World Australia operates terminals in Brisbane, Sydney, Melbourne and Fremantle, as well as DP World Logistics and AWH warehousing."
+  },
+  {
+   "operator": "DP World Australia",
+   "port": "Fremantle Port",
+   "city": "Fremantle",
+   "quote": "DP World Australia operates terminals in Brisbane, Sydney, Melbourne and Fremantle, as well as DP World Logistics and AWH warehousing."
+  },
+  {
+   "operator": "Patrick Terminals",
+   "port": "Port of Melbourne",
+   "city": "Melbourne",
+   "quote": "Patrick Terminals is an Australian based business with terminals in Brisbane, Sydney, Melbourne and Fremantle."
+  },
+  {
+   "operator": "Patrick Terminals",
+   "port": "Port Botany (Sydney)",
+   "city": "Sydney",
+   "quote": "Patrick Terminals is an Australian based business with terminals in Brisbane, Sydney, Melbourne and Fremantle."
+  },
+  {
+   "operator": "Patrick Terminals",
+   "port": "Port of Brisbane",
+   "city": "Brisbane",
+   "quote": "Patrick Terminals is an Australian based business with terminals in Brisbane, Sydney, Melbourne and Fremantle."
+  },
+  {
+   "operator": "Patrick Terminals",
+   "port": "Fremantle Port",
+   "city": "Fremantle",
+   "quote": "Patrick Terminals is an Australian based business with terminals in Brisbane, Sydney, Melbourne and Fremantle."
+  },
+  {
+   "operator": "Hutchison Ports Australia",
+   "port": "Port of Brisbane",
+   "city": "Brisbane",
+   "quote": "Hutchison Ports Australia (HPA) operates semi-automated terminals in Brisbane (opened 2013) and Sydney (opened 2014).",
+   "terminal": "semi-automated"
+  },
+  {
+   "operator": "Hutchison Ports Australia",
+   "port": "Port Botany (Sydney)",
+   "city": "Sydney",
+   "quote": "Hutchison Ports Australia (HPA) operates semi-automated terminals in Brisbane (opened 2013) and Sydney (opened 2014).",
+   "terminal": "semi-automated"
+  },
+  {
+   "operator": "Victoria International Container Terminal",
+   "port": "Port of Melbourne",
+   "city": "Melbourne",
+   "quote": "Victoria International Container Terminal Limited (VICT) operates Australia’s most highly automated terminal at Webb Dock in Melbourne, opened in 2017.",
+   "terminal": "automated, at Webb Dock"
+  },
+  {
+   "operator": "Flinders Adelaide Container Terminal",
+   "port": "Port Adelaide",
+   "city": "Adelaide",
+   "quote": "Flinders Adelaide Container Terminal (FACT) is the only container terminal operator in Adelaide and is owned by Flinders Port Holdings, a consortium of investors that acquired a ninety-nine lease for Port of Adelaide and six regional ports from the South Australian government in 2001."
+  }
+ ]
+}

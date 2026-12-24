@@ -1,5 +1,6 @@
 // Who depends on an organisation or service, following recorded public links only. No name is guessed and no effect is inferred.
 import dataset from "./links.json" with { type: "json" };
+import { OPERATES_NAMES, operatesAt, operatesWords } from "./operates.ts";
 
 export interface Link {
   id: string;
@@ -146,7 +147,10 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   const sells = walk("sells to it");
 
   const ended = data.links.filter((l) => l.status === "historical" && (l.supplier === organisation || l.customer === organisation || serving.includes(l))).map(step);
-  const close = matched_as || k.length < 3 ? [] : [...new Set([...known].filter(([other]) => other.includes(k) || (other.length > 3 && k.includes(other))).map(([, n]) => n))].slice(0, 5);
+  // Read from its own list, after both walks, and never fed back into them.
+  const operates = operatesAt(key, asked);
+  const candidates = [...known, ...OPERATES_NAMES.map((n) => [key(n), n] as const)];
+  const close = matched_as || operates.name || k.length < 3 ? [] : [...new Set(candidates.filter(([other]) => other.includes(k) || (other.length > 3 && k.includes(other))).map(([, n]) => n))].slice(0, 5);
   const listed = (list: Exposed[]) => {
     const names = list.slice(0, 8).map((d) => `${d.organisation} (${d.supplies.length > 60 ? `${d.supplies.slice(0, 57)}...` : d.supplies})`);
     return `${names.join(", ")}${list.length > 8 ? ` and ${list.length - 8} more` : ""}`;
@@ -156,11 +160,15 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
     const further = list.filter((d) => d.order > 1);
     return !list.length ? `${side}: none recorded.` : `${side}: ${listed(direct)}.${further.length ? ` Further along the same direction: ${further.slice(0, 8).map((d) => `${d.organisation} (${d.order} steps, through ${d.path.slice(0, -1).map((p) => (side === "Relies on it" ? p.customer : p.supplier)).join(", then ")})`).join(", ")}${further.length > 8 ? ` and ${further.length - 8} more` : ""}.` : ""}`;
   };
-  const reason = !name
-    ? `"${asked.trim()}" is not in the dataset, so nothing can be said about who depends on it.${providers.length > 1 ? ` The words appear in links from several suppliers (${providers.slice(0, 5).join(", ")}): name the supplier.` : ""}${close.length ? ` Names held that look similar, not assumed to be the same: ${close.join(", ")}.` : ""}`
+  const linked = !name
+    ? operates.name
+      ? `No supplier or customer link is recorded for ${operates.name}.`
+      : `"${asked.trim()}" is not in the dataset, so nothing can be said about who depends on it.${providers.length > 1 ? ` The words appear in links from several suppliers (${providers.slice(0, 5).join(", ")}): name the supplier.` : ""}${close.length ? ` Names held that look similar, not assumed to be the same: ${close.join(", ")}.` : ""}`
     : !relies.length && !sells.length
       ? `No organisation is recorded as relying on or selling to ${name} now.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
       : `${name}. ${words("Relies on it", relies)}${matched_as === "service" ? "" : ` ${words("Sells to it", sells)}`} A link does not show that a disruption reaches either side; its effect is unknown where no source says.`;
+
+  const reason = [linked, operatesWords(operates)].filter(Boolean).join(" ");
 
   const ids = new Set<string>();
   const nodes: { id: string; type: "organisation" | "service"; name: string; lei?: string }[] = [];
@@ -191,6 +199,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
     reason,
     relies_on_it: relies,
     sells_to_it: sells,
+    operates_at: operates.entries,
     ended_links_not_followed: ended,
     similar_names: close,
     loops_met: loops,

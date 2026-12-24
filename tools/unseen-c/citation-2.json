@@ -1,0 +1,22 @@
+[
+ {"id":"d01","q":{"query":"Distilling the knowledge in a neural network"},"expect":{"found":true,"first_doi":"10.48550/arxiv.1503.02531","title":"Distilling the Knowledge"}},
+ {"id":"d02","q":{"query":"Neural machine translation by jointly learning to align and translate"},"expect":{"found":true,"first_doi":"10.48550/arxiv.1409.0473","title":"Neural Machine Translation"}},
+ {"id":"d03","q":{"query":"find the paper Auto-Encoding Variational Bayes"},"expect":{"found":true,"first_doi":"10.48550/arxiv.1312.6114","title":"Auto-Encoding Variational Bayes"}},
+ {"id":"d04","q":{"query":"U-Net: Convolutional Networks for Biomedical Image Segmentation"},"expect":{"found":true,"first_doi":"10.48550/arxiv.1505.04597","has_doi":"10.1007/978-3-319-24574-4_28"}},
+ {"id":"d05","q":{"query":"arXiv:1810.03993"},"expect":{"found":true,"first_doi":"10.48550/arxiv.1810.03993","title":"Model Cards"}},
+ {"id":"d06","q":{"query":"hep-th/9711200"},"expect":{"found":true,"first_doi":"10.48550/arxiv.hep-th/9711200","title":"Large N Limit"}},
+ {"id":"d07","q":{"query":"what is the paper 2005.11401"},"expect":{"found":true,"first_doi":"10.48550/arxiv.2005.11401","title":"Retrieval-Augmented Generation"}},
+ {"id":"d08","q":{"query":"A mathematical theory of communication"},"expect":{"found":true,"first_doi_any":["10.1002/j.1538-7305.1948.tb01338.x","10.1002/j.1538-7305.1948.tb00917.x"],"title":"Mathematical Theory of Communication"}},
+ {"id":"d09","q":{"query":"Highly accurate protein structure prediction with AlphaFold"},"expect":{"found":true,"first_doi":"10.1038/s41586-021-03819-2","title":"AlphaFold"}},
+ {"id":"d10","q":{"query":"10.1038/nature16961"},"expect":{"found":true,"first_doi":"10.1038/nature16961","title":"game of Go","retracted":false}},
+ {"id":"d11","q":{"query":"10.1038/nature12969"},"expect":{"found":true,"first_doi":"10.1038/nature12969","retracted":true}},
+ {"id":"d12","q":{"query":"10.1126/science.1197258"},"expect":{"found":true,"first_doi":"10.1126/science.1197258","retracted":true}},
+ {"id":"d13","q":{"query":"Visfatin: a protein secreted by visceral fat that mimics the effects of insulin"},"expect":{"found":true,"has_doi":"10.1126/science.1097243","that_doi_retracted":true}},
+ {"id":"d14","q":{"query":"10.1038/this-was-never-issued-90817"},"expect":{"found":false,"no_dois":true}},
+ {"id":"d15","q":{"query":"arXiv:2401.99999"},"expect":{"found":false,"no_dois":true}},
+ {"id":"d16","q":{"query":"papers on kelp forest carbon storage since 2022"},"expect":{"found":true,"min_results":3,"year_from":2022,"title_word":"kelp"}},
+ {"id":"d17","q":{"query":"sleep deprivation and working memory"},"expect":{"found":true,"min_results":4,"title_word":"sleep"}},
+ {"id":"d18","q":{"query":"zorbulated quintessence flarnwidgets"},"expect":{"found":false,"no_dois":true}},
+ {"id":"d19","q":{"query":"weak gravitational lensing","limit":"3"},"expect":{"found":true,"min_results":3,"max_results":3}},
+ {"id":"d20","q":{"query":"can you look up https://doi.org/10.1109/5.726791"},"expect":{"found":true,"first_doi":"10.1109/5.726791","title":"Gradient-based learning"}}
+]

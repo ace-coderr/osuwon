@@ -1,9 +1,10 @@
 // Scores one of the four miners against its twenty cases: node run.mjs <name> <base url> [out.json]
-// The cases and their expected answers were committed before any of these miners was written.
+// The cases and their expected answers were committed before the code they score was written.
+// A second set for a miner is named after the fourth argument: node run.mjs citation <base url> out.json citation-2
 import { readFileSync, writeFileSync } from "node:fs";
 
-const [name, base, out] = process.argv.slice(2);
-const cases = JSON.parse(readFileSync(new URL(`${name}.json`, import.meta.url), "utf8"));
+const [name, base, out, set = name] = process.argv.slice(2);
+const cases = JSON.parse(readFileSync(new URL(`${set}.json`, import.meta.url), "utf8"));
 const UA = { "user-agent": "research-client/1.0" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const getJson = async (url, headers = {}) => {
@@ -44,6 +45,8 @@ const checks = {
     if (e.found !== undefined) eq(wrong, "found", r.found, e.found);
     if (e.no_dois && (dois.length || (r.paper_titles ?? []).length)) wrong.push(`named ${dois.length} DOIs`);
     if (e.first_doi) eq(wrong, "first DOI", dois[0], e.first_doi);
+    if (e.first_doi_any && !e.first_doi_any.includes(dois[0])) wrong.push(`first DOI ${dois[0]}, expected one of ${e.first_doi_any.join(", ")}`);
+    if (e.max_results && dois.length > e.max_results) wrong.push(`${dois.length} results`);
     if (e.title && !lower(r.paper_titles?.[0]).includes(lower(e.title))) wrong.push(`title ${r.paper_titles?.[0]}`);
     if (e.retracted !== null && e.retracted !== undefined) eq(wrong, "retracted", r.papers?.[0]?.retracted, e.retracted);
     if (e.has_doi && !dois.includes(e.has_doi)) wrong.push(`lacks ${e.has_doi}`);
@@ -57,9 +60,9 @@ const checks = {
       await sleep(1100);
       const cr = await getJson(`https://api.crossref.org/works/${encodeURIComponent(d)}`);
       let title = cr.body?.message?.title?.[0];
-      if (!title) title = (await getJson(`https://api.openalex.org/works/doi:${encodeURIComponent(d)}`)).body?.title;
+      if (!title) title = (await getJson(`https://api.datacite.org/dois/${encodeURIComponent(d)}`)).body?.data?.attributes?.titles?.[0]?.title;
       const a = plain(title), b = plain(r.paper_titles?.[i]);
-      if (!title) wrong.push(`${d} is not known to Crossref or OpenAlex`);
+      if (!title) wrong.push(`${d} is not known to Crossref or DataCite`);
       else if (!a.includes(b.slice(0, 40)) && !b.includes(a.slice(0, 40))) wrong.push(`${d} has another title: ${title.slice(0, 60)}`);
     }
   },
@@ -79,8 +82,11 @@ const results = [];
 for (const c of cases) {
   const wrong = [];
   let got = null;
+  let ms = null;
   try {
+    const started = Date.now();
     const res = await getJson(`${base}/${name}?${new URLSearchParams(c.q)}`);
+    ms = Date.now() - started;
     got = res.body;
     eq(wrong, "HTTP", res.status, c.expect.http ?? 200);
     if (c.expect.code) eq(wrong, "error code", res.body?.error?.code, c.expect.code);
@@ -88,8 +94,8 @@ for (const c of cases) {
   } catch (error) {
     wrong.push(`the call failed: ${error.message}`);
   }
-  results.push({ id: c.id, ok: wrong.length === 0, wrong, result: got?.result ?? got?.error ?? null });
-  console.log(c.id, wrong.length ? `WRONG  ${wrong.join("; ")}` : "ok");
+  results.push({ id: c.id, ok: wrong.length === 0, ms, wrong, result: got?.result ?? got?.error ?? null });
+  console.log(c.id, `${ms} ms`, wrong.length ? `WRONG  ${wrong.join("; ")}` : "ok");
   await sleep(1500);
 }
 const score = `${results.filter((r) => r.ok).length} of ${results.length}`;

@@ -574,3 +574,25 @@ Checked the same day:
   backs it up, is answered in the full result and not in the parsed one.
 - F1: the six organisations are exactly those the published link list holds for Woolworths Group at two steps. This checks
   the answer against our own list, not the list against the world.
+
+## 14. Covenant with performance facts and one risk (2026-12-24, epoch 263): one part wrong
+
+One direct call, $0.01, at 07:43 UTC. Same tool, client, wallet and network as section 13. The contract is made up: two
+duties, a record of what happened, and one real risk (renewal for 24 months unless 6 months' notice). Its names are in none of
+our tests or pool rows.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Parse marks (`field_status`) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|---|
+| C6 | osuwon-covenant (6718) | CONTRACT_OBLIGATION_AUDIT_GENERAL | contract: `Quillon Piano Care Ltd shall tune the six pianos at Saltmarsh Music School on the first Monday of each month. Saltmarsh Music School shall pay GBP 390 within 14 days of each invoice. This agreement renews automatically for a further 24 months unless Saltmarsh Music School gives at least 6 months written notice before it ends. On 7 December 2026 Quillon Piano Care Ltd tuned all six pianos and sent an invoice for GBP 390. Saltmarsh Music School paid GBP 390 on 18 December 2026.` | risk `high`: the agreement renews automatically, quoting the words (right). Tuning `met` (right for December). Payment `done, timing not stated`, dated 2026-12-07; verdict `Unclear` (both wrong) | a direct call, so none | $0.01 | `0xa86a7027cffcf71e29297fb448c0d783817d23c9231ace4ee55115c9d15ce78f` | `0x98f820787a3b5d919ab1526ff9ff291c7eee545e6977286a6c41488169cc5667` | 263 |
+
+**What is wrong.** The invoice is dated 7 December and was paid on 18 December, 11 days later, so the payment was **met**.
+The answer says the date of the invoice is missing and dates the payment 7 December. Reproduced the same day without a paid
+call, two faults in `facts.ts`:
+
+1. "tuned **all** six pianos": the word "all" makes the sentence count for every duty, so the sentence about tuning and
+   sending the invoice was also read as doing the payment, on 7 December.
+2. The invoice's date stands at the start of its sentence ("On 7 December ... sent an invoice"), where it is not read as the
+   invoice's date. With the date after the word "invoice", the same facts give `met`.
+
+Not fixed or redeployed at the time of writing.
+

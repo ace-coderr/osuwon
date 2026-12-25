@@ -1,0 +1,307 @@
+{
+ "run_at": "2026-12-25T08:04:53.798Z",
+ "passed": 20,
+ "cases": 20,
+ "rows": [
+  {
+   "domain": "google.com",
+   "record_type": "SPF",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The SPF lookup for google.com succeeded (NOERROR): its SPF record is \"v=spf1 include:_spf.google.com ~all\". Mail set-up of google.com: SPF ends ~all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "google.com",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The DMARC lookup for google.com succeeded (NOERROR): the record at _dmarc.google.com is \"v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com\". Mail set-up of google.com: SPF ends ~all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "microsoft.com",
+   "record_type": "MX",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The MX lookup for microsoft.com succeeded (NOERROR): 1 MX record: 10 microsoft-com.mail.protection.outlook.com. Mail set-up of microsoft.com: SPF ends -all; DMARC p=reject; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "apple.com",
+   "record_type": "TXT",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The TXT lookup for apple.com succeeded (NOERROR): 23 TXT records. Mail set-up of apple.com: SPF ends ~all; DMARC p=quarantine; 6 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "github.com",
+   "record_type": "SPF",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The SPF lookup for github.com succeeded (NOERROR): its SPF record is \"v=spf1 ip4:192.30.252.0/22 ip4:172.170.10.240/28 ip4:40.78.162.192/28 ip4:172.170.3.48/28…\". Mail set-up of github.com: SPF ends ~all; DMARC p=quarantine; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "amazon.com",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The DMARC lookup for amazon.com succeeded (NOERROR): the record at _dmarc.amazon.com is \"v=DMARC1;p=quarantine;pct=100;rua=mailto:report@dmarc.amazon.com;ruf=mailto:report@dmarc.…\". Mail set-up of amazon.com: SPF ends -all; DMARC p=quarantine; 1 MX host. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "cloudflare.com",
+   "record_type": "MX",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The MX lookup for cloudflare.com succeeded (NOERROR): 4 MX records: 5 mxa-canary.global.inbound.cf-emailsecurity.net, 5 mxb-canary.global.inbound.cf-emailsecurity.net, 10 mxa.global.inbound.cf-emailsecurity.net and more. Mail set-up of cloudflare.com: SPF ends -all; DMARC p=reject; 4 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "bbc.co.uk",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The DMARC lookup for bbc.co.uk succeeded (NOERROR): the record at _dmarc.bbc.co.uk is \"v=DMARC1;p=reject;aspf=s;adkim=s;pct=100;fo=0;ri=86400; rua=mailto:dmarc_agg@vali.email;\". Mail set-up of bbc.co.uk: SPF ends ~all; DMARC p=reject; 2 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "gov.uk",
+   "record_type": "SPF",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The SPF lookup for gov.uk succeeded (NOERROR): its SPF record is \"v=spf1 -all\". Mail set-up of gov.uk: SPF ends -all; DMARC p=reject; no MX record. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "paypal.com",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The DMARC lookup for paypal.com succeeded (NOERROR): the record at _dmarc.paypal.com is \"v=DMARC1; p=reject; rua=mailto:d@rua.agari.com,mailto:dmarc_agg@vali.email; ruf=mailto:d@…\". Mail set-up of paypal.com: SPF ends ~all; DMARC p=reject; 2 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "example.com",
+   "record_type": "MX",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The MX lookup for example.com succeeded (NOERROR): a null MX record, so example.com accepts no mail. Mail set-up of example.com: SPF ends -all; DMARC p=reject; a null MX: it accepts no mail. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "example.com",
+   "record_type": "SPF",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The SPF lookup for example.com succeeded (NOERROR): its SPF record is \"v=spf1 -all\". Mail set-up of example.com: SPF ends -all; DMARC p=reject; a null MX: it accepts no mail. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "wikipedia.org",
+   "record_type": "MX",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The MX lookup for wikipedia.org succeeded (NOERROR): 2 MX records: 10 mx-in1001.wikimedia.org, 10 mx-in2001.wikimedia.org. Mail set-up of wikipedia.org: SPF ends ~all; DMARC p=reject; 2 MX hosts. Protection against forged mail: enforced."
+   }
+  },
+  {
+   "domain": "mit.edu",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The DMARC lookup for mit.edu succeeded (NOERROR): the record at _dmarc.mit.edu is \"v=DMARC1; p=none; rua=mailto:dmarcreports@mit.edu\". Mail set-up of mit.edu: SPF ends -all; DMARC p=none; 1 MX host. Protection against forged mail: partial."
+   }
+  },
+  {
+   "domain": "iana.org",
+   "record_type": "SPF",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": true
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": true,
+    "reason": "The SPF lookup for iana.org succeeded (NOERROR): its SPF record is \"v=spf1 redirect=icann.org\". Mail set-up of iana.org: SPF redirects to another record; DMARC p=none; 4 MX hosts. Protection against forged mail: partial."
+   }
+  },
+  {
+   "domain": "neverssl.com",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": false
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": false,
+    "reason": "The DMARC lookup for neverssl.com succeeded (NOERROR): _dmarc.neverssl.com holds no DMARC record, so neverssl.com publishes no DMARC record of its own. Mail set-up of neverssl.com: no SPF; no DMARC; no MX record. Protection against forged mail: none."
+   }
+  },
+  {
+   "domain": "neverssl.com",
+   "record_type": "MX",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": false
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": false,
+    "reason": "The MX lookup for neverssl.com succeeded (NOERROR): neverssl.com has no MX record. Mail set-up of neverssl.com: no SPF; no DMARC; no MX record. Protection against forged mail: none."
+   }
+  },
+  {
+   "domain": "mail.google.com",
+   "record_type": "DMARC",
+   "pass": true,
+   "expected": {
+    "lookup_ok": false,
+    "present": false
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": false,
+    "present": false,
+    "reason": "The DMARC lookup for mail.google.com did not succeed (NXDOMAIN): there is no _dmarc.mail.google.com, so mail.google.com publishes no DMARC record of its own; the policy of google.com applies. Mail set-up of mail.google.com: no SPF; DMARC p=reject (from google.com); no MX record. Protection against forged mail: partial."
+   }
+  },
+  {
+   "domain": "www.iana.org",
+   "record_type": "SPF",
+   "pass": true,
+   "expected": {
+    "lookup_ok": true,
+    "present": false
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": true,
+    "present": false,
+    "reason": "The SPF lookup for www.iana.org succeeded (NOERROR): www.iana.org has no SPF record. Mail set-up of www.iana.org: no SPF; DMARC p=none (from iana.org); no MX record. Protection against forged mail: partial."
+   }
+  },
+  {
+   "domain": "osuwon-no-such-domain-25dec.com",
+   "record_type": "MX",
+   "pass": true,
+   "expected": {
+    "lookup_ok": false,
+    "present": false
+   },
+   "got": {
+    "status": 200,
+    "lookup_ok": false,
+    "present": false,
+    "reason": "The MX lookup for osuwon-no-such-domain-25dec.com did not succeed (NXDOMAIN): the domain does not exist in DNS, so there is nothing to find."
+   }
+  }
+ ]
+}

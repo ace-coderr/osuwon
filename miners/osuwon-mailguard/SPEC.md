@@ -2,6 +2,7 @@
 
 **Intent:** `EMAIL_SECURITY_GENERAL` (judgment). Request: `domain` (or an address at it), `record_type` (MX when left out); optional `selector`.
 Scored response field: `lookup_ok`, true when the lookup of that type returns DNS status NOERROR. No language model, no key.
+`SPF` and `DMARC` are accepted as types too: each is a TXT lookup, at the domain or at `_dmarc.` under it.
 
 ## Method
 - One DNS-over-HTTPS lookup each for the asked type, TXT, MX and `_dmarc`; the parent's DMARC record is read for a subdomain without one.

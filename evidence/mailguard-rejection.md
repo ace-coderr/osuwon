@@ -32,3 +32,14 @@ needed, unless the sentence also scored. Neither cause can be confirmed: we do n
   a record type for being unfamiliar, and start the sentence with whether the lookup succeeded.
 - **Money:** none; it stays on Cloudflare's free plan.
 - **Then a resubmission** of the unchanged file from our account (test-network gas only) for a new test, with no guarantee of passing.
+
+## Fixed in code, 25 December (not resubmitted)
+
+- `SPF` and `DMARC` are accepted as record types. SPF is read from the domain's TXT records, DMARC from `_dmarc.<domain>`.
+  Other words that are not DNS types, `DKIM` among them, are still refused: a DKIM key cannot be found without its selector.
+- The first sentence now says whether the lookup asked for succeeded, with its DNS status, then what it found.
+- Checked on 20 real domains against Google's resolver asked at the same time: 20 of 20 agree on `lookup_ok` and on whether
+  the record is there, including missing records, a subdomain with no DMARC record of its own and a domain that does not exist
+  (`tools/mailguard/domains-25dec.json`).
+- `miner.yaml` is unchanged. A new test would take an `updateMiner` of registration 7090 with that same file, which keeps the
+  number; no new registration is needed. None has been sent.

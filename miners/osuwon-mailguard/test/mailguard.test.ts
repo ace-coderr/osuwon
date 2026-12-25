@@ -59,3 +59,26 @@ test("domains and records are read strictly", () => {
   assert.equal(readSpf(["v=spf1 -all", "v=spf1 +all"]).valid, false);
   assert.equal(readDmarc(["v=DMARC1; p=none", "v=DMARC1; p=reject"]).present, false);
 });
+
+test("SPF and DMARC are record types, each looked up where it lives", async () => {
+  const spf = (await ask("?domain=example.test&record_type=spf", zone)).body.result;
+  assert.deepEqual([spf.lookup_ok, spf.record_type, spf.records], [true, "SPF", ["v=spf1 -all"]]);
+  assert.match(spf.reason, /^The SPF lookup for example\.test succeeded \(NOERROR\): its SPF record is "v=spf1 -all"\./);
+  const dmarc = (await ask("?domain=example.test&record_type=DMARC", zone)).body;
+  assert.deepEqual([dmarc.result.lookup_ok, dmarc.result.records], [true, ["v=DMARC1; p=reject; sp=quarantine"]]);
+  assert.match(dmarc.sources[0].url, /name=_dmarc\.example\.test&type=TXT$/);
+});
+
+test("a missing record and a missing domain are said in the first sentence", async () => {
+  const none = (await ask("?domain=news.example.test&record_type=DMARC", zone)).body.result;
+  assert.deepEqual([none.lookup_ok, none.records, none.dmarc.inherited_from], [false, [], "example.test"]);
+  assert.match(none.reason, /^The DMARC lookup for news\.example\.test did not succeed \(NXDOMAIN\): there is no _dmarc\.news\.example\.test.*the policy of example\.test applies\./);
+  const spf = (await ask("?domain=news.example.test&record_type=SPF", zone)).body.result;
+  assert.match(spf.reason, /^The SPF lookup for news\.example\.test succeeded \(NOERROR\): news\.example\.test has no SPF record\./);
+  const gone = (await ask("?domain=nothing.invalid&record_type=SPF", zone)).body.result;
+  assert.equal(gone.reason, "The SPF lookup for nothing.invalid did not succeed (NXDOMAIN): the domain does not exist in DNS, so there is nothing to find.");
+});
+
+test("a record type that is neither a DNS type nor a mail record is refused", async () => {
+  assert.equal((await ask("?domain=example.test&record_type=DKIM", zone)).status, 400);
+});

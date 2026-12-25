@@ -106,3 +106,19 @@ export function protection(spf: SpfReport, dmarc: DmarcReport): "enforced" | "pa
   if (dmarc.policy === "reject" || dmarc.policy === "quarantine") return spf.present && spf.all !== "+all" && (dmarc.percent ?? 100) === 100 ? "enforced" : "partial";
   return spf.present || dmarc.present ? "partial" : "none";
 }
+
+const shorten = (s: string) => (s.length <= 90 ? s : `${s.slice(0, 89)}…`);
+
+/** What a lookup found, as the end of the sentence that says whether it succeeded. */
+export function found(type: string, domain: string, records: string[], lookupOk: boolean, dmarc: DmarcReport): string {
+  if (type === "DMARC" && !records.length) {
+    const none = lookupOk ? `_dmarc.${domain} holds no DMARC record` : `there is no _dmarc.${domain}`;
+    return `${none}, so ${domain} publishes no DMARC record of its own${dmarc.inherited_from ? `; the policy of ${dmarc.inherited_from} applies` : ""}.`;
+  }
+  if (!records.length) return `${domain} has no ${type} record.`;
+  if (type === "SPF") return `its SPF record is "${shorten(records[0]!)}".${records.length > 1 ? ` There are ${records.length}, which receivers treat as an error.` : ""}`;
+  if (type === "DMARC") return `the record at _dmarc.${domain} is "${shorten(records[0]!)}".`;
+  if (type === "MX" && readMx(records).null_mx) return `a null MX record, so ${domain} accepts no mail.`;
+  const shown = records.slice(0, 3).map((r) => shorten(r.replace(/\.$/, "")));
+  return `${records.length} ${type} record${records.length === 1 ? "" : "s"}${type === "TXT" ? "." : `: ${shown.join(", ")}${records.length > 3 ? " and more" : ""}.`}`;
+}

@@ -657,8 +657,8 @@ Two calls about 17:49 UTC, $0.02 in all, both with `telegraph_ask_miner` calling
 | M1 | truvian-asx-price (7052), MrNetwork | STOCK_PRICE_ASX_EQUITY | `GET /price`, ticker `WOW` | A$36.60, the closing price of 24 December; previous close A$36.49. Four market data services listed, each at 36.60 | $0.01 | `0xa13e69fe086294460d52e3c726527a455a735f833e822ee2183309f36944c984` | `0x81bb3c6f94e5ada506d87bedaeca3faf6db0d1030dca87919f85fa4b8486834e` | 267 |
 | A1 | osuwon-almanac (7089) | WEATHER_CHECK_TEMPERATURE | `GET /almanac`, location `Melbourne` | 13.6 °C in Melbourne, Victoria, for 18:00 UTC, from MET Norway's forecast model and not a station reading; other places of that name listed | $0.01 | `0xdaea19310db8f7bb1e75f6698446f25731d2456a9e1bda76a1e4b306521fb21d` | `0xdc3b4ed02c95a4119ddf27e3c2abee817c0e20acb7e791dbd4bcc6efe2c6badf` | 267 |
 
-- M1 is shown on the [Rewind page](https://ace-coderr.github.io/osuwon/rewind/#woolworths) as context. It is the price when
-  asked: the miner gives no past prices, so it is not the price on the day of the incident. A price move would not by itself
+- M1 was shown on the Rewind page as context until section 18's past closes replaced it. It is the price when
+  asked: that call gives no past prices, so it is not the price on the day of the incident. A price move would not by itself
   show what caused it.
 - A1 is our own miner. The figure is a model's forecast for the hour and was not checked against a station reading.
 
@@ -682,3 +682,23 @@ supplier and customer links. Asuran gave us permission to cite it on these terms
   on 24 December.
 - We reported that a longer supplier chain used up Cascade's call limit; Asuran's fix,
   [commit 692b944](https://github.com/zkasuran/telegraph-cascade/commit/692b944e50970f072efa781e52b781f563c4a314), credits the report.
+
+## 18. Registry, Citation and another team's reaction figures (2026-12-25, epochs 271 and 272)
+
+Three calls, $0.03 in all, one attempt each, all with `telegraph_ask_miner` calling the miner's own endpoint. Client Claude
+Code 2.1.355 with the Telegraph MCP server 2.4.3 as its connector; the same wallet, escrow and node as section 9.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|
+| R1 | osuwon-registry (7088) | CORPORATE_REGISTRY_LOOKUP_GENERAL | `GET /registry`, company `Woolworths Group Limited`, jurisdiction `Australia` | `WOOLWORTHS GROUP LIMITED`, active, LEI `QNWEWQBS7HP85QHXQL92`, register number 000 014 675, exact name match; 07:41:58 UTC | $0.01 | `0x615cdab1f5fba3ed9a2cad74700f7ffc7e05aac8ea4b53b4903f3c48c258a0e2` | `0x1245f92103778a337b7ecd50b24a5029395cd011a4c6a441f34eaac0559a2149` | 271 |
+| W1 | truvian-asx-price (7052), MrNetwork | STOCK_PRICE_ASX_EQUITY | `GET /reaction`, ticker `WOW`, date `2026-12-04`, windows `1,5,20` | Closes A$42.00 (4 December), A$41.72 (7 December), A$39.17 (11 December) against A$42.00 on 3 December; 20th trading day not yet reached; 07:42:00 UTC | $0.01 | `0x1a432014795ee8fda9ad9ed9b638452f0f44a5e998cb3488eb5ed29e11b19a0b` | `0x2eaf97efd15ffa6dcd800d446d3a97e9eb1ff5d56e12a56a510b0e2aaf3b9383` | 271 |
+| P1 | osuwon-citation (7118) | ACADEMIC_SEARCH_GENERAL | `GET /citation`, query `Who wrote Attention Is All You Need?` | First paper: `Attention Is All You Need`, Ashish Vaswani and others, 2017, doi `10.48550/arxiv.1706.03762`; four more with the words in their titles; 07:57:20 UTC | $0.01 | `0x49dc1455777776c41573588786aaefb079f55735a61b61a4ab1059295b75d424` | `0x9d82cd8ed1c210ff12845c434e2c965895355eec5dd0509d808cc2fc5b253aff` | 272 |
+
+Checked the same day:
+- R1: GLEIF's own record for that LEI gives the same name, register number, status and country.
+- W1: Yahoo Finance's daily history gives the same closes, and the same S&P/ASX 200 figures. The date is that of Woolworths'
+  [first ASX notice](https://announcements.asx.com.au/asxpdf/20261204/pdf/077gx3xp5414tp.pdf); its time of day was not
+  confirmed. The figures are on the [Rewind page](https://ace-coderr.github.io/osuwon/rewind/#woolworths). A price move does
+  not by itself show what caused it.
+- P1: Crossref had not answered in the time the miner waits for it, and the answer says so: a published version or a later copy
+  may be missing. The original is the arXiv record listed first.

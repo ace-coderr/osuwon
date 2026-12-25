@@ -377,7 +377,7 @@ page("404.html", { title: "Page not found: Osuwon", description: "This page does
 // ---------- rewind
 if (REWIND) {
   const cases = Object.entries(CASES).map(([id, found]) => [id, found, linkCase(id, found, found.cutoff.slice(0, 10)).rewind]);
-  page("rewind/", rewindPage({ incidents: REWINDS, cases, still: JSON.parse(read("site/data/still-there.json")), price: JSON.parse(read("site/data/wow-price.json")) }, { esc, link, table, section, head }));
+  page("rewind/", rewindPage({ incidents: REWINDS, cases, still: JSON.parse(read("site/data/still-there.json")), price: JSON.parse(read("site/data/wow-reaction.json")) }, { esc, link, table, section, head }));
 }
 
 // ---------- files

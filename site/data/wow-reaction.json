@@ -1,0 +1,60 @@
+{
+ "about": "One paid call through the Telegraph MCP server to MrNetwork's miner, kept as answered: daily closes around the date of Woolworths' first ASX notice about the incident.",
+ "miner": {
+  "registration": 7052,
+  "slug": "truvian-asx-price",
+  "name": "Truvian ASX Share Price",
+  "by": "MrNetwork",
+  "url": "https://github.com/mrnetwork0001/Truvian"
+ },
+ "notice": {
+  "date": "2026-12-04",
+  "title": "Woolworths Group investigating cyber security incident",
+  "url": "https://announcements.asx.com.au/asxpdf/20261204/pdf/077gx3xp5414tp.pdf"
+ },
+ "call": {
+  "endpoint": "/reaction",
+  "ticker": "WOW",
+  "date": "2026-12-04",
+  "windows": "1,5,20",
+  "asked_at": "2026-12-25T07:42:00Z",
+  "cost_usdc": 0.01,
+  "epoch": 271,
+  "receipt_hash": "0x1a432014795ee8fda9ad9ed9b638452f0f44a5e998cb3488eb5ed29e11b19a0b",
+  "signal_hash": "0x2eaf97efd15ffa6dcd800d446d3a97e9eb1ff5d56e12a56a510b0e2aaf3b9383"
+ },
+ "answer": {
+  "base": {
+   "date": "2026-12-03",
+   "close_aud": 42.0,
+   "index": 9121.6
+  },
+  "days": [
+   {
+    "date": "2026-12-04",
+    "close_aud": 42.0,
+    "change_pct": 0.0,
+    "index_pct": 0.44,
+    "against_index": -0.44
+   },
+   {
+    "date": "2026-12-07",
+    "close_aud": 41.72,
+    "change_pct": -0.67,
+    "index_pct": 0.22,
+    "against_index": -0.89
+   },
+   {
+    "date": "2026-12-11",
+    "close_aud": 39.17,
+    "change_pct": -6.74,
+    "index_pct": -2.71,
+    "against_index": -4.03
+   }
+  ],
+  "sources": [
+   "CNBC daily history",
+   "Yahoo Finance daily history"
+  ]
+ }
+}

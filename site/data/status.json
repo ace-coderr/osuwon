@@ -8,7 +8,7 @@
    "updated_at": "2026-12-22T12:40:51Z",
    "asked": 2,
    "passed": 1,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": null
   },
   "6716": {
@@ -19,13 +19,13 @@
    "updated_at": "2026-12-21T07:11:31Z",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 12,
-    "score": 0,
-    "epoch": 271,
-    "leader": 0.9329,
-    "read_at": "2026-12-25T07:10:19Z"
+    "rank": 1,
+    "score": 0.8724,
+    "epoch": 274,
+    "leader": 0.8724,
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "6717": {
@@ -36,13 +36,13 @@
    "updated_at": "2026-12-22T07:47:21Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
     "rank": 5,
-    "score": 0.9968,
-    "epoch": 271,
-    "leader": 0.9973,
-    "read_at": "2026-12-25T07:10:19Z"
+    "score": 0.9958,
+    "epoch": 273,
+    "leader": 0.9958,
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "6718": {
@@ -53,13 +53,13 @@
    "updated_at": "2026-12-23T07:11:48Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
     "rank": 7,
     "score": 0,
-    "epoch": 271,
+    "epoch": 274,
     "leader": 0.5,
-    "read_at": "2026-12-25T07:10:19Z"
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "6719": {
@@ -70,13 +70,13 @@
    "updated_at": "2026-12-21T16:32:19Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
     "rank": 20,
     "score": 0,
     "epoch": 264,
     "leader": 0.597,
-    "read_at": "2026-12-25T07:10:19Z"
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "6720": {
@@ -87,13 +87,13 @@
    "updated_at": "2026-12-21T13:40:07Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
     "rank": 7,
-    "score": 0.5898,
-    "epoch": 269,
-    "leader": 0.5993,
-    "read_at": "2026-12-25T07:10:19Z"
+    "score": 0.5895,
+    "epoch": 273,
+    "leader": 0.5994,
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "6896": {
@@ -104,13 +104,13 @@
    "updated_at": "2026-12-23T07:52:37Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 11,
+    "rank": 12,
     "score": 1,
-    "epoch": 271,
+    "epoch": 274,
     "leader": 1,
-    "read_at": "2026-12-25T07:10:19Z"
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "6897": {
@@ -121,13 +121,13 @@
    "updated_at": "2026-12-24T01:52:48Z",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 31,
-    "score": 0.9,
-    "epoch": 271,
+    "rank": 16,
+    "score": 0.97,
+    "epoch": 274,
     "leader": 1,
-    "read_at": "2026-12-25T07:10:19Z"
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "7039": {
@@ -138,13 +138,13 @@
    "updated_at": "2026-12-24T02:22:48Z",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 14,
-    "score": 1,
-    "epoch": 271,
+    "rank": 13,
+    "score": 0.5,
+    "epoch": 274,
     "leader": 1,
-    "read_at": "2026-12-25T07:10:19Z"
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "7088": {
@@ -155,13 +155,13 @@
    "updated_at": "2026-12-24T19:51:24Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 12,
+    "rank": 2,
     "score": 0.9998,
-    "epoch": 270,
+    "epoch": 273,
     "leader": 0.9999,
-    "read_at": "2026-12-25T07:10:19Z"
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "7089": {
@@ -172,24 +172,24 @@
    "updated_at": "2026-12-24T13:51:53Z",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 8,
-    "score": 0.825,
-    "epoch": 271,
-    "leader": 0.875,
-    "read_at": "2026-12-25T07:10:19Z"
+    "rank": 7,
+    "score": 0.9,
+    "epoch": 274,
+    "leader": 1,
+    "read_at": "2026-12-25T14:59:13Z"
    }
   },
   "7090": {
    "slug": "osuwon-mailguard",
-   "status": "rejected",
-   "reason": "failed validation for EMAIL_SECURITY_GENERAL: answered 2 of 3; 0 of 3 graded answers scored at least halfway from the known-bad to the known-good answer; needs 2. This will NOT be retried: fix the miner and re-submit the registration with updateMiner().",
+   "status": "pending",
+   "reason": null,
    "yaml_hash": "5886efcf1da5fc1de7ae2759cfc01a45d7bd37548a9c36a0a1926a4c0a11cf5e",
-   "updated_at": "2026-12-24T19:33:23Z",
-   "asked": 3,
-   "passed": 0,
-   "read_at": "2026-12-25T07:10:19Z",
+   "updated_at": "2026-12-25T08:59:18Z",
+   "asked": null,
+   "passed": null,
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": null
   },
   "7118": {
@@ -200,18 +200,18 @@
    "updated_at": "2026-12-24T19:51:25Z",
    "asked": 5,
    "passed": 5,
-   "read_at": "2026-12-25T07:10:19Z",
+   "read_at": "2026-12-25T14:59:13Z",
    "ranking": {
-    "rank": 26,
+    "rank": 12,
     "score": 0,
-    "epoch": 271,
-    "leader": 0.9979,
-    "read_at": "2026-12-25T07:10:19Z"
+    "epoch": 274,
+    "leader": 0.9992,
+    "read_at": "2026-12-25T14:59:13Z"
    }
   }
  },
  "pool": {
-  "read_at": "2026-12-25T07:10:19Z",
+  "read_at": "2026-12-25T14:59:13Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",
@@ -270,16 +270,16 @@
     "intent": "REGRESSION_VERIFY_GENERAL",
     "states": [
      [
-      "quarantine",
-      11
+      "rejected",
+      6
      ],
      [
       "eligible",
       26
      ],
      [
-      "rejected",
-      5
+      "quarantine",
+      10
      ]
     ]
    },
@@ -342,68 +342,68 @@
   ]
  },
  "uptime": {
-  "read_at": "2026-12-25T07:10:40.117Z",
+  "read_at": "2026-12-25T14:59:33.543Z",
   "since": "2026-12-22T15:30:04.000Z",
-  "last": "2026-12-25T07:00:04.000Z",
-  "readings": 128,
-  "readings_due": 128,
+  "last": "2026-12-25T14:30:04.000Z",
+  "readings": 143,
+  "readings_due": 143,
   "every_minutes": 30,
   "miners": [
    {
     "miner": "osuwon-cert",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
-    "median_ms": 224,
-    "p95_ms": 498
+    "median_ms": 220,
+    "p95_ms": 443
    },
    {
     "miner": "osuwon-classify",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
-    "median_ms": 172,
+    "median_ms": 171,
     "p95_ms": 321
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
     "median_ms": 175,
     "p95_ms": 316
    },
    {
     "miner": "osuwon-extract",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
-    "median_ms": 164,
+    "median_ms": 162,
     "p95_ms": 304
    },
    {
     "miner": "osuwon-footing",
-    "checks": 110,
+    "checks": 125,
     "failed": 0,
-    "median_ms": 158,
+    "median_ms": 157,
     "p95_ms": 295
    },
    {
     "miner": "osuwon-krona",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
     "median_ms": 250,
     "p95_ms": 515
    },
    {
     "miner": "osuwon-threat",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
-    "median_ms": 260,
-    "p95_ms": 540
+    "median_ms": 259,
+    "p95_ms": 537
    },
    {
     "miner": "osuwon-url",
-    "checks": 128,
+    "checks": 143,
     "failed": 0,
     "median_ms": 253,
-    "p95_ms": 529
+    "p95_ms": 516
    }
   ]
  }

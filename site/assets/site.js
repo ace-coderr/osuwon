@@ -245,16 +245,19 @@
     return { status: m.activation_status, reason: m.rejection_reason, asked: v.asked, passed: v.passed };
   }
 
+  // The same words the page was built with: a miner rejected before that is pending again has been resubmitted.
+  const state = (e, status) => ("again" in e.dataset && status === "pending" ? "Resubmitted, waiting for the node" : "parked" in e.dataset && status === "rejected" ? "Rejected, parked" : WORDS[status] || status);
+
   function show(id, m) {
     for (const e of $(`[data-square="${id}"]`)) {
-      const words = `${e.dataset.name}: ${WORDS[m.status] || m.status}`;
+      const words = `${e.dataset.name}: ${state(e, m.status)}`;
       e.classList.remove("s-active", "s-rejected", "s-pending", "s-none");
       e.classList.add(WORDS[m.status] && m.status !== "deregistered" ? `s-${m.status}` : "s-none");
       e.setAttribute("aria-label", words); e.title = words;
     }
     // Try it: how a miner answers here, and whether the node has rejected it.
     for (const e of $(`[data-trying="${id}"]`)) { const way = e.dataset.way; e.textContent = m.status === "rejected" ? `${way}, rejected by the node` : way !== "recorded" && m.status === "active" ? "live" : way; }
-    for (const e of $(`[data-status="${id}"]`)) { e.className = `status s-${/^[a-z]+$/.test(m.status) ? m.status : "none"}`; e.textContent = "parked" in e.dataset && m.status === "rejected" ? "Rejected, parked" : WORDS[m.status] || m.status; }
+    for (const e of $(`[data-status="${id}"]`)) { e.className = `status s-${/^[a-z]+$/.test(m.status) ? m.status : "none"}`; e.textContent = state(e, m.status); }
     for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : m.status === "active" ? ("unranked" in e.dataset ? "Live, not yet graded" : "Accepted with no graded question") : "No question asked at the last attempt";
     for (const e of $(`[data-meter="${id}"]`)) e.replaceChildren(...cells(m.passed || 0, Math.min(m.asked || 0, 20)));
     for (const e of $(`[data-reason="${id}"]`)) {

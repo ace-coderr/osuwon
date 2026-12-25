@@ -51,7 +51,9 @@ export const MINERS = [
   },
   {
     key: "cve", name: "CVE", id: 6665, intent: "CVE_LOOKUP_CVSS", ai: false, path: "/cve", param: "cve_id",
-    parked: "Parked on 22 December: the node rejected it three times on its answers and we will not submit it again. It is not part of the network. The service itself still answers direct calls.",
+    parked: "Parked on 22 December, after the node rejected it three times on its answers. On 25 December its answer was laid out flat for one last attempt. The service itself answers direct calls whatever the node decides.",
+    // Rejected at least once: if the node says pending again, it has been resubmitted.
+    rejectedBefore: true,
     does: "Gives a vulnerability's published severity score, who set it, and whether it is known to be exploited.",
     sources: [["NVD CVE API 2.0", "NVD API terms. This product uses the NVD API but is not endorsed or certified by the NVD."], ["CISA Known Exploited Vulnerabilities", "CC0-1.0"], ["FIRST EPSS", "Free to use with attribution"], ["OSV, GitHub Advisory records", "CC-BY-4.0"]],
     limits: ["A CVE with no published score returns nothing, never an estimate.", "One identifier per request.", "Complete answers are kept for 6 hours, so a very recent change may lag."],
@@ -128,7 +130,10 @@ export const MINERS = [
   {
     key: "mailguard", name: "Mailguard", id: 7090, intent: "EMAIL_SECURITY_GENERAL", ai: false, path: "/mailguard", param: "domain",
     does: "Reads an email domain’s SPF, DMARC and MX records and says what they ask a receiver to do.",
-    turnedDown: "Rejected by the node on 24 December: of three graded questions it answered two, and none scored high enough. It is not part of the network. The service itself still answers direct calls.",
+    // The first rejection stays on the site whatever the node says now.
+    turnedDown: "Rejected by the node on 24 December: of three graded questions it answered two, and none scored high enough.",
+    rejectedBefore: true,
+    resubmitted: "2026-12-25",
     sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them"]],
     limits: ["DKIM cannot be checked without the sender’s selector.", "SPF includes are not followed.", "What a policy asks is not what every receiver does."],
     checks: { title: "Four domains, and the answers", note: "Our own choice of domains.", head: ["Asked", "Lookup succeeded?", "Why"], row: (r) => [r.params.domain, r.receipt.result.lookup_ok ? "Yes" : "No", r.receipt.result.reason] },
@@ -137,7 +142,7 @@ export const MINERS = [
   },
 ];
 
-/** The exact arguments of paid calls we made through the MCP from 22 to 24 December 2026 (receipts on the Evidence page). */
+/** The exact arguments of paid calls we made through the MCP in December 2026 (receipts on the Evidence page). */
 export const MCP_CALLS = [
   { miner: "osuwon-threat", intent: "THREAT_INTELLIGENCE_INDICATOR", params: { indicator: "185.220.101.4" } },
   { miner: "osuwon-url", intent: "URL_SCAN_VERDICT", params: { url: "https://example.com/" } },

@@ -120,3 +120,21 @@ test("the request's words, years, DOI and arXiv id are read", () => {
   assert.equal(findArxiv("papers from 2019.2020 on pi = 3.14159"), null);
   assert.equal(fromArxiv(atom("1706.03762", "A &amp; B", 2017, "X Y", "<arxiv:doi>10.1/Pub</arxiv:doi>"))[0]!.published_doi, "10.1/pub");
 });
+
+test("question wording is taken off a topic or a title, and a title that asks a question is kept", () => {
+  const searched = (q: string) => readRequest(q, 2026).text;
+  assert.equal(searched("What papers discuss transformer models for protein folding?"), "transformer models for protein folding");
+  assert.equal(searched("Who wrote Attention Is All You Need?"), "Attention Is All You Need");
+  assert.equal(searched("Can you recommend some articles about urban heat islands?"), "urban heat islands");
+  assert.equal(searched("What are some good papers on robot locomotion?"), "robot locomotion");
+  assert.equal(searched("When was \"Adam: A Method for Stochastic Optimization\" published?"), "Adam: A Method for Stochastic Optimization");
+  for (const title of ["Why Most Published Research Findings Are False", "What Is It Like to Be a Bat?", "Who Wrote the Dead Sea Scrolls?", "What Does the Research Say About Homework?", "Is there a replication crisis?"])
+    assert.equal(searched(title), title.replace(/\?$/, ""));
+});
+
+test("an empty result with a source silent is not worded as though no paper exists", async () => {
+  const { body } = await ask("qzxv vrelm", (url) => (url.includes("crossref") ? json({}, 500) : url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({ data: [] })));
+  assert.equal(body.result.found, false);
+  assert.match(body.result.answer, /Crossref did not answer in time, so this is not a finding/);
+  assert.doesNotMatch(body.result.answer, /No paper matching/);
+});

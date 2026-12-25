@@ -117,7 +117,7 @@ async function preprints(words: string, env: Env): Promise<Preprints> {
   const phrase = encodeURIComponent(`"${words}"`);
   const found = await arxiv(`search_query=ti:${phrase}&max_results=5`, env);
   if (found) return { source: "arXiv", papers: found.map((f) => f.paper), published: new Map(found.flatMap((f) => (f.published_doi ? [[f.paper.doi, f.published_doi] as const] : []))) };
-  const body = await json(`${DATACITE}?query=titles.title:${phrase}&client-id=arxiv.content&page%5Bsize%5D=5&${DC_FIELDS}`, env, 6_000);
+  const body = await json(`${DATACITE}?query=titles.title:${phrase}&client-id=arxiv.content&sort=relevance&page%5Bsize%5D=5&${DC_FIELDS}`, env, 6_000);
   return { source: "DataCite", papers: (body?.data ?? []).map((d: any) => fromDataCite(d.attributes)).filter(Boolean), published: new Map() };
 }
 
@@ -194,7 +194,7 @@ export const miner = createMiner<Env>({
         if (got.length) used.add("Crossref"), lists.push(got);
       }
 
-      const ranked = rank(asked.text, lists, fromYear);
+      const ranked = rank(asked.text, lists, fromYear, query);
       papers = ranked.slice(0, limit);
       // The sources' own totals count any shared word, millions for a plain title, so only what passed the test is counted.
       total = ranked.length;
@@ -210,7 +210,11 @@ export const miner = createMiner<Env>({
       }
     }
 
-    const { answer, brief } = write(direct ?? asked.text, papers, Boolean(direct));
+    const written = write(direct ?? asked.text, papers, Boolean(direct));
+    // With a source silent, an empty result says nothing about whether the paper exists, and is not worded as if it did.
+    const silent = !papers.length && missing.length ? `${missing.join(" and ")} did not answer in time, so this is not a finding that there is no such paper.` : null;
+    const answer = silent ? `Nothing to show for "${asked.text.slice(0, 120)}": ${silent}` : written.answer;
+    const brief = silent ? "A source did not answer in time; try again." : written.brief;
     // A request that reads as a title, answered only by titles close to it, is told so: the work itself may have no DOI.
     const title = direct ? [] : plainTitle(asked.text).split(" ");
     const close = (t: string) => {

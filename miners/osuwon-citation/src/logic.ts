@@ -40,6 +40,51 @@ export function findArxiv(text: string): string | null {
 
 const NUMBERS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
 
+// Question wording around a topic or a title. A topic frame needs words that ask for papers, so that a title which is
+// itself a question ("Why most published research findings are false") is left as it is.
+const NOUN = "(?:papers?|articles?|studies|research|literature|publications?|reading|work)";
+const KIND = "(?:(?:a few|a couple of|some|any|good|recent|key|important|useful|seminal|new|the latest|scholarly|academic|peer[- ]reviewed|scientific|research)\\s+)*";
+const ABOUT = "(?:on|about|into|regarding)";
+const EXAMINE = "(?:discuss(?:es|ed)?|covers?|covered|examine[sd]?|address(?:es|ed)?|stud(?:y|ies|ied)|explore[sd]?|investigate[sd]?|look(?:s|ed)? (?:at|into)|deals? with)";
+const ASK = "(?:can|could|would|will) you (?:please )?(?:recommend|list|find|show|suggest|give|share|point me to) (?:me )?";
+const frames = (...patterns: string[]) => patterns.map((p) => new RegExp(`^(?:${p.replaceAll(" ", "\\s+")})\\s+`, "i"));
+const TOPIC_FRAMES = frames(
+  `(?:what|which) ${KIND}${NOUN} (?:(?:have|has) )?(?:${EXAMINE}|(?:are|is) (?:there )?${ABOUT}|exists? ${ABOUT})`,
+  `(?:is|are) there (?:any )?${KIND}(?:${NOUN}|evidence) ${ABOUT}`,
+  `what (?:does|do) the (?:literature|research|evidence|science) say ${ABOUT}`,
+  `what (?:has been (?:published|written|reported)|is known) ${ABOUT}`,
+  `who (?:has|have) (?:studied|researched|investigated|examined|written about)`,
+  `what (?:is|are) (?:some )?(?:of )?(?:the )?${KIND}(?:(?:most recent|latest|newest|current|best|main) )?${NOUN} ${ABOUT}`,
+  `${ASK}${KIND}${NOUN} (?:${ABOUT}|(?:that|which) ${EXAMINE})`,
+  `(?:i am|i[’']m) looking for ${KIND}${NOUN} (?:${ABOUT}|(?:that|which) ${EXAMINE})`,
+  `i (?:need|want|would like) ${KIND}${NOUN} ${ABOUT}`,
+  `do (?:any )?${NOUN} (?:link|connect|show|suggest|support|examine)`,
+);
+/** A question about one named work: what is left is its title. */
+const TITLE_FRAMES = [
+  /^who\s+(?:wrote|authored)\s+(.+)$/i,
+  /^who\s+(?:is|are|was|were)\s+the\s+authors?\s+of\s+(.+)$/i,
+  /^(?:when|where)\s+was\s+(.+?)\s+(?:first\s+)?published$/i,
+  /^(?:what|which)\s+year\s+was\s+(.+?)\s+(?:first\s+)?published$/i,
+  /^(?:can|could)\s+you\s+(?:please\s+)?(?:find|look\s+up|get)\s+(?:me\s+)?((?:the\s+)?(?:paper|article)\s+.+)$/i,
+];
+/** "Who Wrote the Dead Sea Scrolls?": written with a title's capitals, so it is a title and nothing is taken off it. */
+const headline = (s: string) => {
+  const long = s.split(/\s+/).filter((w) => /^\p{L}{4}/u.test(w));
+  return long.length >= 3 && long.every((w) => /^\p{Lu}/u.test(w));
+};
+
+function unwrap(text: string): string {
+  const asked = text.trim().replace(/[?.!\s]+$/g, "");
+  if (headline(asked)) return text;
+  for (const frame of TOPIC_FRAMES) if (frame.test(asked)) return asked.replace(frame, "");
+  for (const frame of TITLE_FRAMES) {
+    const inner = frame.exec(asked)?.[1];
+    if (inner) return inner.replace(/^(?:the\s+)?(?:paper|article)\s+(?:(?:titled|called|named)\s+)?/i, "").replace(/^["“'‘](.+)["”'’]$/, "$1");
+  }
+  return text;
+}
+
 /** The words to search for, and the first year asked for, if any. */
 export function readRequest(query: string, thisYear: number): { text: string; from_year: number | null } {
   let from: number | null = null;
@@ -52,7 +97,7 @@ export function readRequest(query: string, thisYear: number): { text: string; fr
   take(/\b(?:published |from )?since ((?:19|20)\d\d)\b/i, (m) => Number(m[1]));
   take(/\b(?:published )?after ((?:19|20)\d\d)\b/i, (m) => Number(m[1]) + 1);
   take(/\b(?:published )?(?:in|over) (?:the )?(?:last|past) year\b/i, () => thisYear - 1);
-  text = text
+  text = unwrap(text)
     .replace(/^\s*(?:please\s+)?(?:find|search for|search|show me|list|get|look up|what are)\s+/i, "")
     .replace(/^\s*(?:the\s+(?:paper|article)\s+(?:(?:titled|called|named)\s+)?|(?:paper|article)\s+(?:titled|called|named)\s+)/i, "")
     .replace(/^\s*(?:(?:recent|some|any)\s+)?(?:(?:peer[- ]reviewed|scholarly|academic|research|scientific)\s+)*(?:papers?|articles?|studies|literature|publications|research)\s+(?:on|about|into|regarding)\s+/i, "")
@@ -199,9 +244,10 @@ const stem = (w: string) => w.slice(0, 6);
  * Keeps results whose title shares enough of the words asked, ordered by the sources' ranks. A title asked for exactly
  * comes first, as each work's earliest record followed by its later copies, labelled. Any other title is listed once.
  */
-export function rank(text: string, lists: Paper[][], fromYear: number | null): Paper[] {
+export function rank(text: string, lists: Paper[][], fromYear: number | null, whole = text): Paper[] {
   const asked = [...new Set(words(text).map(stem))];
-  const want = plainTitle(text);
+  // A title equal to the request as it was typed counts too, should question wording have been taken off a real title.
+  const want = new Set([plainTitle(text), plainTitle(whole)]);
   const needed = Math.max(1, Math.ceil(asked.length * 0.4));
   const scored = new Map<string, { paper: Paper; score: number }>();
   for (const list of lists) {
@@ -214,7 +260,7 @@ export function rank(text: string, lists: Paper[][], fromYear: number | null): P
   const kept = [...scored.values()].filter(({ paper }) => {
     if (/^(correction|erratum|corrigendum|retraction|reply|comment|withdrawal notice|author correction|publisher correction)\b\s*(:|to|—|-|of|notice)/i.test(paper.title)) return false;
     if (fromYear && !(paper.year !== null && paper.year >= fromYear)) return false;
-    if (titleKey(paper.title) === want) return true;
+    if (want.has(titleKey(paper.title))) return true;
     const have = new Set(words(`${paper.title} ${paper.authors.join(" ")} ${paper.year ?? ""} ${paper.venue ?? ""}`).map(stem));
     const inTitle = new Set(words(paper.title).map(stem));
     return asked.filter((w) => have.has(w)).length >= needed && asked.some((w) => inTitle.has(w));
@@ -226,10 +272,10 @@ export function rank(text: string, lists: Paper[][], fromYear: number | null): P
     titles.set(k, { papers: [...held.papers, paper], score: Math.max(held.score, score) });
   }
   return [...titles.entries()]
-    .sort(([k1, a], [k2, b]) => Number(k2 === want) - Number(k1 === want) || b.score - a.score)
+    .sort(([k1, a], [k2, b]) => Number(want.has(k2)) - Number(want.has(k1)) || b.score - a.score)
     .flatMap(([k, { papers }]) => {
       // For a title not asked for word for word, the most cited record stands for it.
-      if (k !== want) return [[...papers].sort((a, b) => (b.cited_by ?? 0) - (a.cited_by ?? 0))[0]!];
+      if (!want.has(k)) return [[...papers].sort((a, b) => (b.cited_by ?? 0) - (a.cited_by ?? 0))[0]!];
       return works(papers).flatMap(([first, ...copies]) => [first!, ...copies.slice(0, 2).map((c) => labelled(c, first!))]);
     });
 }

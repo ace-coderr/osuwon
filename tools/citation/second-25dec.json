@@ -1,0 +1,324 @@
+{
+ "run_at": "2026-12-25T07:55:27.483Z",
+ "passed": 18,
+ "cases": 20,
+ "rows": [
+  {
+   "id": "t01",
+   "query": "Which studies have looked at microplastics in drinking water?",
+   "pass": true,
+   "ms": 7029,
+   "got": {
+    "status": 200,
+    "searched": "microplastics in drinking water",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "MICROPLASTICS IN DRINKING WATER",
+     "year": 2025
+    }
+   }
+  },
+  {
+   "id": "t02",
+   "query": "Is there any research on graph neural networks for traffic forecasting?",
+   "pass": true,
+   "ms": 3157,
+   "got": {
+    "status": 200,
+    "searched": "graph neural networks for traffic forecasting",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Graph Neural Networks for Traffic Forecasting",
+     "year": 2021
+    }
+   }
+  },
+  {
+   "id": "t03",
+   "query": "What does the literature say about sleep and memory consolidation?",
+   "pass": true,
+   "ms": 5214,
+   "got": {
+    "status": 200,
+    "searched": "sleep and memory consolidation",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Sleep and Memory Consolidation",
+     "year": 2009
+    }
+   }
+  },
+  {
+   "id": "t04",
+   "query": "Are there papers on federated learning for medical imaging?",
+   "pass": true,
+   "ms": 9439,
+   "got": {
+    "status": 200,
+    "searched": "federated learning for medical imaging",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Federated learning for medical imaging radiology",
+     "year": 2023
+    }
+   }
+  },
+  {
+   "id": "t05",
+   "query": "Can you recommend some articles about urban heat islands?",
+   "pass": true,
+   "ms": 12297,
+   "got": {
+    "status": 200,
+    "searched": "urban heat islands",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Causal Evaluation of Contributing Factors to Urban Heat Island",
+     "year": 2026
+    }
+   }
+  },
+  {
+   "id": "t06",
+   "query": "What has been published on CRISPR off-target effects since 2022?",
+   "pass": true,
+   "ms": 6783,
+   "got": {
+    "status": 200,
+    "searched": "CRISPR off-target effects",
+    "from_year": 2022,
+    "papers": 5,
+    "first": {
+     "title": "Computational Prediction of Off-Target Effects in CRISPR Systems CRISPR",
+     "year": 2025
+    }
+   }
+  },
+  {
+   "id": "t07",
+   "query": "Who has studied the gut microbiome and depression?",
+   "pass": true,
+   "ms": 6234,
+   "got": {
+    "status": 200,
+    "searched": "the gut microbiome and depression",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Gut Microbiome and Depression",
+     "year": 2020
+    }
+   }
+  },
+  {
+   "id": "t08",
+   "query": "What is the latest research on perovskite solar cell stability?",
+   "pass": true,
+   "ms": 12307,
+   "got": {
+    "status": 200,
+    "searched": "perovskite solar cell stability",
+    "from_year": null,
+    "papers": 3,
+    "first": {
+     "title": "Boosting Perovskite Solar Cell Stability: Dual Protection with Ultrathin Plasma Polymer Passivation Layers",
+     "year": 2024
+    }
+   }
+  },
+  {
+   "id": "t09",
+   "query": "Could you list a few papers that examine remote work and productivity?",
+   "pass": true,
+   "ms": 4970,
+   "got": {
+    "status": 200,
+    "searched": "remote work and productivity",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Productivity in a remote work environment",
+     "year": 2026
+    }
+   }
+  },
+  {
+   "id": "t10",
+   "query": "I'm looking for research about coral bleaching and ocean warming.",
+   "pass": true,
+   "ms": 7166,
+   "got": {
+    "status": 200,
+    "searched": "coral bleaching and ocean warming",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Ocean Warming, Heat Stress, and Coral Bleaching in Puerto Rico",
+     "year": 2024
+    }
+   }
+  },
+  {
+   "id": "t11",
+   "query": "What are some good papers on reinforcement learning for robot locomotion?",
+   "pass": true,
+   "ms": 6388,
+   "got": {
+    "status": 200,
+    "searched": "reinforcement learning for robot locomotion",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Continual Reinforcement Learning for Quadruped Robot Locomotion",
+     "year": 2024
+    }
+   }
+  },
+  {
+   "id": "t12",
+   "query": "What papers discuss diffusion models for molecule generation?",
+   "pass": false,
+   "ms": 12303,
+   "got": {
+    "status": 200,
+    "searched": "diffusion models for molecule generation",
+    "from_year": null,
+    "papers": 1,
+    "first": {
+     "title": "Coarse-to-Fine: a Hierarchical Diffusion Model for Molecule Generation in 3D",
+     "year": 2023
+    }
+   }
+  },
+  {
+   "id": "q01",
+   "query": "Why Most Published Research Findings Are False",
+   "pass": true,
+   "ms": 307,
+   "got": {
+    "status": 200,
+    "searched": "Why Most Published Research Findings Are False",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Why Most Published Research Findings Are False",
+     "year": 2005
+    }
+   }
+  },
+  {
+   "id": "q02",
+   "query": "What Is It Like to Be a Bat?",
+   "pass": true,
+   "ms": 223,
+   "got": {
+    "status": 200,
+    "searched": "What Is It Like to Be a Bat",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "What Is It Like to Be a Bat?",
+     "year": 1974
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "query": "Is Justified True Belief Knowledge?",
+   "pass": true,
+   "ms": 262,
+   "got": {
+    "status": 200,
+    "searched": "Is Justified True Belief Knowledge",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Is Justified True Belief Knowledge?",
+     "year": 1963
+    }
+   }
+  },
+  {
+   "id": "q04",
+   "query": "Does the Stock Market Overreact?",
+   "pass": true,
+   "ms": 245,
+   "got": {
+    "status": 200,
+    "searched": "Does the Stock Market Overreact",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Does the Stock Market Overreact?",
+     "year": 1985
+    }
+   }
+  },
+  {
+   "id": "w01",
+   "query": "Who wrote Long Short-Term Memory?",
+   "pass": true,
+   "ms": 9216,
+   "got": {
+    "status": 200,
+    "searched": "Long Short-Term Memory",
+    "from_year": null,
+    "papers": 5,
+    "first": {
+     "title": "Long Short-Term Memory",
+     "year": 1997
+    }
+   }
+  },
+  {
+   "id": "w02",
+   "query": "Who are the authors of Deep Residual Learning for Image Recognition?",
+   "pass": true,
+   "ms": 2825,
+   "got": {
+    "status": 200,
+    "searched": "Deep Residual Learning for Image Recognition",
+    "from_year": null,
+    "papers": 1,
+    "first": {
+     "title": "Deep Residual Learning for Image Recognition",
+     "year": 2015
+    }
+   }
+  },
+  {
+   "id": "w03",
+   "query": "When was \"Adam: A Method for Stochastic Optimization\" published?",
+   "pass": true,
+   "ms": 2786,
+   "got": {
+    "status": 200,
+    "searched": "Adam: A Method for Stochastic Optimization",
+    "from_year": null,
+    "papers": 1,
+    "first": {
+     "title": "Adam: A Method for Stochastic Optimization",
+     "year": 2014
+    }
+   }
+  },
+  {
+   "id": "w04",
+   "query": "Can you find the paper Gradient-based learning applied to document recognition?",
+   "pass": false,
+   "ms": 12261,
+   "got": {
+    "status": 200,
+    "searched": "Gradient-based learning applied to document recognition",
+    "from_year": null,
+    "papers": 0,
+    "first": null
+   }
+  }
+ ]
+}

@@ -66,8 +66,14 @@
       if (ok) name.href = s.url;
       return [name, el("span", `${s.licence}${s.date ? `. Dated ${s.date.slice(0, 16).replace("T", " ")}` : ""}`, "sub")];
     });
-    $("[data-rows]").replaceChildren(...BODY[miner](r.result), ...(sources.length ? list("Sources", sources) : [el("h3", "Sources"), el("p", "Only the text that was sent, read by rule. No model was used.")]), ...list("Limits of this answer", r.limits || []));
+    const details = BODY[miner](r.result);
+    $("[data-rows]").replaceChildren(...(details.length ? details : [el("p", "There is nothing more than the answer above.")]));
+    $("[data-sources]").replaceChildren(...(sources.length ? [list("Sources", sources)[1]] : [el("p", "Only the text that was sent, read by rule. No model was used.")]));
+    $("[data-limits]").replaceChildren(...((r.limits || []).length ? [list("Limits", r.limits)[1]] : [el("p", "None listed with this answer.")]));
     empty.hidden = true; ticket.hidden = false;
+    $("[data-tabs]", ticket).dispatchEvent(new Event("first"));
+    // The top of the card is kept short. Anything it had to cut is given in full under Details.
+    for (const top of [$("[data-why]"), $("[data-answer]")]) if (top.scrollHeight > top.clientHeight + 1) $("[data-rows]").prepend(el("p", top.textContent));
     receipt.show(r);
   }
   const say = (text) => { receipt.stop(); ticket.hidden = true; empty.hidden = false; empty.replaceChildren(el("p", text)); };
@@ -94,7 +100,7 @@
         const res = await fetch(`${f.dataset.url}?${new URLSearchParams({ [f.dataset.param]: f.elements.q.value.trim() })}`, { signal: AbortSignal.timeout(20000) });
         const body = await res.json();
         if (still()) { if (body.result) show(key, body, `Answered live, ${body.generated_at.slice(0, 16).replace("T", " ")} UTC`); else say(`The miner did not answer: ${body.error?.message || `error ${res.status}`}`); }
-      } catch { if (still()) say("The miner could not be reached. Check your connection and ask again."); }
+      } catch (e) { if (still()) say(e.name === "TimeoutError" ? "The miner did not answer within 20 seconds. Ask again." : "The miner could not be reached. Check your connection and ask again."); }
       button.disabled = false;
     });
     for (const b of $$("[data-example]", f)) b.addEventListener("click", () => { f.elements.q.value = b.textContent; f.requestSubmit(); });

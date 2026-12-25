@@ -1,5 +1,5 @@
 // Osuwon's pixel pieces, all built from square "measurement cells": the scale mark, the dissolve edges, and the hash pictures.
-export const COLOR = { black: "#0b0d08", paper: "#f3f4ee", acid: "#c3f53c", ink: "#eef0e6" };
+export const COLOR = { black: "#0b0d08", paper: "#f3f4ee", night: "#14170f", acid: "#c3f53c", ink: "#eef0e6" };
 
 /** The scale mark on a 9 by 9 grid: "#" is beam and stand, "o" is a pan. */
 const ART = ["....#....", "#########", "#...#...#", "#...#...#", "ooo.#.ooo", "....#....", "....#....", "..#####..", "........."];

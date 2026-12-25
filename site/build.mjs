@@ -67,7 +67,7 @@ const NAV = [["", "Overview"], ["miners/", "Miners"], ["try/", "Try it"], ...(RE
 const mark = (cls = "mark") => `<svg class="${cls}" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges">${markRects("currentColor")}</svg>`;
 
 // Runs before the page is drawn, so the intro and the arrival dissolve never flash. Allowed by its hash in the security policy.
-const EARLY = `(function(d){var h=d.documentElement;h.className="js";try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(h.hasAttribute("data-home")&&!localStorage.getItem("osuwon-seen")){h.classList.add("first")}else if(d.referrer.indexOf(location.origin+"${BASE}")===0){h.classList.add("arrive")}localStorage.setItem("osuwon-seen","1")}catch(e){}})(document)`;
+const EARLY = `(function(d){var h=d.documentElement;h.className="js";var t;try{t=localStorage.getItem("osuwon-theme")}catch(e){}h.setAttribute("data-theme",t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(h.hasAttribute("data-home")&&!localStorage.getItem("osuwon-seen")){h.classList.add("first")}else if(d.referrer.indexOf(location.origin+"${BASE}")===0){h.classList.add("arrive")}localStorage.setItem("osuwon-seen","1")}catch(e){}})(document)`;
 const EARLY_HASH = `'sha256-${createHash("sha256").update(EARLY).digest("base64")}'`;
 
 function page(path, { title, description, body, script = false, home = false }) {
@@ -104,7 +104,7 @@ function page(path, { title, description, body, script = false, home = false }) 
 <header class="top"><div class="wrap"><div class="bar step">
 <a class="brand" href="${BASE}">${mark()}<span>Osuwon</span></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${BASE}${p}"${p === path || (p && path.startsWith(p)) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<a class="button small" href="${BASE}use/#agent">Use from your agent</a></nav>
+<nav id="nav" aria-label="Main">${NAV.map(([p, t]) => `<a href="${BASE}${p}"${p === path || (p && path.startsWith(p)) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="theme" data-theme-toggle aria-pressed="false"><i aria-hidden="true"></i><span>Dark mode</span></button><a class="button small" href="${BASE}use/#agent">Use from your agent</a></nav>
 </div></div></header>
 <main id="main">
 ${body}
@@ -124,6 +124,9 @@ ${body}
 const pagehead = (h1, lead, extra = "") => `<div class="band dark pagehead"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></div>${zone("paper")}`;
 const head = (h1, lead) => pagehead(h1, lead);
 const section = (title, inner, id = "") => `<section class="wrap"${id ? ` id="${id}"` : ""}><h2>${title}</h2>${inner}</section>`;
+const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l]) => `<li>${esc(s)}<span class="sub">${esc(l)}</span></li>`).join("")}</ul>`;
+/** Parts shown one at a time under their names. Without JavaScript they are all shown, each with its name as a heading. */
+const tabbed = (label, panes, cls = "") => `<div class="tabbed${cls}" data-tabs="${label}">${panes.map(([name, inner]) => `<section data-pane="${name}"><h4 class="panehead">${name}</h4>${inner}</section>`).join("")}</div>`;
 
 // ---------- the intro: first visit to the home page only. The cells fly into the mark, then the screen dissolves.
 const scatter = seeded(3);
@@ -141,7 +144,12 @@ const FOOTING = "https://osuwon-footing.ace-won.workers.dev/footing";
 
 /** The check of a receipt against its own hash, on Try it and on the supplier map. */
 const WEIGH = `<section class="weigh"><h4>Does the receipt match its hash?</h4><div class="grids"><figure><div data-grid="claimed"></div><figcaption>On the receipt</figcaption></figure><figure><div data-grid="worked"></div><figcaption>Worked out in your browser</figcaption></figure></div><p data-verdict></p><dl><dt>Hash on the receipt</dt><dd><code data-claimed></code></dd><dt>Hash worked out here</dt><dd><code data-worked></code></dd></dl><button type="button" data-tamper>Change one word and check again</button><p class="note">A match shows the answer has not been altered since it was issued. It does not show that the answer is correct.</p></section>
-<details><summary>Full receipt (JSON)</summary><pre tabindex="0" data-json></pre></details>`;
+<details><summary>Full receipt (JSON)</summary><pre tabindex="0" aria-label="Full receipt (JSON)" data-json></pre></details>`;
+
+/** The answer card of the console. The same names as the map's check, so one script fills both. */
+const TICKET = `<article class="ticket step" data-ticket hidden><header><p data-from></p><h3 data-answer></h3><p data-why></p></header>
+<div class="hashline"><figure><div data-grid="claimed"></div><figcaption>Receipt</figcaption></figure><figure><div data-grid="worked"></div><figcaption>Yours</figcaption></figure><p data-verdict></p><button type="button" data-tamper>Change one word and check again</button></div>
+${tabbed("Parts of this answer", [["Details", "<div data-rows></div>"], ["Sources", "<div data-sources></div>"], ["Limits", "<div data-limits></div>"], ["Receipt", `<p>Your browser works the hash out again from the answer and compares it with the one on the receipt.</p><dl class="hashes"><dt>Hash on the receipt</dt><dd><code data-claimed></code></dd><dt>Hash worked out here</dt><dd><code data-worked></code></dd></dl><p class="note">A match shows the answer has not been altered since it was issued. It does not show that the answer is correct.</p><h4>Full receipt (JSON)</h4><pre tabindex="0" aria-label="Full receipt (JSON)" data-json></pre>`]])}</article>`;
 
 /** One miner's live form. A miner with two kinds of question offers the choice first. */
 function form(m) {
@@ -164,15 +172,16 @@ const TRY = {
   mailguard: { label: "Email domain", examples: ["google.com", "example.com", "gov.uk"] },
 };
 
+const trying = (m) => { const way = m.ai ? "recorded" : "answers here"; return m.node?.status === "rejected" ? `${way}, rejected by the node` : m.ai ? way : m.node?.status === "active" ? "live" : way; };
+
 /** The console. Miners that use no model answer live; on the Try it page the others show recorded receipts. */
 function consoleHtml(full) {
   const shown = MINERS.filter((m) => full || !m.ai);
-  return `<div class="try"><div class="ask"><div class="tabs" role="group" aria-label="Miner">${shown.map((m) => `<button type="button" data-tab="${m.key}" aria-pressed="${m.key === "threat"}">${m.name}<span>${m.ai ? "recorded" : "live"}</span></button>`).join("")}</div>
+  return `<div class="try"><div class="ask"><div class="tabs" role="group" aria-label="Miner">${shown.map((m) => `<button type="button" data-tab="${m.key}" aria-pressed="${m.key === "threat"}">${m.name}<span${m.id ? ` data-trying="${m.id}"` : ""} data-way="${m.ai ? "recorded" : "answers here"}">${trying(m)}</span></button>`).join("")}</div>
 ${shown.filter((m) => !m.ai).map(form).join("")}
 ${shown.filter((m) => m.ai).map((m) => `<div data-miner="${m.key}" hidden><p>Recorded on ${stamp(m.rows[0].receipt.generated_at)}. Choose a question.</p><div class="recorded">${m.rows.map((r, i) => `<button type="button" data-row="${i}">${esc(r.question.replace(/ \(incumbent trap\)/, ""))}</button>`).join("")}</div></div>`).join("")}
 <p class="note">A live question goes straight from your browser to the miner on Cloudflare. We keep the time, your IP address, the result code and your browser's name for a week. CVE instead keeps the time, IP address, CVE asked and score for 30 days.</p></div>
-<div class="result" aria-live="polite"><div class="empty step" data-empty><p>Ask a question and the receipt appears here.</p></div><article class="ticket step" data-ticket hidden><header><p data-from></p><h3 data-answer></h3><p data-why></p></header><div data-rows></div>
-${WEIGH}</article></div></div>`;
+<div class="result" aria-live="polite"><div class="empty step" data-empty><p>Ask a question and the receipt appears here.</p></div>${TICKET}</div></div>`;
 }
 
 // ---------- the paid calls, from the record of them
@@ -204,13 +213,21 @@ const SHOWN = {
   mailguard: () => { const r = recordedRow("mailguard", (x) => x.params.domain === "google.com"); const a = r.receipt.result; return [r, r.params.domain, `Protection: ${a.protection}`, `<p>${esc(clip(a.reason, 170))}</p>`, { lookup_ok: a.lookup_ok, spf: a.spf.all, dmarc: a.dmarc.policy }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
-const feature = (m, i) => {
+/** One miner in the home page's browser: what it does, part of a recorded answer, its sources and its limits. */
+const browsed = (m, i) => {
   const [row, question, answer, detail, json] = SHOWN[m.key]();
   const h = row.receipt.sha256;
-  return `<section class="wrap feature${i % 2 ? " flip" : ""}">
-<div class="say"><h2>${m.name}</h2><p class="does">${m.does}</p><dl class="rests"><div><dt>Rests on</dt><dd>${m.sources.map(([s]) => esc(s.replace(/, on Cloudflare Workers AI| on Groq,.*$/g, ""))).join("; ")}</dd></div><div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl><p class="state">${chip(m)}</p><p><a href="${BASE}miners/${m.key}/">${m.name}: answers, sources and limits</a></p></div>
-<figure class="frame step"><div class="card-dark step"><figcaption>Recorded answer, ${stamp(row.receipt.generated_at)}. Part of it is shown; ${link(`${BASE}data/recorded.json`, "all recorded receipts")}.</figcaption><p class="asked">${esc(question)}</p><p class="verdict">${esc(answer)}</p>${detail}<pre><code>${esc(JSON.stringify(json, null, 1))}</code></pre><div class="proof">${hashCells(h)}<p><span>sha256</span><code>${h.slice(0, 12)}…${h.slice(-8)}</code></p></div></div></figure></section>`;
+  return `<article class="mine${i ? "" : " on"}" id="m-${m.key}" aria-labelledby="mh-${m.key}">
+<div class="say"><h3 id="mh-${m.key}">${m.name}</h3><p class="does">${m.does}</p><p class="state">${chip(m)}</p><p class="model"><span>AI model</span> ${m.model ?? "None"}</p><p><a href="${BASE}miners/${m.key}/">${m.name}: answers, sources and limits</a></p></div>
+<div class="frame step"><div class="card-dark step">${tabbed(`${m.name}: parts`, [
+    ["Answer", `<p class="cap">Recorded answer, ${stamp(row.receipt.generated_at)}. Part of it is shown; ${link(`${BASE}data/recorded.json`, "all recorded receipts")}.</p><p class="asked">${esc(question)}</p><p class="verdict">${esc(answer)}</p>${detail}<pre><code>${esc(JSON.stringify(json, null, 1))}</code></pre><div class="proof">${hashCells(h)}<p><span>sha256</span><code>${h.slice(0, 12)}…${h.slice(-8)}</code></p></div>`],
+    ["Sources", sourceList(m)],
+    ["Limits", `<ul class="plain">${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul>`],
+  ])}</div></div></article>`;
 };
+const browser = () => `<section class="wrap browse" aria-labelledby="browse-h" data-browse><h2 id="browse-h">What each miner answers</h2><p>Choose a miner to see part of one recorded answer, its sources and its limits.</p><div class="browsegrid">
+<nav class="picker" aria-label="Choose a miner">${MINERS.map((m, i) => `<a href="#m-${m.key}"${i ? "" : ' aria-current="true"'}>${m.name}${chip(m)}</a>`).join("")}</nav>
+<div class="stage">${MINERS.map(browsed).join("\n")}</div></div></section>`;
 
 const short = (h) => { const t = h.replace(/`/g, ""); return `${t.slice(0, 10)}…${t.slice(-6)}`; };
 const plain = (t) => String(t).replace(/[`*]/g, "");
@@ -226,9 +243,14 @@ const FAQ = [
   ["Is this real money, or a real network?", `<p>It is a test network only. Calls are paid in test USDC on Ethereum's Sepolia testnet, which has no cash value. The miners themselves run on Cloudflare's free plan.</p>`],
 ];
 
+/** Four pages of about four miners, and a square for each that leads to it. Nothing moves by itself. */
+const PAGES = [[0, 4], [4, 7], [7, 10], [10, MINERS.length]].map(([a, b]) => ({ from: a + 1, to: b, miners: MINERS.slice(a, b) }));
+const square = (m) => { const s = m.node?.status, cls = ["active", "rejected", "pending"].includes(s) ? s : "none", words = `${m.name}: ${WORDS[s] ?? "Not registered yet"}`; return `<a class="sq s-${cls}" href="#r-${m.key}" data-jump${m.id ? ` data-square="${m.id}"` : ""} data-name="${m.name}" aria-label="${words}" title="${words}"><i aria-hidden="true"></i></a>`; };
 const panel = `<div class="frame step panel"><div class="card-dark step">
-<div class="panelhead"><h2>Live from the node</h2><p class="count"><span data-live>${live}</span> of ${MINERS.length} miners live</p>${meter(live, MINERS.length, ' data-livemeter')}</div>
-<ul>${MINERS.map((m) => `<li><a href="${BASE}miners/${m.key}/">${m.name}</a>${chip(m)}${score(m)}<span class="sub"${m.id ? ` data-asked="${m.id}"${m.node?.ranking ? "" : " data-unranked"}` : ""}>${asked(m)}</span></li>`).join("")}</ul>
+<div class="panelhead"><h2>Live from the node</h2><p class="count"><span data-live>${live}</span> of ${MINERS.length} miners live</p></div>
+<div class="squares">${MINERS.map(square).join("")}</div>
+<div data-carousel><div class="pages">${PAGES.map((p) => `<ul aria-label="Miners ${p.from} to ${p.to} of ${MINERS.length}">${p.miners.map((m) => `<li id="r-${m.key}"><a href="${BASE}miners/${m.key}/">${m.name}</a>${chip(m)}${score(m)}<span class="sub"${m.id ? ` data-asked="${m.id}"${m.node?.ranking ? "" : " data-unranked"}` : ""}>${asked(m)}</span></li>`).join("")}</ul>`).join("")}</div>
+<div class="controls"><button type="button" data-prev aria-label="Previous miners">‹</button><div class="dots">${PAGES.map((p, i) => `<button type="button" data-dot aria-label="Miners ${p.from} to ${p.to}" aria-current="${i === 0}"><i aria-hidden="true"></i></button>`).join("")}</div><button type="button" data-next aria-label="Next miners">›</button></div></div>
 <p class="note" data-read>Read from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</p></div></div>`;
 
 const usedBy = () => `<p>Other builders who have used Footing, and how. Being listed is not an endorsement in either direction.</p><ul class="usedby">${USED_BY.map((u) => `<li><h3>${link(u.url, u.name)} <span>by ${esc(u.by)}</span></h3><p class="kind">${u.kind}</p><p>${u.how} ${link(`${blob("MCP_EVIDENCE.md")}#${u.section}`, "The record")}</p></li>`).join("")}</ul>`;
@@ -245,23 +267,22 @@ page("", {
 <p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. ${Word(ALL)} small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
 <p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}map/">Open the supplier map</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
 <div class="strip"><h2 class="hide">The ${word(ALL)} kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
-${MINERS.map(feature).join("\n")}
+${browser()}
 <section class="wall" aria-labelledby="wall-h"><div class="wrap wallhead"><div><h2 id="wall-h">Receipts from paid calls</h2><p>${Word(own.length)} paid calls we made to ${word(ownMiners)} of our miners from 22 to 24 December, in test USDC, shown on a loop.</p></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
-${rail(receiptCard, own, "a")}${rail(talkCard, own, "b")}<p class="wrap">${link(`${BASE}evidence/#receipts`, `Read all ${word(own.length)} in full on the Evidence page`)}</p></section>${zone("black")}
+${tabbed("Receipts or questions", [["Receipts", rail(receiptCard, own, "a")], ["Asked and answered", rail(talkCard, own, "b")]])}<p class="wrap">${link(`${BASE}evidence/#receipts`, `Read all ${word(own.length)} in full on the Evidence page`)}</p></section>${zone("black")}
 <section class="wrap" aria-labelledby="used-h"><h2 id="used-h">Used by</h2>${usedBy()}</section>
-<div class="band dark check"><section class="wrap" data-console><h2>Check an answer yourself</h2><p>Ask a live miner, then watch your browser work out the receipt's hash and compare.</p>${consoleHtml(false)}<p>${link(`${BASE}try/`, `All ${word(ALL)} on the Try it page`)}</p></section></div>
+<div class="band dark check"><section class="wrap" data-console><h2>Check an answer yourself</h2><p>Ask a miner, then watch your browser work out the receipt's hash and compare.</p>${consoleHtml(false)}<p>${link(`${BASE}try/`, `All ${word(ALL)} on the Try it page`)}</p></section></div>
 <section class="wrap ctawrap"><div class="cta"><h2>Use Osuwon from your agent</h2><p>Telegraph's MCP server lets an agent ask a live miner by name. Make an Anjoman API key, set it as <code>TELEGRAPH_API_KEY</code>, then run this. For Claude Code it prints the command that adds the server.</p>${pre(COMMAND)}<p>${link(`${BASE}use/#agent`, "The full steps, and the calls we made")}</p></div></section>
 <section class="wrap faq"><h2>Questions</h2>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</section>`,
 });
 
 // ---------- miners
-const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l]) => `<li>${esc(s)}<span class="sub">${esc(l)}</span></li>`).join("")}</ul>`;
 const facts = (m) => `<dl class="facts"><div><dt>Intent</dt><dd><code>${m.intent.replace(/_/g, "_<wbr>")}</code></dd></div><div><dt>Registration</dt><dd>${m.id ? link(`${NODE}/api/miners/${m.id}`, `No. ${m.id}`) : m.submitted ? "Submitted; no number from the node yet" : "None yet"}</dd></div><div><dt>Node's test</dt><dd${m.id ? ` data-asked="${m.id}"${m.node?.ranking ? "" : " data-unranked"}` : ""}>${asked(m)}</dd></div>${m.id ? `<div><dt>Network ranking</dt><dd data-rank="osuwon-${m.key}" data-intent="${m.intent}">${m.node?.ranking ? `${ordinal(m.node.ranking.rank)}, score ${m.node.ranking.score.toFixed(4)} where the best is ${m.node.ranking.leader.toFixed(4)}; epoch ${m.node.ranking.epoch}, read ${stamp(m.node.ranking.read_at)}.` : "No rank read yet."}</dd></div>` : ""}<div><dt>AI model</dt><dd>${m.model ?? "None"}</dd></div></dl>`;
 
 page("miners/", {
   title: "The Osuwon miners and their status",
   description: "What each Osuwon miner answers, whether the Telegraph node has accepted it, the sources and licences behind it, and its limits.",
-  body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card step"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header>${score(m)}<p>${m.does}</p>${m.parked ? `<p class="note">${m.parked}</p>` : ""}${m.turnedDown && m.node?.status === "rejected" ? `<p class="note">${m.turnedDown}</p>` : ""}${facts(m)}${history(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
+  body: `${head("Miners", "Each one answers a single kind of question, which Telegraph calls an Intent. Status is read from the node when this page opens.")}<div class="wrap">${readNote}<div class="cards">${MINERS.map((m) => `<article class="card step"><header><h2>${link(`${BASE}miners/${m.key}/`, m.name)}</h2>${chip(m)}</header>${score(m)}<p>${m.does}</p>${m.parked ? `<p class="note">${m.parked}</p>` : ""}${m.turnedDown && m.node?.status === "rejected" ? `<p class="note">${m.turnedDown}</p>` : ""}<details><summary>Facts, sources and limits<span class="hide"> of ${m.name}</span></summary>${facts(m)}${history(m)}<h3>Sources and licences</h3>${sourceList(m)}<h3>Limits</h3><ul>${m.limits.map((l) => `<li>${l}</li>`).join("")}</ul></details><p class="end">${link(`${BASE}miners/${m.key}/`, `See ${m.name}'s answers`)}</p></article>`).join("")}</div></div>`,
 });
 
 const SCHEMA = /input_schema is required/;
@@ -289,7 +310,7 @@ page("try/", {
   title: "Try an Osuwon miner and check its receipt",
   description: "Ask a miner a live question from your browser, or open recorded answers from the others, and recompute each receipt's hash.",
   script: ["receipt.js", "try.js"],
-  body: `${head("Try it", `${OPEN} answer live. ${MODELLED} may use an AI model on a small free allowance, so this page shows answers recorded earlier instead.`)}
+  body: `${head("Try it", `${OPEN} answer here as you ask. ${MODELLED} may use an AI model on a small free allowance, so this page shows answers recorded earlier instead.`)}
 <div class="wrap" data-console><h2 class="hide">Console</h2>${consoleHtml(true)}</div>
 <noscript><p class="wrap">This page needs JavaScript. The ${link(`${BASE}use/`, "Use it page")} has commands you can run instead.</p></noscript>`,
 });
@@ -333,14 +354,14 @@ page("evidence/", {
   title: "Evidence: receipts, decisions and measurements for Osuwon",
   description: "Paid calls with their receipt hashes, every decision the node made about our miners, the questions we contributed, and measured running costs.",
   body: `${head("Evidence", "What the network recorded about these miners, good and bad, and where each figure comes from. Our own test cases and contracts were drafted with AI.")}
-<nav class="wrap onpage" aria-label="On this page"><a href="#receipts">Receipts</a><a href="#decisions">Node decisions</a><a href="#cve">The CVE rejections</a><a href="#mailguard">The Mailguard rejection</a><a href="#pool">Test questions</a><a href="#uptime">Uptime</a><a href="#cost">Running cost</a></nav>
+<div data-pagetabs><nav class="wrap onpage" aria-label="On this page"><a href="#receipts">Receipts</a><a href="#decisions">Node decisions</a><a href="#cve">The CVE rejections</a><a href="#mailguard">The Mailguard rejection</a><a href="#pool">Test questions</a><a href="#uptime">Uptime</a><a href="#cost">Running cost</a></nav>
 ${section("Paid calls to our miners", `<p>From 22 to 24 December we asked ${word(ownMiners)} of our miners, each live at the time, through the Telegraph MCP, paying in test USDC. The hashes are the ones the node returned with each answer. We found no public page on the node that looks a receipt up by its hash.</p>${table(["Call", "Miner", "Asked", "Answer", "Fields the node read", "Cost", "Epoch", "receipt_hash", "signal_hash"], receipts, { cls: "receipts" })}<p>Call X2 lost the phone number's country code. That was a fault in Extract, fixed the same day; the call is shown as it happened. ${link(blob("MCP_EVIDENCE.md"), "All paid probes, including those of other miners")}</p>`, "receipts")}
 ${section("What the node decided", `<p>Every decision we have on record up to 24 December. Times are UTC. The ${link(`${BASE}miners/`, "Miners page")} reads the current status.</p>${table(["When", "Miner", "Decision", "Reason"], DECISIONS.map(([w, m, d, r]) => [w, m, `<span class="status s-${d === "Accepted" ? "active" : "rejected"}">${d}</span>`, r]))}<p>${link(blob("evidence/diagnosis-6718-6665.md"), "Diagnosis of the first rejections")}, ${link(blob("evidence/yaml-schema-rule.md"), "the new schema rule")}</p>`, "decisions")}
 ${section("The CVE rejections", `<p>The CVE miner has been rejected on its answers three times. After the second, on 22 December, we compared each score with the NVD, the CVE.org record and CISA. Wherever they give a version 3 score, it is the same as ours.</p>${table(["CVE", "NVD, version 3.1", "The CVE's own assigner", "CISA", "NVD, old version 2", "Osuwon"], cveRows)}<p>Another miner, number 6723, was tested about a minute after ours and passed 2 of 3, which was enough. When we asked it about the same three CVEs the next day, it gave the same scores as ours. The node does not say which reference it used, so we cannot say why ours matched only one. Our best guess is that some reference entries hold a different figure, such as the old version 2 score. That is a guess. The third rejection came later the same day with the same result, 1 of 2 matched. We have parked the miner there and will not resubmit it. ${link(blob("evidence/cve-6665-attempt3.md"), "The full comparison")}</p>`, "cve")}
 ${section("The Mailguard rejection", `<p>Mailguard was rejected on 24 December. It answered two of three graded questions and none scored high enough. The node does not publish the questions, and our log keeps none, so the cause is not established.</p><p>One call from the node was refused by our own code, which accepts only real DNS record types. Our likely explanation, held with only moderate confidence: that question named an email word such as SPF or DMARC as the record type, and our sentence speaks about protection against forged mail when the question is whether the lookup succeeded. Our code has since been changed to accept both words and to say first whether the lookup succeeded. Nothing has been resubmitted, so the rejection stands.</p><p>${link(blob("evidence/mailguard-rejection.md"), "What we checked, and what a fix would take")}</p>`, "mailguard")}
 ${section("Test questions we contributed", `<p>${poolTotal} rows across ${states.length} Intents, sent from 20 to 22 December from one wallet. The CVE count includes 3 descriptions of truth sources. Counted from the node on ${stamp(status.pool.read_at)}.</p><p>The questions and answers were drafted with AI. The node does not use a row it holds for review or rejects. Code answers were checked by running the code, and CVE answers by script against NVD and the CISA KEV list. For contracts, extraction and classification, a script checked figures and quoted words against the text. The labels sent with the first 145 question rows do not say they were drafted with AI; the later rows are labelled generated.</p>${poolTable()}<p>${link(`${NODE}/api/evalpool/submissions/mine?submitter=${SUBMITTER}&intent_id=CVE_LOOKUP_CVSS`, "Our CVE rows, straight from the node")}, ${link(blob("evidence/pool.md"), "how the answers were checked")}</p>`, "pool")}
 ${section("Uptime and response time", uptimeSection(), "uptime")}
-${section("Running cost", `<p>Everything runs on Cloudflare's free plan, which allows 10 milliseconds of processor time per request and 10,000 neurons, its unit of AI work, a day.</p><h3>Processor time, in milliseconds</h3>${table(["Miner", "Requests", "Median", "95th percentile", "Longest", "Measured"], [...cpu, ...late], { cls: "nums" })}<p>CVE goes over 10 milliseconds when it looks up an identifier for the first time; repeats took 1 to 4. Extract went over once, and so did the longest requests of Cert and Krona. Covenant, Extract and Classify have been changed since they were timed. ${link(blob("evidence/cpu.md"), "Method and all timings")}, ${link(blob("evidence/phase3.md"), "Threat and URL timings")}, ${link(blob("evidence/cert-krona.md"), "Cert and Krona, every run")}</p><h3>AI work per request, in neurons</h3>${table(["Miner", "Inputs replayed", "Before", "After", "Needed no model"], nrows, { cls: "nums" })}<p>Typical use, estimated by replaying recorded inputs offline before and after rules and a smaller model were put first on 21 December. The “after” figure assumes the larger model is needed for whatever is left. Covenant’s is from before it asked a model about risk: it now takes about 16 to 19 neurons a contract, and 121 for one at the length limit. ${link(blob("evidence/neurons-and-backup.md"), "How the allowance is protected")}</p>`, "cost")}`,
+${section("Running cost", `<p>Everything runs on Cloudflare's free plan, which allows 10 milliseconds of processor time per request and 10,000 neurons, its unit of AI work, a day.</p><h3>Processor time, in milliseconds</h3>${table(["Miner", "Requests", "Median", "95th percentile", "Longest", "Measured"], [...cpu, ...late], { cls: "nums" })}<p>CVE goes over 10 milliseconds when it looks up an identifier for the first time; repeats took 1 to 4. Extract went over once, and so did the longest requests of Cert and Krona. Covenant, Extract and Classify have been changed since they were timed. ${link(blob("evidence/cpu.md"), "Method and all timings")}, ${link(blob("evidence/phase3.md"), "Threat and URL timings")}, ${link(blob("evidence/cert-krona.md"), "Cert and Krona, every run")}</p><h3>AI work per request, in neurons</h3>${table(["Miner", "Inputs replayed", "Before", "After", "Needed no model"], nrows, { cls: "nums" })}<p>Typical use, estimated by replaying recorded inputs offline before and after rules and a smaller model were put first on 21 December. The “after” figure assumes the larger model is needed for whatever is left. Covenant’s is from before it asked a model about risk: it now takes about 16 to 19 neurons a contract, and 121 for one at the length limit. ${link(blob("evidence/neurons-and-backup.md"), "How the allowance is protected")}</p>`, "cost")}</div>`,
 });
 
 // ---------- uptime: the figures built into the page, which the browser then replaces with fresh ones
@@ -357,7 +378,7 @@ const lic = [...parts.filter((p) => p.startsWith("## Used by")), ...parts.filter
 page("sources/", {
   title: "Sources and licences behind Osuwon's answers",
   description: "The data sources and models we considered, whether its terms allow a paid service, and the ones we refused to use.",
-  body: `${head("Sources and licences", "Our reading of each source's terms, including the ones we turned down and the ones we are unsure of. It is an engineering reading, not legal advice.")}<div class="wrap prose"><p>Osuwon's own code is under the ${link(blob("LICENSE"), "MIT licence")}. The data, models and libraries keep their own terms, set out in ${link(blob("LICENSES.md"), "LICENSES.md")}.</p><p class="note">The text below is that file. What the miners use comes first, then everything else we looked at, including for miners we did not build.</p>${markdown(lic, { shift: 0 })}</div>`,
+  body: `${head("Sources and licences", "Our reading of each source's terms, including the ones we turned down and the ones we are unsure of. It is an engineering reading, not legal advice.")}<div class="wrap prose"><p>Osuwon's own code is under the ${link(blob("LICENSE"), "MIT licence")}. The data, models and libraries keep their own terms, set out in ${link(blob("LICENSES.md"), "LICENSES.md")}.</p><p class="note">The text below is that file. What the miners use comes first, then everything else we looked at, including for miners we did not build. Each heading opens.</p>${lic.split(/^(?=## )/m).filter((p) => p.trim()).map((p, i) => { const [, name, rest] = /^## (.*)\r?\n([\s\S]*)$/.exec(p); return `<details class="part"${i ? "" : " open"}><summary><h2>${inline(name)}</h2></summary>${markdown(rest, { shift: 0 })}</details>`; }).join("")}</div>`,
 });
 
 // ---------- use it
@@ -384,7 +405,7 @@ if (REWIND) {
 const dist = new URL("site/dist/", root);
 cpSync(new URL("site/assets/", root), new URL("assets/", dist), { recursive: true });
 mkdirSync(new URL("assets/px/", dist), { recursive: true });
-for (const [name, fill, seed] of [["to-paper", COLOR.paper, 1], ["to-black", COLOR.black, 2], ["to-acid", COLOR.acid, 4]]) writeFileSync(new URL(`assets/px/${name}.svg`, dist), dissolve(fill, seed));
+for (const [name, fill, seed] of [["to-paper", COLOR.paper, 1], ["to-paper-dark", COLOR.night, 1], ["to-black", COLOR.black, 2], ["to-acid", COLOR.acid, 4]]) writeFileSync(new URL(`assets/px/${name}.svg`, dist), dissolve(fill, seed));
 layers(COLOR.black).forEach((svg, i) => writeFileSync(new URL(`assets/px/veil${i + 1}.svg`, dist), svg));
 mkdirSync(new URL("data/", dist), { recursive: true });
 for (const f of ["status.json", "recorded.json"]) writeFileSync(new URL(`data/${f}`, dist), JSON.stringify(json(`site/data/${f}`)));

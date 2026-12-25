@@ -289,3 +289,5 @@ blockquote{margin:0;border-left:3px solid var(--deep);padding-left:.75rem;overfl
 @media (max-width:40rem){.maplink .facts div{grid-template-columns:6.4rem minmax(0,1fr)}}
 
 .slider{width:100%;max-width:40rem;height:2.75rem;accent-color:currentColor;cursor:pointer}
+
+.usedby{list-style:none;padding:0;margin-bottom:clamp(2rem,4vw,3.5rem);display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}.usedby li{background:var(--white);border-top:6px solid var(--black);padding:1rem}.usedby h3{margin:0 0 .4rem}.usedby h3 span{display:block;font-weight:400;font-size:.9rem;color:var(--soft)}.usedby p{margin:.4rem 0 0}.usedby .kind{font-size:.85rem;font-weight:700;color:var(--deep)}

@@ -128,6 +128,7 @@ export const MINERS = [
   {
     key: "mailguard", name: "Mailguard", id: 7090, intent: "EMAIL_SECURITY_GENERAL", ai: false, path: "/mailguard", param: "domain",
     does: "Reads an email domain’s SPF, DMARC and MX records and says what they ask a receiver to do.",
+    turnedDown: "Rejected by the node on 24 December: of three graded questions it answered two, and none scored high enough. It is not part of the network. The service itself still answers direct calls.",
     sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them"]],
     limits: ["DKIM cannot be checked without the sender’s selector.", "SPF includes are not followed.", "What a policy asks is not what every receiver does."],
     checks: { title: "Four domains, and the answers", note: "Our own choice of domains.", head: ["Asked", "Lookup succeeded?", "Why"], row: (r) => [r.params.domain, r.receipt.result.lookup_ok ? "Yes" : "No", r.receipt.result.reason] },
@@ -145,6 +146,19 @@ export const MCP_CALLS = [
   { miner: "osuwon-footing", endpoint: "/footing", method: "GET", payload: { organisation: "Woolworths Group", depth: 2 } },
 ];
 
+/**
+ * Other builders who have used Footing, and exactly how. Each agreed to be named. A paid call through Telegraph and a free
+ * direct call are different things and are never counted together. The record is in MCP_EVIDENCE.md, sections 15 and 17.
+ */
+export const USED_BY = [
+  { name: "AdversarialEval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls",
+    how: "RitaCryptoTips, who builds it, paid for one call from their own account on 24 December, asking about the Yotpo incident. $0.01 in test USDC." },
+  { name: "Truvian", url: "https://github.com/mrnetwork0001/Truvian", by: "MrNetwork", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls",
+    how: "MrNetwork, who builds it, paid for one call on 24 December, asking about Woolworths Group to two steps. $0.01 in test USDC. We have paid for calls to Truvian’s miners too." },
+  { name: "Telegraph Cascade", url: "https://telegraph-cascade.vercel.app", by: "Asuran", kind: "Free, direct: not through Telegraph, no receipt", section: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid",
+    how: "Asks Footing for supplier and customer links on every Woolworths run, at the miner’s public address. We have contributed a change to it, which was merged." },
+];
+
 /** What the node decided about each registration, oldest first. Sources: evidence/registrations.md, diagnosis-6718-6665.md, cve-6665-attempt3.md, yaml-schema-rule.md. */
 export const DECISIONS = [
   ["2026-12-21 07:11", "Extract", "Accepted", "4 of 5 graded questions passed; 3 needed"],
@@ -157,4 +171,12 @@ export const DECISIONS = [
   ["2026-12-22 05:47", "CVE", "Rejected", "Same schema rule. No question was asked"],
   ["2026-12-22 07:47", "Classify", "Accepted", "No graded question: the node recorded its test as inconclusive and made it routable"],
   ["2026-12-22 12:40", "CVE", "Rejected", "1 of 2 graded answers matched the node's reference; 2 needed. This was the file with schemas added"],
+  ["2026-12-23 07:11", "Covenant", "Accepted", "No graded question: the node recorded its test as inconclusive and made it routable"],
+  ["2026-12-23 07:13", "Cert", "Accepted", "1 of 1 graded question passed"],
+  ["2026-12-23 23:25", "Krona", "Accepted", "1 of 1 graded question passed"],
+  ["2026-12-24 02:22", "Footing", "Accepted", "No graded question: the node recorded its test as inconclusive and made it routable"],
+  ["2026-12-24 11:46", "Almanac", "Accepted", "3 of 3 graded questions passed; 2 needed"],
+  ["2026-12-24 19:12", "Registry", "Accepted", "3 of 3 graded questions passed; 2 needed"],
+  ["2026-12-24 19:33", "Mailguard", "Rejected", "2 of 3 questions answered; 0 of 3 graded answers scored high enough; 2 needed"],
+  ["2026-12-24 19:51", "Citation", "Accepted", "5 of 5 graded questions passed; 3 needed"],
 ];

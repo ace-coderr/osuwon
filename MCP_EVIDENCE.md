@@ -598,10 +598,14 @@ call, two faults in `facts.ts`:
 sent to the live miner directly (no paid call), now reads both duties `met`, verdict `Compliant`, risk `high`. How it was tested:
 [evidence/covenant-stress-24dec.md](evidence/covenant-stress-24dec.md). The row above stays as it was answered.
 
-## 15. Independent use of #7039 (not our call)
+## 15. Independent paid calls to #7039 (not our calls)
 
-Everything above is our own use. This one is not: another participant, **RitaCryptoTips**, paid for a call to osuwon-footing (7039)
-from their own Anjoman account and gave us permission to cite it (24 December). Their project: <https://adversarialeval.vercel.app/>.
+The calls we paid for are our own use. The two in this section are not: two other participants each paid for one call to
+osuwon-footing (7039) through Telegraph and gave us permission to cite it.
+
+### RitaCryptoTips (AdversarialEval)
+
+Their project: <https://adversarialeval.vercel.app/>.
 
 | What | As RitaCryptoTips gave it |
 |---|---|
@@ -621,6 +625,28 @@ node; its ledger lists amounts charged per account, not receipts. We do not have
 
 One call by one user. It shows that someone else paid to use the miner, not that anyone relies on it.
 
+### MrNetwork (Truvian)
+
+Their project: <https://github.com/mrnetwork0001/Truvian>.
+
+| What | As MrNetwork gave it |
+|---|---|
+| receipt_hash | `0xab4df53305f67110af55b5482be5f15f4ca68880c2e3aff46f3f52bd877abe3d` |
+| Time | 2026-12-24 12:02 UTC |
+| Call | miner 7039, Woolworths Group at depth 2 |
+
+**What we could check** (25 December):
+
+- Our miner's call log has `GET /footing`, status 200, from the node's address (`13.237.89.59`, client `Go-http-client/1.1`) at
+  **12:02:35.839 UTC**, in the minute given. It is the only node call to Footing in that minute.
+- The log has two more calls from the node a little earlier, at 12:01:48 and 12:01:57. We cannot say whose they were.
+- It is not one of our calls: we made none to Footing around that time.
+
+**What we could not check:** the receipt hash itself, who paid and how much, and what was asked: the log keeps no query string,
+and we found no public receipt lookup on the node. We do not have the answer they received.
+
+We have also paid for calls to MrNetwork's Truvian miners (sections 12 and 16).
+
 ## 16. Almanac once it was live, and another team's price miner (2026-12-24, epoch 267)
 
 Two calls about 17:49 UTC, $0.02 in all, both with `telegraph_ask_miner` calling the miner's own endpoint. Client Claude Code
@@ -635,3 +661,24 @@ Two calls about 17:49 UTC, $0.02 in all, both with `telegraph_ask_miner` calling
   asked: the miner gives no past prices, so it is not the price on the day of the incident. A price move would not by itself
   show what caused it.
 - A1 is our own miner. The figure is a model's forecast for the hour and was not checked against a station reading.
+
+## 17. Direct use by Telegraph Cascade (not through Telegraph, not paid)
+
+This is **not** Telegraph use and **not** paid use: no receipt exists, and none of it is counted as either.
+
+Asuran's **Telegraph Cascade** (<https://telegraph-cascade.vercel.app>, source <https://github.com/zkasuran/telegraph-cascade>) calls
+osuwon-footing at its own public address, `https://osuwon-footing.ace-won.workers.dev/footing`, on every Woolworths run, to read
+supplier and customer links. Asuran gave us permission to cite it on these terms.
+
+**What we could check** (25 December):
+
+- Cascade's code names that address for miner 7039, in `api/_lib/capabilities.js`.
+- Our miner's call log has 484 `GET /footing` calls that identify themselves as `TelegraphCascade/3`, from 24 December 10:21 to
+  25 December 05:01 UTC. A client name can be set by anyone, and the log keeps no query string.
+
+**What passed the other way:**
+
+- Our [pull request #3](https://github.com/zkasuran/telegraph-cascade/pull/3), adding the Bazaarvoice incident to Cascade, was merged
+  on 24 December.
+- We reported that a longer supplier chain used up Cascade's call limit; Asuran's fix,
+  [commit 692b944](https://github.com/zkasuran/telegraph-cascade/commit/692b944e50970f072efa781e52b781f563c4a314), credits the report.

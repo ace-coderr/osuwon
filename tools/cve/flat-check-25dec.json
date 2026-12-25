@@ -1,0 +1,581 @@
+{
+ "read_at": "2026-12-25T14:54:56.437Z",
+ "rows": [
+  {
+   "id": "CVE-2021-44228",
+   "status": 200,
+   "score": 10,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 822,
+   "repeat_ms": 228,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 10,
+    "own_version": "3.1",
+    "all_v3": [
+     10
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2024-3094",
+   "status": 200,
+   "score": 10,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 250,
+   "repeat_ms": 205,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Modified",
+    "own": 10,
+    "own_version": "3.1",
+    "all_v3": [
+     10
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2014-0160",
+   "status": 200,
+   "score": 7.5,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 262,
+   "repeat_ms": 250,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 7.5,
+    "own_version": "3.1",
+    "all_v3": [
+     7.5
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2017-0144",
+   "status": 200,
+   "score": 8.8,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 371,
+   "repeat_ms": 189,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 8.8,
+    "own_version": "3.1",
+    "all_v3": [
+     8.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2023-4863",
+   "status": 200,
+   "score": 8.8,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 324,
+   "repeat_ms": 247,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 8.8,
+    "own_version": "3.1",
+    "all_v3": [
+     8.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2021-3156",
+   "status": 200,
+   "score": 7.8,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 296,
+   "repeat_ms": 167,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 7.8,
+    "own_version": "3.1",
+    "all_v3": [
+     7.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2019-0708",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 381,
+   "repeat_ms": 210,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2016-2183",
+   "status": 200,
+   "score": 7.5,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 236,
+   "repeat_ms": 247,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Modified",
+    "own": 7.5,
+    "own_version": "3.1",
+    "all_v3": [
+     7.5
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2024-6387",
+   "status": 200,
+   "score": 8.1,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 250,
+   "repeat_ms": 191,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 8.1,
+    "own_version": "3.1",
+    "all_v3": [
+     8.1
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2023-44487",
+   "status": 200,
+   "score": 7.5,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 251,
+   "repeat_ms": 201,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 7.5,
+    "own_version": "3.1",
+    "all_v3": [
+     7.5
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2023-38545",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 223,
+   "repeat_ms": 195,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Modified",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8,
+     8.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2022-42889",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 277,
+   "repeat_ms": 207,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Modified",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2022-3602",
+   "status": 200,
+   "score": 7.5,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 225,
+   "repeat_ms": 191,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Modified",
+    "own": 7.5,
+    "own_version": "3.1",
+    "all_v3": [
+     7.5
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2021-45046",
+   "status": 200,
+   "score": 9,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 258,
+   "repeat_ms": 186,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 9,
+    "own_version": "3.1",
+    "all_v3": [
+     9
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2021-4034",
+   "status": 200,
+   "score": 7.8,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 207,
+   "repeat_ms": 201,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 7.8,
+    "own_version": "3.1",
+    "all_v3": [
+     7.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2014-6271",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 229,
+   "repeat_ms": 230,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2023-34362",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 208,
+   "repeat_ms": 212,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2022-22965",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 230,
+   "repeat_ms": 248,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2022-0847",
+   "status": 200,
+   "score": 7.8,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 224,
+   "repeat_ms": 182,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 7.8,
+    "own_version": "3.1",
+    "all_v3": [
+     7.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2020-1472",
+   "status": 200,
+   "score": 10,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 224,
+   "repeat_ms": 227,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 10,
+    "own_version": "3.1",
+    "all_v3": [
+     5.5,
+     10
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2018-7600",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 251,
+   "repeat_ms": 189,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 9.8,
+    "own_version": "3.1",
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "cve-2021-34527",
+   "status": 200,
+   "score": 8.8,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 223,
+   "repeat_ms": 202,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 8.8,
+    "own_version": "3.1",
+    "all_v3": [
+     8.8
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2008-4250",
+   "status": 200,
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "version": "CVSS v3.1 from CISA-ADP, in the NVD record",
+   "first_ms": 234,
+   "repeat_ms": 187,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": null,
+    "own_version": null,
+    "all_v3": [
+     9.8
+    ]
+   },
+   "verdict": "no NVD v3; equals another publisher's v3"
+  },
+  {
+   "id": "CVE-2002-0392",
+   "status": 200,
+   "score": null,
+   "severity": null,
+   "version": null,
+   "first_ms": 218,
+   "repeat_ms": 203,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Modified",
+    "own": null,
+    "own_version": null,
+    "all_v3": []
+   },
+   "verdict": "null, NVD has no v3"
+  },
+  {
+   "id": "CVE-1999-1056",
+   "status": 200,
+   "score": null,
+   "severity": null,
+   "version": null,
+   "first_ms": 234,
+   "repeat_ms": 188,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Rejected",
+    "own": null,
+    "own_version": null,
+    "all_v3": []
+   },
+   "verdict": "null, NVD has no v3"
+  },
+  {
+   "id": "CVE-2026-157853",
+   "status": 200,
+   "score": null,
+   "severity": null,
+   "version": null,
+   "first_ms": 246,
+   "repeat_ms": 192,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Received",
+    "own": null,
+    "own_version": null,
+    "all_v3": []
+   },
+   "verdict": "null, NVD has no v3"
+  },
+  {
+   "id": "CVE-2026-154865",
+   "status": 200,
+   "score": null,
+   "severity": null,
+   "version": null,
+   "first_ms": 208,
+   "repeat_ms": 204,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Awaiting Analysis",
+    "own": null,
+    "own_version": null,
+    "all_v3": []
+   },
+   "verdict": "null, NVD has no v3"
+  },
+  {
+   "id": "CVE-2016-5195",
+   "status": 200,
+   "score": 7,
+   "severity": "HIGH",
+   "version": "CVSS v3.1 from NVD",
+   "first_ms": 230,
+   "repeat_ms": 210,
+   "cached_first": true,
+   "problems": [],
+   "nvd": {
+    "status": "Analyzed",
+    "own": 7,
+    "own_version": "3.1",
+    "all_v3": [
+     7
+    ]
+   },
+   "verdict": "equals NVD"
+  },
+  {
+   "id": "CVE-2099-12345",
+   "status": 200,
+   "score": null,
+   "severity": null,
+   "version": null,
+   "first_ms": 648,
+   "repeat_ms": 1332,
+   "cached_first": false,
+   "problems": [],
+   "nvd": "no record",
+   "verdict": "null, no record"
+  },
+  {
+   "id": "CVE-24-1",
+   "status": 400,
+   "first_ms": 188,
+   "repeat_ms": 563,
+   "cached_first": false,
+   "problems": [],
+   "verdict": "refused, as it should be"
+  }
+ ]
+}

@@ -4,9 +4,10 @@ slug: osuwon-cve
 protocol: generic
 name: Osuwon CVE (CVSS score with sources)
 description: >-
-  Looks up one CVE identifier. Returns the published CVSS base score and severity, description, publish date and
-  references from the NVD record and the GitHub Security Advisory, with CISA known-exploited status, FIRST EPSS
-  and a note where sources disagree. This product uses the NVD API but is not endorsed or certified by the NVD.
+  Looks up one CVE identifier. Returns its CVSS v3 base score and severity, description, publish date and references
+  from the NVD record and the GitHub Security Advisory, with one sentence saying the score and who set it. Where
+  there is no v3 score, the score is null and the sentence says why. This product uses the NVD API but is not
+  endorsed or certified by the NVD.
 base_url: https://osuwon-cve.ace-won.workers.dev
 docs:
   repository: https://github.com/ace-coderr/osuwon
@@ -28,57 +29,35 @@ input_schema:
 output_schema:
   type: object
   required:
-    - miner
-    - version
-    - intent
-    - result
+    - cve_id
+    - cvss_score
+    - severity
+    - description
+    - published
+    - references
+    - answer
+    - sources
     - limits
     - sha256
   properties:
-    miner:
-      type: string
-    version:
-      type: string
-    intent:
-      type: string
-    inputs:
-      type: object
+    cve_id: {type: string}
+    cvss_score: {type: [number, 'null'], minimum: 0, maximum: 10}
+    severity: {type: [string, 'null'], enum: [NONE, LOW, MEDIUM, HIGH, CRITICAL, null]}
+    cvss_version: {type: [string, 'null']}
+    description: {type: [string, 'null']}
+    published: {type: [string, 'null']}
+    references: {type: array, items: {type: string}}
+    answer: {type: string}
     sources:
       type: array
       items:
         type: object
         required: [name, licence]
         properties: {name: {type: string}, url: {type: string}, version: {type: string}, date: {type: string}, licence: {type: string}, note: {type: string}}
-    method:
-      type: string
-    result:
-      type: object
-      required:
-        - cve_id
-        - cvss_score
-        - severity
-        - description
-        - published
-        - references
-      properties:
-        cve_id: {type: string}
-        cvss_score: {type: [number, 'null'], minimum: 0, maximum: 10}
-        severity: {type: [string, 'null'], enum: [NONE, LOW, MEDIUM, HIGH, CRITICAL, null]}
-        cvss_version: {type: [string, 'null']}
-        cvss_vector: {type: [string, 'null']}
-        score_source: {type: [string, 'null']}
-        description: {type: [string, 'null']}
-        published: {type: [string, 'null']}
-        references: {type: array, items: {type: string}}
-        kev: {type: object, required: [listed], properties: {listed: {type: [boolean, 'null']}, date_added: {type: string}, due_date: {type: string}, required_action: {type: string}, checked_against: {type: string}}}
-        epss: {type: [object, 'null'], properties: {probability_30_days: {type: number}, percentile: {type: number}, date: {type: string}}}
-        note: {type: string}
     limits:
       type: array
       items:
         type: string
-    generated_at:
-      type: string
     sha256:
       type: string
 limitations:
@@ -88,12 +67,12 @@ limitations:
     value_num: 60
     window_seconds: 60
 endpoints:
-  - path: /cve
-    external_path: /cve
+  - path: /cve/score
+    external_path: /cve/score
     method: GET
     description: >-
-      CVSS base score, severity, description, publish date, references, exploitation status and EPSS for a CVE
-      identifier such as CVE-2021-44228.
+      The CVSS v3 base score, severity, description, publish date and references for a CVE identifier such as
+      CVE-2021-44228.
     intents: [CVE_LOOKUP_CVSS]
     params:
       query:
@@ -104,19 +83,14 @@ endpoints:
             description: "One CVE identifier in the form CVE-YYYY-NNNN, for example CVE-2024-3094."
 semantics:
   signal_mapping:
-    label_field: result.severity
-    reason_field: result.note
+    label_field: severity
+    reason_field: answer
   supported_intents:
     - CVE_LOOKUP_CVSS
 intent_mapping:
   CVE_LOOKUP_CVSS:
-    endpoint: /cve
+    endpoint: /cve/score
     input:
       cve_id: { from: cve_id, how: "The CVE identifier only, upper case." }
     output:
-      cve_id: { path: result.cve_id }
-      cvss_score: { path: result.cvss_score }
-      severity: { path: result.severity }
-      description: { path: result.description }
-      published: { path: result.published }
-      references: { path: result.references }
+      cvss_score: { path: cvss_score }

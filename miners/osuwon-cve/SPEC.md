@@ -17,8 +17,13 @@ supporting facts (exploitation status, likelihood, disagreement) with their sour
 
 Other OSV databases are not used: some carry non-commercial or share-alike terms. No language model.
 
+## Two layouts
+`GET /cve` is the full answer, which the site uses; the table below is its layout. `GET /cve/score` (25 December 2026, the one `miner.yaml` names) is the same
+lookup laid out flat: `cve_id`, `cvss_score`, `severity`, `cvss_version` in words, `description`, `published`, `references`, `answer` (one sentence), `sources`,
+`limits`, `sha256`. There the CVSS v3 score is the only number: a v4.0 or v2.0 score gives `null` and the sentence says why.
+
 ## Answer fields
-| Intent field | Path |
+| Intent field | Path on `/cve` |
 |---|---|
 | `cve_id` | `result.cve_id` |
 | `cvss_score` | `result.cvss_score` |

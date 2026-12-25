@@ -33,7 +33,9 @@ export async function askedCve(request: Request): Promise<string | null> {
 /** The score we sent, read from our own envelope. */
 export async function answeredScore(response: Response): Promise<number | null> {
   try {
-    const score = ((await response.json()) as { result?: { cvss_score?: unknown } })?.result?.cvss_score;
+    // /cve has the score under `result`, /cve/score at the top.
+    const body = (await response.json()) as { cvss_score?: unknown; result?: { cvss_score?: unknown } };
+    const score = body?.result ? body.result.cvss_score : body?.cvss_score;
     return typeof score === "number" && Number.isFinite(score) ? score : null;
   } catch {
     return null;

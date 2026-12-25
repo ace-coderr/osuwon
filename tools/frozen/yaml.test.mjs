@@ -1,5 +1,6 @@
 // A registered miner.yaml is pinned: the node holds its hash at the file's public address, so no byte of it may change.
-// Fix behaviour in code instead. These hashes are the ones the node held on 24 December 2026.
+// Fix behaviour in code instead. These hashes are the ones the node held on 24 December 2026, but for CVE:
+// its file changed on 25 December to the flat /cve/score answer, and this is the hash to give updateMiner.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -11,7 +12,7 @@ const REGISTERED = {
   "osuwon-citation": [7118, "865ba88a33226b87ab7a38c7694d515af0652b508a40b5583914b102b3f47927"],
   "osuwon-classify": [6717, "da47c858ff208945ee1b6732c8f7c741c8c55cc2458e8c7f6877d6be152543fe"],
   "osuwon-covenant": [6718, "c886701f946ebe202e04cd4a76eb0f496ab3b4029e9a668251e11c5f428e2ffa"],
-  "osuwon-cve": [6665, "cb99bd08632a54818232dce868c5ebefe53f9ddef31751d81a28df2de9b7831a"],
+  "osuwon-cve": [6665, "3dc47e9609ee10b616bffc1bc2be53eef9d2ff21c3a67cfedf4e8a4612462f1b"],
   "osuwon-extract": [6716, "0947719373539d85c2b7d1171cfaab932dc9181891ffaee45ac2032340e43a35"],
   "osuwon-footing": [7039, "9d3f01531a11e5655c38dcb04d4a83743fc0aaa04167340fec7dc48de91b9270"],
   "osuwon-krona": [6897, "466d691420398ccdda1ef78e2bc984104c63c6fb45464939d250e4d210f4a130"],

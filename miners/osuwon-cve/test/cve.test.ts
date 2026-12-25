@@ -5,7 +5,8 @@ import miner from "../src/index.ts";
 import { cveId, cvss3BaseScore, disagreements, kevDates, pickRating } from "../src/logic.ts";
 import { ghsaAlias, slimNvd, type KvStore } from "../src/nvd.ts";
 import { KEV } from "../src/kev-snapshot.ts";
-import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
+import { canonicalJson, sha256Hex, verifyEnvelope } from "../../../packages/core/src/receipt.ts";
+import { flatten, NOTE_REJECTED } from "../src/flat.ts";
 
 // Fixtures are trimmed copies of real NVD and GitHub Advisory records fetched on 2026-12-20.
 const fixture = (name: string) => readFileSync(new URL(`fixtures/${name}`, import.meta.url), "utf8");
@@ -262,4 +263,54 @@ test("the call log keeps time, address, path, CVE id, our score and status, and 
   const mod = (await import("../src/index.ts")).default;
   assert.equal((await mod.fetch(new Request("https://m.test/cve?cve_id=CVE-2014-0160"), { ...upstream().env, CVE_LOG: broken } as any)).status, 200);
   assert.equal((await mod.fetch(new Request("https://m.test/cve?cve_id=CVE-2014-0160"), upstream().env as any)).status, 200);
+});
+
+// ---------- the flat answer
+// Sentences are checked by their parts: whole ones can repeat the wording of rows in the private pool.
+const says = (answer: string, ...parts: string[]) => assert.deepEqual(parts.filter((p) => !answer.includes(p)), []);
+const flat = async (query: string, down: Down = {}) => {
+  const res = await miner.fetch(new Request(`https://m.test/cve/score?${query}`), upstream(down).env);
+  return { status: res.status, body: (await res.json()) as any };
+};
+/** Every number anywhere in an answer, with where it is. */
+const numbers = (v: unknown, at = ""): string[] => typeof v === "number" ? [at] : v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => numbers(x, at ? `${at}.${k}` : k)) : [];
+
+test("/cve/score is flat, its only number is the v3 score, and its hash is its own", async () => {
+  const { status, body } = await flat("cve_id=cve-2021-44228");
+  assert.equal(status, 200);
+  assert.deepEqual(Object.keys(body), ["cve_id", "cvss_score", "severity", "cvss_version", "description", "published", "references", "answer", "sources", "limits", "sha256"]);
+  assert.deepEqual([body.cve_id, body.cvss_score, body.severity, body.cvss_version], ["CVE-2021-44228", 10, "CRITICAL", "CVSS v3.1 from NVD"]);
+  says(body.answer, "CVE-2021-44228", "CVSS v3.1", "10.0 (CRITICAL)", "from NVD.");
+  assert.deepEqual(numbers(body), ["cvss_score"]);
+  assert.ok(!/EPSS|chance/i.test(JSON.stringify(body)));
+  const { sha256, ...rest } = body;
+  assert.equal(await sha256Hex(canonicalJson(rest)), sha256);
+});
+
+test("/cve/score says why there is no v3 score", async () => {
+  const unknown = await flat("cve_id=CVE-2099-99999");
+  assert.deepEqual([unknown.status, unknown.body.cvss_score, unknown.body.severity, unknown.body.cvss_version], [200, null, null, null]);
+  says(unknown.body.answer, "CVE-2099-99999", "no CVSS v3", "no record");
+  assert.deepEqual(numbers(unknown.body), []);
+
+  const down = await flat("cve_id=CVE-2014-0160", { nvd: "throw", osv: true });
+  assert.equal(down.status, 503);
+
+  const full = { sources: [{ name: "NVD CVE API 2.0", licence: "x" }], limits: [], result: { cve_id: "CVE-2000-0001", cvss_score: 7.5, severity: "HIGH", cvss_version: "2.0", score_source: "NVD", description: "d", published: "2000-01-01", references: [], note: "No CVSS 3.1 score is published; this is CVSS 2.0." } };
+  const old = await flatten(full);
+  assert.deepEqual([old.cvss_score, old.severity, old.cvss_version], [null, null, null]);
+  says(old.answer, "no CVSS v3", "CVSS v2.0", "different scale");
+  const adp = await flatten({ ...full, result: { ...full.result, cvss_version: "3.1", score_source: "NVD record, supplied by 134c704f-9b21-4f2e-91b3-4a467353bcc0", note: "" } });
+  says(adp.answer, "7.5 (HIGH)", "CISA-ADP, in the NVD record");
+  const rejected = await flatten({ ...full, result: { ...full.result, cvss_score: null, severity: null, cvss_version: null, note: NOTE_REJECTED } });
+  says(rejected.answer, "no CVSS v3", "as rejected");
+});
+
+test("/cve/score refuses what /cve refuses, and /cve is as before", async () => {
+  const bad = await flat("cve_id=not-a-cve");
+  assert.equal(bad.status, 400);
+  assert.match(bad.body.error.message, /CVE identifier/);
+  const { body } = await ask("CVE-2024-3094");
+  assert.equal(body.result.cvss_score, 10);
+  assert.ok(body.result.epss);
 });

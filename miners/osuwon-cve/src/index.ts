@@ -8,6 +8,7 @@ import { cveId, disagreements, ghsaRating, kevDates, nvdRatings, osvRating, pick
 import { FRESH_MS, fromCache, readAnswer, SHORT_MS, writeAnswer } from "./cache.ts";
 import { ghsaAlias, slimNvd, type KvStore } from "./nvd.ts";
 import { answeredScore, askedCve, recordCveCall } from "./calllog.ts";
+import { flatten, NOTE_NO_RECORD, NOTE_REJECTED } from "./flat.ts";
 import type { Db } from "../../../packages/core/src/budget.ts";
 
 export interface Env {
@@ -144,7 +145,7 @@ export const miner = createMiner<Env>({
     if (advisory) sources.push({ name: `GitHub Security Advisory ${advisory.id} (via OSV)`, url: `https://github.com/advisories/${advisory.id}`, date: advisory.modified, licence: "CC-BY-4.0" });
 
     notes.push(...disagreements(ratings, chosen));
-    if (cve?.vulnStatus === "Rejected") notes.push("NVD marks this CVE as rejected.");
+    if (cve?.vulnStatus === "Rejected") notes.push(NOTE_REJECTED);
     if (chosen && chosen.version !== "3.1") notes.push(`No CVSS 3.1 score is published; this is CVSS ${chosen.version}.`);
     if (kev.listed === true) notes.push(`Listed by CISA as exploited in the wild since ${kev.date_added}.`);
     if (epss) notes.push(`EPSS estimates a ${(Number(epss.probability_30_days) * 100).toFixed(1)}% chance of exploitation activity in the next 30 days.`);
@@ -161,7 +162,7 @@ export const miner = createMiner<Env>({
     ].slice(0, 8);
 
     const unknown = nvd && !cve && !advisory;
-    if (cve === null && nvd) notes.push("NVD has no record of this CVE identifier.");
+    if (cve === null && nvd) notes.push(NOTE_NO_RECORD);
     else if (!chosen) notes.push("No source has published a CVSS score for this CVE yet.");
 
     const answer = {
@@ -190,19 +191,30 @@ export const miner = createMiner<Env>({
   },
 });
 
+/** /cve/score is the same lookup as /cve, with the same limits and errors, laid out flat. */
+async function served(request: Request, env: Env, ctx?: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
+  const url = new URL(request.url);
+  if (url.pathname !== "/cve/score") return miner.fetch(request, env, ctx);
+  url.pathname = "/cve";
+  const response = await miner.fetch(new Request(url, request), env, ctx);
+  if (response.status !== 200) return response;
+  return new Response(JSON.stringify(await flatten((await response.json()) as Parameters<typeof flatten>[0])), { status: 200, headers: response.headers });
+}
+
 /** The miner, with each request written to the call log (time, address, path, CVE id, our score, status) and nothing else. */
 export default {
   async fetch(request: Request, env: Env, ctx?: { waitUntil(work: Promise<unknown>): void }): Promise<Response> {
-    if (!env.CVE_LOG) return miner.fetch(request, env, ctx);
+    if (!env.CVE_LOG) return served(request, env, ctx);
     const { pathname } = new URL(request.url);
-    const path = pathname === "/cve" || pathname === "/health" ? pathname : "other";
+    const lookup = pathname === "/cve" || pathname === "/cve/score";
+    const path = lookup || pathname === "/health" ? pathname : "other";
     // The body can be read once, so the miner gets the request and the log reads a copy.
-    const copy = path === "/cve" ? request.clone() : null;
-    const response = await miner.fetch(request, env, ctx);
+    const copy = lookup ? request.clone() : null;
+    const response = await served(request, env, ctx);
     const db = env.CVE_LOG;
     const write = (async () => {
       const cve_id = copy ? await askedCve(copy) : null;
-      const score = path === "/cve" && response.status === 200 ? await answeredScore(response.clone()) : null;
+      const score = lookup && response.status === 200 ? await answeredScore(response.clone()) : null;
       await recordCveCall(db, { ip: request.headers.get("cf-connecting-ip") ?? "unknown", path, cve_id, score, status: response.status });
     })().catch(() => {});
     if (ctx) ctx.waitUntil(write);

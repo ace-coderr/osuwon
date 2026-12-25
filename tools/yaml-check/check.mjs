@@ -82,7 +82,8 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["osuw
     const inputs = schema.request.params.map((p) => p.name);
     for (const [param, spec] of Object.entries(map.input)) {
       if (!params[param]) problems.push(`${intent}: input ${param} is not a declared param`);
-      if (!inputs.includes(spec.from)) problems.push(`${intent}: ${spec.from} is not an intent input`);
+      // Some Intents now declare no inputs at all (CVE_LOOKUP_CVSS, read 2026-12-25); there is then nothing to check the name against.
+      if (inputs.length && !inputs.includes(spec.from)) problems.push(`${intent}: ${spec.from} is not an intent input`);
     }
     const fields = schema.response.fields.map((f) => f.name);
     for (const f of fields) if (!map.output[f]) problems.push(`${intent}: response field ${f} is not mapped`);

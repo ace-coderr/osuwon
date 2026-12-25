@@ -1,0 +1,25 @@
+{
+  "about": "20 question-style requests for Citation, written and committed on 25 December 2026 before its code was changed. A topic case passes if the words searched are the topic alone and at least three papers come back. A title case passes if the first paper listed has that title, from one of those years.",
+  "cases": [
+    { "id": "t01", "query": "Which studies have looked at microplastics in drinking water?", "topic": ["microplastics in drinking water"] },
+    { "id": "t02", "query": "Is there any research on graph neural networks for traffic forecasting?", "topic": ["graph neural networks for traffic forecasting"] },
+    { "id": "t03", "query": "What does the literature say about sleep and memory consolidation?", "topic": ["sleep and memory consolidation"] },
+    { "id": "t04", "query": "Are there papers on federated learning for medical imaging?", "topic": ["federated learning for medical imaging"] },
+    { "id": "t05", "query": "Can you recommend some articles about urban heat islands?", "topic": ["urban heat islands"] },
+    { "id": "t06", "query": "What has been published on CRISPR off-target effects since 2022?", "topic": ["CRISPR off-target effects"], "from_year": 2022 },
+    { "id": "t07", "query": "Who has studied the gut microbiome and depression?", "topic": ["the gut microbiome and depression", "gut microbiome and depression"] },
+    { "id": "t08", "query": "What is the latest research on perovskite solar cell stability?", "topic": ["perovskite solar cell stability"] },
+    { "id": "t09", "query": "Could you list a few papers that examine remote work and productivity?", "topic": ["remote work and productivity"] },
+    { "id": "t10", "query": "I'm looking for research about coral bleaching and ocean warming.", "topic": ["coral bleaching and ocean warming"] },
+    { "id": "t11", "query": "What are some good papers on reinforcement learning for robot locomotion?", "topic": ["reinforcement learning for robot locomotion"] },
+    { "id": "t12", "query": "What papers discuss diffusion models for molecule generation?", "topic": ["diffusion models for molecule generation"] },
+    { "id": "q01", "query": "Why Most Published Research Findings Are False", "title": "Why Most Published Research Findings Are False", "years": [2005] },
+    { "id": "q02", "query": "What Is It Like to Be a Bat?", "title": "What Is It Like to Be a Bat?", "years": [1974] },
+    { "id": "q03", "query": "Is Justified True Belief Knowledge?", "title": "Is Justified True Belief Knowledge?", "years": [1963] },
+    { "id": "q04", "query": "Does the Stock Market Overreact?", "title": "Does the Stock Market Overreact?", "years": [1985] },
+    { "id": "w01", "query": "Who wrote Long Short-Term Memory?", "title": "Long Short-Term Memory", "years": [1997] },
+    { "id": "w02", "query": "Who are the authors of Deep Residual Learning for Image Recognition?", "title": "Deep Residual Learning for Image Recognition", "years": [2015, 2016] },
+    { "id": "w03", "query": "When was \"Adam: A Method for Stochastic Optimization\" published?", "title": "Adam: A Method for Stochastic Optimization", "years": [2014] },
+    { "id": "w04", "query": "Can you find the paper Gradient-based learning applied to document recognition?", "title": "Gradient-based learning applied to document recognition", "years": [1998] }
+  ]
+}

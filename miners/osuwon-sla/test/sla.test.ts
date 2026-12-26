@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { read } from "../src/index.ts";
-import { downtime, githubStretches, serviceFrom, spanFrom } from "../src/logic.ts";
+import { downtime, githubStretches, leftOut, serviceFrom, spanFrom, touches } from "../src/logic.ts";
 
 const now = Date.parse("2026-12-26T12:00:00Z");
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -71,4 +71,33 @@ test("a period older than the record, and a service not covered, get no figure",
   assert.equal(old.uptime_pct, null);
   assert.match(old.answer, /begins on 2025-01-01/);
   assert.equal((await ask("AWS", "last 30 days")).uptime_pct, null);
+});
+
+test("more services and their parts are read, and ones whose terms forbid it are named with why", () => {
+  const asked = ["Dropbox", "Dropbox API", "Zoom Meetings", "Zoom Phone", "Jira Software", "Confluence", "Gmail", "Google Workspace", "Google Maps Platform", "Geocoding API", "Did Dropbox meet its SLA?", "Did GitHub meet its SLA?"];
+  assert.deepEqual(asked.map((t) => serviceFrom(t)?.label), ["Dropbox", "Dropbox API", "Zoom Meetings", "Zoom Phone", "Jira", "Confluence", "Gmail", "Google Workspace", "Google Maps Platform", "Google Maps Platform Geocoding API", "Dropbox", "GitHub"]);
+  assert.deepEqual(["Is Zoom meeting its SLA?", "Did Google Meet meet its target?", "google meet", "Zoom meetings"].map((t) => serviceFrom(t)?.label), ["Zoom", "Google Meet", "Google Meet", "Zoom Meetings"]);
+  assert.equal(serviceFrom("Did Google meet its SLA?"), null);
+  assert.deepEqual(["Was Confluence available last month", "Zoom uptime in November 2026", "GitHub over the past 30 days"].map((t) => serviceFrom(t)?.label), ["Confluence", "Zoom", "GitHub"]);
+  for (const text of ["Jira Service Management", "Dropbox Sign", "OpenAI API", "AWS S3", "Discord", "Cloudflare", "Microsoft Teams", "Oracle Cloud SQL"]) assert.equal(serviceFrom(text), null, text);
+  assert.match(leftOut("OpenAI API")!, /forbid/);
+  assert.equal(leftOut("Gmail"), null);
+});
+
+test("a product given in regions is charged for an outage in any of them, and ChromeOS is not Workspace", () => {
+  const update = (name: string, status: string, hour: number) => ({ created_at: `2026-12-10T${hour}:00:00Z`, affected_components: [{ name, new_status: status }] });
+  const zoom = read("zoom", { incidents: [{ id: "a", created_at: "2026-12-10T10:00:00Z", resolved_at: "2026-12-10T12:00:00Z", incident_updates: [update("Zoom Phone - APAC - Calling", "major_outage", 10), update("Zoom Phone - APAC - Calling", "operational", 12)] }] }, now);
+  const stretch = zoom.incidents.filter((i) => i.counted);
+  assert.equal(stretch.length, 1);
+  assert.deepEqual([touches(stretch[0]!.parts, "Zoom Phone"), touches(stretch[0]!.parts, "Zoom Meetings"), touches(stretch[0]!.parts, null)], [true, false, true]);
+  const google = read("workspace", [{ begin: "2026-12-10T10:00:00Z", end: "2026-12-10T11:00:00Z", status_impact: "SERVICE_OUTAGE", affected_products: [{ title: "ChromeOS" }] }], now);
+  assert.equal(google.incidents[0]!.counted, false);
+});
+
+test("a service with no published figure of its own gets its uptime and no verdict", async () => {
+  const list = { incidents: [{ id: "old", created_at: "2026-01-01T00:00:00Z", resolved_at: "2026-01-01T01:00:00Z", impact: "minor", components: [], incident_updates: [] }] };
+  const res = await worker.fetch(new Request("https://m.test/sla?service=Dropbox&period=last+30+days", { headers: { "cf-connecting-ip": "10.9.0.1" } }), { FETCHER: async () => new Response(JSON.stringify(list)) } as any);
+  const body = (await res.json()) as any;
+  assert.deepEqual([res.status, body.uptime_pct, body.sla_target_pct, body.compliant], [200, 100, null, null]);
+  assert.match(body.answer, /Dropbox had 100% uptime .* by Dropbox's own status record.*not judged/);
 });

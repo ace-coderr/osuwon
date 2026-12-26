@@ -1,0 +1,209 @@
+{
+ "name": "sla",
+ "set": "sla-4",
+ "at": "2026-12-26T19:12:08Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "sm01",
+   "ask": {
+    "service": "Dropbox",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4135
+  },
+  {
+   "id": "sm02",
+   "ask": {
+    "service": "Dropbox API",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 706
+  },
+  {
+   "id": "sm03",
+   "ask": {
+    "service": "Zoom Meetings",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4073
+  },
+  {
+   "id": "sm04",
+   "ask": {
+    "service": "Zoom Phone",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 701
+  },
+  {
+   "id": "sm05",
+   "ask": {
+    "service": "Zoom",
+    "period": "last 7 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 308
+  },
+  {
+   "id": "sm06",
+   "ask": {
+    "service": "Jira",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5055
+  },
+  {
+   "id": "sm07",
+   "ask": {
+    "service": "Jira Software",
+    "period": "November 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 783
+  },
+  {
+   "id": "sm08",
+   "ask": {
+    "service": "Confluence",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1631
+  },
+  {
+   "id": "sm09",
+   "ask": {
+    "service": "Gmail",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 781
+  },
+  {
+   "id": "sm10",
+   "ask": {
+    "service": "Google Drive",
+    "period": "last calendar month"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 473
+  },
+  {
+   "id": "sm11",
+   "ask": {
+    "service": "Google Meet",
+    "period": "since 2026-10-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 429
+  },
+  {
+   "id": "sm12",
+   "ask": {
+    "service": "Google Workspace",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 465
+  },
+  {
+   "id": "sm13",
+   "ask": {
+    "service": "Google Calendar",
+    "period": "Q3 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 419
+  },
+  {
+   "id": "sm14",
+   "ask": {
+    "service": "Google Maps Platform",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3954
+  },
+  {
+   "id": "sm15",
+   "ask": {
+    "service": "Geocoding API",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 859
+  },
+  {
+   "id": "sm16",
+   "ask": {
+    "service": "Did Dropbox meet its SLA?",
+    "period": "November 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1199
+  },
+  {
+   "id": "sm17",
+   "ask": {
+    "service": "Cloudflare",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 242
+  },
+  {
+   "id": "sm18",
+   "ask": {
+    "service": "AWS S3",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 234
+  },
+  {
+   "id": "sm19",
+   "ask": {
+    "service": "OpenAI API",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 208
+  },
+  {
+   "id": "sm20",
+   "ask": {
+    "service": "Jira Service Management",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 225
+  }
+ ]
+}

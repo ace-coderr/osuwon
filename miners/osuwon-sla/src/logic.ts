@@ -1,12 +1,12 @@
 // Which service and which stretch of time a question means, and how much of that time the provider posted an outage.
 
-export type Provider = "github" | "google" | "slack";
+export type Provider = "github" | "google" | "workspace" | "maps" | "slack" | "dropbox" | "zoom" | "jira" | "confluence";
 export interface Service {
   provider: Provider;
-  /** The name as the provider's list uses it; null for the whole of GitHub or Slack. */
+  /** The name as the provider's list uses it; null for the whole service. */
   part: string | null;
   label: string;
-  /** The uptime the provider's own agreement states, or null where it states no figure. */
+  /** The uptime the provider's published terms state, or null where no figure of theirs is used. */
   target: number | null;
 }
 
@@ -14,25 +14,74 @@ const GITHUB_PARTS: [RegExp, string][] = [
   [/\bactions\b/, "Actions"], [/\bpages\b/, "Pages"], [/\bissues\b/, "Issues"], [/\bpull requests?\b/, "Pull Requests"], [/\bgit operations?\b|\bgit\b/, "Git Operations"],
   [/\bweb ?hooks?\b/, "Webhooks"], [/\bapi\b/, "API Requests"], [/\bpackages\b/, "Packages"], [/\bcopilot\b/, "Copilot"],
 ];
+const DROPBOX_PARTS: [RegExp, string][] = [[/\bapi\b/, "API"], [/\bpaper\b/, "Paper"], [/\bdocsend\b/, "DocSend"], [/\bdash\b/, "Dash"], [/\breplay\b/, "Replay"]];
+// Zoom names a part "Zoom Phone - APAC - Calling": the product is its beginning.
+const ZOOM_PARTS: [RegExp, string][] = [[/\bmeetings?\b|\bwebinars?\b/, "Zoom Meetings"], [/\bphone\b/, "Zoom Phone"], [/\bchat\b/, "Zoom Chat"], [/\bcontact cent(?:er|re)\b|\bcx\b/, "Zoom CX"], [/\bmail\b/, "Zoom Mail"]];
+const WORKSPACE_PARTS: [RegExp, string][] = [
+  [/\bgmail\b|\bgoogle mail\b/, "Gmail"], [/\bgoogle drive\b/, "Google Drive"], [/\bgoogle docs\b/, "Google Docs"], [/\bgoogle sheets\b/, "Google Sheets"], [/\bgoogle slides\b/, "Google Slides"],
+  [/\bgoogle calendar\b/, "Google Calendar"], [/\bgoogle meet\b/, "Google Meet"], [/\bgoogle chat\b/, "Google Chat"],
+];
+const MAPS_PARTS: [RegExp, string][] = [
+  [/\bgeocoding\b/, "Geocoding API"], [/\bplaces api\b/, "Places API"], [/\bdirections api\b/, "Directions API"], [/\bdistance matrix\b/, "Distance Matrix API"],
+  [/\broutes api\b/, "Routes API"], [/\bmaps javascript\b/, "Maps JavaScript API"], [/\bmaps static\b/, "Maps Static API"], [/\broads api\b/, "Roads API"],
+];
 const GOOGLE: [RegExp, string, number][] = [
   [/\bcompute engine\b|\bgce\b/, "Google Compute Engine", 99.99], [/\bcloud storage\b|\bgcs\b/, "Google Cloud Storage", 99.95], [/\bcloud sql\b/, "Google Cloud SQL", 99.99],
   [/\bbig ?query\b/, "Google BigQuery", 99.99], [/\bcloud run\b/, "Cloud Run", 99.95], [/\bkubernetes engine\b|\bgke\b/, "Google Kubernetes Engine", 99.95],
 ];
-export const COVERED = "GitHub (and its Actions, Pages, Issues, Pull Requests, Git Operations, Webhooks, API Requests, Packages and Copilot), Slack, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine";
+export const COVERED = "GitHub, Slack, Dropbox, Zoom, Jira, Confluence, Google Workspace (Gmail, Drive, Docs, Sheets, Slides, Calendar, Meet, Chat), Google Maps Platform, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine";
 
-/** The service named, or null. A part of GitHub that is not on its list is not taken for the whole. */
+/** Well-known services that are not measured, with the reason. Their terms were read on 26 December 2026. */
+const LEFT_OUT: [RegExp, string][] = [
+  [/\b(aws|amazon|s3|ec2|lambda)\b/, "AWS's site terms forbid tools that gather its data"],
+  [/\b(openai|chatgpt)\b/, "OpenAI's terms forbid collecting its data by program"],
+  [/\b(anthropic|claude)\b/, "Anthropic's terms forbid collecting its data by program"],
+  [/\bdiscord\b/, "Discord's terms forbid automated collection"],
+  [/\breddit\b/, "Reddit's terms forbid automated collection without its consent"],
+  [/\bcloudflare\b/, "Cloudflare's website terms reserve use of what is on its sites"],
+  [/\b(twilio|netlify|figma|vercel|digital ?ocean)\b/, "its terms do not clearly allow its status history to be collected"],
+  [/\b(azure|microsoft|office ?365|outlook|ms teams|xbox)\b/, "no history of Microsoft's outages that can be added up was found"],
+  [/\b(oracle|alibaba)\b/, "no status history of theirs has been read for it"],
+];
+export const leftOut = (text: string): string | null => LEFT_OUT.find(([re]) => re.test(text.toLowerCase()))?.[1] ?? null;
+
+/** Words of a question around a service's name, which say nothing about which service or part is meant. */
+const ASKING = /\b(github|gh|slack|dropbox|zoom|jira|confluence|atlassian|software|cloud|the|a|an|service|services|platform|product|uptime|status|sla|slo|overall|as a whole|com|did|does|do|is|are|was|were|has|have|had|meet|met|meeting its|its|their|been|being|what|how|much|for|of|in|on|to|check|verify|compliance|compliant|availability|available|within|target|downtime|percentage|percent|last|past|this|previous|current|month|week|year|quarter|days?|hours?|since|over|from|january|february|march|april|may|june|july|august|september|october|november|december|q[1-4]|\d+)\b|\.com/g;
+
+/** The part of a service named among these, or null for the whole; "unknown" when other words name something not on the list. */
+function partOf(text: string, parts: [RegExp, string][]): string | null | "unknown" {
+  const found = parts.find(([re]) => re.test(text));
+  if (found) return found[1];
+  return text.replace(ASKING, " ").replace(/[^a-z0-9]+/g, "") ? "unknown" : null;
+}
+
+/** The service named, or null. A part that is not on a service's list is not taken for the whole. */
 export function serviceFrom(text: string): Service | null {
-  const t = text.toLowerCase().replace(/[’']s\b/g, "").replace(/\s+/g, " ").trim();
-  if (/\b(github|gh)\b/.test(t)) {
-    const part = GITHUB_PARTS.find(([re]) => re.test(t))?.[1] ?? null;
-    const rest = t.replace(/\b(github|gh|the|service|platform|uptime|status|sla|overall|as a whole|com)\b|\.com/g, "").replace(/[^a-z0-9]+/g, "");
-    return part === null && rest ? null : { provider: "github", part, label: part ? `GitHub ${part}` : "GitHub", target: 99.9 };
-  }
+  // "Is Zoom meeting its SLA?" and "did Google meet its target?" ask about no meeting product.
+  const t = text.toLowerCase().replace(/[’']s\b/g, "").replace(/\bmeet(?:s|ing)? (?=(?:its|their|the)\b)/g, "").replace(/\s+/g, " ").trim();
+  const whole = (provider: Provider, name: string, parts: [RegExp, string][], target: number | null): Service | null => {
+    const part = partOf(t, parts);
+    return part === "unknown" ? null : { provider, part, label: !part ? name : part.startsWith(name) ? part : `${name} ${part}`, target };
+  };
+  if (/\b(github|gh)\b/.test(t)) return whole("github", "GitHub", GITHUB_PARTS, 99.9);
   if (/\bslack\b/.test(t)) return { provider: "slack", part: null, label: "Slack", target: null };
-  if (/\b(aws|amazon|azure|microsoft|oracle|alibaba|cloudflare)\b/.test(t)) return null;
+  if (leftOut(t)) return null;
+  if (/\bdropbox\b/.test(t)) return whole("dropbox", "Dropbox", DROPBOX_PARTS, null);
+  if (/\bzoom\b/.test(t)) return whole("zoom", "Zoom", ZOOM_PARTS, null);
+  if (/\bjira\b/.test(t)) return whole("jira", "Jira", [], 99.95);
+  if (/\bconfluence\b/.test(t)) return whole("confluence", "Confluence", [], 99.95);
+  const mail = WORKSPACE_PARTS.find(([re]) => re.test(t));
+  if (mail) return { provider: "workspace", part: mail[1], label: mail[1], target: 99.9 };
+  if (/\b(google workspace|g ?suite)\b/.test(t)) return { provider: "workspace", part: null, label: "Google Workspace", target: 99.9 };
+  const api = MAPS_PARTS.find(([re]) => re.test(t));
+  if (api) return { provider: "maps", part: api[1], label: `Google Maps Platform ${api[1]}`, target: 99.9 };
+  if (/\bgoogle maps\b/.test(t)) return { provider: "maps", part: null, label: "Google Maps Platform", target: 99.9 };
   const google = GOOGLE.find(([re]) => re.test(t));
   return google ? { provider: "google", part: google[1], label: google[1].startsWith("Google") ? google[1] : `Google ${google[1]}`, target: google[2] } : null;
 }
+
+/** Whether a stretch of downtime touches the part asked about. */
+export const touches = (parts: string[], part: string | null) => part === null || parts.some((p) => p === part || p.startsWith(`${part} - `));
 
 export interface Span {
   from: number;
@@ -98,11 +147,11 @@ export interface Incident {
   id?: string;
 }
 
-/** How GitHub's status page counts a component's time: a major outage in full, a partial one at three tenths, "degraded" at nothing. */
+/** How a status page of this kind (GitHub's, and the others built on Atlassian Statuspage) counts a component's time: a major outage in full, a partial one at three tenths, "degraded" at nothing. */
 const GITHUB_WEIGHT: Record<string, number> = { major_outage: 1, partial_outage: 0.3 };
 
 /**
- * One GitHub incident as stretches of downtime, from the status each component had between the incident's updates. An
+ * One incident of such a page as stretches of downtime, from the status each component had between the incident's updates. An
  * incident that gives no component status is counted whole when GitHub calls it major or critical, for GitHub as a whole.
  */
 export function githubStretches(incident: any, now: number): Incident[] {

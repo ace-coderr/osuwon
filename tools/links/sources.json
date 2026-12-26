@@ -1,5 +1,5 @@
 {
-  "read": "2026-12-24",
+  "read": "2026-12-26",
   "hosts": {
     "api.tenders.gov.au": { "terms": "https://creativecommons.org/licenses/by/3.0/au/", "note": "Documented public API of the Department of Finance; the data states CC BY 3.0 AU." },
     "www.relexsolutions.com": { "terms": "https://www.relexsolutions.com/policy/terms-of-use-website/", "note": "No clause on automated access found." },
@@ -24,9 +24,17 @@
     "www.endeavourgroup.com.au": { "terms": "https://www.endeavourgroup.com.au/terms-conditions", "note": "No clause on automated access found." },
     "www.metcash.com": { "terms": "https://www.metcash.com/legal/", "note": "No clause on automated access found. Its robots.txt asks for ten seconds between requests." },
     "axima.com.au": { "terms": null, "note": "Its robots.txt allows the path. No terms page was found." },
-    "www.americold.com": { "terms": "https://www.americold.com/terms-of-use/", "note": "No clause on automated access found. Its robots.txt asks for ten seconds between requests." }
+    "www.americold.com": { "terms": "https://www.americold.com/terms-of-use/", "note": "No clause on automated access found. Its robots.txt asks for ten seconds between requests." },
+    "www.nokia.com": { "terms": "https://www.nokia.com/notices/terms/", "note": "No clause on automated access found. Press releases may be used in public communications with the source stated." },
+    "www.monadelphous.com.au": { "terms": null, "note": "Its robots.txt allows the path. No terms page was found." },
+    "campaignbrief.com": { "terms": null, "note": "Publishes the company's announcement. Its robots.txt allows the path. No terms page was found." }
   },
   "not_used": {
+    "www.medibank.com.au": "Terms bar linking to or copying the site's contents.",
+    "www.bhp.com": "Terms bar linking to the site without written consent.",
+    "www.mediaweek.com.au": "Its publisher's terms bar screen scraping.",
+    "league.com": "Refuses automated reading (403).",
+    "datacom.com": "Answers with a bot check (403); not worked around.",
     "www.dpworld.com": "Terms bar commercial use of page content without a licence, so its pages are not quoted. Their statements that it runs a terminal at four ports would also not be supplier and customer links: a port is not shown to be its customer.",
     "www.accc.gov.au": "Refuses automated reading (403), so its stevedoring report, which might state the same under an open licence, was not read.",
     "www.bitre.gov.au": "Refuses automated reading (403).",

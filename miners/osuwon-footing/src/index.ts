@@ -21,12 +21,17 @@ export interface Env extends CoreEnv {
 }
 
 let held: { from: object; at: number; ranges: Ranges } | null = null;
-/** Read once and kept for ten minutes. Without them the miner still answers, and says the operator of an address is unknown. */
+const RANGES_WAIT_MS = 1500;
+/**
+ * Read once and kept for ten minutes. Without them the miner still answers, and says the operator of an address is
+ * unknown. A first read that is slow is not waited for past a second and a half.
+ */
 async function loadRanges(env: Env): Promise<Ranges | null> {
   if (!env.RANGES) return null;
   if (held && held.from === env.RANGES && Date.now() - held.at < 600_000) return held.ranges;
   try {
-    const bytes = await env.RANGES.get(RANGE_KEY, { type: "arrayBuffer", cacheTtl: 3600 });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const bytes = await Promise.race([env.RANGES.get(RANGE_KEY, { type: "arrayBuffer", cacheTtl: 3600 }), new Promise<null>((give) => (timer = setTimeout(give, RANGES_WAIT_MS, null)))]).finally(() => clearTimeout(timer));
     const ranges = bytes && readRanges(bytes);
     if (ranges) held = { from: env.RANGES, at: Date.now(), ranges };
     return ranges || null;
@@ -61,7 +66,9 @@ async function recordAnswer(params: Record<string, string>, env: Env) {
   let name = host(requireText(params, "name", 300).replace(/^[a-z]+:\/\//i, "").split("/")[0]);
   if (type === "PTR" && parseIpv4(name) !== null) name = `${name.split(".").reverse().join(".")}.in-addr.arpa`;
   if (!isDnsName(name)) throw invalidInput("name must be a domain name such as example.org");
-  const found = await lookup(name, type, env.FETCHER);
+  // One lookup is the whole answer, so a failed one is tried once more.
+  let found = await lookup(name, type, env.FETCHER);
+  if (found.state === "failed") found = await lookup(name, type, env.FETCHER);
   if (found.state === "failed") throw unavailable("the DNS resolver did not answer this lookup; try again shortly");
   const records = found.records.slice(0, 20).map((r) => r.slice(0, 600));
   const has = records.length > 0;
@@ -201,13 +208,15 @@ function rewindAnswer(params: Record<string, string>) {
     const result = linkCase(id, links, asOf ?? links.cutoff.slice(0, 10));
     const rows = [...result.rewind.relies_on_it, ...result.rewind.sells_to_it];
     const later = rows.flatMap((r) => (r.reported_later === "unknown" ? [] : [r.reported_later]));
+    const notice = result.rewind.disrupted_company_reported;
     return {
       inputs,
       sources: [
         ...rows.map((r) => ({ name: `Link: ${r.reads}`, url: r.source_url, date: r.document_date ?? undefined, licence: "a short quotation, credited by its link; the page stays its publisher's" })),
-        ...[...later, links.company_reported].map((r) => ({ name: `Later report: ${r.by}`, url: r.url, date: r.date, licence: "a short quotation from a company announcement, credited by its link" })),
-        ...(links.company_updates ?? []).map((u) => ({ name: `Later notice: ${u.by}`, url: u.url, date: u.date, licence: "a short quotation from a company announcement, credited by its link" })),
-        ...(links.company_reported.also_listed ? [{ name: `Title and date of ${links.company_reported.by}'s notice, as listed by ${links.company_reported.also_listed.by}`, url: "https://github.com/ace-coderr/osuwon/blob/main/evidence/truvian-filings-6479.md", date: links.company_reported.also_listed.read, licence: "facts only: a title and a date" }] : []),
+        // Only what the answer itself shows: a source dated after as_of would give away what the answer holds back.
+        ...[...later, ...(notice ? [notice] : [])].map((r) => ({ name: `Later report: ${r.by}`, url: r.url, date: r.date, licence: "a short quotation from a company announcement, credited by its link" })),
+        ...(result.rewind.disrupted_company_updates ?? []).map((u) => ({ name: `Later notice: ${u.by}`, url: u.url, date: u.date, licence: "a short quotation from a company announcement, credited by its link" })),
+        ...(notice?.also_listed ? [{ name: `Title and date of ${notice.by}'s notice, as listed by ${notice.also_listed.by}`, url: "https://github.com/ace-coderr/osuwon/blob/main/evidence/truvian-filings-6479.md", read: notice.also_listed.read, licence: "facts only: a title and a date" }] : []),
       ],
       method: "Lists recorded links whose documents were published by the date and before the cut-off, then what each company reported afterwards. Saved data only, and no language model.",
       result,
@@ -220,15 +229,16 @@ function rewindAnswer(params: Record<string, string>) {
     return { inputs, sources: [], method, result: { query: "rewind", reason, rewind: { incident: asked, available: false, incidents: known } }, limits: ["Only incidents that have been run are answered."] };
   }
   const [id, incident] = found;
+  const result = rewind(id, incident, asOf ?? incident.cutoff.slice(0, 10));
   return {
     inputs,
     sources: [
       { name: "Common Crawl", url: "https://commoncrawl.org/terms-of-use", licence: "Common Crawl terms of use; only facts about each capture are kept, never a page" },
       { name: "Rewind rules", url: incident.rules, licence: "MIT" },
-      ...incident.confirmed_shops.map((s) => ({ name: `Confirmation: ${s.confirmation.by}`, url: s.confirmation.url, ...(s.confirmation.date ? { date: s.confirmation.date } : { read: s.confirmation.read }), licence: "Linked, not copied" })),
+      ...result.rewind.confirmed_shops.map(({ confirmed_later: c }) => ({ name: `Confirmation: ${c.by}`, url: c.url, ...(c.date ? { date: c.date } : { read: c.read }), licence: "Linked, not copied" })),
     ],
     method,
-    result: rewind(id, incident, asOf ?? incident.cutoff.slice(0, 10)),
+    result,
     limits: [WIDGET_NOTE, RELEASE_NOTE, "Only shops confirmed by a public source are named; the rest are counted.", "Unknown shops are not counted as right or wrong.", "A shop that loads the supplier without naming it in the page, for example through a tag manager, is missed.", EXPOSURE],
   };
 }

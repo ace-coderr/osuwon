@@ -2734,6 +2734,66 @@
    "source_url": "https://api.tenders.gov.au/ocds/findById/CN4189497",
    "quote": "Logistics Services",
    "checked": "2026-12-24"
+  },
+  {
+   "id": "optus-nokia",
+   "supplier": "Nokia",
+   "customer": "Optus",
+   "supplies": "5G radio equipment for its regional network",
+   "status": "current",
+   "published": "2025-05-12",
+   "source_type": "official statement",
+   "source_url": "https://www.nokia.com/newsroom/nokia-enhances-optuss-5g-network-with-improved-capacity-and-coverage-across-regional-australia/",
+   "quote": "Nokia will support Optus’s network evolution by boosting its 5G network capabilities",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "cn4214808",
+   "supplier": "Optus",
+   "customer": "Australian Bureau of Statistics",
+   "supplies": "wide area network and internet links",
+   "status": "current",
+   "published": "2026-01-21",
+   "source_type": "government contract notice",
+   "source_url": "https://api.tenders.gov.au/ocds/findById/CN4214808",
+   "quote": "WAN and Internet Links",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "bhp-microsoft",
+   "supplier": "Microsoft",
+   "customer": "BHP",
+   "supplies": "the Microsoft Discovery research platform",
+   "status": "current",
+   "published": "2026-06-02",
+   "source_type": "official statement",
+   "source_url": "https://news.microsoft.com/signal/articles/microsoft-discovery-bhp-copper/",
+   "quote": "BHP began collaborating with Microsoft Discovery in early 2025.",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "bhp-monadelphous",
+   "supplier": "Monadelphous",
+   "customer": "BHP",
+   "supplies": "construction work on a car dumper project at Port Hedland",
+   "status": "current",
+   "published": "2026-01-06",
+   "source_type": "official statement",
+   "source_url": "https://www.monadelphous.com.au/investors/asx-announcements/2026/01/monadelphous-secures-major-construction-contract-with-bhp/",
+   "quote": "today announced the award of a major construction contract with BHP",
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "medibank-accenture",
+   "supplier": "Accenture",
+   "customer": "Medibank",
+   "supplies": "media agency services (Accenture Song), from 1 December 2026",
+   "status": "current",
+   "published": "2026-10-15",
+   "source_type": "official statement",
+   "source_url": "https://campaignbrief.com/medibank-group-appoints-accenture-song-as-media-partner/",
+   "quote": "Medibank Group has appointed Accenture Song as its media agency partner",
+   "checked": "2026-12-26"
   }
  ]
 }

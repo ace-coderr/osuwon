@@ -5,7 +5,8 @@ import { txtValue, TYPES } from "../src/dns.ts";
 import worker from "../src/index.ts";
 import { awsRegion } from "../src/logic.ts";
 import { buildRanges, findRange, readRanges } from "../src/ranges.ts";
-import { isSubdomain, parseDomain, parseDomains, parseSpf } from "../src/logic.ts";
+import { isSubdomain, parseDomain, parseDomains, parseSpf, readDomains } from "../src/logic.ts";
+import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { findProviders, matchRecord } from "../src/providers.ts";
 import { DATASET, impact, type Dataset, type Link } from "../src/impact.ts";
 import { CASES, SAVED, findCase, findIncident, linkCase, rewind, type Incident } from "../src/rewind.ts";
@@ -226,6 +227,28 @@ test("a per-message SPF name is read by its fixed ending, and quoted TXT values 
   assert.equal(matchRecord("txt", "2849mvt.impervadns.net")?.vendor, "Imperva");
 });
 
+test("a resolver that does not answer costs no more than the time allowed, and what was not read is said", async () => {
+  const stuck: Fetcher = (_url, init) => new Promise((_, fail) => init.signal!.addEventListener("abort", () => fail(new Error("aborted"))));
+  // A timer of the test's own keeps the process waiting while the aborts fire.
+  const alive = setTimeout(() => {}, 5000);
+  const started = Date.now();
+  const orgs = await readDomains(["example.com", "example.org"], stuck, null, 300);
+  clearTimeout(alive);
+  assert.ok(Date.now() - started < 2500);
+  assert.ok(orgs.every((o) => o.state === "could not be read"));
+});
+
+test("a record question asks a second time when the first lookup fails", async () => {
+  let n = 0;
+  const once: Fetcher = async () => {
+    if (++n === 1) throw new Error("reset");
+    return new Response(JSON.stringify({ Status: 0, Answer: [{ name: "example.com", type: 1, TTL: 60, data: "192.0.2.1" }] }));
+  };
+  const res = await worker.fetch(new Request("https://x/footing?name=example.com&record_type=A", { headers: { "cf-connecting-ip": "203.0.117.1" } }), { FETCHER: once });
+  assert.equal(res.status, 200);
+  assert.equal(n, 2);
+});
+
 test("a failed lookup is never reported as no record", async () => {
   const flaky = (zone: Zone, dead: string) => { const ok = resolver(zone); return async (url: string) => (decodeURIComponent(url).includes(dead) ? new Response("", { status: 500 }) : ok(url)); };
   const get = async (path: string) => ((await (await worker.fetch(new Request(`https://x.test${path}`), { FETCHER: flaky(OUT, "name=other.org&type=NS") })).json()) as any).result;
@@ -358,6 +381,22 @@ test("a service is matched only when the words belong to one supplier", () => {
   assert.match(generic.reason, /several suppliers/);
 });
 
+test("an exchange code or an everyday name is read as the company, and an unclear one is only offered", () => {
+  for (const [asked, name] of [["WOW", "Woolworths Group"], ["wow", "Woolworths Group"], ["ASX:WOW", "Woolworths Group"], ["WOW.AX", "Woolworths Group"], ["TLS", "Telstra"], ["QAN", "Qantas"], ["ASX:ING", "Inghams"], ["Woolies", "Woolworths Group"], ["Aussie Post", "Australia Post"]]) assert.equal(impact(asked!).name, name, asked);
+  assert.match(impact("WOW").reason, /^"WOW" is read as the ASX code for Woolworths Group\./);
+  assert.equal("read_as" in impact("Woolworths"), false);
+  // ING is also a bank, AMC a cinema chain, CRM a kind of software: said as possible, never picked.
+  for (const [asked, held] of [["ING", "Inghams"], ["AMC", "Amcor"], ["CRM", "Salesforce"], ["Google", "Google Cloud"], ["BWS", "Endeavour Group"]]) {
+    const r = impact(asked!);
+    assert.equal(r.recognised, false, asked);
+    assert.ok(r.similar_names.includes(held!), asked);
+  }
+  assert.equal(impact("NYSE:WOW").recognised, false);
+  // Every code and every offer points at a name that is really held.
+  const held = new Set(DATASET.links.flatMap((l) => [l.supplier, l.customer]));
+  for (const t of DATASET.tickers!) assert.ok(held.has(t.name), t.name);
+});
+
 test("a repointed website follows its own first CNAME, so that TTL is quoted", async () => {
   const zone: Zone = {
     "NS gamma.org": ["ns1.other-host.example."],
@@ -394,7 +433,8 @@ const INCIDENT: Incident = {
 test("rewind shows only what had been published by the date asked", () => {
   const before = rewind("acme-2026-05", INCIDENT, "2026-02-01");
   assert.match(before.reason, /none of the evidence used had been published/);
-  assert.equal(before.rewind.confirmed_shops[0].evidence, null);
+  assert.deepEqual(before.rewind.confirmed_shops, [], "a shop confirmed later is not named");
+  assert.equal("score" in before.rewind, false);
   const middle = rewind("acme-2026-05", INCIDENT, "2026-03-15");
   assert.equal(middle.rewind.seen.blind.seen, 1);
   assert.match(middle.reason, /at least/);
@@ -402,9 +442,47 @@ test("rewind shows only what had been published by the date asked", () => {
   assert.equal(late.rewind.as_of, "2026-05-10");
   assert.equal(late.rewind.seen.blind.seen, 4);
   assert.equal(late.rewind.confirmed_shops[0].evidence?.host, "cdn.acme.example");
-  assert.equal(late.rewind.score.found, 1);
-  assert.match(late.rewind.score.precision, /not scored/);
+  assert.equal(late.rewind.score!.found, 1);
+  assert.match(late.rewind.score!.precision, /not scored/);
+  // The confirmation is dated 12 May: the day before, neither it nor the score it gives is there.
+  const eve = rewind("acme-2026-05", INCIDENT, "2026-05-11");
+  assert.deepEqual(eve.rewind.confirmed_shops, []);
+  assert.equal("score" in eve.rewind, false);
+  assert.equal(rewind("acme-2026-05", INCIDENT, "2026-05-12").rewind.score!.found, 1);
   assert.equal(findIncident("ACME", { incidents: { "acme-2026-05": INCIDENT } })?.[0], "acme-2026-05");
+});
+
+// Every saved case, asked at every date that matters, through the endpoint: no dated thing in the reply is later than the date.
+test("as_of hides everything published after it, in every answer it applies to", async () => {
+  const later = (value: unknown, day: string, where = "body"): string[] => {
+    if (Array.isArray(value)) return value.flatMap((v, i) => later(v, day, `${where}.${i}`));
+    if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => (["inputs", "read_at", "generated_at", "read", "later_reports_checked", "version"].includes(k) ? [] : later(v, day, `${where}.${k}`)));
+    return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && value > day ? [`${where} ${value}`] : [];
+  };
+  const [id, found] = findCase("woolworths-2026-12")!;
+  const dates = [...Object.values(found.later_reports).map((r) => r!.date), found.company_reported.date, ...(found.company_updates ?? []).map((u) => u.date), found.cutoff.slice(0, 10)];
+  const incidents = Object.entries(SAVED.incidents).map(([name, i]) => [name, [...i.confirmed_shops.map((s) => s.confirmation.date ?? s.confirmation.read!), i.cutoff.slice(0, 10), ...i.crawls.map((c) => c.published)]] as const);
+  let n = 0;
+  for (const [incident, days] of [[id, dates] as const, ...incidents]) {
+    const around = [...days, ...days.map((d) => new Date(Date.parse(d) - 86_400_000).toISOString().slice(0, 10)), "2025-01-01", "2027-01-31"];
+    for (const day of [...new Set(around)]) {
+      const { res, body } = await call(`/footing?incident=${incident}&as_of=${day}`, ZONE, { headers: { "cf-connecting-ip": `203.0.114.${n++ % 250}` } });
+      assert.equal(res.status, 200);
+      assert.deepEqual(later(body, day), [], `${incident} as of ${day}`);
+    }
+  }
+  // The notices that name the attack wait for their own dates.
+  const before = linkCase(id, found, "2026-12-09").rewind;
+  assert.equal("disrupted_company_reported" in before || "disrupted_company_updates" in before || "cutoff_basis" in before, false);
+  assert.ok([...before.relies_on_it, ...before.sells_to_it].every((r) => r.reported_later === "unknown"));
+  assert.doesNotMatch(linkCase(id, found, "2026-12-09").reason, /Reported afterwards|14 December/);
+  // With no as_of the date is the cut-off, so nothing reported after it is there.
+  const plain = await call("/footing?incident=woolworths", ZONE, { headers: { "cf-connecting-ip": "203.0.115.1" } });
+  assert.deepEqual(later(plain.body, found.cutoff.slice(0, 10)), []);
+  assert.doesNotMatch(plain.body.result.reason, /Reported afterwards/);
+  // The other answers have no as_of: it is refused, not ignored.
+  for (const [i, path] of ["name=example.com&record_type=A", "domains=example.com", "domains=example.com&provider=Cloudflare", "domains=example.com&provider=Cloudflare&duration=24h", "organisation=Telstra"].entries())
+    assert.equal((await call(`/footing?${path}&as_of=2026-12-01`, ZONE, { headers: { "cf-connecting-ip": `203.0.116.${i}` } })).res.status, 400, path);
 });
 
 test("an unknown incident is not available, and a bad date is refused", async () => {

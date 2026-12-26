@@ -199,7 +199,10 @@ function grouped(records: Finding[]): Finding[] {
   return out;
 }
 
-async function readDomain(domain: string, ask: (name: string, type: RecordType) => Promise<Lookup>, follow: { left: number }, types: ("A" | "AAAA")[], ranges: Ranges | null): Promise<Organisation> {
+/** Longest the lookups of one question may take together: past it, what was read is answered and the rest is said to be unread. */
+export const LOOKUP_BUDGET_MS = 8000;
+
+async function readDomain(domain: string, ask: (name: string, type: RecordType) => Promise<Lookup>, follow: { left: number }, types: ("A" | "AAAA")[], ranges: Ranges | null, until: number): Promise<Organisation> {
   const webNames = [domain, `www.${domain}`];
   const [ns, mx, txt, ...web] = await Promise.all([ask(domain, "NS"), ask(domain, "MX"), ask(domain, "TXT"), ...webNames.flatMap((n) => types.map((t) => ask(n, t)))]);
   const records: Finding[] = [];
@@ -276,7 +279,7 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
       skipped += next.length;
       break;
     }
-    const allowed = next.slice(0, Math.max(0, follow.left));
+    const allowed = Date.now() < until ? next.slice(0, Math.max(0, follow.left)) : [];
     skipped += next.length - allowed.length;
     follow.left -= allowed.length;
     const answers = await Promise.all(allowed.map(async (n) => ({ ...n, l: await ask(n.name, "TXT") })));
@@ -285,7 +288,7 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
       return l.records.filter(isSpf).slice(0, 1).map((record) => ({ name, record, ttl: l.ttl, read_at: l.read_at, via }));
     });
   }
-  if (skipped) notes.push(`${skipped} SPF include(s) were not followed (the limit on lookups or depth was reached).`);
+  if (skipped) notes.push(`${skipped} SPF include(s) were not followed (the limit on lookups, depth or time was reached).`);
   if (addresses) notes.push(`SPF also lists ${addresses} address range(s) directly; they are not traced to a provider.`);
 
   const all = [ns, mx, txt];
@@ -301,19 +304,21 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
   return { domain, state: failed ? "could not be read" : gone ? "no such domain" : "read", lookups, web: webRead, read_at: ns.read_at, records: grouped(records), spf_records: spfRead, unrecognised_txt: unrecognised, notes: [...new Set(notes)] };
 }
 
-export async function readDomains(domains: string[], fetcher?: Fetcher, ranges: Ranges | null = null): Promise<Organisation[]> {
+export async function readDomains(domains: string[], fetcher?: Fetcher, ranges: Ranges | null = null, budgetMs = LOOKUP_BUDGET_MS): Promise<Organisation[]> {
+  const until = Date.now() + budgetMs;
   const cache = new Map<string, Promise<Lookup>>();
   const ask = (name: string, type: RecordType) => {
     const key = `${type} ${name}`;
     let found = cache.get(key);
-    if (!found) cache.set(key, (found = lookup(name, type, fetcher)));
+    // A lookup still waiting when the time is up fails, and the answer says which.
+    if (!found) cache.set(key, (found = lookup(name, type, fetcher, Math.max(1, Math.min(3000, until - Date.now())))));
     return found;
   };
   // The include allowance is split between the domains, so the first cannot use it all.
   const types: ("A" | "AAAA")[] = domains.length <= AAAA_DOMAINS ? ["A", "AAAA"] : ["A"];
   const own = domains.length * (3 + 2 * types.length);
   const each = Math.min(MAX_FOLLOWED_EACH, Math.floor((MAX_CALLS - own) / domains.length));
-  return Promise.all(domains.map((d) => readDomain(d, ask, { left: each }, types, ranges)));
+  return Promise.all(domains.map((d) => readDomain(d, ask, { left: each }, types, ranges, until)));
 }
 
 // ---------- putting domains side by side

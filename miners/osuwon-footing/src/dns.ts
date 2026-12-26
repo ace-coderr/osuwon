@@ -28,13 +28,13 @@ export function txtValue(data: string): string {
   return parts ? parts.map((p) => p.slice(1, -1).replace(/\\(.)/g, "$1")).join("") : data;
 }
 
-export async function lookup(name: string, type: RecordType, fetcher?: Fetcher): Promise<Lookup> {
+export async function lookup(name: string, type: RecordType, fetcher?: Fetcher, timeoutMs = 3000): Promise<Lookup> {
   const url = `https://${RESOLVER}/dns-query?name=${encodeURIComponent(name)}&type=${type}`;
   const out: Lookup = { name, type, state: "failed", records: [], ttl: null, cnames: [], read_at: "" };
   try {
     // The host is fixed, so the reply is taken whole by the runtime's own reader: it costs far less processor time than reading the stream here.
     const send: Fetcher = fetcher ?? ((u, init) => fetch(u, init));
-    const res = await send(url, { redirect: "manual", signal: AbortSignal.timeout(3000), headers: { accept: "application/dns-json", "user-agent": "osuwon-footing/1.0" } });
+    const res = await send(url, { redirect: "manual", signal: AbortSignal.timeout(timeoutMs), headers: { accept: "application/dns-json", "user-agent": "osuwon-footing/1.0" } });
     const text = await res.text();
     out.read_at = new Date().toISOString();
     if (res.status !== 200 || text.length > 60_000) return out;

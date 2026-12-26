@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24.2",
+ "version": "2026-12-26.1",
  "suggest": {
   "nema": [
    "National Emergency Management Agency"
@@ -18,6 +18,21 @@
   ],
   "tax office": [
    "Australian Taxation Office"
+  ],
+  "google": [
+   "Google Cloud"
+  ],
+  "commonwealth": [
+   "Commonwealth Bank"
+  ],
+  "dan murphys": [
+   "Endeavour Group"
+  ],
+  "bws": [
+   "Endeavour Group"
+  ],
+  "singtel": [
+   "Optus"
   ]
  },
  "links": [
@@ -1437,9 +1452,84 @@
     "supplier_name": "TOLL REMOTE LOGISTICS PTY LTD",
     "buyer_name": "Department of Defence"
    }
+  },
+  {
+   "id": "optus-nokia",
+   "supplier": "Nokia",
+   "customer": "Optus",
+   "supplies": "5G radio equipment for its regional network",
+   "service": "regional 5G mobile coverage",
+   "quote": "Nokia will support Optus’s network evolution by boosting its 5G network capabilities",
+   "url": "https://www.nokia.com/newsroom/nokia-enhances-optuss-5g-network-with-improved-capacity-and-coverage-across-regional-australia/",
+   "source_type": "official statement",
+   "document_date": "2025-05-12",
+   "checked": "2026-12-26",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
+   "id": "cn4214808",
+   "supplier": "Optus",
+   "customer": "Australian Bureau of Statistics",
+   "supplies": "wide area network and internet links",
+   "service": null,
+   "quote": "WAN and Internet Links",
+   "url": "https://api.tenders.gov.au/ocds/findById/CN4214808",
+   "source_type": "government contract notice",
+   "document_date": "2026-01-21",
+   "checked": "2026-12-26",
+   "status": "current",
+   "status_reason": "contract period 2025-12-14 to 2028-12-13",
+   "end_date": "2028-12-13",
+   "record": {
+    "supplier_name": "Optus Networks Pty Ltd",
+    "buyer_name": "Australian Bureau of Statistics"
+   }
+  },
+  {
+   "id": "bhp-microsoft",
+   "supplier": "Microsoft",
+   "customer": "BHP",
+   "supplies": "the Microsoft Discovery research platform",
+   "service": "copper extraction research",
+   "quote": "BHP began collaborating with Microsoft Discovery in early 2025.",
+   "url": "https://news.microsoft.com/signal/articles/microsoft-discovery-bhp-copper/",
+   "source_type": "official statement",
+   "document_date": "2026-06-02",
+   "checked": "2026-12-26",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
+   "id": "bhp-monadelphous",
+   "supplier": "Monadelphous",
+   "customer": "BHP",
+   "supplies": "construction work on a car dumper project at Port Hedland",
+   "service": null,
+   "quote": "today announced the award of a major construction contract with BHP",
+   "url": "https://www.monadelphous.com.au/investors/asx-announcements/2026/01/monadelphous-secures-major-construction-contract-with-bhp/",
+   "source_type": "official statement",
+   "document_date": "2026-01-06",
+   "checked": "2026-12-26",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
+  },
+  {
+   "id": "medibank-accenture",
+   "supplier": "Accenture",
+   "customer": "Medibank",
+   "supplies": "media agency services (Accenture Song), from 1 December 2026",
+   "service": null,
+   "quote": "Medibank Group has appointed Accenture Song as its media agency partner",
+   "url": "https://campaignbrief.com/medibank-group-appoints-accenture-song-as-media-partner/",
+   "source_type": "official statement",
+   "document_date": "2026-10-15",
+   "checked": "2026-12-26",
+   "status": "current",
+   "status_reason": "announced within the last two years, with no end stated"
   }
  ],
- "checked": "2026-12-24",
+ "checked": "2026-12-26",
  "lei": {
   "Woolworths Group": {
    "code": "QNWEWQBS7HP85QHXQL92",
@@ -1468,12 +1558,14 @@
   "Woolworths Group": [
    "woolworths",
    "woolworths group limited",
-   "woolies"
+   "woolies",
+   "woolworths supermarkets"
   ],
   "Australia Post": [
    "australian postal corporation",
    "auspost",
-   "aus post"
+   "aus post",
+   "aussie post"
   ],
   "NAB": [
    "national australia bank",
@@ -1533,7 +1625,8 @@
    "dpmc"
   ],
   "Domino's Pizza": [
-   "dominos"
+   "dominos",
+   "dominos pizza enterprises"
   ],
   "Colgate Palmolive": [
    "colgate",
@@ -1587,7 +1680,187 @@
   ],
   "Trina Solar": [
    "trinasolar"
+  ],
+  "Qantas": [
+   "qantas airways"
+  ],
+  "Telstra": [
+   "telstra group"
+  ],
+  "Salesforce": [
+   "salesforce com"
+  ],
+  "Optus": [
+   "singtel optus",
+   "optus networks"
+  ],
+  "Medibank": [
+   "medibank private",
+   "medibank group"
+  ],
+  "BHP": [
+   "bhp group",
+   "bhp billiton"
   ]
  },
- "status_rule": "current: a stated term or contract period that has not ended, or a statement from the last 24 months with no end stated. historical: ended. unclear: anything else, including undated pages."
+ "status_rule": "current: a stated term or contract period that has not ended, or a statement from the last 24 months with no end stated. historical: ended. unclear: anything else, including undated pages.",
+ "tickers": [
+  {
+   "code": "WOW",
+   "exchange": "ASX",
+   "name": "Woolworths Group"
+  },
+  {
+   "code": "COL",
+   "exchange": "ASX",
+   "name": "Coles Group"
+  },
+  {
+   "code": "TLS",
+   "exchange": "ASX",
+   "name": "Telstra"
+  },
+  {
+   "code": "CBA",
+   "exchange": "ASX",
+   "name": "Commonwealth Bank"
+  },
+  {
+   "code": "NAB",
+   "exchange": "ASX",
+   "name": "NAB"
+  },
+  {
+   "code": "QAN",
+   "exchange": "ASX",
+   "name": "Qantas"
+  },
+  {
+   "code": "EDV",
+   "exchange": "ASX",
+   "name": "Endeavour Group"
+  },
+  {
+   "code": "TWE",
+   "exchange": "ASX",
+   "name": "Treasury Wine Estates"
+  },
+  {
+   "code": "ALD",
+   "exchange": "ASX",
+   "name": "Ampol"
+  },
+  {
+   "code": "DMP",
+   "exchange": "ASX",
+   "name": "Domino's Pizza"
+  },
+  {
+   "code": "BLX",
+   "exchange": "ASX",
+   "name": "Beacon Lighting"
+  },
+  {
+   "code": "DTL",
+   "exchange": "ASX",
+   "name": "Data#3"
+  },
+  {
+   "code": "ING",
+   "exchange": "ASX",
+   "name": "Inghams",
+   "alone": false
+  },
+  {
+   "code": "AMC",
+   "exchange": "ASX",
+   "name": "Amcor",
+   "alone": false
+  },
+  {
+   "code": "MTS",
+   "exchange": "ASX",
+   "name": "Metcash",
+   "alone": false
+  },
+  {
+   "code": "MSFT",
+   "exchange": "NASDAQ",
+   "name": "Microsoft"
+  },
+  {
+   "code": "ADBE",
+   "exchange": "NASDAQ",
+   "name": "Adobe"
+  },
+  {
+   "code": "PEGA",
+   "exchange": "NASDAQ",
+   "name": "Pegasystems"
+  },
+  {
+   "code": "DASH",
+   "exchange": "NASDAQ",
+   "name": "DoorDash",
+   "alone": false
+  },
+  {
+   "code": "IBM",
+   "exchange": "NYSE",
+   "name": "IBM"
+  },
+  {
+   "code": "CVX",
+   "exchange": "NYSE",
+   "name": "Chevron"
+  },
+  {
+   "code": "CRM",
+   "exchange": "NYSE",
+   "name": "Salesforce",
+   "alone": false
+  },
+  {
+   "code": "ACN",
+   "exchange": "NYSE",
+   "name": "Accenture",
+   "alone": false
+  },
+  {
+   "code": "TDC",
+   "exchange": "NYSE",
+   "name": "Teradata",
+   "alone": false
+  },
+  {
+   "code": "UIS",
+   "exchange": "NYSE",
+   "name": "Unisys"
+  },
+  {
+   "code": "DELL",
+   "exchange": "NYSE",
+   "name": "Dell"
+  },
+  {
+   "code": "OCDO",
+   "exchange": "LSE",
+   "name": "Ocado"
+  },
+  {
+   "code": "DGE",
+   "exchange": "LSE",
+   "name": "Diageo"
+  },
+  {
+   "code": "MPL",
+   "exchange": "ASX",
+   "name": "Medibank"
+  },
+  {
+   "code": "BHP",
+   "exchange": "ASX",
+   "name": "BHP"
+  }
+ ]
 }

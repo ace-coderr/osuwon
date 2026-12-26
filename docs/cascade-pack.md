@@ -78,7 +78,7 @@ Without an archived page: noelleeming.co.nz, babybunting.com.au (no page to read
 
 ## Every link held
 
-All 93 supplier and customer links the Footing miner serves, for use outside these three incidents. The quote behind each is in the JSON.
+All 98 supplier and customer links the Footing miner serves, for use outside these three incidents. The quote behind each is in the JSON.
 
 | Supplier | Customer | What is supplied | Status | Document |
 |---|---|---|---|---|
@@ -175,6 +175,11 @@ All 93 supplier and customer links the Footing miner serves, for use outside the
 | AXIMA | Beacon Lighting | freight forwarding, customs and warehousing | current | [2025-08-29](https://axima.com.au/case-study-beacon-lighting/) |
 | Americold | Woolworths Group | temperature-controlled warehousing | current | [2026-05-20](https://www.americold.com/news/blog/delivering-reliable-cold-chain-performance-across-apac/) |
 | Toll Remote Logistics | Department of Defence | Logistics Services | current | [2025-09-19](https://api.tenders.gov.au/ocds/findById/CN4189497) |
+| Nokia | Optus | 5G radio equipment for its regional network | current | [2025-05-12](https://www.nokia.com/newsroom/nokia-enhances-optuss-5g-network-with-improved-capacity-and-coverage-across-regional-australia/) |
+| Optus | Australian Bureau of Statistics | wide area network and internet links | current | [2026-01-21](https://api.tenders.gov.au/ocds/findById/CN4214808) |
+| Microsoft | BHP | the Microsoft Discovery research platform | current | [2026-06-02](https://news.microsoft.com/signal/articles/microsoft-discovery-bhp-copper/) |
+| Monadelphous | BHP | construction work on a car dumper project at Port Hedland | current | [2026-01-06](https://www.monadelphous.com.au/investors/asx-announcements/2026/01/monadelphous-secures-major-construction-contract-with-bhp/) |
+| Accenture | Medibank | media agency services (Accenture Song), from 1 December 2026 | current | [2026-10-15](https://campaignbrief.com/medibank-group-appoints-accenture-song-as-media-partner/) |
 
 ## Limits
 

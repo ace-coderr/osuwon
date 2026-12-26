@@ -26,9 +26,18 @@ export interface Dataset {
   entities?: Record<string, string[]>;
   /** Short names that could mean another organisation: offered back with the names held, never matched. */
   suggest?: Record<string, string[]>;
+  /** Stock exchange codes of companies held. */
+  tickers?: Ticker[];
   /** Legal Entity Identifiers, by organisation name, each checked at GLEIF's API on the date given. */
   lei?: Record<string, Lei>;
   links: Link[];
+}
+export interface Ticker {
+  code: string;
+  exchange: string;
+  name: string;
+  /** False where the bare code also means something else: then it is only offered, unless the exchange is written. */
+  alone?: false;
 }
 export interface Lei {
   code: string;
@@ -50,6 +59,16 @@ function names(data: Dataset): Map<string, string> {
   for (const l of data.links) for (const n of [l.supplier, l.customer]) out.set(key(n), n);
   for (const [name, aliases] of Object.entries(data.entities ?? {})) for (const a of aliases) out.set(key(a), name);
   return out;
+}
+
+/** A question written as an exchange code: "WOW", "ASX:WOW" or "WOW.AX". */
+function codes(asked: string, data: Dataset): { sure: Ticker | null; unsure: string[] } {
+  const m = asked.trim().toUpperCase().match(/^(?:(ASX|NYSE|NASDAQ|LSE) ?: ?)?([A-Z]{2,5})(?:\.(AX|L))?$/);
+  if (!m) return { sure: null, unsure: [] };
+  const exchange = m[1] ?? (m[3] === "AX" ? "ASX" : m[3] === "L" ? "LSE" : null);
+  const found = (data.tickers ?? []).filter((t) => t.code === m[2] && (!exchange || t.exchange === exchange));
+  const sure = found.find((t) => exchange || t.alone !== false) ?? null;
+  return { sure, unsure: sure ? [] : found.map((t) => t.name) };
 }
 
 export function coverage(data: Dataset) {
@@ -97,11 +116,14 @@ export interface Exposed {
 export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset = DATASET) {
   const known = names(data);
   const k = key(asked);
-  const organisation = known.get(k) ?? null;
+  // A name held comes first; then an exchange code, which the answer says it has read as one.
+  const code = codes(asked, data);
+  const ticker = known.has(k) ? null : code.sure;
+  const organisation = known.get(k) ?? ticker?.name ?? null;
   // A service is matched by its words in a link, for example Bank@Post or gift card.
   // A named service belongs to one supplier. Words that fit several suppliers' links (software, cloud) name no service.
   // A word out of an organisation's name ("Uber", "Treasury") is someone trying to name it, not a service: offer, do not pick.
-  const partOfName = !organisation && (data.suggest?.[k] !== undefined || [...known.keys()].some((n) => ` ${n} `.includes(` ${k} `)));
+  const partOfName = !organisation && (data.suggest?.[k] !== undefined || code.unsure.length > 0 || [...known.keys()].some((n) => ` ${n} `.includes(` ${k} `)));
   const fitting = organisation || partOfName || k.length < 4 ? [] : data.links.filter((l) => ` ${key(`${l.supplies} ${l.service ?? ""}`)} `.includes(` ${k} `));
   const providers = [...new Set(fitting.map((l) => l.supplier))];
   const serving = providers.length === 1 ? fitting : [];
@@ -155,7 +177,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   // Read from its own list, after both walks, and never fed back into them.
   const operates = operatesAt(key, asked);
   const candidates = [...known, ...OPERATES_NAMES.map((n) => [key(n), n] as const)];
-  const offered = data.suggest?.[k] ?? [];
+  const offered = [...(data.suggest?.[k] ?? []), ...(organisation ? [] : code.unsure)];
   const similar = k.length < 3 ? [] : candidates.filter(([other]) => ` ${other}`.includes(` ${k}`) || (other.length > 3 && ` ${k} `.includes(` ${other} `))).map(([, n]) => n);
   // A name held in full can still have a namesake beside it (Asahi, Asahi Beverages): said, and not merged.
   const namesakes = !organisation ? [] : [...new Set(known.values())].filter((n) => n !== organisation && (key(n).startsWith(`${key(organisation)} `) || key(organisation).startsWith(`${key(n)} `)));
@@ -178,7 +200,8 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
       : `${name}. ${words("Relies on it", relies)}${matched_as === "service" ? "" : ` ${words("Sells to it", sells)}`} A link does not show that a disruption reaches either side; its effect is unknown where no source says.`;
 
   const beside = namesakes.length ? `Also held under its own name, and not assumed to be the same: ${namesakes.join(", ")}.` : "";
-  const reason = [linked, beside, operatesWords(operates)].filter(Boolean).join(" ");
+  const readAs = ticker ? `"${asked.trim()}" is read as the ${ticker.exchange} code for ${ticker.name}.` : "";
+  const reason = [readAs, linked, beside, operatesWords(operates)].filter(Boolean).join(" ");
 
   const ids = new Set<string>();
   const nodes: { id: string; type: "organisation" | "service"; name: string; lei?: string }[] = [];
@@ -203,6 +226,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
     asked: asked.trim(),
     recognised: matched_as !== null,
     matched_as,
+    ...(ticker && { read_as: { exchange: ticker.exchange, code: ticker.code } }),
     name,
     ...(organisation && data.lei?.[organisation] && { lei: data.lei[organisation].code, lei_record: data.lei[organisation] }),
     depth,

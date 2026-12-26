@@ -8621,5 +8621,57 @@
     "sha256": "fb6026bae165af36927a0e575d35827a766b3b4db8edae2f7bb3695673564e74"
    }
   }
+ ],
+ "gridprice": [
+  {
+   "path": "/gridprice",
+   "params": {
+    "node_or_zone": "NP15",
+    "interval_start": "2026-12-20T18:00:00-08:00"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The CAISO day-ahead price at TH_NP15_GEN-APND (NP15 trading hub, Northern California) for the hour starting 2026-12-20 18:00 Pacific (02:00 UTC) was $49.91 per MWh: energy $45.65, congestion $3.12, losses $1.14. Source: California ISO.",
+    "lmp_usd_per_mwh": 49.91142,
+    "node_or_zone": "TH_NP15_GEN-APND",
+    "area": "NP15 trading hub, Northern California",
+    "market": "day-ahead",
+    "interval_start": "2026-12-21T02:00:00Z",
+    "interval_end": "2026-12-21T03:00:00Z",
+    "local_time": "2026-12-20 18:00 America/Los_Angeles",
+    "hours": 1,
+    "currency": "USD",
+    "energy_usd_per_mwh": 45.65019,
+    "congestion_usd_per_mwh": 3.12455,
+    "loss_usd_per_mwh": 1.13669,
+    "ghg_usd_per_mwh": 0,
+    "miner": "osuwon-gridprice",
+    "version": "1.0.0",
+    "intent": "GRID_POWER_PRICE_GENERAL",
+    "inputs": {
+     "node_or_zone": "NP15",
+     "interval_start": "2026-12-20T18:00:00-08:00"
+    },
+    "sources": [
+     {
+      "name": "CAISO OASIS, day-ahead locational marginal prices",
+      "url": "https://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&market_run_id=DAM&version=12&resultformat=6&node=TH_NP15_GEN-APND&startdatetime=20261221T02:00-0000&enddatetime=20261221T03:00-0000",
+      "date": "2026-12-26T19:58:48Z",
+      "licence": "CAISO API terms of use; California ISO credited"
+     }
+    ],
+    "method": "Asks CAISO's OASIS for PRC_LMP, day-ahead, for the node and hour, and reads the locational marginal price and its parts from the CSV it returns. No language model.",
+    "limits": [
+     "CAISO's day-ahead market only: no real-time or five-minute prices.",
+     "CAISO's nodes and hubs only; not ERCOT, PJM, other North American operators or Europe.",
+     "A day's prices appear around 1 pm Pacific the day before. CAISO keeps about three years.",
+     "A time written without an offset is read as Pacific.",
+     "A request for a whole day gives the simple average of its hours, not a load-weighted one."
+    ],
+    "generated_at": "2026-12-26T19:58:48.079Z",
+    "sha256": "9fe9f7531ecc03d1cbf1e3f3e1bf4c9aa6021fe2209a8bdad1744ee8529daa5d"
+   }
+  }
  ]
 }

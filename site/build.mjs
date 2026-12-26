@@ -192,6 +192,7 @@ const TRY = {
   sla: { label: "Service, over the last 30 days", examples: ["GitHub Actions", "Slack", "Cloud Storage"], fixed: { period: "last 30 days" } },
   sensor: { label: "Station id, for temperature", examples: ["KJFK", "KSEA", "44013"], fixed: { metric: "temperature" } },
   reserve: { label: "Tokenised asset", examples: ["WBTC", "cbBTC", "TUSD"] },
+  gridprice: { label: "CAISO node or hub, this hour", examples: ["NP15", "SP15", "PG&E"] },
   tx: { label: "Transaction hash, on Ethereum", examples: ["0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"], fixed: { chain: "ethereum" } },
 };
 
@@ -264,6 +265,7 @@ const SHOWN = {
   sla: () => { const r = recordedRow("sla"); const a = r.receipt; return [r, `${r.params.service} · ${r.params.period}`, `${a.uptime_pct}% uptime`, `<p>${esc(clip(a.answer, 170))}</p>`, { uptime_pct: a.uptime_pct, sla_target_pct: a.sla_target_pct, compliant: a.compliant }]; },
   sensor: () => { const r = recordedRow("sensor"); const a = r.receipt; return [r, `${r.params.sensor} · ${r.params.metric}`, `${a.value} ${a.unit}`, `<p>${esc(clip(a.answer, 170))}</p>`, { value: a.value, unit: a.unit, observed_at: a.observed_at }]; },
   reserve: () => { const r = recordedRow("reserve"); const a = r.receipt; return [r, r.params.asset, `${a.attested_reserve_units} ${a.unit}`, `<p>${esc(clip(a.answer, 170))}</p>`, { attested_reserve: a.attested_reserve, block: a.block }]; },
+  gridprice: () => { const r = recordedRow("gridprice"); const a = r.receipt; return [r, `${r.params.node_or_zone} · ${a.local_time.slice(0, 16)} Pacific`, `$${a.lmp_usd_per_mwh.toFixed(2)} per MWh`, `<p>${esc(clip(a.answer, 170))}</p>`, { lmp_usd_per_mwh: a.lmp_usd_per_mwh, interval_start: a.interval_start }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
 /** One miner in the home page's browser: what it does, part of a recorded answer, its sources and its limits. */

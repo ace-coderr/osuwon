@@ -267,6 +267,15 @@ export const MINERS = [
     differs: "Several miners on this Intent read the WBTC reserve feed. This one reads 22 feeds, compares two providers, shows the block and the feed's age, and says an attestation is not an audit.",
     evidence: ["evidence/b3.md", "How it was tested, with the first score"],
   },
+  {
+    key: "gridprice", name: "Grid Price", flat: true, intent: "GRID_POWER_PRICE_GENERAL", ai: false, path: "/gridprice", param: "node_or_zone",
+    does: "Gives CAISO's day-ahead price for a node or hub and an hour, with its parts.",
+    sources: [["CAISO OASIS, day-ahead locational marginal prices", "CAISO API terms of use; California ISO credited"]],
+    limits: ["Day-ahead only; no real-time prices.", "California's market only: not ERCOT, PJM or Europe.", "A day's prices appear around 1 pm Pacific the day before."],
+    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Node", "$ per MWh", "Answer"], row: (r) => [r.params.node_or_zone, r.receipt.lmp_usd_per_mwh == null ? "none" : String(r.receipt.lmp_usd_per_mwh), r.receipt.answer] },
+    differs: "Other miners on this Intent read CAISO's day-ahead price too. This one knows the hubs and utility areas by name, gives the price's parts and says what it assumed about the time.",
+    evidence: ["evidence/b3.md", "How it was tested, with the first score"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP in December 2026 (receipts on the Evidence page). */

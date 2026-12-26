@@ -66,6 +66,7 @@ const listed = {
   sla: ["/sla", [{ service: "GitHub Actions", period: "last 30 days" }, { service: "Cloud Storage", period: "last 90 days" }, { service: "Slack", period: "last 90 days" }, { service: "AWS S3", period: "last 30 days" }]],
   sensor: ["/sensor", [{ sensor: "KJFK", metric: "temperature" }, { sensor: "44013", metric: "wave height" }, { sensor: "01646500", metric: "discharge" }]],
   reserve: ["/reserve", [{ asset: "WBTC" }, { asset: "stETH" }, { asset: "TUSD" }, { asset: "USDC" }]],
+  gridprice: ["/gridprice", [{ node_or_zone: "NP15", interval_start: "2026-12-20T18:00:00-08:00" }]],
 };
 for (const [miner, [path, list]] of Object.entries(listed)) jobs.push(...list.map((params) => ({ miner, path, params, method: "GET" })));
 const byMiner = Object.groupBy(only.length ? jobs.filter((j) => only.includes(j.miner)) : jobs, (j) => j.miner);
@@ -79,6 +80,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor", "reserve"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor", "reserve", "gridprice"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m] ?? []])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

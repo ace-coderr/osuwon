@@ -1,0 +1,69 @@
+{
+ "miner": "gridprice",
+ "cases": "gridprice-2.json",
+ "at": "2026-12-26T19:58:13.964Z",
+ "passed": 12,
+ "of": 12,
+ "results": [
+  {
+   "id": "gn01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gn12",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

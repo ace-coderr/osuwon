@@ -119,13 +119,38 @@ function windowOf(period, now = Date.now()) {
   return null;
 }
 
+/**
+ * GitHub's downtime as its status page counts it: a component's major outage in full, its partial outage at three tenths,
+ * "degraded" at nothing. Returned as [start, end, weight]. An incident with no component status is counted whole when GitHub
+ * calls it major or critical, and only for the whole service.
+ */
+function githubSpans(list, name) {
+  const weight = { major_outage: 1, partial_outage: 0.3 }, spans = [];
+  for (const i of list) {
+    const end = Date.parse(i.resolved_at ?? "") || Date.now(), state = new Map();
+    let any = false;
+    for (const u of [...i.incident_updates].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))) {
+      for (const c of u.affected_components ?? []) {
+        any = true;
+        if (name && c.name !== name) continue;
+        const was = state.get(c.name), at = Date.parse(u.created_at);
+        if (was && weight[was.status]) spans.push([was.at, at, weight[was.status]]);
+        state.set(c.name, { status: c.new_status, at });
+      }
+    }
+    for (const was of state.values()) if (weight[was.status]) spans.push([was.at, end, weight[was.status]]);
+    if (!any && !name && ["major", "critical"].includes(i.impact)) spans.push([Date.parse(i.started_at ?? i.created_at), end, 1]);
+  }
+  return spans;
+}
+
 /** Percentage of the window outside the provider's posted incidents, or null when its list does not reach the window's start. */
 async function uptimeFrom(e, [from, to]) {
   let oldest, spans;
   if (e.provider === "github") {
     const list = (await request("https://www.githubstatus.com/api/v2/incidents.json")).body.incidents;
     oldest = Math.min(...list.map((i) => Date.parse(i.created_at)));
-    spans = list.filter((i) => ["major", "critical"].includes(i.impact) && (!e.name || (i.components ?? []).some((c) => c.name === e.name))).map((i) => [Date.parse(i.started_at ?? i.created_at), Date.parse(i.resolved_at ?? "") || Date.now()]);
+    spans = githubSpans(list, e.name);
   } else if (e.provider === "google") {
     const list = (await request("https://status.cloud.google.com/incidents.json")).body;
     oldest = Math.min(...list.map((i) => Date.parse(i.begin)));
@@ -136,11 +161,10 @@ async function uptimeFrom(e, [from, to]) {
     spans = list.filter((i) => ["incident", "outage"].includes(i.type)).map((i) => [Date.parse(i.date_created), Date.parse(i.date_updated)]);
   }
   if (oldest > from) return null;
-  let down = 0, end = from;
-  for (const [a, b] of spans.sort((x, y) => x[0] - y[0])) {
-    const start = Math.max(a, end), stop = Math.min(b, to);
-    if (stop > start) (down += stop - start), (end = stop);
-  }
+  // Between each pair of edges, the heaviest span that covers them counts.
+  const edges = [...new Set(spans.flatMap(([a, b]) => [a, b]).map((x) => Math.min(to, Math.max(from, x))))].sort((x, y) => x - y);
+  let down = 0;
+  for (let k = 1; k < edges.length; k++) down += (edges[k] - edges[k - 1]) * Math.max(0, ...spans.filter(([a, b]) => a <= edges[k - 1] && b >= edges[k]).map((s) => s[2] ?? 1));
   return 100 * (1 - down / (to - from));
 }
 

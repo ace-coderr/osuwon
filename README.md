@@ -28,9 +28,9 @@ Covenant's risk level is an AI model's judgement. On 20 contracts committed with
 
 A registration number is not the same as being live: the status page says which the node has accepted.
 
-Five more miners are built and deployed, **not registered yet** ([how they were tested](evidence/b1.md)): [storm](miners/osuwon-storm/), [forecast](miners/osuwon-forecast/), [screening](miners/osuwon-screening/), [unemployment](miners/osuwon-unemployment/) and [filings](miners/osuwon-filings/).
+Five more miners are built, deployed and registered ([how they were tested](evidence/b1.md)): [storm](miners/osuwon-storm/), [forecast](miners/osuwon-forecast/), [screening](miners/osuwon-screening/), [unemployment](miners/osuwon-unemployment/) and [filings](miners/osuwon-filings/).
 
-A second batch is being built, **not registered yet** ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
+A second batch of eight is built and deployed, all registered except weather ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
 
 A third batch of five is built and deployed, **not registered yet** ([how they were tested](evidence/b3.md)): [reserve](miners/osuwon-reserve/), [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/).
 

@@ -58,7 +58,8 @@ async function discover(wanted, known) {
 
 const numberOf = (key) => Number(Object.keys(old.miners ?? {}).find((id) => old.miners[id].slug === `osuwon-${key}`)) || undefined;
 const fixed = MINERS.map((m) => m.id ?? numberOf(m.key)).filter(Boolean);
-const found = await discover(MINERS.filter((m) => m.submitted && !numberOf(m.key)), fixed);
+// Every miner without a number is looked for, so one registered in the browser appears by itself.
+const found = await discover(MINERS.filter((m) => !m.id && !numberOf(m.key)), fixed);
 const registered = MINERS.map((m) => ({ ...m, id: m.id ?? numberOf(m.key) ?? found.get(m.key) })).filter((m) => m.id);
 const [miners, pool] = await Promise.all([
   Promise.all(registered.map((m) => get(`/api/miners/${m.id}`))),
@@ -73,7 +74,9 @@ const rankOf = (m) => rankFrom(list, m.intent, `osuwon-${m.key}`, now) ?? later(
 
 const uptime = await fetch(UPTIME, { signal: AbortSignal.timeout(15_000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
-const out = { miners: { ...old.miners }, pool: old.pool, uptime: uptime?.since ? uptime : (old.uptime ?? null) };
+// The readings taken from outside Cloudflare, kept by .github/workflows/uptime.yml.
+const outside = await fetch("https://raw.githubusercontent.com/ace-coderr/osuwon/uptime-log/summary.json", { signal: AbortSignal.timeout(15_000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const out = { miners: { ...old.miners }, pool: old.pool, uptime: uptime?.since ? uptime : (old.uptime ?? null), outside: outside?.since ? outside : (old.outside ?? null) };
 registered.forEach((m, i) => {
   const r = miners[i]?.miner;
   if (!r || r.slug !== `osuwon-${m.key}`) return;

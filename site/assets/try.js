@@ -21,6 +21,11 @@
     almanac: (r) => [r.temperature_c == null ? "No temperature" : `${r.temperature_c} °C`, r.reason],
     citation: (r) => [r.found ? `${r.dois.length} paper${r.dois.length === 1 ? "" : "s"}` : "Nothing found", r.brief],
     mailguard: (r) => [r.lookup_ok ? "The lookup succeeded" : "The lookup found no such domain", r.reason],
+    storm: (r) => [r.risk_score == null ? "No score" : `${r.risk_level}: ${r.risk_score} of 1`, r.answer],
+    forecast: (r) => [r.temp_max_c == null ? "No forecast" : `${r.temp_max_c} °C to ${r.temp_min_c} °C`, r.answer],
+    screening: (r) => [r.matched ? "Exact list match" : "No exact match", r.answer],
+    unemployment: (r) => [r.rate_pct == null ? "No figure" : `${r.rate_pct}% in ${r.year_used}`, r.answer],
+    filings: (r) => [r.filing_count == null ? "No count" : `${r.filing_count} filings`, r.answer],
     footing: (r) => [{ record: r.has_record ? "The record exists" : "No such record", footing: "Providers seen", provider: "Who depends on it", outage: "Simulated outage", impact: r.recognised ? "Who sells to it and who relies on it" : "Not in the list" }[r.query], r.reason],
   };
   const mapLink = (name) => { const p = el("p"), a = el("a", `See ${name} on the supplier map`); a.href = `/osuwon/map/?company=${encodeURIComponent(name)}`; p.append(a); return p; };
@@ -52,12 +57,19 @@
     ],
     almanac: (r) => list("Other places of that name", r.other_places.map((p) => [p.name, p.region, p.country].filter(Boolean).join(", "))),
     citation: (r) => list("Papers", r.papers.map((p) => `${p.retracted ? "RETRACTED. " : ""}${p.title} (${p.year || "no year"}), doi:${p.doi}${p.label ? ` [${p.label}]` : ""}`)),
+    storm: (r) => [...list("Parts of the score", Object.entries(r.components || {}).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v ?? "not given"}`)), ...list("Official alerts", (r.official_alerts || []).map((a) => `${a.event} (${a.severity})`))],
+    forecast: (r) => list("Forecast", r.temp_max_c == null ? [] : [`Window: ${r.when}`, `Sky: ${r.condition}`, `Precipitation: ${r.precipitation_mm} mm`, `Chance of precipitation: ${r.precipitation_probability_pct == null ? "not given" : `${r.precipitation_probability_pct}%`}`]),
+    screening: (r) => list("Entries", r.matches.map((m) => `${m.match}: ${m.name}, ${m.list} entry ${m.entry}, list of ${m.list_date} (${m.why})`)),
+    unemployment: () => [],
+    filings: (r) => list("Filings, newest first", r.filings),
     mailguard: (r) => list("Records", [`SPF: ${r.spf.record || "none"}`, `DMARC: ${r.dmarc.record || "none"}`, `MX: ${r.mx.hosts.map((h) => h.host).join(", ") || "none"}`, `DKIM: ${r.dkim.reason}`]),
     krona: (r) => list("Both banks", [r.riksbank ? `Riksbank, ${r.riksbank.date}: ${r.riksbank.rate}` : "Riksbank: not available", r.ecb ? `ECB, ${r.ecb.date}: ${r.ecb.rate}` : "ECB: not available"]),
   };
 
   function show(miner, r, from) {
-    const [answer, why] = HEAD[miner](r.result);
+    // Most miners put the answer under `result`; the newer ones put its fields at the top.
+    const result = r.result ?? r;
+    const [answer, why] = HEAD[miner](result);
     $("[data-from]").textContent = from;
     $("[data-answer]").textContent = answer;
     $("[data-why]").textContent = why || "";
@@ -66,7 +78,7 @@
       if (ok) name.href = s.url;
       return [name, el("span", `${s.licence}${s.date ? `. Dated ${s.date.slice(0, 16).replace("T", " ")}` : ""}`, "sub")];
     });
-    const details = BODY[miner](r.result);
+    const details = BODY[miner](result);
     $("[data-rows]").replaceChildren(...(details.length ? details : [el("p", "There is nothing more than the answer above.")]));
     $("[data-sources]").replaceChildren(...(sources.length ? [list("Sources", sources)[1]] : [el("p", "Only the text that was sent, read by rule. No model was used.")]));
     $("[data-limits]").replaceChildren(...((r.limits || []).length ? [list("Limits", r.limits)[1]] : [el("p", "None listed with this answer.")]));
@@ -97,9 +109,9 @@
       say("Asking the miner.");
       const still = () => mine === asking && !f.hidden;
       try {
-        const res = await fetch(`${f.dataset.url}?${new URLSearchParams({ [f.dataset.param]: f.elements.q.value.trim() })}`, { signal: AbortSignal.timeout(20000) });
+        const res = await fetch(`${f.dataset.url}?${new URLSearchParams({ [f.dataset.param]: f.elements.q.value.trim(), ...JSON.parse(f.dataset.fixed || "{}") })}`, { signal: AbortSignal.timeout(20000) });
         const body = await res.json();
-        if (still()) { if (body.result) show(key, body, `Answered live, ${body.generated_at.slice(0, 16).replace("T", " ")} UTC`); else say(`The miner did not answer: ${body.error?.message || `error ${res.status}`}`); }
+        if (still()) { if (body.result || (body.answer && !body.error)) show(key, body, `Answered live, ${body.generated_at.slice(0, 16).replace("T", " ")} UTC`); else say(`The miner did not answer: ${body.error?.message || `error ${res.status}`}`); }
       } catch (e) { if (still()) say(e.name === "TimeoutError" ? "The miner did not answer within 20 seconds. Ask again." : "The miner could not be reached. Check your connection and ask again."); }
       button.disabled = false;
     });

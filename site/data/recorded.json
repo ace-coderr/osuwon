@@ -6205,5 +6205,754 @@
     "sha256": "fb37545081f24bef2aa01219d0d87ac21b29698f71ee2b91637b0b749456bfe5"
    }
   }
+ ],
+ "storm": [
+  {
+   "path": "/storm",
+   "params": {
+    "location": "Houston"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No storm is expected in Houston, Texas, United States over the next 24 hours: risk 0.1359 of 1 (LOW), set by the forecast wind, with sustained wind up to 21.2 km/h, no gust forecast for this area, 0.2 mm of precipitation, no official storm alert.",
+    "location": "Houston, Texas, United States",
+    "risk_score": 0.1359,
+    "risk_level": "LOW",
+    "peak_gust_kmh": null,
+    "precipitation_mm": 0.2,
+    "window": "the next 24 hours, 2026-12-26 05:00 to 2026-12-27 05:00 UTC",
+    "window_hours": 24,
+    "place": {
+     "name": "Houston",
+     "region": "Texas",
+     "country": "United States",
+     "country_code": "US",
+     "latitude": 29.7589,
+     "longitude": -95.3677
+    },
+    "components": {
+     "wind": 0.1359,
+     "gust": null,
+     "rain": 0.0025,
+     "thunder": null,
+     "official_alerts": null
+    },
+    "official_alerts": [],
+    "miner": "osuwon-storm",
+    "version": "1.0.0",
+    "intent": "STORM_ALERT_GENERAL",
+    "inputs": {
+     "location": "Houston",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=29.7589&lon=-95.3677",
+      "date": "2026-12-26T01:16:28Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "US National Weather Service, active alerts",
+      "url": "https://api.weather.gov/alerts/active",
+      "licence": "public domain, open data"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and, in the United States, the National Weather Service's active alerts, and applies the published scoring rule. No language model.",
+    "limits": [
+     "The score is our own rule over public forecasts (published in the miner's SPEC.md), not an official warning. For safety decisions follow your national weather service.",
+     "MET Norway gives gusts and thunder probability only in the Nordic region; elsewhere they are null and the score rests on sustained wind and rain, plus official alerts in the United States.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.182Z",
+    "sha256": "c45778a243e7ab5be51987b1b91bd14791b39a17c7342c1f5c7b0c1eb37d186d"
+   }
+  },
+  {
+   "path": "/storm",
+   "params": {
+    "location": "Oslo"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No storm is expected in Oslo, Norway over the next 24 hours: risk 0.1817 of 1 (LOW), set by the forecast gusts, with sustained wind up to 25.9 km/h, gusts up to 43.6 km/h, 8.2 mm of precipitation.",
+    "location": "Oslo, Norway",
+    "risk_score": 0.1817,
+    "risk_level": "LOW",
+    "peak_gust_kmh": 43.6,
+    "precipitation_mm": 8.2,
+    "window": "the next 24 hours, 2026-12-26 05:00 to 2026-12-27 05:00 UTC",
+    "window_hours": 24,
+    "place": {
+     "name": "Oslo",
+     "region": null,
+     "country": "Norway",
+     "country_code": "NO",
+     "latitude": 59.9133,
+     "longitude": 10.739
+    },
+    "components": {
+     "wind": 0.166,
+     "gust": 0.1817,
+     "rain": 0.1025,
+     "thunder": 0.0045,
+     "official_alerts": null
+    },
+    "official_alerts": null,
+    "miner": "osuwon-storm",
+    "version": "1.0.0",
+    "intent": "STORM_ALERT_GENERAL",
+    "inputs": {
+     "location": "Oslo",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=59.9133&lon=10.7390",
+      "date": "2026-12-26T05:31:21Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and, in the United States, the National Weather Service's active alerts, and applies the published scoring rule. No language model.",
+    "limits": [
+     "The score is our own rule over public forecasts (published in the miner's SPEC.md), not an official warning. For safety decisions follow your national weather service.",
+     "MET Norway gives gusts and thunder probability only in the Nordic region; elsewhere they are null and the score rests on sustained wind and rain, plus official alerts in the United States.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.434Z",
+    "sha256": "fbc5bedecb4a6cd5c33b17571419c43495cf70b3100264898e549ebde09224ab"
+   }
+  },
+  {
+   "path": "/storm",
+   "params": {
+    "location": "Lagos"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No storm is expected in Lagos, Nigeria over the next 24 hours: risk 0.1083 of 1 (LOW), set by the forecast wind, with sustained wind up to 16.9 km/h, no gust forecast for this area, 0 mm of precipitation.",
+    "location": "Lagos, Nigeria",
+    "risk_score": 0.1083,
+    "risk_level": "LOW",
+    "peak_gust_kmh": null,
+    "precipitation_mm": 0,
+    "window": "the next 24 hours, 2026-12-26 05:00 to 2026-12-27 05:00 UTC",
+    "window_hours": 24,
+    "place": {
+     "name": "Lagos",
+     "region": "Lagos",
+     "country": "Nigeria",
+     "country_code": "NG",
+     "latitude": 6.4551,
+     "longitude": 3.3942
+    },
+    "components": {
+     "wind": 0.1083,
+     "gust": null,
+     "rain": 0,
+     "thunder": null,
+     "official_alerts": null
+    },
+    "official_alerts": null,
+    "miner": "osuwon-storm",
+    "version": "1.0.0",
+    "intent": "STORM_ALERT_GENERAL",
+    "inputs": {
+     "location": "Lagos",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=6.4551&lon=3.3942",
+      "date": "2026-12-26T01:16:54Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and, in the United States, the National Weather Service's active alerts, and applies the published scoring rule. No language model.",
+    "limits": [
+     "The score is our own rule over public forecasts (published in the miner's SPEC.md), not an official warning. For safety decisions follow your national weather service.",
+     "MET Norway gives gusts and thunder probability only in the Nordic region; elsewhere they are null and the score rests on sustained wind and rain, plus official alerts in the United States.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.634Z",
+    "sha256": "97243d583a87d3fb1bb7adfe7afca81329888eeea2bdec7a9dbc822796e1b6f0"
+   }
+  },
+  {
+   "path": "/storm",
+   "params": {
+    "location": "Argentina"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No storm risk can be given: Argentina is a country, which has no single storm risk; name a town or city in it.",
+    "location": "Argentina",
+    "risk_score": null,
+    "risk_level": null,
+    "peak_gust_kmh": null,
+    "precipitation_mm": null,
+    "window": null,
+    "window_hours": 24,
+    "place": null,
+    "components": null,
+    "official_alerts": null,
+    "miner": "osuwon-storm",
+    "version": "1.0.0",
+    "intent": "STORM_ALERT_GENERAL",
+    "inputs": {
+     "location": "Argentina",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and, in the United States, the National Weather Service's active alerts, and applies the published scoring rule. No language model.",
+    "limits": [
+     "The score is our own rule over public forecasts (published in the miner's SPEC.md), not an official warning. For safety decisions follow your national weather service.",
+     "MET Norway gives gusts and thunder probability only in the Nordic region; elsewhere they are null and the score rests on sustained wind and rain, plus official alerts in the United States.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.829Z",
+    "sha256": "c5546d4d86ca9ddbc2f1dbea1b449e19d72e30cbcc7279f1dce7d606d6525d35"
+   }
+  }
+ ],
+ "forecast": [
+  {
+   "path": "/forecast",
+   "params": {
+    "location": "Accra"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Accra, Greater Accra Region, Ghana over the next 24 hours: high 33.1 °C, low 25 °C, rain, with 17.7 mm of precipitation forecast (no probability is given for this area).",
+    "location": "Accra, Greater Accra Region, Ghana",
+    "when": "the next 24 hours, 2026-12-26 05:00 to 2026-12-27 05:00 UTC",
+    "temp_max_c": 33.1,
+    "temp_min_c": 25,
+    "precipitation_probability_pct": null,
+    "condition": "rain",
+    "precipitation_mm": 17.7,
+    "window_hours": 24,
+    "place": {
+     "name": "Accra",
+     "region": "Greater Accra Region",
+     "country": "Ghana",
+     "country_code": "GH",
+     "latitude": 5.5571,
+     "longitude": -0.2012
+    },
+    "miner": "osuwon-forecast",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_GENERAL",
+    "inputs": {
+     "location": "Accra",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=5.5571&lon=-0.2012",
+      "date": "2026-12-26T01:16:28Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and takes the highest and lowest temperature, the rain and the prevailing sky over the window. No language model.",
+    "limits": [
+     "The high and low are the highest and lowest values of MET Norway's forecast model in the window, not station readings or official daily extremes.",
+     "MET Norway gives the chance of precipitation only in the Nordic region; elsewhere it is null and the forecast amount in mm is given instead.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.143Z",
+    "sha256": "395bdc71a6cdd6619f4575f271ede7dc78a445f6fad950633e6ccd631674d245"
+   }
+  },
+  {
+   "path": "/forecast",
+   "params": {
+    "location": "Bergen"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Bergen, Vestland, Norway over the next 24 hours: high 9.2 °C, low 5.7 °C, rain, with 31.6 mm of precipitation forecast, peak chance 100%.",
+    "location": "Bergen, Vestland, Norway",
+    "when": "the next 24 hours, 2026-12-26 05:00 to 2026-12-27 05:00 UTC",
+    "temp_max_c": 9.2,
+    "temp_min_c": 5.7,
+    "precipitation_probability_pct": 100,
+    "condition": "rain",
+    "precipitation_mm": 31.6,
+    "window_hours": 24,
+    "place": {
+     "name": "Bergen",
+     "region": "Vestland",
+     "country": "Norway",
+     "country_code": "NO",
+     "latitude": 60.3943,
+     "longitude": 5.3259
+    },
+    "miner": "osuwon-forecast",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_GENERAL",
+    "inputs": {
+     "location": "Bergen",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=60.3943&lon=5.3259",
+      "date": "2026-12-26T05:31:30Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and takes the highest and lowest temperature, the rain and the prevailing sky over the window. No language model.",
+    "limits": [
+     "The high and low are the highest and lowest values of MET Norway's forecast model in the window, not station readings or official daily extremes.",
+     "MET Norway gives the chance of precipitation only in the Nordic region; elsewhere it is null and the forecast amount in mm is given instead.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.419Z",
+    "sha256": "ec6c3a6b35b4eb19f6a03c7f8d3cbb10abe25c5ce90a30757173d384e7b6d247"
+   }
+  },
+  {
+   "path": "/forecast",
+   "params": {
+    "location": "Tokyo"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Tokyo, Japan over the next 24 hours: high 4.8 °C, low -1.8 °C, clear, with 0.9 mm of precipitation forecast (no probability is given for this area).",
+    "location": "Tokyo, Japan",
+    "when": "the next 24 hours, 2026-12-26 05:00 to 2026-12-27 05:00 UTC",
+    "temp_max_c": 4.8,
+    "temp_min_c": -1.8,
+    "precipitation_probability_pct": null,
+    "condition": "clear",
+    "precipitation_mm": 0.9,
+    "window_hours": 24,
+    "place": {
+     "name": "Tokyo",
+     "region": null,
+     "country": "Japan",
+     "country_code": "JP",
+     "latitude": 35.6769,
+     "longitude": 139.7639
+    },
+    "miner": "osuwon-forecast",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_GENERAL",
+    "inputs": {
+     "location": "Tokyo",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "MET Norway, Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=35.6769&lon=139.7639",
+      "date": "2026-12-26T01:16:55Z",
+      "licence": "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and takes the highest and lowest temperature, the rain and the prevailing sky over the window. No language model.",
+    "limits": [
+     "The high and low are the highest and lowest values of MET Norway's forecast model in the window, not station readings or official daily extremes.",
+     "MET Norway gives the chance of precipitation only in the Nordic region; elsewhere it is null and the forecast amount in mm is given instead.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.637Z",
+    "sha256": "4233282d31739ad9bc9f838e94173b98addf810c702ff4b9adec21edb430ff2c"
+   }
+  },
+  {
+   "path": "/forecast",
+   "params": {
+    "location": "India"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No forecast can be given: India is a country, which has no single forecast; name a town or city in it.",
+    "location": "India",
+    "when": null,
+    "temp_max_c": null,
+    "temp_min_c": null,
+    "precipitation_probability_pct": null,
+    "condition": null,
+    "precipitation_mm": null,
+    "window_hours": 24,
+    "place": null,
+    "miner": "osuwon-forecast",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_GENERAL",
+    "inputs": {
+     "location": "India",
+     "window_hours": "24"
+    },
+    "sources": [
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors"
+     }
+    ],
+    "method": "Finds the point, reads MET Norway's forecast for it and takes the highest and lowest temperature, the rain and the prevailing sky over the window. No language model.",
+    "limits": [
+     "The high and low are the highest and lowest values of MET Norway's forecast model in the window, not station readings or official daily extremes.",
+     "MET Norway gives the chance of precipitation only in the Nordic region; elsewhere it is null and the forecast amount in mm is given instead.",
+     "The window starts with the current hour. MET Norway's forecast reaches about nine days, in six-hour steps after the first two or three."
+    ],
+    "generated_at": "2026-12-26T05:51:21.849Z",
+    "sha256": "59212ad61adda93bed10814cd243159bd6b300758c391d986a5f2564f5152f9f"
+   }
+  }
+ ],
+ "screening": [
+  {
+   "path": "/screen",
+   "params": {
+    "name": "Banco Nacional de Cuba"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Yes, the name \"Banco Nacional de Cuba\" matches a sanctions list entry exactly: BANCO NACIONAL DE CUBA (OFAC SDN entry 306, CUBA); it appears on OFAC SDN. A name match is not proof of the same person or company: check the entry's identifiers.",
+    "name": "Banco Nacional de Cuba",
+    "matched": true,
+    "matches": [
+     {
+      "name": "BANCO NACIONAL DE CUBA",
+      "list": "OFAC SDN",
+      "entry": "306",
+      "list_date": "2026-12-18",
+      "match": "exact",
+      "score": 1,
+      "why": "the listed name",
+      "type": "entity",
+      "programme": "CUBA"
+     },
+     {
+      "name": "BANCO NACIONAL",
+      "list": "OFAC SDN",
+      "entry": "26549",
+      "list_date": "2026-12-18",
+      "match": "possible",
+      "score": 0.53,
+      "why": "the name asked has more words",
+      "type": "entity",
+      "programme": "NICARAGUA"
+     }
+    ],
+    "lists": [
+     "OFAC SDN",
+     "OFAC Consolidated (non-SDN)",
+     "UK Sanctions List"
+    ],
+    "match_score": 1,
+    "exact_entries": 1,
+    "possible_entries": 1,
+    "miner": "osuwon-screening",
+    "version": "1.0.0",
+    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+    "inputs": {
+     "name": "Banco Nacional de Cuba"
+    },
+    "sources": [
+     {
+      "name": "US Treasury OFAC, SDN and Consolidated Sanctions Lists",
+      "url": "https://ofac.treasury.gov/sanctions-list-service",
+      "date": "2026-12-18",
+      "licence": "US government work"
+     },
+     {
+      "name": "UK Sanctions List, FCDO",
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "date": "2026-12-23",
+      "licence": "Contains public sector information licensed under the Open Government Licence v3.0."
+     }
+    ],
+    "method": "Compares the words of the name, without accents, case or order, with every name and alias on the lists. Matched means an exact name or alias; similar names are listed apart. No language model.",
+    "limits": [
+     "Checks names only, against the OFAC SDN list, the OFAC Consolidated (non-SDN) list and the UK Sanctions List. The UN list itself is not read: its terms do not allow this use; UN designations the UK implements are on the UK list.",
+     "A name match is not proof of identity. Confirm with the list's own identifiers (date of birth, address, document numbers) before acting.",
+     "Accents, word order, legal forms of companies and a few common transliterations are handled; other spellings and names in other scripts may be missed. No match is not clearance."
+    ],
+    "generated_at": "2026-12-26T05:51:21.188Z",
+    "sha256": "cdc4598e9e50c6f483f894133e808becee155fbec00e9f641c8485f90a9b667b"
+   }
+  },
+  {
+   "path": "/screen",
+   "params": {
+    "name": "John Smith"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No match: \"John Smith\" is not on the OFAC SDN, OFAC Consolidated (non-SDN) and UK Sanctions List (OFAC SDN dated 2026-12-18, OFAC Consolidated (non-SDN) dated 2026-12-18 and UK Sanctions List dated 2026-12-23).",
+    "name": "John Smith",
+    "matched": false,
+    "matches": [],
+    "lists": [
+     "OFAC SDN",
+     "OFAC Consolidated (non-SDN)",
+     "UK Sanctions List"
+    ],
+    "match_score": 0,
+    "exact_entries": 0,
+    "possible_entries": 0,
+    "miner": "osuwon-screening",
+    "version": "1.0.0",
+    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+    "inputs": {
+     "name": "John Smith"
+    },
+    "sources": [
+     {
+      "name": "US Treasury OFAC, SDN and Consolidated Sanctions Lists",
+      "url": "https://ofac.treasury.gov/sanctions-list-service",
+      "date": "2026-12-18",
+      "licence": "US government work"
+     },
+     {
+      "name": "UK Sanctions List, FCDO",
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "date": "2026-12-23",
+      "licence": "Contains public sector information licensed under the Open Government Licence v3.0."
+     }
+    ],
+    "method": "Compares the words of the name, without accents, case or order, with every name and alias on the lists. Matched means an exact name or alias; similar names are listed apart. No language model.",
+    "limits": [
+     "Checks names only, against the OFAC SDN list, the OFAC Consolidated (non-SDN) list and the UK Sanctions List. The UN list itself is not read: its terms do not allow this use; UN designations the UK implements are on the UK list.",
+     "A name match is not proof of identity. Confirm with the list's own identifiers (date of birth, address, document numbers) before acting.",
+     "Accents, word order, legal forms of companies and a few common transliterations are handled; other spellings and names in other scripts may be missed. No match is not clearance."
+    ],
+    "generated_at": "2026-12-26T05:51:21.422Z",
+    "sha256": "c15321b966f0730a43dd9192ccf83ff6b3b3929ddf65a97ee0e0c3e6082cbf5c"
+   }
+  },
+  {
+   "path": "/screen",
+   "params": {
+    "name": "Microsoft"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No match: \"Microsoft\" is not on the OFAC SDN, OFAC Consolidated (non-SDN) and UK Sanctions List (OFAC SDN dated 2026-12-18, OFAC Consolidated (non-SDN) dated 2026-12-18 and UK Sanctions List dated 2026-12-23).",
+    "name": "Microsoft",
+    "matched": false,
+    "matches": [],
+    "lists": [
+     "OFAC SDN",
+     "OFAC Consolidated (non-SDN)",
+     "UK Sanctions List"
+    ],
+    "match_score": 0,
+    "exact_entries": 0,
+    "possible_entries": 0,
+    "miner": "osuwon-screening",
+    "version": "1.0.0",
+    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+    "inputs": {
+     "name": "Microsoft"
+    },
+    "sources": [
+     {
+      "name": "US Treasury OFAC, SDN and Consolidated Sanctions Lists",
+      "url": "https://ofac.treasury.gov/sanctions-list-service",
+      "date": "2026-12-18",
+      "licence": "US government work"
+     },
+     {
+      "name": "UK Sanctions List, FCDO",
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "date": "2026-12-23",
+      "licence": "Contains public sector information licensed under the Open Government Licence v3.0."
+     }
+    ],
+    "method": "Compares the words of the name, without accents, case or order, with every name and alias on the lists. Matched means an exact name or alias; similar names are listed apart. No language model.",
+    "limits": [
+     "Checks names only, against the OFAC SDN list, the OFAC Consolidated (non-SDN) list and the UK Sanctions List. The UN list itself is not read: its terms do not allow this use; UN designations the UK implements are on the UK list.",
+     "A name match is not proof of identity. Confirm with the list's own identifiers (date of birth, address, document numbers) before acting.",
+     "Accents, word order, legal forms of companies and a few common transliterations are handled; other spellings and names in other scripts may be missed. No match is not clearance."
+    ],
+    "generated_at": "2026-12-26T05:51:21.637Z",
+    "sha256": "7df25d99e37c3053c1d68bd75dd7ceb2ec0743857d76a04516c635368c4bbe63"
+   }
+  }
+ ],
+ "unemployment": [
+  {
+   "path": "/unemployment",
+   "params": {
+    "indicator": "unemployment rate",
+    "country": "Nigeria"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Nigeria's unemployment rate was 3.064% of the labour force in 2025, the latest year available (World Bank, modelled ILO estimate).",
+    "rate_pct": 3.064,
+    "year_used": 2025,
+    "year_asked": null,
+    "country": "Nigeria",
+    "iso3": "NGA",
+    "latest_year": 2025,
+    "miner": "osuwon-unemployment",
+    "version": "1.0.0",
+    "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+    "inputs": {
+     "indicator": "unemployment rate",
+     "country": "Nigeria"
+    },
+    "sources": [
+     {
+      "name": "The World Bank: World Development Indicators: ILO Modelled Estimates database (ILOEST), International Labour Organization",
+      "url": "https://api.worldbank.org/v2/country/NGA/indicator/SL.UEM.TOTL.ZS?format=json&date=1960:2100&per_page=200",
+      "date": "2026-12-16",
+      "licence": "CC BY 4.0"
+     }
+    ],
+    "method": "Matches the country, then reads the World Bank's yearly series and takes the year asked for, or the latest. No language model.",
+    "limits": [
+     "One indicator: unemployment, total, as a percentage of the total labour force (SL.UEM.TOTL.ZS).",
+     "These are modelled ILO estimates, which can differ from a country's own published rate. The series starts in 1991.",
+     "A year without a figure is answered with the nearest earlier year, and the answer says which year was used."
+    ],
+    "generated_at": "2026-12-26T05:51:21.168Z",
+    "sha256": "18e5e6aa471da98dc1aea9dcc3f08867ee661fd6ee2c109d21185ed9268b5e71"
+   }
+  },
+  {
+   "path": "/unemployment",
+   "params": {
+    "indicator": "unemployment rate",
+    "country": "United Kingdom",
+    "year": "2016"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The United Kingdom's unemployment rate was 4.909% of the labour force in 2016 (World Bank, modelled ILO estimate).",
+    "rate_pct": 4.909,
+    "year_used": 2016,
+    "year_asked": 2016,
+    "country": "United Kingdom",
+    "iso3": "GBR",
+    "latest_year": 2025,
+    "miner": "osuwon-unemployment",
+    "version": "1.0.0",
+    "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+    "inputs": {
+     "indicator": "unemployment rate",
+     "country": "United Kingdom",
+     "year": "2016"
+    },
+    "sources": [
+     {
+      "name": "The World Bank: World Development Indicators: ILO Modelled Estimates database (ILOEST), International Labour Organization",
+      "url": "https://api.worldbank.org/v2/country/GBR/indicator/SL.UEM.TOTL.ZS?format=json&date=1960:2100&per_page=200",
+      "date": "2026-12-16",
+      "licence": "CC BY 4.0"
+     }
+    ],
+    "method": "Matches the country, then reads the World Bank's yearly series and takes the year asked for, or the latest. No language model.",
+    "limits": [
+     "One indicator: unemployment, total, as a percentage of the total labour force (SL.UEM.TOTL.ZS).",
+     "These are modelled ILO estimates, which can differ from a country's own published rate. The series starts in 1991.",
+     "A year without a figure is answered with the nearest earlier year, and the answer says which year was used."
+    ],
+    "generated_at": "2026-12-26T05:51:21.428Z",
+    "sha256": "e2f33a815d8f5dfa9930a56fb253f2f69f8daba5a754ddaaea4bffd76120b4b5"
+   }
+  },
+  {
+   "path": "/unemployment",
+   "params": {
+    "indicator": "unemployment rate",
+    "country": "Kenya",
+    "year": "2030"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Kenya's unemployment rate was 5.449% of the labour force in 2025; there is no figure for 2030, so 2025 is used (World Bank, modelled ILO estimate).",
+    "rate_pct": 5.449,
+    "year_used": 2025,
+    "year_asked": 2030,
+    "country": "Kenya",
+    "iso3": "KEN",
+    "latest_year": 2025,
+    "miner": "osuwon-unemployment",
+    "version": "1.0.0",
+    "intent": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+    "inputs": {
+     "indicator": "unemployment rate",
+     "country": "Kenya",
+     "year": "2030"
+    },
+    "sources": [
+     {
+      "name": "The World Bank: World Development Indicators: ILO Modelled Estimates database (ILOEST), International Labour Organization",
+      "url": "https://api.worldbank.org/v2/country/KEN/indicator/SL.UEM.TOTL.ZS?format=json&date=1960:2100&per_page=200",
+      "date": "2026-12-16",
+      "licence": "CC BY 4.0"
+     }
+    ],
+    "method": "Matches the country, then reads the World Bank's yearly series and takes the year asked for, or the latest. No language model.",
+    "limits": [
+     "One indicator: unemployment, total, as a percentage of the total labour force (SL.UEM.TOTL.ZS).",
+     "These are modelled ILO estimates, which can differ from a country's own published rate. The series starts in 1991.",
+     "A year without a figure is answered with the nearest earlier year, and the answer says which year was used."
+    ],
+    "generated_at": "2026-12-26T05:51:21.649Z",
+    "sha256": "a1c3000b188c8ef6240dfd4d86fe36bc5f6e5bba18540eba77f9546ad9210e59"
+   }
+  }
  ]
 }

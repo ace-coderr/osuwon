@@ -14,6 +14,12 @@ const fixed = {
   citation: { path: "/citation", param: "query", values: ["10.1016/S0140-6736(97)11096-0", "Attention Is All You Need", "graph neural networks for drug discovery"] },
   mailguard: { path: "/mailguard", param: "domain", values: ["google.com", "example.com", "gov.uk", "no-such-domain-qx7z3k.com"] },
 };
+// Filings is left out until SEC has a contact address for it.
+Object.assign(fixed, {
+  storm: { path: "/storm", param: "location", values: ["Houston", "Oslo", "Lagos", "Argentina"] },
+  forecast: { path: "/forecast", param: "location", values: ["Accra", "Bergen", "Tokyo", "India"] },
+  screening: { path: "/screen", param: "name", values: ["Banco Nacional de Cuba", "John Smith", "Microsoft"] },
+});
 // `node site/record.mjs cert krona` records only those and keeps the others as they are.
 const only = process.argv.slice(2);
 const picked = { covenant: [3, 4, 6, 10], extract: [3, 5, 7, 10], classify: [1, 7, 8, 10] };
@@ -43,12 +49,13 @@ async function ask(job) {
         : await fetch(base, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(job.params), signal: AbortSignal.timeout(60_000) });
       return { ...job, status: res.status, receipt: await res.json() };
     } catch (error) {
-      if (i === 3) throw error;
+      if (i === 9) throw error;
       await new Promise((r) => setTimeout(r, 1500));
     }
   }
 }
 
+jobs.push(...[{ country: "Nigeria" }, { country: "United Kingdom", year: "2016" }, { country: "Kenya", year: "2030" }].map((p) => ({ miner: "unemployment", path: "/unemployment", params: { indicator: "unemployment rate", ...p }, method: "GET" })));
 const byMiner = Object.groupBy(only.length ? jobs.filter((j) => only.includes(j.miner)) : jobs, (j) => j.miner);
 const out = only.length ? JSON.parse(readFileSync(new URL("site/data/recorded.json", root), "utf8")) : {};
 await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
@@ -60,6 +67,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard"];
-writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m]])), null, 1) + "\n");
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment"];
+writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m] ?? []])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

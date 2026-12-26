@@ -28,6 +28,10 @@ Covenant's risk level is an AI model's judgement. On 20 contracts committed with
 
 A registration number is not the same as being live: the status page says which the node has accepted.
 
+Five more miners are built and deployed, **not registered yet** ([how they were tested](evidence/b1.md)): [storm](miners/osuwon-storm/), [forecast](miners/osuwon-forecast/), [screening](miners/osuwon-screening/), [unemployment](miners/osuwon-unemployment/) and [filings](miners/osuwon-filings/), which does not answer until a contact address for SEC is set.
+
+Uptime: one real question to every miner from outside Cloudflare, about every 45 minutes, on the [uptime-log branch](https://github.com/ace-coderr/osuwon/tree/uptime-log).
+
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
 
 ## Licence

@@ -1,0 +1,34 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.ts";
+import { ask, providers } from "../../../packages/chain/test/fake.ts";
+
+const sender = "0x000000000000000000000000000000000000dead", receiver = "0x0000000000000000000000000000000000000001";
+const tx = (block: string | null) => ({ from: sender, to: receiver, blockNumber: block, value: "0xde0b6b3a7640000" });
+const hash = (n: number) => "0x" + n.toString(16).padStart(64, "0");
+const node = (seen: unknown, receipt: unknown) => ({ eth_getTransactionByHash: seen, eth_getTransactionReceipt: receipt });
+
+test("a confirmed and a reverted transaction are told apart", async () => {
+  const ok = (await ask(worker, "/tx", { tx_hash: hash(1), chain: "ethereum" }, providers(node(tx("0x10"), { status: "0x1" })).fetcher)).body;
+  assert.deepEqual([ok.status, ok.block_number, ok.value_eth, ok.agree, ok.from], ["confirmed", 16, 1, true, "0x000000000000000000000000000000000000dEaD"]);
+  const bad = (await ask(worker, "/tx", { tx_hash: hash(2), chain: "base" }, providers(node(tx("0x10"), { status: "0x0" })).fetcher)).body;
+  assert.deepEqual([bad.status, /reverted/.test(bad.answer)], ["reverted", true]);
+});
+
+test("a receipt only one provider holds is used, and it is said", async () => {
+  const r = (await ask(worker, "/tx", { tx_hash: hash(3), chain: "polygon" }, providers(node(tx("0x10"), null), node(tx("0x10"), { status: "0x1" })).fetcher)).body;
+  assert.deepEqual([r.status, r.agree, r.native_symbol], ["confirmed", false, "POL"]);
+  assert.match(r.answer, /providers differ: PublicNode says found, without its receipt/);
+});
+
+test("pending, unknown, and a request that cannot be read", async () => {
+  const waiting = (await ask(worker, "/tx", { tx_hash: hash(4), chain: "arbitrum" }, providers(node(tx(null), null)).fetcher)).body;
+  assert.deepEqual([waiting.status, waiting.block_number], ["pending", null]);
+  const none = (await ask(worker, "/tx", { tx_hash: hash(5), chain: "bsc" }, providers(node(null, null)).fetcher)).body;
+  assert.deepEqual([none.status, none.block_number], ["not_found", null]);
+  for (const params of [{ tx_hash: "0x1234", chain: "ethereum" }, { tx_hash: hash(6), chain: "solana" }]) {
+    const r = await ask(worker, "/tx", params, providers("down").fetcher);
+    assert.deepEqual([r.status, r.body.status], [200, null], JSON.stringify(params));
+  }
+  assert.equal((await ask(worker, "/tx", { tx_hash: hash(7), chain: "optimism" }, providers("down").fetcher)).status, 502);
+});

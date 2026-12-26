@@ -1,0 +1,150 @@
+version: '1'
+kind: miner
+slug: osuwon-sensor
+protocol: generic
+name: Osuwon Sensor (latest reading of a public weather station, buoy or river gauge)
+description: >-
+  Gives the newest published reading of a public sensor by its station id: a US National Weather
+  Service station, an NDBC buoy or a USGS river gauge, with its unit and the time it was taken. A
+  reading older than 48 hours is not given as current, and a measurement the station does not have
+  gets none. No estimate, no language model.
+base_url: https://osuwon-sensor.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /sensor
+    external_path: /sensor
+    method: GET
+    description: "The latest reading of one measurement at one station."
+    intents:
+      - SENSOR_TELEMETRY_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: sensor
+            type: string
+            intents:
+              - '*'
+            description: "Station id: NWS such as KJFK, NDBC buoy such as 44013, USGS gauge such as 01646500."
+          - name: metric
+            type: string
+            intents:
+              - '*'
+            description: "temperature, water temperature, humidity, wind speed, pressure, wave height, discharge, gage height and the like."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - SENSOR_TELEMETRY_VERIFY_GENERAL
+intent_mapping:
+  SENSOR_TELEMETRY_VERIFY_GENERAL:
+    endpoint: /sensor
+    input:
+      sensor:
+        from: sensor
+        how: "The station or sensor id named."
+      metric:
+        from: metric
+        how: "The measurement asked."
+    output:
+      sensor:
+        path: sensor
+      metric:
+        path: metric
+      value:
+        path: value
+      unit:
+        path: unit
+      observed_at:
+        path: observed_at
+input_schema:
+  type: object
+  required:
+    - sensor
+    - metric
+  properties:
+    sensor:
+      type: string
+      description: "Station id: NWS such as KJFK, NDBC buoy such as 44013, USGS gauge such as 01646500."
+    metric:
+      type: string
+      description: "temperature, water temperature, humidity, wind speed, pressure, wave height, discharge, gage height and the like."
+output_schema:
+  type: object
+  required:
+    - answer
+    - value
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    value:
+      type:
+        - number
+        - 'null'
+      description: "The reading; null when there is no current one."
+    sensor:
+      type:
+        - string
+        - 'null'
+    metric:
+      type:
+        - string
+        - 'null'
+    unit:
+      type:
+        - string
+        - 'null'
+    observed_at:
+      type:
+        - string
+        - 'null'
+    station_name:
+      type:
+        - string
+        - 'null'
+    age_minutes:
+      type:
+        - integer
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

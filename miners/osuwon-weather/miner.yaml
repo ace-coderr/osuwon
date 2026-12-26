@@ -1,0 +1,167 @@
+version: '1'
+kind: miner
+slug: osuwon-weather
+protocol: generic
+name: Osuwon Weather Record (the recorded high on a past day, station named)
+description: >-
+  Gives the high temperature actually recorded on a past date near a place, from NOAA's GHCN-Daily
+  station records, naming the station and its distance from the place. Also the low and precipitation
+  of the same station. Recorded values only: a day not over or not yet reported gets no figure, and no
+  station further than 80 km is used. No forecast and no language model.
+base_url: https://osuwon-weather.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /weather
+    external_path: /weather
+    method: GET
+    description: "The recorded high on a past date, at the nearest station."
+    intents:
+      - WEATHER_FORECAST_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents:
+              - '*'
+            description: "A town or city, or a latitude and longitude."
+          - name: date
+            type: string
+            intents:
+              - '*'
+            description: "A past day, e.g. 2026-07-04 or July 4, 2026."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - WEATHER_FORECAST_VERIFY_GENERAL
+intent_mapping:
+  WEATHER_FORECAST_VERIFY_GENERAL:
+    endpoint: /weather
+    input:
+      location:
+        from: location
+        how: "The place named, or the whole question."
+      date:
+        from: date
+        how: "The day asked about."
+    output:
+      location:
+        path: location
+      date:
+        path: date
+      temp_max_c:
+        path: temp_max_c
+      temp_min_c:
+        path: temp_min_c
+      precipitation_mm:
+        path: precipitation_mm
+      condition:
+        path: condition
+input_schema:
+  type: object
+  required:
+    - location
+    - date
+  properties:
+    location:
+      type: string
+      description: "A town or city, or a latitude and longitude."
+    date:
+      type: string
+      description: "A past day, e.g. 2026-07-04 or July 4, 2026."
+output_schema:
+  type: object
+  required:
+    - answer
+    - temp_max_c
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    temp_max_c:
+      type:
+        - number
+        - 'null'
+      description: "Recorded high in degrees Celsius; null when no usable station has one."
+    location:
+      type:
+        - string
+        - 'null'
+    date:
+      type:
+        - string
+        - 'null'
+    temp_min_c:
+      type:
+        - number
+        - 'null'
+    precipitation_mm:
+      type:
+        - number
+        - 'null'
+    condition:
+      type:
+        - string
+        - 'null'
+      description: "Whether precipitation was recorded."
+    station_id:
+      type:
+        - string
+        - 'null'
+    station_name:
+      type:
+        - string
+        - 'null'
+    station_distance_km:
+      type:
+        - number
+        - 'null'
+    station_source_flag:
+      type:
+        - string
+        - 'null'
+    place:
+      type: object
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

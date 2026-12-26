@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {
+   "params": {
+    "service": "GitHub Actions",
+    "period": "last 30 days"
+   }
+  }
+ ]
+}

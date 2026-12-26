@@ -1,0 +1,209 @@
+{
+ "name": "sla",
+ "set": "sla",
+ "at": "2026-12-26T15:53:56Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "sl01",
+   "ask": {
+    "service": "GitHub",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 10942
+  },
+  {
+   "id": "sl02",
+   "ask": {
+    "service": "GitHub Actions",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 16617
+  },
+  {
+   "id": "sl03",
+   "ask": {
+    "service": "GitHub Pages",
+    "period": "November 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 320
+  },
+  {
+   "id": "sl04",
+   "ask": {
+    "service": "GitHub Git Operations",
+    "period": "last 7 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 347
+  },
+  {
+   "id": "sl05",
+   "ask": {
+    "service": "GitHub",
+    "period": "2025"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 271
+  },
+  {
+   "id": "sl06",
+   "ask": {
+    "service": "Slack",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7128
+  },
+  {
+   "id": "sl07",
+   "ask": {
+    "service": "Slack",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1089
+  },
+  {
+   "id": "sl08",
+   "ask": {
+    "service": "Slack",
+    "period": "November 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1659
+  },
+  {
+   "id": "sl09",
+   "ask": {
+    "service": "Google Cloud Storage",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 12489
+  },
+  {
+   "id": "sl10",
+   "ask": {
+    "service": "Cloud SQL",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 15279
+  },
+  {
+   "id": "sl11",
+   "ask": {
+    "service": "BigQuery",
+    "period": "Q3 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 552
+  },
+  {
+   "id": "sl12",
+   "ask": {
+    "service": "Cloud Run",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 512
+  },
+  {
+   "id": "sl13",
+   "ask": {
+    "service": "Google Kubernetes Engine",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 503
+  },
+  {
+   "id": "sl14",
+   "ask": {
+    "service": "Google Compute Engine",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 501
+  },
+  {
+   "id": "sl15",
+   "ask": {
+    "service": "AWS S3",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 231
+  },
+  {
+   "id": "sl16",
+   "ask": {
+    "service": "Cloudflare",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 233
+  },
+  {
+   "id": "sl17",
+   "ask": {
+    "service": "GitHub",
+    "period": "next month"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 341
+  },
+  {
+   "id": "sl18",
+   "ask": {
+    "service": "GitHub API",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5629
+  },
+  {
+   "id": "sl19",
+   "ask": {
+    "service": "GitHub Pull Requests",
+    "period": "December 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 727
+  },
+  {
+   "id": "sl20",
+   "ask": {
+    "service": "Frobnicator Cloud",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 19895
+  }
+ ]
+}

@@ -600,7 +600,7 @@ call, two faults in `facts.ts`:
 sent to the live miner directly (no paid call), now reads both duties `met`, verdict `Compliant`, risk `high`. How it was tested:
 [evidence/covenant-stress-24dec.md](evidence/covenant-stress-24dec.md). The row above stays as it was answered.
 
-## 15. Independent paid calls to #7039 (not our calls)
+## 15. Paid calls to #7039 by others (not our calls)
 
 The calls we paid for are our own use. The three in this section are not: three other participants each paid for one call
 to osuwon-footing (7039) through Telegraph and gave us permission to cite it.
@@ -636,6 +636,10 @@ paid calls that day were at 07:34 and 07:43 UTC.
 ### MrNetwork (Truvian)
 
 Their project: <https://github.com/mrnetwork0001/Truvian>.
+
+**Truvian is a partner, not an unconnected user.** The two projects use and pay for each other's miners, which Truvian
+[announced on 26 December](https://x.com/TruvianHQ/status/2136770453385711740). First calls each way, as we have them: ours to Truvian's filings miner (6479) on
+23 December at 21:12 UTC (section 12); theirs to osuwon-footing on 24 December at 12:02:35 UTC (below).
 
 | What | As the node's record shows it |
 |---|---|

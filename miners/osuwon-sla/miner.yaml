@@ -1,0 +1,171 @@
+version: '1'
+kind: miner
+slug: osuwon-sla
+protocol: generic
+name: Osuwon SLA (uptime from a provider's own status record, against its target)
+description: >-
+  Works out a service's uptime over a period from the provider's own public status history and sets it
+  against the figure in the provider's published agreement. GitHub and its parts, Slack, and six
+  Google Cloud products. It is the provider's own record, and says so: whole counted incidents are
+  taken as downtime. A period older than the record gets no figure. No language model.
+base_url: https://osuwon-sla.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /sla
+    external_path: /sla
+    method: GET
+    description: "A service's uptime over a period, against its published target."
+    intents:
+      - SLA_COMPLIANCE_GENERAL
+    params:
+      query:
+        required:
+          - name: service
+            type: string
+            intents:
+              - '*'
+            description: "GitHub or one of its parts, Slack, or a Google Cloud product such as BigQuery."
+          - name: period
+            type: string
+            intents:
+              - '*'
+            description: "e.g. last 30 days, November 2026, Q3 2026."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - SLA_COMPLIANCE_GENERAL
+intent_mapping:
+  SLA_COMPLIANCE_GENERAL:
+    endpoint: /sla
+    input:
+      service:
+        from: service
+        how: "The service named."
+      period:
+        from: period
+        how: "The period asked about."
+    output:
+      service:
+        path: service
+      uptime_pct:
+        path: uptime_pct
+      sla_target_pct:
+        path: sla_target_pct
+      compliant:
+        path: compliant
+      period:
+        path: period
+input_schema:
+  type: object
+  required:
+    - service
+    - period
+  properties:
+    service:
+      type: string
+      description: "GitHub or one of its parts, Slack, or a Google Cloud product such as BigQuery."
+    period:
+      type: string
+      description: "e.g. last 30 days, November 2026, Q3 2026."
+output_schema:
+  type: object
+  required:
+    - answer
+    - uptime_pct
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    uptime_pct:
+      type:
+        - number
+        - 'null'
+      description: "Percentage of the period with no counted incident; null when it cannot be measured."
+    service:
+      type:
+        - string
+        - 'null'
+    sla_target_pct:
+      type:
+        - number
+        - 'null'
+      description: "The provider's published figure; null where it states none."
+    compliant:
+      type:
+        - boolean
+        - 'null'
+    period:
+      type:
+        - string
+        - 'null'
+    window_start:
+      type:
+        - string
+        - 'null'
+    window_end:
+      type:
+        - string
+        - 'null'
+    counted:
+      type:
+        - string
+        - 'null'
+    incidents:
+      type:
+        - integer
+        - 'null'
+    downtime_minutes:
+      type:
+        - integer
+        - 'null'
+    other_incidents_not_counted:
+      type:
+        - integer
+        - 'null'
+    record_begins:
+      type:
+        - string
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {
+   "params": {
+    "sensor": "KJFK",
+    "metric": "temperature"
+   }
+  }
+ ]
+}

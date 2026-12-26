@@ -1,0 +1,169 @@
+version: '1'
+kind: miner
+slug: osuwon-tx
+protocol: generic
+name: Osuwon Transaction (status, parties, block and value of a transaction, two providers)
+description: >-
+  Looks up a transaction by hash on Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain
+  or Avalanche C-Chain: confirmed, reverted, pending or not found, with sender, recipient, block and
+  value in the chain's own coin. Two independent public providers are asked and their difference is
+  said. No language model.
+base_url: https://osuwon-tx.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /tx
+    external_path: /tx
+    method: GET
+    description: "Status, parties, block and value of one transaction."
+    intents:
+      - ONCHAIN_TX_LOOKUP_GENERAL
+    params:
+      query:
+        required:
+          - name: tx_hash
+            type: string
+            intents:
+              - '*'
+            description: "0x and 64 hexadecimal characters."
+          - name: chain
+            type: string
+            intents:
+              - '*'
+            description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - ONCHAIN_TX_LOOKUP_GENERAL
+intent_mapping:
+  ONCHAIN_TX_LOOKUP_GENERAL:
+    endpoint: /tx
+    input:
+      tx_hash:
+        from: tx_hash
+        how: "The transaction hash named."
+      chain:
+        from: chain
+        how: "The blockchain named, e.g. ethereum or base."
+    output:
+      status:
+        path: status
+      tx_hash:
+        path: tx_hash
+      from:
+        path: from
+      to:
+        path: to
+      block_number:
+        path: block_number
+      value_eth:
+        path: value_eth
+input_schema:
+  type: object
+  required:
+    - tx_hash
+    - chain
+  properties:
+    tx_hash:
+      type: string
+      description: "0x and 64 hexadecimal characters."
+    chain:
+      type: string
+      description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+output_schema:
+  type: object
+  required:
+    - answer
+    - block_number
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    block_number:
+      type:
+        - integer
+        - 'null'
+      description: "Block that holds it; null when pending, unknown or not read."
+    status:
+      type:
+        - string
+        - 'null'
+      description: "confirmed, reverted, pending or not_found; null when it cannot be told."
+    tx_hash:
+      type:
+        - string
+        - 'null'
+    from:
+      type:
+        - string
+        - 'null'
+    to:
+      type:
+        - string
+        - 'null'
+    value_eth:
+      type:
+        - number
+        - 'null'
+    value_exact:
+      type:
+        - string
+        - 'null'
+    native_symbol:
+      type:
+        - string
+        - 'null'
+    chain:
+      type:
+        - string
+        - 'null'
+    chain_id:
+      type:
+        - integer
+        - 'null'
+    agree:
+      type:
+        - boolean
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

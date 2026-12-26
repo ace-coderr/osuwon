@@ -31,6 +31,10 @@ const NOT_REGISTERED_YET = {
 };
 // The second batch, not handed over yet: these hashes follow the files until they are.
 const BEING_BUILT = {
+  "osuwon-sensor": "07eb4eed95a9a7cbf3c391c7c725b068bec162c578202a296e3e41efaec76e32",
+  "osuwon-sla": "d172dcfa55376f8485108dcf2f4b8d5b0b956e1c4e10148b4344ae001dcc9ac3",
+  "osuwon-tx": "d97b0471ece18c71fea2933ae4cc9093c2173f1add729ca65b7b619575ebb45a",
+  "osuwon-weather": "3793831ff4a8170ad16707ccd40f7ef5ea7616b11163d6600a28898245131416",
   "osuwon-balance": "ce2c828d769240df8634f60ef21f832bc374b987faad8cf5ba0bfcbb01a9704e",
   "osuwon-gas": "c768a6d0f412f4f821593159484d4f64d2c543ecd5bf0d5855bccc39b0a08dad",
   "osuwon-hashprice": "465764a299e567f0af607d7f90af329ed4858ca14ad6c9c115d692b2cab39f1b",

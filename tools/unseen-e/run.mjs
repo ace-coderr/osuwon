@@ -147,7 +147,16 @@ function githubSpans(list, name) {
 /** Percentage of the window outside the provider's posted incidents, or null when its list does not reach the window's start. */
 async function uptimeFrom(e, [from, to]) {
   let oldest, spans;
-  if (e.provider === "github") {
+  if (e.provider === "statuspage") {
+    const list = (await request(`https://${e.host}/api/v2/incidents.json`)).body.incidents;
+    oldest = Math.min(...list.map((i) => Date.parse(i.created_at)));
+    // A service given in regions ("Zoom Phone - APAC") counts an outage in any of them.
+    spans = githubSpans(e.name ? list.map((i) => ({ ...i, incident_updates: i.incident_updates.map((u) => ({ ...u, affected_components: (u.affected_components ?? []).map((c) => (c.name.startsWith(`${e.name} - `) ? { ...c, name: e.name } : c)) })) })) : list, e.name);
+  } else if (e.provider === "googlefeed") {
+    const list = (await request(e.feed)).body;
+    oldest = Math.min(...list.map((i) => Date.parse(i.begin)));
+    spans = list.filter((i) => ["SERVICE_OUTAGE", "SERVICE_DISRUPTION"].includes(i.status_impact) && (!e.name ? i.affected_products.some((p) => p.title !== "ChromeOS") : i.affected_products.some((p) => p.title === e.name))).map((i) => [Date.parse(i.begin), Date.parse(i.end ?? "") || Date.now()]);
+  } else if (e.provider === "github") {
     const list = (await request("https://www.githubstatus.com/api/v2/incidents.json")).body.incidents;
     oldest = Math.min(...list.map((i) => Date.parse(i.created_at)));
     spans = githubSpans(list, e.name);

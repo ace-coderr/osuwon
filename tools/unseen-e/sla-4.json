@@ -1,0 +1,22 @@
+[
+{"id": "sm01", "ask": {"service": "Dropbox", "period": "last 30 days"}, "expect": {"provider": "statuspage", "host": "status.dropbox.com", "name": null, "target": null}},
+{"id": "sm02", "ask": {"service": "Dropbox API", "period": "last 30 days"}, "expect": {"provider": "statuspage", "host": "status.dropbox.com", "name": "API", "target": null}},
+{"id": "sm03", "ask": {"service": "Zoom Meetings", "period": "last 30 days"}, "expect": {"provider": "statuspage", "host": "www.zoomstatus.com", "name": "Zoom Meetings", "target": null}},
+{"id": "sm04", "ask": {"service": "Zoom Phone", "period": "last 30 days"}, "expect": {"provider": "statuspage", "host": "www.zoomstatus.com", "name": "Zoom Phone", "target": null}},
+{"id": "sm05", "ask": {"service": "Zoom", "period": "last 7 days"}, "expect": {"provider": "statuspage", "host": "www.zoomstatus.com", "name": null, "target": null}},
+{"id": "sm06", "ask": {"service": "Jira", "period": "last 30 days"}, "expect": {"provider": "statuspage", "host": "jira-software.status.atlassian.com", "name": null, "target": 99.95}},
+{"id": "sm07", "ask": {"service": "Jira Software", "period": "November 2026"}, "expect": {"provider": "statuspage", "host": "jira-software.status.atlassian.com", "name": null, "target": 99.95}},
+{"id": "sm08", "ask": {"service": "Confluence", "period": "last 90 days"}, "expect": {"provider": "statuspage", "host": "confluence.status.atlassian.com", "name": null, "target": 99.95}},
+{"id": "sm09", "ask": {"service": "Gmail", "period": "last 30 days"}, "expect": {"provider": "googlefeed", "feed": "https://www.google.com/appsstatus/dashboard/incidents.json", "name": "Gmail", "target": 99.9}},
+{"id": "sm10", "ask": {"service": "Google Drive", "period": "last calendar month"}, "expect": {"provider": "googlefeed", "feed": "https://www.google.com/appsstatus/dashboard/incidents.json", "name": "Google Drive", "target": 99.9}},
+{"id": "sm11", "ask": {"service": "Google Meet", "period": "since 2026-10-01"}, "expect": {"provider": "googlefeed", "feed": "https://www.google.com/appsstatus/dashboard/incidents.json", "name": "Google Meet", "target": 99.9}},
+{"id": "sm12", "ask": {"service": "Google Workspace", "period": "last 90 days"}, "expect": {"provider": "googlefeed", "feed": "https://www.google.com/appsstatus/dashboard/incidents.json", "name": null, "target": 99.9}},
+{"id": "sm13", "ask": {"service": "Google Calendar", "period": "Q3 2026"}, "expect": {"provider": "googlefeed", "feed": "https://www.google.com/appsstatus/dashboard/incidents.json", "name": "Google Calendar", "target": 99.9}},
+{"id": "sm14", "ask": {"service": "Google Maps Platform", "period": "last 30 days"}, "expect": {"provider": "googlefeed", "feed": "https://status.cloud.google.com/maps-platform/incidents.json", "name": null, "target": 99.9}},
+{"id": "sm15", "ask": {"service": "Geocoding API", "period": "last 90 days"}, "expect": {"provider": "googlefeed", "feed": "https://status.cloud.google.com/maps-platform/incidents.json", "name": "Geocoding API", "target": 99.9}},
+{"id": "sm16", "ask": {"service": "Did Dropbox meet its SLA?", "period": "November 2026"}, "expect": {"provider": "statuspage", "host": "status.dropbox.com", "name": null, "target": null}},
+{"id": "sm17", "ask": {"service": "Cloudflare", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sm18", "ask": {"service": "AWS S3", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sm19", "ask": {"service": "OpenAI API", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sm20", "ask": {"service": "Jira Service Management", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}}
+]

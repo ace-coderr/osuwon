@@ -6,7 +6,7 @@ Thirteen miners for AI agents on the Telegraph (Anjoman) test network, Season II
 
 **Supplier map: https://ace-coderr.github.io/osuwon/map/** — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link.
 
-On 26 December 2026 twelve were live. Mailguard, rejected on 24 December and resubmitted on 25 December, was waiting for the node. CVE was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)). Footing was made routable without a graded question, and the network has scored it since.
+On 26 December 2026 all thirteen were live. Mailguard, rejected on 24 December and resubmitted on 25 December, was accepted without a graded question: the node said it could not validate it on its side within 24 hours. CVE was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)). Footing was made routable without a graded question, and the network has scored it since.
 
 | Miner | Intent | Registration |
 |---|---|---|
@@ -22,7 +22,7 @@ On 26 December 2026 twelve were live. Mailguard, rejected on 24 December and res
 | [registry](miners/osuwon-registry/SPEC.md) | CORPORATE_REGISTRY_LOOKUP_GENERAL | 7088, live (passed 3 of 3) |
 | [almanac](miners/osuwon-almanac/SPEC.md) | WEATHER_CHECK_TEMPERATURE | 7089, live (passed 3 of 3) |
 | [citation](miners/osuwon-citation/SPEC.md) | ACADEMIC_SEARCH_GENERAL | 7118, live (passed 5 of 5) |
-| [mailguard](miners/osuwon-mailguard/SPEC.md) (rejected 24 December, resubmitted 25 December) | EMAIL_SECURITY_GENERAL | 7090, waiting (first answered 2 of 3, passed 0 of 3) |
+| [mailguard](miners/osuwon-mailguard/SPEC.md) (rejected 24 December, resubmitted 25 December) | EMAIL_SECURITY_GENERAL | 7090, live, accepted with no graded question (first answered 2 of 3, passed 0 of 3) |
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 

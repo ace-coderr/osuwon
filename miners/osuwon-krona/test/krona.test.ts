@@ -93,3 +93,14 @@ test("only the krona is served, and junk from a feed is not a rate", async () =>
   assert.equal(parseRiksbank('{"date":"2026-12-21","value":0.095}'), null);
   assert.equal(parseEcb("<Cube time='2026-12-21'><Cube currency='USD' rate='1.07'/></Cube>"), null);
 });
+
+test("KV is written when a rate changes, not each time the banks are read", async () => {
+  const RATES = memoryKv();
+  let writes = 0;
+  const put = RATES.put.bind(RATES);
+  RATES.put = (async (...args: Parameters<typeof put>) => (writes++, put(...args))) as typeof put;
+  for (let i = 0; i < 3; i++) await refresh({ FETCHER: banks().fetcher, RATES });
+  assert.equal(writes, 1);
+  await refresh({ FETCHER: banks({ riksbank: 10.6 }).fetcher, RATES });
+  assert.equal(writes, 2);
+});

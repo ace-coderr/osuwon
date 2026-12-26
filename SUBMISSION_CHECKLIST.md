@@ -9,9 +9,9 @@ Miner states below were read on 26 December and ranks on 25 December about 07:10
 ## Fix these first
 1. **Our pool rows and their answers were public** from 20 to 22 December and remain in git history. See "Disclosure" below. Judges exclude
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
-2. **12 of our 13 registrations are live** (26 December). Mailguard, rejected on 24 December and resubmitted on 25 December, is waiting for the node.
+2. **All 13 of our registrations are live** (26 December). Mailguard, rejected on 24 December and resubmitted on 25 December, was accepted without a graded question.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and contact details are kept outside this repository.
-4. **Classify, Covenant and Footing were accepted with no graded question** (inconclusive). Covenant scored 0 in epoch 265 and, in epoch 263, where the leader scored 0.93;
+4. **Classify, Covenant, Footing and Mailguard were accepted with no graded question** (inconclusive). Covenant scored 0 in epoch 265 and, in epoch 263, where the leader scored 0.93;
    cause not established. [Classify](evidence/classify-score.md) scored 0 in its first epoch (249) and 0.97 in epoch 262. A counted capability needs 24 of 35 on quality.
 5. **Every live miner now has a Telegraph MCP call of ours** ([MCP_EVIDENCE.md](MCP_EVIDENCE.md)); Krona's and Footing's are in section 13, Almanac's in section 16, CVE's in section 20.
 

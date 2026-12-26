@@ -81,7 +81,7 @@ registered.forEach((m, i) => {
   const r = miners[i]?.miner;
   if (!r || r.slug !== `osuwon-${m.key}`) return;
   const v = r.validation?.[0] ?? {};
-  out.miners[m.id] = { slug: r.slug, status: r.activation_status, reason: r.rejection_reason ?? null, yaml_hash: r.yaml_hash, updated_at: r.updated_at, asked: v.asked ?? null, passed: v.passed ?? null, read_at: now, ranking: rankOf(m) };
+  out.miners[m.id] = { slug: r.slug, status: r.activation_status, reason: r.rejection_reason ?? null, yaml_hash: r.yaml_hash, updated_at: r.updated_at, state: v.state ?? null, asked: v.asked ?? null, passed: v.passed ?? null, read_at: now, ranking: rankOf(m) };
 });
 if (pool.every((p) => Array.isArray(p?.rows))) {
   out.pool = { read_at: now, intents: POOL_INTENTS.map((intent, i) => ({ intent, states: Object.entries(Object.groupBy(pool[i].rows, (r) => r.status)).map(([s, rows]) => [s, rows.length]) })) };

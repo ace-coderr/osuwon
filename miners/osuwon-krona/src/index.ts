@@ -26,13 +26,26 @@ const RETRY_MS = 10 * 60_000;
 /** Past this the newest rate is too old to answer with: the longest run of bank holidays is shorter. */
 const MAX_AGE_DAYS = 10;
 
-async function load(env: Env): Promise<Stored | null> {
+/** This instance's own copy, with when the banks were last asked. KV holds only the rates themselves, and is written only when
+ * one changes, as the free plan allows 1,000 writes a day for the whole account. */
+const memory = new WeakMap<KvStore, Stored>();
+
+async function onDisk(env: Env): Promise<Stored | null> {
   try {
     return JSON.parse((await env.RATES?.get(KEY, "text")) ?? "null");
   } catch {
     return null;
   }
 }
+
+/** The newer of this instance's copy and the one in KV. */
+async function load(env: Env): Promise<Stored | null> {
+  const held = env.RATES && memory.get(env.RATES), disk = await onDisk(env);
+  return held && (!disk || held.tried_at >= disk.tried_at) ? held : disk;
+}
+
+/** What a copy says, leaving out when it was read. */
+const said = (s: Stored | null) => JSON.stringify([s?.riksbank && { ...s.riksbank, fetched_at: "" }, s?.ecb && { ...s.ecb, fetched_at: "" }]);
 
 /** Fetches both fixings. A bank that fails keeps its earlier value. */
 export async function refresh(env: Env, previous?: Stored | null, now = new Date()): Promise<Stored> {
@@ -50,7 +63,11 @@ export async function refresh(env: Env, previous?: Stored | null, now = new Date
   };
   const [riksbank, ecb] = await Promise.all([get(RIKSBANK_URL, parseRiksbank), get(ECB_URL, parseEcb)]);
   const stored: Stored = { riksbank: riksbank ?? before?.riksbank ?? null, ecb: ecb ?? before?.ecb ?? null, tried_at: now.toISOString() };
-  await env.RATES?.put(KEY, JSON.stringify(stored));
+  if (env.RATES) {
+    memory.set(env.RATES, stored);
+    const disk = await onDisk(env);
+    if (!disk || said(disk) !== said(stored)) await env.RATES.put(KEY, JSON.stringify(stored));
+  }
   return stored;
 }
 

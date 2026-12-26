@@ -134,6 +134,7 @@ export const MINERS = [
     turnedDown: "Rejected by the node on 24 December: of three graded questions it answered two, and none scored high enough.",
     rejectedBefore: true,
     resubmitted: "2026-12-25",
+    history: "The node accepted it on 26 December without a graded question: it said it could not validate it on its side within 24 hours (cause given: adapter). So this acceptance says nothing about its answers.",
     sources: [["Public DNS, through Cloudflare's 1.1.1.1 resolver", "Records as their owners publish them"]],
     limits: ["DKIM cannot be checked without the sender’s selector.", "SPF includes are not followed.", "What a policy asks is not what every receiver does."],
     checks: { title: "Four domains, and the answers", note: "Our own choice of domains.", head: ["Asked", "Lookup succeeded?", "Why"], row: (r) => [r.params.domain, r.receipt.result.lookup_ok ? "Yes" : "No", r.receipt.result.reason] },

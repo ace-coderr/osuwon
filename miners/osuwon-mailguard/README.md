@@ -3,7 +3,7 @@
 Reads an email domain’s SPF, DMARC and MX records and says what they ask a receiver to do.
 
 - **Intent:** `EMAIL_SECURITY_GENERAL`
-- **Telegraph registration:** 7090, waiting for the node’s test (rejected on 24 December, resubmitted on 25 December) (node read on 26 December 2026; [current record](https://devnode.telegraphprotocol.com/api/miners/7090))
+- **Telegraph registration:** 7090, live. Rejected on 24 December and resubmitted on 25 December; accepted on 26 December without a graded question, after the node said it could not validate it on its side within 24 hours (cause given: adapter) (node read on 26 December 2026; [current record](https://devnode.telegraphprotocol.com/api/miners/7090))
 - **Live endpoint:** `https://osuwon-mailguard.ace-won.workers.dev/mailguard`, GET, no key and no account
 - **Status page:** https://ace-coderr.github.io/osuwon/miners/mailguard/
 

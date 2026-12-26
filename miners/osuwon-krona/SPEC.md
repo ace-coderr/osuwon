@@ -7,7 +7,8 @@ Scored response field: `rate`, always Swedish kronor per US dollar. No language 
 - **Primary:** the Riksbank's latest daily fixing of USD/SEK (series `SEKUSDPMI`), passed through unchanged.
 - **Check:** the ECB's euro reference rates, SEK per euro divided by US dollars per euro. Computed here.
 - `agree` is true when the two are within 0.5%, the tolerance the Intent scores to. With one bank missing the other answers and `verdict` is `unchecked`.
-- An hourly schedule stores both in KV; a request only reads the store, and refreshes it itself if a copy is over 3 hours old. After any attempt
+- An hourly schedule reads both and writes them to KV only when a rate or its date has changed (about twice a day, to stay
+  inside the free KV writes). A request uses its instance's copy, or asks the banks itself when that is over 3 hours old. After any attempt
   the banks are left alone for 10 minutes (the Riksbank allows 5 calls a minute without a key, from addresses Cloudflare Workers share).
 - A rate dated more than 10 days ago is not served (503).
 

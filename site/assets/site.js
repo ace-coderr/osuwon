@@ -242,7 +242,7 @@
   async function fromNode(id) {
     const r = await fetch(NODE + id, { signal: AbortSignal.timeout(9000) });
     const m = (await r.json()).miner, v = (m.validation || [])[0] || {};
-    return { status: m.activation_status, reason: m.rejection_reason, asked: v.asked, passed: v.passed };
+    return { status: m.activation_status, reason: m.rejection_reason, asked: v.asked, passed: v.passed, state: v.state };
   }
 
   // The same words the page was built with: a miner rejected before that is pending again has been resubmitted.
@@ -258,7 +258,7 @@
     // Try it: how a miner answers here, and whether the node has rejected it.
     for (const e of $(`[data-trying="${id}"]`)) { const way = e.dataset.way; e.textContent = m.status === "rejected" ? `${way}, rejected by the node` : way !== "recorded" && m.status === "active" ? "live" : way; }
     for (const e of $(`[data-status="${id}"]`)) { e.className = `status s-${/^[a-z]+$/.test(m.status) ? m.status : "none"}`; e.textContent = state(e, m.status); }
-    for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : m.status === "active" ? ("unranked" in e.dataset ? "Live, not yet graded" : "Accepted with no graded question") : "No question asked at the last attempt";
+    for (const e of $(`[data-asked="${id}"]`)) e.textContent = m.asked ? `Passed ${m.passed ?? 0} of ${m.asked} graded question${m.asked === 1 ? "" : "s"}` : m.status === "pending" ? "Not decided yet" : m.status === "active" ? ("unranked" in e.dataset && m.state !== "inconclusive" ? "Live, not yet graded" : "Accepted with no graded question") : "No question asked at the last attempt";
     for (const e of $(`[data-meter="${id}"]`)) e.replaceChildren(...cells(m.passed || 0, Math.min(m.asked || 0, 20)));
     for (const e of $(`[data-reason="${id}"]`)) {
       e.hidden = m.status !== "rejected";

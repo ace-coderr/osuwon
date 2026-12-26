@@ -36,3 +36,13 @@ Read about 03:00 UTC from `GET https://devnode.telegraphprotocol.com/api/miners/
 | 7090 | osuwon-mailguard | pending | queued, routable false | none yet | none yet |
 
 All other registrations read the same day were active.
+
+## 26 December 2026, later: Mailguard accepted without a graded question
+
+Read from `GET https://devnode.telegraphprotocol.com/api/miners/7090/validation`.
+
+| Registration | Miner | activation_status | Intent state | Reason (as returned) | decided_at |
+|---|---|---|---|---|---|
+| 7090 | osuwon-mailguard | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-26T09:23:49Z |
+
+"Our side" is the node's: no question was graded, so this acceptance says nothing about the miner's answers.

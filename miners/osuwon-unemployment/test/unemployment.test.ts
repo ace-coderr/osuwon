@@ -36,6 +36,13 @@ test("the rate, the year used and a note when that is not the year asked", async
   assert.equal(await verifyEnvelope(body), true);
 });
 
+test("when the Bank does not answer, the dated copy does, and says so", async () => {
+  const res = await worker.fetch(new Request("https://m.test/unemployment?country=Netherlands&year=2000", { headers: { "cf-connecting-ip": "10.0.4.99" } }), { FETCHER: async () => new Response("down", { status: 503 }) });
+  const body = (await res.json()) as any;
+  assert.deepEqual([res.status, body.year_used, typeof body.rate_pct], [200, 2000, "number"]);
+  assert.match(body.answer, /from our copy of \d{4}-\d{2}-\d{2}/);
+});
+
 test("no country and no data give a null rate; another indicator is refused", async () => {
   assert.equal((await ask("country=Atlantis", [])).body.rate_pct, null);
   const none = await ask("country=Kiribati", [["2025", null]]);

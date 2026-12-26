@@ -66,7 +66,7 @@ export function sentence(name: string, hits: readonly Hit[], lists: string[], da
     return `Yes, the name "${name}" matches a sanctions list entry exactly: ${show(exact[0]!)}; it appears on ${and([...new Set(exact.map((h) => LIST_NAMES[h.line.list]))])}. A name match is not proof of the same person or company: check the entry's identifiers.`;
   }
   if (possible.length) {
-    return `No exact match: "${name}" is not a listed name on the ${and(lists)} (${dates}). ${possible.length} ${possible.length === 1 ? "entry has a similar name" : "entries have similar names"}, such as ${show(possible[0]!)}; a similar name does not mean this person or company is sanctioned.`;
+    return `No exact match: "${name}" is not a listed name on the ${and(lists)} (${dates}). ${possible.length} ${possible.length === 1 ? "entry has a similar name" : "entries have similar names"}, such as ${show(possible[0]!)}; a similar name is not a match and says nothing about whether this person or company is under sanctions.`;
   }
   return `No match: "${name}" is not on the ${and(lists)} (${dates}).`;
 }

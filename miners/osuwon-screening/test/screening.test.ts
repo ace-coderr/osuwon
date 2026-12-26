@@ -54,6 +54,8 @@ test("a similar name is only possible, and no one is called sanctioned on it", a
     assert.doesNotMatch(body.answer, /\bis sanctioned\b(?!\.)|^Yes/);
   }
   assert.equal((await ask("Mikhail Zorvan")).body.matches[0].match, "possible");
+  assert.ok((await ask("Zorvan")).body.matches.length > 0);
+  assert.equal((await ask("Harbor Inc")).body.matches.length, 0);
 });
 
 test("a name on no list is said to be on none", async () => {
@@ -66,6 +68,7 @@ test("the name is read out of a question, and one letter apart is one edit", () 
   assert.equal(nameFromText("Is Nicolás Maduro Moros on a sanctions list?"), "Nicolás Maduro Moros");
   assert.equal(nameFromText("Check whether Acme Ltd is currently on the OFAC SDN list"), "Acme Ltd");
   assert.equal(nameFromText("Is Acme sanctioned?"), "Acme");
+  assert.equal(nameFromText("Are there sanctions on Acme Bank?"), "Acme Bank");
   assert.equal(nameFromText("Union Bank"), "Union Bank");
   assert.deepEqual([oneEdit("zorvan", "zorvin"), oneEdit("zorvan", "zorva"), oneEdit("zorvan", "zovran"), oneEdit("zorvan", "morgan"), oneEdit("ali", "ala")], [true, true, true, false, false]);
 });

@@ -3,6 +3,7 @@ import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import { askedYear, checkIndicator, findCountry, pick, type Row } from "./logic.ts";
+import { SNAPSHOT, SNAPSHOT_DATE } from "./snapshot.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -17,11 +18,31 @@ const LIMITS = [
 ];
 const kept = new Map<string, { at: number; rows: Row[]; updated: string | null }>();
 
-async function series(iso3: string, env: Env): Promise<{ rows: Row[]; updated: string | null; url: string }> {
+interface Series {
+  rows: Row[];
+  updated: string | null;
+  url: string;
+  /** Set when the Bank did not answer and the dated copy was used. */
+  copied?: boolean;
+}
+
+/** The Bank's own answer, or the copy kept with the miner when the Bank does not give one. */
+async function series(iso3: string, env: Env): Promise<Series> {
+  try {
+    return await live(iso3, env);
+  } catch (error) {
+    const copy = SNAPSHOT[iso3];
+    if (!copy) throw error;
+    const rows = copy.split(" ").map((r) => r.split(":")).map(([year, value]) => ({ year: Number(year), value: Number(value) }));
+    return { rows, updated: SNAPSHOT_DATE, url: `https://data.worldbank.org/indicator/${SERIES}?locations=${iso3}`, copied: true };
+  }
+}
+
+async function live(iso3: string, env: Env): Promise<Series> {
   const url = `https://api.worldbank.org/v2/country/${iso3}/indicator/${SERIES}?format=json&date=1960:2100&per_page=200`;
   const hit = kept.get(iso3);
   if (hit && Date.now() - hit.at < 6 * 3600_000) return { ...hit, url };
-  const res = await safeFetch(url, { allow: ["api.worldbank.org"], timeoutMs: 9_000, maxBytes: 80_000, cacheTtl: 43_200, headers: { "user-agent": AGENT, accept: "application/json" }, fetcher: env.FETCHER });
+  const res = await safeFetch(url, { allow: ["api.worldbank.org"], timeoutMs: 6_000, maxBytes: 80_000, cacheTtl: 43_200, headers: { "user-agent": AGENT, accept: "application/json" }, fetcher: env.FETCHER });
   if (res.status === 429 || res.status === 403) throw unavailable("api.worldbank.org is refusing requests just now; try again later");
   if (res.status !== 200) throw upstreamError(`api.worldbank.org answered ${res.status}`);
   let body: any;
@@ -48,7 +69,7 @@ export const miner = createMiner<Env>({
   path: "/unemployment",
   maxBodyBytes: 2_000,
   perMinute: 30,
-  deadlineMs: 15_000,
+  deadlineMs: 12_000,
   browser: true,
   flat: true,
   health: () => ({ upstreams: ["api.worldbank.org"] }),
@@ -76,7 +97,7 @@ export const miner = createMiner<Env>({
     return {
       inputs, method, sources, limits: LIMITS,
       result: {
-        answer: `${owner(country.name)} unemployment rate was ${row.value}% of the labour force in ${row.year}${note} (World Bank, modelled ILO estimate).`,
+        answer: `${owner(country.name)} unemployment rate was ${row.value}% of the labour force in ${row.year}${note} (World Bank, modelled ILO estimate${data.copied ? `, from our copy of ${data.updated}, as the Bank's API did not answer just now` : ""}).`,
         rate_pct: row.value,
         year_used: row.year,
         year_asked: year,

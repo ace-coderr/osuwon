@@ -25,7 +25,7 @@ export function parseLine(line: string): Line {
 /** The name in a question such as "Is X on a sanctions list?" */
 export function nameFromText(text: string): string {
   let t = text.replace(/\s+/g, " ").trim().replace(/[?.!]+$/, "");
-  t = t.replace(/^(?:please )?(?:can you )?(?:(?:check|screen|search|verify|look up)(?: (?:whether|if|for))?|is|are|does|do|has|have|sanctions? (?:check|screening|status) (?:for|of|on))\s+/i, "");
+  t = t.replace(/^(?:please )?(?:can you )?(?:(?:check|screen|search|verify|look up)(?: (?:whether|if|for))?|(?:is|are) there (?:any )?sanctions (?:on|against)|is|are|does|do|has|have|sanctions? (?:check|screening|status) (?:for|of|on))\s+/i, "");
   t = t.replace(/\s+(?:(?:is|are|been|currently|listed|appear(?:s|ed)?|named)\s+)*(?:(?:on|in|against)\s+(?:a |any |the )?(?:[\w'-]+ ){0,3}?(?:sanctions?|sdn|ofac|watch)(?:[\w'-]*\s?){0,3}|(?:sanctioned|blacklisted|designated|under sanctions)(?:\s+by\s+[\w .]+)?)$/i, "");
   return t.replace(/^(?:the (?:name|person|company|entity) )/i, "").replace(/^["'“]+|["'”]+$/g, "").trim();
 }
@@ -65,7 +65,8 @@ export function compare(asked: readonly string[], line: Line): Hit | null {
   if (q.length >= 2 && !missing.length) return hit("possible", Math.max(0.5, Math.round((q.length / l.length) * 90) / 100), "the listed name has more words");
   if (l.length >= 2 && !extra.length) return hit("possible", Math.max(0.4, Math.round((l.length / q.length) * 80) / 100), "the name asked has more words");
   if (q.length >= 2 && q.length === l.length && missing.length === 1 && extra.length === 1 && oneEdit(missing[0]!, extra[0]!)) return hit("possible", 0.8, "one word differs by a letter");
-  if (q.length === 1 && company && l.length <= 5 && l.includes(q[0]!)) return hit("possible", Math.round((1 / l.length) * 80) / 100 || 0.2, "one word of the listed name");
+  // One word alone: a surname or a company's short name. A full company name ("Apple Inc") is not matched on one word of it.
+  if (q.length === 1 && !asked.some((w) => LEGAL.has(w)) && l.length <= (company ? 5 : 3) && l.includes(q[0]!)) return hit("possible", Math.round((1 / l.length) * 80) / 100 || 0.2, "one word of the listed name");
   return null;
 }
 

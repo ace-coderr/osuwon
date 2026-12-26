@@ -163,8 +163,11 @@ async function readingAt(e, when) {
     return row && row[at] !== "MM" ? Number(row[at]) : null;
   }
   const series = (await request(`https://waterservices.usgs.gov/nwis/iv/?format=json&period=P7D&sites=${e.station}&parameterCd=${USGS_CODE[e.kind]}`)).body.value.timeSeries;
-  const found = series.flatMap((s) => s.values[0].value).find((v) => Date.parse(v.dateTime) === when);
-  return found ? Number(found.value) : null;
+  const found = series.flatMap((s) => s.values.flatMap((block) => block.value)).find((v) => Date.parse(v.dateTime) === when);
+  if (found) return Number(found.value);
+  // The older service can be some minutes behind the newer one, which is asked for that moment.
+  const newer = (await request(`https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&monitoring_location_id=USGS-${e.station}&parameter_code=${USGS_CODE[e.kind]}&datetime=${new Date(when).toISOString()}`)).body?.features?.[0];
+  return newer ? Number(newer.properties.value) : null;
 }
 
 Object.assign(checks, {
@@ -175,6 +178,8 @@ Object.assign(checks, {
     const row = (await request(`${NCEI}&stations=${b.station_id}&startDate=${e.date}&endDate=${e.date}`)).body[0];
     near(wrong, "temp_max_c", b.temp_max_c, Number(row?.TMAX), 0.001);
     if (String(row?.TMAX_ATTRIBUTES).split(",")[2] === "E") wrong.push("the value is an ECA&D one, which may not be used");
+    // In the United States an airport station records midnight to midnight; a volunteer one is mostly read in the morning.
+    if (e.prefix && !b.station_id.startsWith(e.prefix)) wrong.push(`station ${b.station_id} (${b.station_name}), where an airport station is expected`);
     const far = km(e.lat, e.lon, Number(row?.LATITUDE), Number(row?.LONGITUDE));
     if (!(far <= 100)) wrong.push(`the station is ${Math.round(far)} km from the place`);
     if (!(Math.abs(b.station_distance_km - far) <= 25)) wrong.push(`station_distance_km ${b.station_distance_km}, measured here ${far.toFixed(1)}`);

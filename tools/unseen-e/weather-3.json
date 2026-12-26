@@ -1,0 +1,12 @@
+[
+{"id": "wz01", "ask": {"location": "New York", "date": "2026-07-01"}, "expect": {"date": "2026-07-01", "lat": 40.71, "lon": -74.01, "recorded": true, "prefix": "USW"}},
+{"id": "wz02", "ask": {"location": "Chicago", "date": "2025-01-20"}, "expect": {"date": "2025-01-20", "lat": 41.88, "lon": -87.63, "recorded": true, "prefix": "USW"}},
+{"id": "wz03", "ask": {"location": "Miami", "date": "2026-08-10"}, "expect": {"date": "2026-08-10", "lat": 25.77, "lon": -80.19, "recorded": true, "prefix": "USW"}},
+{"id": "wz04", "ask": {"location": "Boston", "date": "2025-03-15"}, "expect": {"date": "2025-03-15", "lat": 42.36, "lon": -71.06, "recorded": true, "prefix": "USW"}},
+{"id": "wz05", "ask": {"location": "Atlanta", "date": "2026-05-20"}, "expect": {"date": "2026-05-20", "lat": 33.75, "lon": -84.39, "recorded": true, "prefix": "USW"}},
+{"id": "wz06", "ask": {"location": "Denver", "date": "2025-12-01"}, "expect": {"date": "2025-12-01", "lat": 39.74, "lon": -104.99, "recorded": true, "prefix": "USW"}},
+{"id": "wz07", "ask": {"location": "Phoenix, AZ", "date": "2025-07-15"}, "expect": {"date": "2025-07-15", "lat": 33.45, "lon": -112.07, "recorded": true, "prefix": "USW"}},
+{"id": "wz08", "ask": {"location": "Seattle", "date": "2026-10-10"}, "expect": {"date": "2026-10-10", "lat": 47.61, "lon": -122.33, "recorded": true, "prefix": "USW"}},
+{"id": "wz09", "ask": {"location": "New York", "date": "2026-12-21"}, "expect": {"date": "2026-12-21", "lat": 40.71, "lon": -74.01, "recorded": "any", "prefix": "USW"}},
+{"id": "wz10", "ask": {"location": "Chicago", "date": "2026-12-21"}, "expect": {"date": "2026-12-21", "lat": 41.88, "lon": -87.63, "recorded": "any", "prefix": "USW"}}
+]

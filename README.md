@@ -32,6 +32,8 @@ Five more miners are built and deployed, **not registered yet** ([how they were 
 
 A second batch is being built, **not registered yet** ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
 
+A third batch of five is built and deployed, **not registered yet** ([how they were tested](evidence/b3.md)): [reserve](miners/osuwon-reserve/), [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/).
+
 Uptime: one real question to every miner from outside Cloudflare, about every 45 minutes, on the [uptime-log branch](https://github.com/ace-coderr/osuwon/tree/uptime-log).
 
 Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).

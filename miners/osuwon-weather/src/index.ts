@@ -18,7 +18,7 @@ const LIMITS = [
   `The high recorded at one station, named with its distance, no further than ${WITHIN_KM} km. It can differ from the high at the exact spot asked.`,
   "A recorded value, not a forecast: a day that is not over has no figure.",
   "Where NOAA's daily record has no usable value nearby, the figure is the highest of an airport's weather reports that day: a peak between two reports can be a little higher, and a day with reports in fewer than 8 hours, or fewer than 2 in the afternoon, gives no figure.",
-  "Values NOAA marked as failing its quality check are not used, nor values whose terms limit them: ECA&D (non-commercial only) and, outside the United States, NOAA's Global Summary of the Day.",
+  "Not used: values NOAA marked as failing its quality check, ECA&D's (non-commercial only) and, outside the United States, NOAA's summaries of synoptic messages, one limited by its terms and one found wrong.",
   "A US volunteer station is read once a day, often in the morning, so its high can be that of the day before: one is used only where no airport is at work within range, and the answer says so.",
 ];
 const found = new Map<string, Reading>();

@@ -1,0 +1,135 @@
+{
+ "name": "weather",
+ "set": "weather-5",
+ "at": "2026-12-26T19:03:51Z",
+ "passed": 10,
+ "of": 12,
+ "results": [
+  {
+   "id": "wd01",
+   "ask": {
+    "location": "max temp Manila on 2026-10-10",
+    "date": "2026-10-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2195
+  },
+  {
+   "id": "wd02",
+   "ask": {
+    "location": "How hot was it in Warsaw on 2026-06-15?",
+    "date": "2026-06-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 291
+  },
+  {
+   "id": "wd03",
+   "ask": {
+    "location": "Paris high 14 August 2026",
+    "date": "2026-08-14"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 718
+  },
+  {
+   "id": "wd04",
+   "ask": {
+    "location": "Kano weather 2026-05-25",
+    "date": "2026-05-25"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c null from station null"
+   ],
+   "status": 200,
+   "ms": 286
+  },
+  {
+   "id": "wd05",
+   "ask": {
+    "location": "temperature in Auckland on 2026-11-11",
+    "date": "2026-11-11"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1314
+  },
+  {
+   "id": "wd06",
+   "ask": {
+    "location": "Mexico City",
+    "date": "2026-09-09"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2468
+  },
+  {
+   "id": "wd07",
+   "ask": {
+    "location": "Johannesburg",
+    "date": "2026-12-01"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c 32, NOAA's hourly reports at SFI0000FAOR reach 29"
+   ],
+   "status": 200,
+   "ms": 2307
+  },
+  {
+   "id": "wd08",
+   "ask": {
+    "location": "verify the high in Rome on 2026-07-20 was 36C",
+    "date": "2026-07-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1786
+  },
+  {
+   "id": "wd09",
+   "ask": {
+    "location": "Singapore",
+    "date": "2024-12-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2579
+  },
+  {
+   "id": "wd10",
+   "ask": {
+    "location": "what was the weather like in Toronto on 2026-01-15?",
+    "date": "2026-01-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 323
+  },
+  {
+   "id": "wd11",
+   "ask": {
+    "location": "what was recorded on 2026-07-01?",
+    "date": "2026-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 262
+  },
+  {
+   "id": "wd12",
+   "ask": {
+    "location": "Zzyzxqqville",
+    "date": "2026-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 273
+  }
+ ]
+}

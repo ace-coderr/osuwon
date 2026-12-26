@@ -1,0 +1,109 @@
+{
+ "name": "sla",
+ "set": "sla-5",
+ "at": "2026-12-26T19:16:06Z",
+ "passed": 10,
+ "of": 10,
+ "results": [
+  {
+   "id": "sn01",
+   "ask": {
+    "service": "Is Zoom meeting its SLA?",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4280
+  },
+  {
+   "id": "sn02",
+   "ask": {
+    "service": "Did Google Meet meet its target?",
+    "period": "November 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1299
+  },
+  {
+   "id": "sn03",
+   "ask": {
+    "service": "Was Confluence available last month",
+    "period": "last calendar month"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3970
+  },
+  {
+   "id": "sn04",
+   "ask": {
+    "service": "Dropbox's API",
+    "period": "past 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1812
+  },
+  {
+   "id": "sn05",
+   "ask": {
+    "service": "G Suite",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 734
+  },
+  {
+   "id": "sn06",
+   "ask": {
+    "service": "google maps places api",
+    "period": "last 90 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 794
+  },
+  {
+   "id": "sn07",
+   "ask": {
+    "service": "Atlassian Jira",
+    "period": "since 2026-11-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4043
+  },
+  {
+   "id": "sn08",
+   "ask": {
+    "service": "zoom chat",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 756
+  },
+  {
+   "id": "sn09",
+   "ask": {
+    "service": "Claude",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 253
+  },
+  {
+   "id": "sn10",
+   "ask": {
+    "service": "Netflix",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 256
+  }
+ ]
+}

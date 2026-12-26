@@ -113,6 +113,7 @@ test("an archive that does not answer is said, with a usable 200", async () => {
 
 test("NOAA's Global Summary of the Day is not used outside the United States", () => {
   assert.equal(usable("30.0", ",,S", "UKM00003770"), null);
+  assert.equal(usable("36.4", "H,,2", "MXM00076680"), null);
   assert.deepEqual(usable("30.0", ",,S", "USW00094741"), { value: 30, source: "S" });
 });
 

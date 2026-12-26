@@ -75,14 +75,15 @@ export const rank = (s: { station_id: string; distance_km: number; morning_read:
 
 /**
  * A value of one day from GHCN-Daily, or null when it may not be used: missing, failed NOAA's quality check, or from a
- * source whose terms limit it. Those are ECA&D (source flag E, non-commercial only) and, outside the United States, NOAA's
- * Global Summary of the Day (flag S), which NOAA's notes on it say may not be passed on by commercial services. The
- * attributes are "measurement,quality,source".
+ * source left out. ECA&D (source flag E) limits its values to non-commercial use. Outside the United States, NOAA's two
+ * summaries of synoptic messages are left out too: its notes on the older one (flag S) say it may not be passed on by
+ * commercial services, and the newer one (flag 2) gave 36.4 °C for Mexico City on a day the airport's reports reached 24.
+ * The attributes are "measurement,quality,source".
  */
 export function usable(value: unknown, attributes: unknown, station = ""): { value: number; source: string } | null {
   const [, quality = "", source = ""] = String(attributes ?? "").split(",");
   const n = Number(value);
-  return value === undefined || String(value).trim() === "" || !Number.isFinite(n) || quality !== "" || source === "E" || (source === "S" && !station.startsWith("US")) || source === "" ? null : { value: n, source };
+  return value === undefined || String(value).trim() === "" || !Number.isFinite(n) || quality !== "" || source === "E" || ((source === "S" || source === "2") && !station.startsWith("US")) || source === "" ? null : { value: n, source };
 }
 
 /** The best station of these rows that has a usable high: by rank, then the nearest. */

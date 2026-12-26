@@ -1,6 +1,6 @@
 # Osuwon SLA
 
-Works out a service's uptime over a period from the provider's own status history, and sets it against the provider's published target.
+Works out a service's uptime over a period from the provider's own status history, and sets it against the provider's published target where one is used.
 
 - **Intent:** `SLA_COMPLIANCE_GENERAL`
 - **Telegraph registration:** not registered yet
@@ -23,9 +23,9 @@ The answer it gave on 26 December 2026, trimmed:
   "sla_target_pct": 99.9,
   "compliant": false,
   "period": "2026-11-26 to 2026-12-26",
-  "window_start": "2026-11-26T16:57:27Z",
-  "window_end": "2026-12-26T16:57:27Z",
-  "counted": "a component's major outage in full and its partial outage at three tenths, as GitHub's status page counts them",
+  "window_start": "2026-11-26T19:19:57Z",
+  "window_end": "2026-12-26T19:19:57Z",
+  "counted": "a component's major outage in full and its partial outage at three tenths, as its status page counts them",
   "incidents": 2,
   "downtime_minutes": 174,
   "other_incidents_not_counted": 3,
@@ -41,7 +41,7 @@ The full answer also carries `sources`, `method`, `limits`, `generated_at` and a
 curl -s "https://osuwon-sla.ace-won.workers.dev/sla?service=AWS%20S3&period=last%2030%20days"
 ```
 
-Answers `HTTP 200` with `uptime_pct: null` and why: a service not covered, a period not begun, or a period older than the provider's list of incidents.
+Answers `HTTP 200` with `uptime_pct: null` and why: a service not covered (and why, for well-known ones), a period not begun, or a period older than the provider's list of incidents.
 
 ## What it adds to the Intent
 
@@ -50,7 +50,8 @@ None of the 32 miners the node listed on this Intent on 26 December 2026 says in
 ## Sources and licences
 
 - [GitHub Status API](https://www.githubstatus.com/api) and the [GitHub Online Services SLA](https://github.com/customer-terms/github-online-services-sla)
-- [Google Cloud Service Health](https://status.cloud.google.com/) `incidents.json` and the products' SLA pages
+- The status pages of [Dropbox](https://status.dropbox.com/), [Zoom](https://www.zoomstatus.com/), [Jira](https://jira-software.status.atlassian.com/) and [Confluence](https://confluence.status.atlassian.com/), and [Atlassian's SLA](https://www.atlassian.com/legal/sla)
+- [Google Cloud Service Health](https://status.cloud.google.com/), the [Google Workspace Status Dashboard](https://www.google.com/appsstatus/dashboard/) and Google Maps Platform status, with their SLA pages
 - [Slack Status API](https://docs.slack.dev/reference/slack-status-api/)
 
 No language model. Nothing is written to Workers KV.
@@ -60,7 +61,7 @@ Details: [LICENSES.md](../../LICENSES.md). Our own code is [MIT](../../LICENSE).
 
 - The provider's own record; no one here monitors the service.
 - Google and Slack incidents are counted whole, for the whole service. No provider's agreement measures downtime this way.
-- A period older than the provider's list gets no figure; GitHub's list holds its last 50 incidents.
+- A period older than the provider's list gets no figure; a status page holds its last 50 incidents, which for Zoom is about two months.
 - Compared only with the figures GitHub draws on its own status page.
 
 ## Tests and records
@@ -72,10 +73,10 @@ npm ci
 node --test miners/osuwon-sla/test/*.test.ts
 ```
 
-5 of 5 tests passed on 26 December 2026. They run without any account or network key.
+8 of 8 tests passed on 26 December 2026. They run without any account or network key.
 
-- Scoring on cases committed before the code: first run 20 of 20; the same cases run again 20 of 20; new cases 10 of 10; after a further fix, a third set 10 of 10. Results: [evidence/b2](../../evidence/b2/)
-- [Cases](../../tools/unseen-e/sla.json) and [the scorer](../../tools/unseen-e/run.mjs)
+- Scoring on cases committed before the code: first run 20 of 20 and new cases 10 of 10 on GitHub and Google Cloud, with a third set 10 of 10; on the services added later, first run 20 of 20 and new cases 10 of 10. One earlier case expected no figure for Gmail, which is now covered. Results: [evidence/b2](../../evidence/b2/)
+- [Cases](../../tools/unseen-e/) and [the scorer](../../tools/unseen-e/run.mjs)
 
 ## Run your own copy
 

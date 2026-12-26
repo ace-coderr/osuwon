@@ -8866,5 +8866,194 @@
     "sha256": "d28668af4d778149b9aa99df6a05ec53ecf05881ed3057c9541cb076b28c13b2"
    }
   }
+ ],
+ "currency": [
+  {
+   "path": "/currency",
+   "params": {
+    "from_currency": "USD",
+    "to_currency": "NGN",
+    "amount": "100"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "100 USD = 139,824.97 NGN, at 1 USD = 1,398.25 NGN, our calculation from the mid rates of Narodowy Bank Polski (nbp.pl), weekly table B of 2026-12-23. 2026-12-23 is the last rate published up to 2026-12-26. A reference rate, not a dealing rate.",
+    "converted_amount": 139824.9748,
+    "amount": 100,
+    "from_currency": "USD",
+    "to_currency": "NGN",
+    "rate": 1398.249748,
+    "rate_date": "2026-12-23",
+    "rate_source": "Narodowy Bank Polski (nbp.pl), table B",
+    "check_converted_amount": null,
+    "check_difference_pct": null,
+    "data_retrieved_at": "2026-12-26T20:27:15Z",
+    "miner": "osuwon-currency",
+    "version": "1.0.0",
+    "intent": "CURRENCY_EXCHANGE_CONVERT",
+    "inputs": {
+     "from_currency": "USD",
+     "to_currency": "NGN",
+     "amount": "100"
+    },
+    "sources": [
+     {
+      "name": "nbp.pl, exchange rate tables",
+      "url": "https://api.nbp.pl/",
+      "date": "2026-12-23",
+      "licence": "re-use with the source and date stated"
+     }
+    ],
+    "method": "Where the European Central Bank quotes both currencies, the cross of its euro reference rates on its last publishing day, with the Polish central bank's cross beside it as a check. Otherwise the cross of the Polish central bank's mid rates against the złoty, table A (daily) or B (weekly). converted_amount is the amount times that rate: our calculation. No language model.",
+    "limits": [
+     "Central banks' reference and mid rates, published once a day or once a week: not a live market or dealing rate, and no fee or margin is counted.",
+     "The European Central Bank quotes about 30 currencies; the rest come from the Polish central bank, many of them weekly.",
+     "An official rate can differ widely from what is paid in a country with a parallel market.",
+     "No cryptocurrency, metal or share."
+    ],
+    "generated_at": "2026-12-26T20:27:15.277Z",
+    "sha256": "d7fbf19adc711bdf15f43877ede65b1697f2ba72cf23be2b67b4d4d3210d3712"
+   }
+  },
+  {
+   "path": "/currency",
+   "params": {
+    "from_currency": "USD",
+    "to_currency": "EUR",
+    "amount": "100"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "100 USD = 93.5016 EUR, at 1 USD = 0.935016 EUR, our calculation from the European Central Bank's euro reference rates of 2026-12-24. 2026-12-24 is the last rate published up to 2026-12-26. Narodowy Bank Polski's rates of 2026-12-23 give 93.5884 EUR, 0.09% more. A reference rate, not a dealing rate.",
+    "converted_amount": 93.5016,
+    "amount": 100,
+    "from_currency": "USD",
+    "to_currency": "EUR",
+    "rate": 0.9350163628,
+    "rate_date": "2026-12-24",
+    "rate_source": "European Central Bank",
+    "check_converted_amount": 93.5884,
+    "check_difference_pct": 0.09,
+    "data_retrieved_at": "2026-12-26T20:27:15Z",
+    "miner": "osuwon-currency",
+    "version": "1.0.0",
+    "intent": "CURRENCY_EXCHANGE_CONVERT",
+    "inputs": {
+     "from_currency": "USD",
+     "to_currency": "EUR",
+     "amount": "100"
+    },
+    "sources": [
+     {
+      "name": "European Central Bank, euro reference rates",
+      "url": "https://data.ecb.europa.eu/",
+      "date": "2026-12-24",
+      "licence": "free use with the source cited"
+     },
+     {
+      "name": "nbp.pl, exchange rate tables",
+      "url": "https://api.nbp.pl/",
+      "date": "2026-12-23",
+      "licence": "re-use with the source and date stated"
+     }
+    ],
+    "method": "Where the European Central Bank quotes both currencies, the cross of its euro reference rates on its last publishing day, with the Polish central bank's cross beside it as a check. Otherwise the cross of the Polish central bank's mid rates against the złoty, table A (daily) or B (weekly). converted_amount is the amount times that rate: our calculation. No language model.",
+    "limits": [
+     "Central banks' reference and mid rates, published once a day or once a week: not a live market or dealing rate, and no fee or margin is counted.",
+     "The European Central Bank quotes about 30 currencies; the rest come from the Polish central bank, many of them weekly.",
+     "An official rate can differ widely from what is paid in a country with a parallel market.",
+     "No cryptocurrency, metal or share."
+    ],
+    "generated_at": "2026-12-26T20:27:15.560Z",
+    "sha256": "9753d0eaec16f08e7420f8100ce30cabe3beab667922ef8c9701b89c195f22af"
+   }
+  },
+  {
+   "path": "/currency",
+   "params": {
+    "from_currency": "pounds",
+    "to_currency": "Ghana cedis",
+    "amount": "250"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "250 GBP = 3,839.17 GHS, at 1 GBP = 15.3567 GHS, our calculation from the mid rates of Narodowy Bank Polski (nbp.pl), weekly table B of 2026-12-23. 2026-12-23 is the last rate published up to 2026-12-26. Note: \"pound\" was read as the British one (GBP). A reference rate, not a dealing rate.",
+    "converted_amount": 3839.172,
+    "amount": 250,
+    "from_currency": "GBP",
+    "to_currency": "GHS",
+    "rate": 15.3566879,
+    "rate_date": "2026-12-23",
+    "rate_source": "Narodowy Bank Polski (nbp.pl), table B",
+    "check_converted_amount": null,
+    "check_difference_pct": null,
+    "data_retrieved_at": "2026-12-26T20:27:15Z",
+    "miner": "osuwon-currency",
+    "version": "1.0.0",
+    "intent": "CURRENCY_EXCHANGE_CONVERT",
+    "inputs": {
+     "from_currency": "pounds",
+     "to_currency": "Ghana cedis",
+     "amount": "250"
+    },
+    "sources": [
+     {
+      "name": "nbp.pl, exchange rate tables",
+      "url": "https://api.nbp.pl/",
+      "date": "2026-12-23",
+      "licence": "re-use with the source and date stated"
+     }
+    ],
+    "method": "Where the European Central Bank quotes both currencies, the cross of its euro reference rates on its last publishing day, with the Polish central bank's cross beside it as a check. Otherwise the cross of the Polish central bank's mid rates against the złoty, table A (daily) or B (weekly). converted_amount is the amount times that rate: our calculation. No language model.",
+    "limits": [
+     "Central banks' reference and mid rates, published once a day or once a week: not a live market or dealing rate, and no fee or margin is counted.",
+     "The European Central Bank quotes about 30 currencies; the rest come from the Polish central bank, many of them weekly.",
+     "An official rate can differ widely from what is paid in a country with a parallel market.",
+     "No cryptocurrency, metal or share."
+    ],
+    "generated_at": "2026-12-26T20:27:15.867Z",
+    "sha256": "4413eb80433f993fb52ec2b663fbed77fa147358f214370a09418e18d511abb2"
+   }
+  },
+  {
+   "path": "/currency",
+   "params": {
+    "from_currency": "gold",
+    "to_currency": "USD",
+    "amount": "1"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No conversion is given: cryptocurrencies and metals are not currencies a central bank table here gives.",
+    "converted_amount": null,
+    "amount": null,
+    "from_currency": null,
+    "to_currency": null,
+    "rate": null,
+    "rate_date": null,
+    "miner": "osuwon-currency",
+    "version": "1.0.0",
+    "intent": "CURRENCY_EXCHANGE_CONVERT",
+    "inputs": {
+     "from_currency": "gold",
+     "to_currency": "USD",
+     "amount": "1"
+    },
+    "sources": [],
+    "method": "Where the European Central Bank quotes both currencies, the cross of its euro reference rates on its last publishing day, with the Polish central bank's cross beside it as a check. Otherwise the cross of the Polish central bank's mid rates against the złoty, table A (daily) or B (weekly). converted_amount is the amount times that rate: our calculation. No language model.",
+    "limits": [
+     "Central banks' reference and mid rates, published once a day or once a week: not a live market or dealing rate, and no fee or margin is counted.",
+     "The European Central Bank quotes about 30 currencies; the rest come from the Polish central bank, many of them weekly.",
+     "An official rate can differ widely from what is paid in a country with a parallel market.",
+     "No cryptocurrency, metal or share."
+    ],
+    "generated_at": "2026-12-26T20:27:16.078Z",
+    "sha256": "88c495763ab966b62b3448b78b43f352916b3e290a728c73fa14d057c49da074"
+   }
+  }
  ]
 }

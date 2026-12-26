@@ -1,0 +1,109 @@
+{
+ "miner": "currency",
+ "cases": "currency.json",
+ "at": "2026-12-26T20:26:32.296Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "cx01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx14",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx15",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx16",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx17",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx18",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cx20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

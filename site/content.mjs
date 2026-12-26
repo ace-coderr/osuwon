@@ -285,6 +285,15 @@ export const MINERS = [
     differs: "Other miners on this Intent read the FAA's feed too. This one tells a closure to private aircraft apart from a closed airport and gives no verdict on a single flight.",
     evidence: ["evidence/b3.md", "How it was tested, with the first score"],
   },
+  {
+    key: "currency", name: "Currency", flat: true, intent: "CURRENCY_EXCHANGE_CONVERT", ai: false, path: "/currency", param: "amount",
+    does: "Converts an amount between two currencies at a central bank's published rate, with its date.",
+    sources: [["European Central Bank, euro reference rates", "Free use with the source cited"], ["Narodowy Bank Polski (nbp.pl), tables A and B", "Re-use with source and date stated"]],
+    limits: ["Reference rates, not dealing rates.", "Many currencies are published weekly.", "No cryptocurrency or metal."],
+    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Asked", "Converted", "Answer"], row: (r) => [`${r.params.amount ?? 1} ${r.params.from_currency} to ${r.params.to_currency}`, String(r.receipt.converted_amount ?? "not given"), r.receipt.answer] },
+    differs: "Any pair of about 150 currencies, the weekly-published ones included, with the rate's date and, where two banks quote it, both figures.",
+    evidence: ["evidence/b3.md", "How it was tested, with the first score"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP in December 2026 (receipts on the Evidence page). */

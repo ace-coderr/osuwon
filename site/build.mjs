@@ -194,6 +194,7 @@ const TRY = {
   reserve: { label: "Tokenised asset", examples: ["WBTC", "cbBTC", "TUSD"] },
   gridprice: { label: "CAISO node or hub, this hour", examples: ["NP15", "SP15", "PG&E"] },
   travel: { label: "US airport, city or route", examples: ["ATL", "New York", "JFK-LAX"] },
+  currency: { label: "Amount in US dollars, converted to naira", examples: ["100", "2500", "1000000"], fixed: { from_currency: "USD", to_currency: "NGN" } },
   tx: { label: "Transaction hash, on Ethereum", examples: ["0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"], fixed: { chain: "ethereum" } },
 };
 
@@ -268,6 +269,7 @@ const SHOWN = {
   reserve: () => { const r = recordedRow("reserve"); const a = r.receipt; return [r, r.params.asset, `${a.attested_reserve_units} ${a.unit}`, `<p>${esc(clip(a.answer, 170))}</p>`, { attested_reserve: a.attested_reserve, block: a.block }]; },
   gridprice: () => { const r = recordedRow("gridprice"); const a = r.receipt; return [r, `${r.params.node_or_zone} · ${a.local_time.slice(0, 16)} Pacific`, `$${a.lmp_usd_per_mwh.toFixed(2)} per MWh`, `<p>${esc(clip(a.answer, 170))}</p>`, { lmp_usd_per_mwh: a.lmp_usd_per_mwh, interval_start: a.interval_start }]; },
   travel: () => { const r = recordedRow("travel"); const a = r.receipt; return [r, r.params.route_or_flight, a.disrupted === null ? "not known" : a.disrupted ? a.status : "no disruption reported", `<p>${esc(clip(a.answer, 170))}</p>`, { disrupted: a.disrupted, status: a.status }]; },
+  currency: () => { const r = recordedRow("currency"); const a = r.receipt; return [r, `${r.params.amount} ${a.from_currency} to ${a.to_currency}`, a.converted_amount === null ? "no figure" : `${a.converted_amount} ${a.to_currency}`, `<p>${esc(clip(a.answer, 170))}</p>`, { converted_amount: a.converted_amount, rate_date: a.rate_date }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
 /** One miner in the home page's browser: what it does, part of a recorded answer, its sources and its limits. */

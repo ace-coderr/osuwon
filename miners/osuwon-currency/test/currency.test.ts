@@ -38,6 +38,7 @@ test("names, symbols and countries are read, and unknown ones get no figure", as
   const all = (c: string) => !["XYZ", "BTC", "CFA"].includes(c);
   const read = (t: string) => { const m = currencyIn(t, all); return m && "code" in m ? m.code : null; };
   assert.deepEqual(["Aussie dollars", "Bermudan dollars", "Zorgon dollars", "canadian", "Haitian gourdes", "CFA", "Zimbabwe", "US dollars", "dollars", "Belize dollar", "Niger", "Nigeria"].map(read), ["AUD", "BMD", null, "CAD", "HTG", "XOF", "ZWG", "USD", "USD", "BZD", "XOF", "NGN"]);
+  assert.deepEqual(["Seychelles rupee", "Papua New Guinea kina", "Turkmen manat", "South Sudanese pound", "Sudanese pound", "Guinean franc", "Moldovan leu"].map(read), ["SCR", "PGK", "TMT", "SSP", "SDG", "GNF", "MDL"]);
   assert.deepEqual(["100", "1,000", "2.5k", "3 million", "€1 500", "1.000,50", "lots"].map(amountIn), [100, 1000, 2500, 3000000, 1500, 1000.5, null]);
   const refused: Record<string, string>[] = [{ from_currency: "BTC", to_currency: "USD" }, { from_currency: "USD", to_currency: "EUR", amount: "lots" }, { from_currency: "USD", to_currency: "EUR", date: "2030-01-01" }];
   for (const params of refused) {

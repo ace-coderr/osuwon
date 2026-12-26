@@ -1,0 +1,70 @@
+{
+ "miner": "currency",
+ "cases": "currency-2.json",
+ "at": "2026-12-26T20:22:51.625Z",
+ "passed": 11,
+ "of": 12,
+ "results": [
+  {
+   "id": "cn01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn07",
+   "status": 200,
+   "pass": false,
+   "why": "no figure"
+  },
+  {
+   "id": "cn08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "cn12",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

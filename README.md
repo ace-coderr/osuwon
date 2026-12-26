@@ -26,13 +26,13 @@ On 26 December 2026 all thirteen were live. Mailguard, rejected on 24 December a
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 
-A registration number is not the same as being live: the status page says which the node has accepted.
+A registration number is not the same as being live: the status page says which the node has accepted. Read from the node on 26 December 2026 at 22:30 UTC, 17 of the 30 miners were live: the thirteen above, storm (7277, passed 3 of 5), hashprice (7279, passed 4 of 4), balance (7281, passed 3 of 3) and supply (7282, passed 4 of 5). The other thirteen are registered and waiting for the node's validation.
 
 Five more miners are built, deployed and registered ([how they were tested](evidence/b1.md)): [storm](miners/osuwon-storm/), [forecast](miners/osuwon-forecast/), [screening](miners/osuwon-screening/), [unemployment](miners/osuwon-unemployment/) and [filings](miners/osuwon-filings/).
 
-A second batch of eight is built and deployed, all registered except weather ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
+A second batch of eight is built and deployed, all registered ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
 
-A third batch of four was handed over for registration ([how they were tested](evidence/b3.md)): [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/). A fifth, asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)).
+A third batch of four is registered ([how they were tested](evidence/b3.md)): [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/). A fifth, asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)).
 
 Uptime: one real question to every miner from outside Cloudflare, about every 45 minutes, on the [uptime-log branch](https://github.com/ace-coderr/osuwon/tree/uptime-log).
 

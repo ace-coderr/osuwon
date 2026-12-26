@@ -1,0 +1,12 @@
+[
+{"id": "hq01", "ask": {"block_height": "height 880000"}, "expect": {"mined": true, "height": 880000}},
+{"id": "hq02", "ask": {"block_height": "#840000"}, "expect": {"mined": true, "height": 840000}},
+{"id": "hq03", "ask": {"block_height": "what was the hashprice at 700000?"}, "expect": {"mined": true, "height": 700000}},
+{"id": "hq04", "ask": {"block_height": "block number 600000"}, "expect": {"mined": true, "height": 600000}},
+{"id": "hq05", "ask": {"block_height": "880000th block"}, "expect": {"mined": true, "height": 880000}},
+{"id": "hq06", "ask": {"block_height": "hashprice in 2024"}, "expect": {"mined": false}},
+{"id": "hq07", "ask": {"block_height": "genesis block"}, "expect": {"mined": true, "height": 0}},
+{"id": "hq08", "ask": {"block_height": "630,000"}, "expect": {"mined": true, "height": 630000}},
+{"id": "hq09", "ask": {"block_height": "block 420000 on Bitcoin"}, "expect": {"mined": true, "height": 420000}},
+{"id": "hq10", "ask": {"block_height": "-5"}, "expect": {"mined": false}}
+]

@@ -76,11 +76,13 @@ const checks = {
   async hashprice(e, q, b, wrong) {
     if (!e.mined) return void (b.hashprice_sats_per_ph_day === null || wrong.push(`a hashprice (${b.hashprice_sats_per_ph_day}) for a block not mined`));
     const esplora = "https://blockstream.info/api";
-    const hash = String((await request(`${esplora}/block-height/${q.block_height}`)).body);
+    // Where the question is put in words, the case says which block it means.
+    const height = e.height ?? q.block_height;
+    const hash = String((await request(`${esplora}/block-height/${height}`)).body);
     const block = (await request(`${esplora}/block/${hash}`)).body;
     const coinbase = (await request(`${esplora}/block/${hash}/txs/0`)).body[0];
     const reward = coinbase.vout.reduce((t, o) => t + o.value, 0);
-    eq(wrong, "block_height", b.block_height, q.block_height);
+    eq(wrong, "block_height", b.block_height, height);
     // Satoshis a day for 1 PH/s: the block's reward, 144 blocks a day, over the network's PH/s implied by the difficulty.
     near(wrong, "hashprice", b.hashprice_sats_per_ph_day, (reward * 144) / ((block.difficulty * 2 ** 32) / 600 / 1e15), 1e-6);
   },

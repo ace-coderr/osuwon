@@ -1,0 +1,14 @@
+[
+{"id": "bc01", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "arbitrum nova"}, "expect": {"known": false}},
+{"id": "bc02", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "Ethereum Classic"}, "expect": {"known": false}},
+{"id": "bc03", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "arb", "token": "usdc"}, "expect": {"known": true, "chain_id": 42161, "contract": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"}},
+{"id": "bc04", "ask": {"address": "0x0000000000000000000000000000000000000000", "chain": "eip155:8453"}, "expect": {"known": true, "chain_id": 8453, "contract": null}},
+{"id": "bc05", "ask": {"address": "0x000000000000000000000000000000000000dead", "chain": "polygon", "token": "MATIC"}, "expect": {"known": true, "chain_id": 137, "contract": null}},
+{"id": "bc06", "ask": {"address": "0x4200000000000000000000000000000000000006", "chain": "base", "token": "weth"}, "expect": {"known": true, "chain_id": 8453, "contract": "0x4200000000000000000000000000000000000006"}},
+{"id": "bc07", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "bsc", "token": "0x55d398326f99059fF775485246999027B3197955"}, "expect": {"known": true, "chain_id": 56, "contract": "0x55d398326f99059fF775485246999027B3197955"}},
+{"id": "bc08", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "avalanche", "token": "AVAX"}, "expect": {"known": true, "chain_id": 43114, "contract": null}},
+{"id": "bc09", "ask": {"address": "ENS.ETH", "chain": "ethereum"}, "expect": {"known": true, "chain_id": 1, "contract": null}},
+{"id": "bc10", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum", "token": "usd coin"}, "expect": {"known": true, "chain_id": 1, "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"}},
+{"id": "bc11", "ask": {"address": "0x123", "chain": "ethereum"}, "expect": {"known": false}},
+{"id": "bc12", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum", "token": "0x000000000000000000000000000000000000dEaD"}, "expect": {"known": false}}
+]

@@ -1,0 +1,14 @@
+[
+{"id": "sv01", "ask": {"token": "USDC on Arbitrum Nova"}, "expect": {"known": false}},
+{"id": "sv02", "ask": {"token": "USDT on Ethereum Classic"}, "expect": {"known": false}},
+{"id": "sv03", "ask": {"token": "USDC on Polygon zkEVM"}, "expect": {"known": false}},
+{"id": "sv04", "ask": {"token": "USDC on Unichain"}, "expect": {"known": false}},
+{"id": "sv05", "ask": {"token": "What is the total supply of Chainlink?"}, "expect": {"known": true, "chain_id": 1, "contract": "0x514910771AF9Ca656af840dff83E8264EcF986CA", "symbol": "LINK"}},
+{"id": "sv06", "ask": {"token": "USDC.e on Arbitrum"}, "expect": {"known": true, "chain_id": 42161, "contract": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8", "symbol": "USDC"}},
+{"id": "sv07", "ask": {"token": "DAI on the Optimism network"}, "expect": {"known": true, "chain_id": 10, "contract": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1", "symbol": "DAI"}},
+{"id": "sv08", "ask": {"token": "USDT on arb"}, "expect": {"known": true, "chain_id": 42161, "contract": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", "symbol": "USDT"}},
+{"id": "sv09", "ask": {"token": "USDC on chain 8453"}, "expect": {"known": true, "chain_id": 8453, "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "symbol": "USDC"}},
+{"id": "sv10", "ask": {"token": "shiba inu total supply"}, "expect": {"known": true, "chain_id": 1, "contract": "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE", "symbol": "SHIB"}},
+{"id": "sv11", "ask": {"token": "stETH total supply"}, "expect": {"known": false}},
+{"id": "sv12", "ask": {"token": "USDC on Gnosis"}, "expect": {"known": false}}
+]

@@ -1,0 +1,14 @@
+[
+{"id": "gb01", "ask": {"chain": "arbitrum nova"}, "expect": {"chain_id": null}},
+{"id": "gb02", "ask": {"chain": "Ethereum Classic"}, "expect": {"chain_id": null}},
+{"id": "gb03", "ask": {"chain": "polygon zkevm"}, "expect": {"chain_id": null}},
+{"id": "gb04", "ask": {"chain": "arb"}, "expect": {"chain_id": 42161}},
+{"id": "gb05", "ask": {"chain": "OP"}, "expect": {"chain_id": 10}},
+{"id": "gb06", "ask": {"chain": "eip155:8453"}, "expect": {"chain_id": 8453}},
+{"id": "gb07", "ask": {"chain": "0xa4b1"}, "expect": {"chain_id": 42161}},
+{"id": "gb08", "ask": {"chain": "Binance Smart Chain"}, "expect": {"chain_id": 56}},
+{"id": "gb09", "ask": {"chain": "avax"}, "expect": {"chain_id": 43114}},
+{"id": "gb10", "ask": {"chain": "linea"}, "expect": {"chain_id": null}},
+{"id": "gb11", "ask": {"chain": "opBNB"}, "expect": {"chain_id": null}},
+{"id": "gb12", "ask": {"chain": "MATIC"}, "expect": {"chain_id": 137}}
+]

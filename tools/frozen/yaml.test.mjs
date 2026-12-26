@@ -21,9 +21,14 @@ const REGISTERED = {
   "osuwon-threat": [6719, "9b32598a99a1f9bd2e621d51fe5c0247556026eec3ecdebd3fb145689ef0605f"],
   "osuwon-url": [6720, "b3ac63f2e5f10351d5f7b2ca8c7ef577da3180241390c34f36c84cf6d676ebbd"],
 };
-// Built on 26 December and handed over for registration that day: not on the node when this was written, but treated as
-// registered from then, so no byte may change.
+// Built on 26 December and handed over for registration that day or the next: not all were on the node when this was
+// written, but each is treated as registered from the handover, so no byte may change.
 const NOT_REGISTERED_YET = {
+  "osuwon-weather": "3c5c8917cd4e22c2d5fe3410c8936499031480e2ed55d6c6fdb25784c409719f",
+  "osuwon-gridprice": "209aed160f68f9d70e5bcf26e042047c1df76593f4b93d337d2bff1ce452cb0c",
+  "osuwon-travel": "a8818ca44e9de3c3208275f6d83521ffe7d41aa21045a50f9737495ae48c6e4f",
+  "osuwon-currency": "8bcbe908fc2ba12486563f03d75a23c9c5e4b89491deb01cab32101eab5a4052",
+  "osuwon-knowledge": "fa2d9e2f23460c28b16b8ccee9b9cfe126ae16796f4b88a131bccff869cd0c26",
   "osuwon-sensor": "07eb4eed95a9a7cbf3c391c7c725b068bec162c578202a296e3e41efaec76e32",
   "osuwon-sla": "b46da04d422b490e57dab3b976023dc02680d412c6fb7268af24d982352b53d4",
   "osuwon-tx": "d97b0471ece18c71fea2933ae4cc9093c2173f1add729ca65b7b619575ebb45a",
@@ -37,15 +42,6 @@ const NOT_REGISTERED_YET = {
   "osuwon-storm": "a696aaf8c37880801ebf163c406660b791712829a6c5139732ab0207f66ce04a",
   "osuwon-unemployment": "8ce18e5c4f7a58a6f7828c66b4e999faa1607f9a85c587e5168721dcc4d74cab",
 };
-// Not handed over yet: these hashes follow the files until they are.
-const BEING_BUILT = {
-  "osuwon-knowledge": "fa2d9e2f23460c28b16b8ccee9b9cfe126ae16796f4b88a131bccff869cd0c26",
-  "osuwon-currency": "8bcbe908fc2ba12486563f03d75a23c9c5e4b89491deb01cab32101eab5a4052",
-  "osuwon-travel": "a8818ca44e9de3c3208275f6d83521ffe7d41aa21045a50f9737495ae48c6e4f",
-  "osuwon-gridprice": "209aed160f68f9d70e5bcf26e042047c1df76593f4b93d337d2bff1ce452cb0c",
-  "osuwon-reserve": "b8d75f37cd46317006c31f2bd3f735de98630ce7d695a7ae2f592ca52a78e62a",
-  "osuwon-weather": "3c5c8917cd4e22c2d5fe3410c8936499031480e2ed55d6c6fdb25784c409719f",
-};
 const miners = new URL("../../miners/", import.meta.url);
 
 for (const [name, [registration, hash]] of Object.entries(REGISTERED)) {
@@ -55,7 +51,7 @@ for (const [name, [registration, hash]] of Object.entries(REGISTERED)) {
   });
 }
 
-for (const [name, hash] of Object.entries({ ...NOT_REGISTERED_YET, ...BEING_BUILT })) {
+for (const [name, hash] of Object.entries(NOT_REGISTERED_YET)) {
   test(`${name}/miner.yaml, not registered yet, is the file handed over`, () => {
     assert.equal(createHash("sha256").update(readFileSync(new URL(`${name}/miner.yaml`, miners))).digest("hex"), hash);
   });
@@ -63,5 +59,5 @@ for (const [name, hash] of Object.entries({ ...NOT_REGISTERED_YET, ...BEING_BUIL
 
 test("every miner.yaml here is on the frozen list", () => {
   const found = readdirSync(miners).filter((name) => existsSync(new URL(`${name}/miner.yaml`, miners)));
-  assert.deepEqual(found.filter((name) => !(name in REGISTERED) && !(name in NOT_REGISTERED_YET) && !(name in BEING_BUILT)), []);
+  assert.deepEqual(found.filter((name) => !(name in REGISTERED) && !(name in NOT_REGISTERED_YET)), []);
 });

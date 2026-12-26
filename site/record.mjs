@@ -65,7 +65,6 @@ const listed = {
   weather: ["/weather", [{ location: "New York", date: "2025-07-01" }, { location: "Sydney", date: "2025-07-01" }, { location: "London", date: "2027-06-01" }]],
   sla: ["/sla", [{ service: "GitHub Actions", period: "last 30 days" }, { service: "Cloud Storage", period: "last 90 days" }, { service: "Slack", period: "last 90 days" }, { service: "AWS S3", period: "last 30 days" }]],
   sensor: ["/sensor", [{ sensor: "KJFK", metric: "temperature" }, { sensor: "44013", metric: "wave height" }, { sensor: "01646500", metric: "discharge" }]],
-  reserve: ["/reserve", [{ asset: "WBTC" }, { asset: "stETH" }, { asset: "TUSD" }, { asset: "USDC" }]],
   gridprice: ["/gridprice", [{ node_or_zone: "NP15", interval_start: "2026-12-20T18:00:00-08:00" }]],
   knowledge: ["/knowledge", [{ question: "How do I register a miner on Telegraph?" }, { question: "How many graded questions must a miner pass at validation?" }, { question: "What is x402?" }, { question: "How many employees does Telegraph have?" }]],
   currency: ["/currency", [{ from_currency: "USD", to_currency: "NGN", amount: "100" }, { from_currency: "USD", to_currency: "EUR", amount: "100" }, { from_currency: "pounds", to_currency: "Ghana cedis", amount: "250" }, { from_currency: "gold", to_currency: "USD", amount: "1" }]],
@@ -83,6 +82,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor", "reserve", "gridprice", "travel", "currency", "knowledge"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor", "gridprice", "travel", "currency", "knowledge"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m] ?? []])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

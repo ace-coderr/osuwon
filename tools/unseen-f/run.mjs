@@ -19,28 +19,8 @@ async function getJson(url, init) {
   }
 }
 
-const CHECKS = {
-  // The feed's figure, read again through a node the miner does not use, at the block the miner names.
-  async reserve(c, body) {
-    if (c.feed === null) return body.attested_reserve === null && /no/i.test(body.answer ?? "") ? null : `expected no figure, got ${body.attested_reserve}`;
-    if (body.attested_reserve === null || body.attested_reserve === undefined) return "no figure";
-    if (String(body.contract ?? "").toLowerCase() !== c.feed.toLowerCase()) return `read ${body.contract}, not ${c.feed}`;
-    if (body.unit !== c.unit) return `unit ${body.unit}, not ${c.unit}`;
-    // Three nodes the miner does not use, in turn: a free node that stops answering is not a wrong answer.
-    const call = async (data) => {
-      for (const node of ["https://eth.drpc.org", "https://rpc.mevblocker.io", "https://cloudflare-eth.com"]) {
-        const result = (await getJson(node, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: c.feed, data }, "0x" + Number(body.block_number).toString(16)] }) })).body?.result;
-        if (result && result !== "0x") return result;
-        await new Promise((s) => setTimeout(s, 1200));
-      }
-    };
-    const [round, places] = [await call("0xfeaf968c"), await call("0x313ce567")];
-    if (!round || !places) return "the checking node did not answer";
-    const raw = BigInt("0x" + round.slice(2 + 64, 2 + 128)), dec = Number(BigInt(places));
-    const micro = Number((raw * 1_000_000n + 10n ** BigInt(dec) / 2n) / 10n ** BigInt(dec));
-    return body.attested_reserve === micro ? null : `reserve ${body.attested_reserve}, the feed holds ${micro}`;
-  },
-};
+// Reserve's check was removed with that miner on 26 December; its cases and first results are kept (evidence/b3.md).
+const CHECKS = {};
 
 // CAISO's own file, fetched and unpacked here apart from the miner. It refuses a second request inside five seconds.
 let caisoAt = 0;
@@ -176,7 +156,7 @@ CHECKS.knowledge = async (c, body) => {
   return quote.split("…").every((part) => text.includes(bare(part))) ? null : "the quote is not in the page";
 };
 
-const PATHS = { knowledge: "/knowledge", reserve: "/reserve", gridprice: "/gridprice", travel: "/travel", currency: "/currency" };
+const PATHS = { knowledge: "/knowledge", gridprice: "/gridprice", travel: "/travel", currency: "/currency" };
 const url = base ?? `https://osuwon-${miner}.ace-won.workers.dev`;
 const results = [];
 for (const c of cases) {

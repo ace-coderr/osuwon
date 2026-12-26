@@ -13,7 +13,6 @@ export const CHECKS = {
   almanac: get("/almanac", { location: "Oslo" }),
   sensor: get("/sensor", { sensor: "KJFK", metric: "temperature" }),
   sla: get("/sla", { service: "GitHub", period: "last 30 days" }),
-  reserve: get("/reserve", { asset: "WBTC" }),
   gridprice: get("/gridprice", { node_or_zone: "NP15" }),
   travel: get("/travel", { route_or_flight: "ATL" }),
   currency: get("/currency", { from_currency: "USD", to_currency: "EUR", amount: "100" }),

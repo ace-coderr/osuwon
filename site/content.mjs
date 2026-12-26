@@ -259,15 +259,6 @@ export const MINERS = [
     evidence: ["evidence/b2.md", "How it was tested, with the first score"],
   },
   {
-    key: "reserve", name: "Reserve", flat: true, intent: "ASSET_RESERVE_ATTESTATION_GENERAL", ai: false, path: "/reserve", param: "asset",
-    does: "Gives a tokenised asset's attested reserve, read from its on-chain proof-of-reserve feed. An attestation is not an audit.",
-    sources: [["Chainlink proof-of-reserve feeds on Ethereum", "Public contract state"], ["PublicNode public RPC endpoints (Allnodes Inc.)", "Free public endpoints, used within their terms"], ["Pocket Network public RPC endpoints", "Free public endpoints, no key"]],
-    limits: ["An attestation, not an audit; nothing is checked against banks, vaults or wallets.", "22 assets with a feed on Ethereum; no figure for USDC, USDT or others without one.", "The token supply shown is Ethereum's alone."],
-    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Asset", "Attested reserve", "Answer"], row: (r) => [r.params.asset, r.receipt.attested_reserve == null ? "none" : `${r.receipt.attested_reserve_units} ${r.receipt.unit}`, r.receipt.answer] },
-    differs: "Several miners on this Intent read the WBTC reserve feed. This one reads 22 feeds, compares two providers, shows the block and the feed's age, and says an attestation is not an audit.",
-    evidence: ["evidence/b3.md", "How it was tested, with the first score"],
-  },
-  {
     key: "gridprice", name: "Grid Price", flat: true, intent: "GRID_POWER_PRICE_GENERAL", ai: false, path: "/gridprice", param: "node_or_zone",
     does: "Gives CAISO's day-ahead price for a node or hub and an hour, with its parts.",
     sources: [["CAISO OASIS, day-ahead locational marginal prices", "CAISO API terms of use; California ISO credited"]],

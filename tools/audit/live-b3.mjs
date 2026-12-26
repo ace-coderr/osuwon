@@ -1,7 +1,7 @@
 // Hostile requests against the five live miners of the third batch. Each must end in 200 or a 4xx with a JSON body:
 // never a 500, and never a figure for input that names nothing.
 const M = [
-  ["reserve", "asset"], ["gridprice", "node_or_zone"], ["travel", "route_or_flight"], ["currency", "from_currency"], ["knowledge", "question"],
+  ["gridprice", "node_or_zone"], ["travel", "route_or_flight"], ["currency", "from_currency"], ["knowledge", "question"],
 ];
 const BAD = ["", " ", "a".repeat(3000), "<script>alert(1)</script>", "'; DROP TABLE x;--", "../../etc/passwd", "%00", "__proto__", "constructor", "😀".repeat(50), "http://169.254.169.254/latest", "\u0000\u202e", "0x" + "f".repeat(40), "-1e309", "[object Object]"];
 let failed = 0, asked = 0;

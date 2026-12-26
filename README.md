@@ -32,7 +32,7 @@ Five more miners are built, deployed and registered ([how they were tested](evid
 
 A second batch of eight is built and deployed, all registered except weather ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
 
-A third batch of five is built and deployed, **not registered yet** ([how they were tested](evidence/b3.md)): [reserve](miners/osuwon-reserve/), [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/).
+A third batch of four was handed over for registration ([how they were tested](evidence/b3.md)): [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/). A fifth, asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)).
 
 Uptime: one real question to every miner from outside Cloudflare, about every 45 minutes, on the [uptime-log branch](https://github.com/ace-coderr/osuwon/tree/uptime-log).
 

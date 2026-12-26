@@ -30,7 +30,7 @@ const numbered = (one) => {
 };
 const manyDuties = numbered((i) => `${i}. The Contractor shall complete work package ${i} by ${1 + (i % 28)} March 2027 and the Client shall pay USD ${1000 + i} within 30 days of acceptance. `);
 const longProse = numbered((i) => `${i}. The Supplier shall deliver report ${i} by 1 November 2026${", with every supporting schedule and annex described in the statement of work and any later change to it".repeat(9)}. `);
-const PATHS = { "osuwon-covenant": "/audit", "osuwon-extract": "/extract", "osuwon-classify": "/classify", "osuwon-cve": "/cve", "osuwon-threat": "/threat", "osuwon-url": "/url-scan", "osuwon-cert": "/cert", "osuwon-krona": "/krona", "osuwon-footing": "/footing", "osuwon-reserve": "/reserve", "osuwon-gridprice": "/gridprice", "osuwon-travel": "/travel", "osuwon-currency": "/currency", "osuwon-knowledge": "/knowledge" };
+const PATHS = { "osuwon-covenant": "/audit", "osuwon-extract": "/extract", "osuwon-classify": "/classify", "osuwon-cve": "/cve", "osuwon-threat": "/threat", "osuwon-url": "/url-scan", "osuwon-cert": "/cert", "osuwon-krona": "/krona", "osuwon-footing": "/footing", "osuwon-reserve": "/reserve", "osuwon-gridprice": "/gridprice", "osuwon-travel": "/travel", "osuwon-currency": "/currency", "osuwon-knowledge": "/knowledge", "osuwon-weather": "/weather", "osuwon-sla": "/sla" };
 // The two no-AI miners: a mix of every kind of question they answer, then the two longest inputs they accept.
 const threatMix = ["8.8.8.8", "185.220.101.4", "malware.wicar.org", "wikipedia.org", "CVE-2021-44228", "CVE-2024-3094", "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "66.132.195.96", "https://github.com/a/b", "9.9.9.9", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "CVE-2023-4863", "192.168.1.1", "python.org"].map((indicator) => ({ indicator }));
 const urlMix = ["https://www.google.com/", "http://malware.wicar.org/data/eicar.com", "https://example.com/", "https://secure.eicar.org/eicar.com", "http://211.253.9.49/x.bin", "https://www.wikipedia.org/", "http://paypal.com@example.net/login", "https://github.com/", "http://8.8.8.8/", "https://www.python.org/downloads/"].map((url) => ({ url }));
@@ -52,6 +52,11 @@ async function measure(name) {
   const cases = (file) => JSON.parse(readFileSync(new URL(`tools/unseen-f/${file}.json`, root), "utf8")).map((c) => c.params);
   const longest = { reserve: { asset: fill("wrapped bitcoin ", 300) }, gridprice: { node_or_zone: fill("NP15 ", 100) }, travel: { route_or_flight: fill("ATL JFK Boston ", 300) }, currency: { from_currency: fill("US dollar ", 120), to_currency: fill("Nigerian naira ", 120) }, knowledge: { question: fill("How do I register a Telegraph miner and pay the bond for each intent? ", 1000) } };
   for (const [key, big] of Object.entries(longest)) noAi[`osuwon-${key}`] ??= [...cycle(cases(key), 28), big, big];
+  // Weather and SLA, after their coverage changes: the questions of their two newest case sets.
+  for (const key of ["weather", "sla"]) {
+    const sets = [4, 5].flatMap((n) => JSON.parse(readFileSync(new URL(`tools/unseen-e/${key}-${n}.json`, root), "utf8")).map((c) => c.ask));
+    noAi[`osuwon-${key}`] ??= cycle(sets, 30);
+  }
   const requests = noAi[name] ?? (process.env.LINK ? pages : name === "osuwon-cve" ? cycle(CVES, N).map((cve_id) => ({ cve_id })) : name === "osuwon-covenant" ? [...cycle(short[name], 26), largest[name], largest[name], manyDuties, longProse] : [...cycle(short[name], 28), largest[name], largest[name]]);
   const statuses = {};
   const errors = [];

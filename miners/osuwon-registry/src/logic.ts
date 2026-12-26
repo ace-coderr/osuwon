@@ -73,6 +73,8 @@ const ALIASES: Record<string, string> = {
 /** A jurisdiction as GLEIF writes it ("GB", "US-DE"), from a code or an English name; null when it is not recognised. */
 export function jurisdictionCode(text: string): string | null {
   const t = text.trim();
+  // The nations of the United Kingdom have codes of their own, but GLEIF writes their companies as GB.
+  if (/^GB-(ENG|SCT|WLS|NIR)$/i.test(t)) return "GB";
   if (/^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$/.test(t)) return t.toUpperCase();
   const k = plainName(t);
   if (ALIASES[k]) return ALIASES[k];

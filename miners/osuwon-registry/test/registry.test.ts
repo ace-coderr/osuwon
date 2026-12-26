@@ -58,6 +58,7 @@ test("GLEIF down is an error, never an empty result", async () => {
 test("names of places become current codes, and check digits are checked", () => {
   assert.deepEqual(["Germany", "Myanmar (Burma)", "Yemen", "Vietnam", "uk", "Delaware", "US-CA"].map(jurisdictionCode), ["DE", "MM", "YE", "VN", "GB", "US-DE", "US-CA"]);
   assert.equal(jurisdictionCode("Atlantis"), null);
+  assert.deepEqual(["GB-ENG", "gb-sct", "GB-WLS", "GB-NIR"].map(jurisdictionCode), ["GB", "GB", "GB", "GB"]);
   assert.equal(isLei("HWUPKR0MPOU8FGXBT394"), true);
   assert.equal(isLei("HWUPKR0MPOU8FGXBT395"), false);
 });

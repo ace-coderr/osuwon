@@ -1,0 +1,152 @@
+version: '1'
+kind: miner
+slug: osuwon-filings
+protocol: generic
+name: Osuwon Filings (US SEC filings by company and period)
+description: >-
+  Counts and lists what a listed company has filed with the US Securities and Exchange Commission in a period,
+  newest first with links. The count is every submission under the company: all form types, amendments, and
+  insiders' Forms 3, 4, 5 and 144. US filings only. A product, a private company or a name SEC does not list
+  gets no number. Source: SEC EDGAR. No language model.
+base_url: https://osuwon-filings.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /filings
+    external_path: /filings
+    method: GET
+    description: The number of a company's US SEC filings in a period, with titles and links.
+    intents:
+      - REGULATORY_FILING_MONITOR_GENERAL
+    params:
+      query:
+        required:
+          - name: entity
+            type: string
+            intents:
+              - '*'
+            description: A listed company's name or ticker, or a question that names one.
+          - name: period
+            type: string
+            intents:
+              - '*'
+            description: For example last 12 months, 2025, Q3 2026, since March 2026.
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - REGULATORY_FILING_MONITOR_GENERAL
+intent_mapping:
+  REGULATORY_FILING_MONITOR_GENERAL:
+    endpoint: /filings
+    input:
+      entity:
+        from: entity
+        how: The company name or ticker, exactly as given.
+      period:
+        from: period
+        how: The period, exactly as given; "last 12 months" if the request names none.
+    output:
+      entity:
+        path: entity
+      filing_count:
+        path: filing_count
+      filings:
+        path: filings
+      urls:
+        path: urls
+input_schema:
+  type: object
+  required:
+    - entity
+    - period
+  properties:
+    entity:
+      type: string
+      description: A listed company's name or ticker, or a question that names one.
+    period:
+      type: string
+      description: For example last 12 months, 2025, Q3 2026, since March 2026.
+output_schema:
+  type: object
+  required:
+    - answer
+    - entity
+    - filing_count
+    - filings
+    - urls
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    entity:
+      type: string
+      description: The company as SEC lists it, or the name asked when none is.
+    filing_count:
+      type:
+        - integer
+        - 'null'
+      description: All submissions dated in the period; null when the company is not found.
+    filings:
+      type: array
+      items:
+        type: string
+      description: Titles, newest first, at most 40.
+    urls:
+      type: array
+      items:
+        type: string
+      description: Links in the same order.
+    cik:
+      type:
+        - integer
+        - 'null'
+    period_from:
+      type: string
+    period_to:
+      type: string
+    forms:
+      type:
+        - object
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

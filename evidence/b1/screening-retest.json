@@ -1,0 +1,96 @@
+{
+ "set": "screening-2",
+ "run_at": "2026-12-26T05:15:05.622Z",
+ "passed": 10,
+ "of": 12,
+ "results": [
+  {
+   "id": "sd01",
+   "status": 200,
+   "ms": 7214,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd02",
+   "status": 200,
+   "ms": 331,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd03",
+   "status": 200,
+   "ms": 245,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd04",
+   "status": 200,
+   "ms": 250,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd05",
+   "status": 200,
+   "ms": 248,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd06",
+   "status": 200,
+   "ms": 214,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd07",
+   "status": 200,
+   "ms": 266,
+   "pass": false,
+   "wrong": [
+    "1 entries for a name on no list"
+   ]
+  },
+  {
+   "id": "sd08",
+   "status": 200,
+   "ms": 367,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd09",
+   "status": 200,
+   "ms": 212,
+   "pass": false,
+   "wrong": [
+    "no possible match shown"
+   ]
+  },
+  {
+   "id": "sd10",
+   "status": 200,
+   "ms": 206,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd11",
+   "status": 200,
+   "ms": 279,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sd12",
+   "status": 200,
+   "ms": 226,
+   "pass": true,
+   "wrong": []
+  }
+ ]
+}

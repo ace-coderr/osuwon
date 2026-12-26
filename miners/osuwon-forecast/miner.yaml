@@ -1,0 +1,171 @@
+version: '1'
+kind: miner
+slug: osuwon-forecast
+protocol: generic
+name: Osuwon Forecast (high, low and rain over a window)
+description: >-
+  Gives the high and low temperature, the rain and the prevailing sky for a city or latitude,longitude over
+  the next 1 to 240 hours, from MET Norway's forecast model (not a station reading). The chance of
+  precipitation is given only in the Nordic region, where MET Norway has it, and is null elsewhere. Data from
+  MET Norway (CC BY 4.0); places from Photon over OpenStreetMap (ODbL, © OpenStreetMap contributors). No
+  language model.
+base_url: https://osuwon-forecast.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /forecast
+    external_path: /forecast
+    method: GET
+    description: The high, low, rain and sky of a place over a window.
+    intents:
+      - WEATHER_FORECAST_GENERAL
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents:
+              - '*'
+            description: >-
+              A city or town, optionally with region or country, latitude,longitude, or a question that names
+              one.
+        optional:
+          - name: window_hours
+            type: integer
+            intents:
+              - '*'
+            description: How many hours ahead, 1 to 240, from the current hour. 24 when left out.
+semantics:
+  signal_mapping:
+    label_field: condition
+    reason_field: answer
+  supported_intents:
+    - WEATHER_FORECAST_GENERAL
+intent_mapping:
+  WEATHER_FORECAST_GENERAL:
+    endpoint: /forecast
+    input:
+      location:
+        from: location
+        how: The city or place name, or latitude,longitude, exactly as given.
+      window_hours:
+        from: window_hours
+        how: The number of hours ahead, only if the request says.
+    output:
+      location:
+        path: location
+      when:
+        path: when
+      temp_max_c:
+        path: temp_max_c
+      temp_min_c:
+        path: temp_min_c
+      precipitation_probability_pct:
+        path: precipitation_probability_pct
+      condition:
+        path: condition
+input_schema:
+  type: object
+  required:
+    - location
+  properties:
+    location:
+      type: string
+      description: A city or town, optionally with region or country, latitude,longitude, or a question that names one.
+    window_hours:
+      type: integer
+      description: How many hours ahead, 1 to 240, from the current hour. 24 when left out.
+output_schema:
+  type: object
+  required:
+    - answer
+    - location
+    - when
+    - temp_max_c
+    - temp_min_c
+    - precipitation_probability_pct
+    - condition
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    location:
+      type: string
+      description: The place the forecast is for.
+    when:
+      type:
+        - string
+        - 'null'
+      description: The window covered, in UTC.
+    temp_max_c:
+      type:
+        - number
+        - 'null'
+      description: Highest forecast temperature in the window, °C.
+    temp_min_c:
+      type:
+        - number
+        - 'null'
+      description: Lowest forecast temperature in the window, °C.
+    precipitation_probability_pct:
+      type:
+        - number
+        - 'null'
+      description: Peak chance of precipitation; null where MET Norway gives none.
+    condition:
+      type:
+        - string
+        - 'null'
+      description: Rain, snow or sleet when at least 1 mm is forecast, otherwise the commonest sky.
+    precipitation_mm:
+      type:
+        - number
+        - 'null'
+      description: Total forecast over the window, mm.
+    window_hours:
+      type: integer
+    place:
+      type:
+        - object
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

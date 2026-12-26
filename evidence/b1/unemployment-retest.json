@@ -1,0 +1,94 @@
+{
+ "set": "unemployment-2",
+ "run_at": "2026-12-26T05:17:38.114Z",
+ "passed": 11,
+ "of": 12,
+ "results": [
+  {
+   "id": "ue01",
+   "status": 200,
+   "ms": 2779,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue02",
+   "status": 200,
+   "ms": 671,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue03",
+   "status": 504,
+   "ms": 16574,
+   "pass": false,
+   "wrong": [
+    "status 504: api.worldbank.org did not answer within 8000 ms"
+   ]
+  },
+  {
+   "id": "ue04",
+   "status": 200,
+   "ms": 511,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue05",
+   "status": 200,
+   "ms": 510,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue06",
+   "status": 200,
+   "ms": 478,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue07",
+   "status": 200,
+   "ms": 468,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue08",
+   "status": 200,
+   "ms": 431,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue09",
+   "status": 200,
+   "ms": 702,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue10",
+   "status": 200,
+   "ms": 771,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue11",
+   "status": 200,
+   "ms": 480,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ue12",
+   "status": 200,
+   "ms": 479,
+   "pass": true,
+   "wrong": []
+  }
+ ]
+}

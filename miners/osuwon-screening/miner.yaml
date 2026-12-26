@@ -1,0 +1,138 @@
+version: '1'
+kind: miner
+slug: osuwon-screening
+protocol: generic
+name: Osuwon Screening (OFAC and UK sanctions lists)
+description: >-
+  Checks a person's, company's or vessel's name against the US OFAC SDN and Consolidated lists and the UK
+  Sanctions List. matched is true only for an exact name or listed alias, ignoring accents, case, word order
+  and company legal forms; similar names are listed apart as possible and nobody is called sanctioned on one.
+  Each entry shows its list, number and list date. The UN list itself is not read; a name match is not proof
+  of identity and no match is not clearance. Contains public sector information licensed under the Open
+  Government Licence v3.0. No language model.
+base_url: https://osuwon-screening.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /screen
+    external_path: /screen
+    method: GET
+    description: Whether a name matches an entry of the checked sanctions lists, with the entries.
+    intents:
+      - SANCTIONS_SCREENING_MATCH_GENERAL
+    params:
+      query:
+        required:
+          - name: name
+            type: string
+            intents:
+              - '*'
+            description: The name of a person, company or vessel, or a question that names one.
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - SANCTIONS_SCREENING_MATCH_GENERAL
+intent_mapping:
+  SANCTIONS_SCREENING_MATCH_GENERAL:
+    endpoint: /screen
+    input:
+      name:
+        from: name
+        how: The name being screened, exactly as given.
+    output:
+      name:
+        path: name
+      matched:
+        path: matched
+      matches:
+        path: matches
+      lists:
+        path: lists
+      match_score:
+        path: match_score
+input_schema:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      description: The name of a person, company or vessel, or a question that names one.
+output_schema:
+  type: object
+  required:
+    - answer
+    - name
+    - matched
+    - matches
+    - lists
+    - match_score
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    name:
+      type: string
+      description: The name as screened.
+    matched:
+      type: boolean
+      description: True only for an exact name or listed alias.
+    matches:
+      type: array
+      items:
+        type: object
+      description: Exact and possible entries, each with name, list, entry, list_date, match and programme.
+    lists:
+      type: array
+      items:
+        type: string
+      description: The lists checked.
+    match_score:
+      type: number
+      description: 1 for an exact match, less for the closest possible one, 0 for none.
+    exact_entries:
+      type: integer
+    possible_entries:
+      type: integer
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

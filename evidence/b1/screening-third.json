@@ -1,0 +1,67 @@
+{
+ "set": "screening-3",
+ "run_at": "2026-12-26T05:22:34.049Z",
+ "passed": 7,
+ "of": 8,
+ "results": [
+  {
+   "id": "sf01",
+   "status": 200,
+   "ms": 1907,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sf02",
+   "status": 200,
+   "ms": 327,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sf03",
+   "status": 200,
+   "ms": 302,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sf04",
+   "status": 200,
+   "ms": 224,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sf05",
+   "status": 200,
+   "ms": 246,
+   "pass": false,
+   "wrong": [
+    "matched: false, expected true",
+    "no exact entry from OFAC SDN"
+   ]
+  },
+  {
+   "id": "sf06",
+   "status": 200,
+   "ms": 261,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sf07",
+   "status": 200,
+   "ms": 260,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sf08",
+   "status": 200,
+   "ms": 268,
+   "pass": true,
+   "wrong": []
+  }
+ ]
+}

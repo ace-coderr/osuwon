@@ -1,0 +1,152 @@
+{
+ "set": "screening",
+ "run_at": "2026-12-26T05:05:09.280Z",
+ "passed": 18,
+ "of": 20,
+ "results": [
+  {
+   "id": "sc01",
+   "status": 200,
+   "ms": 1548,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc02",
+   "status": 200,
+   "ms": 267,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc03",
+   "status": 200,
+   "ms": 292,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc04",
+   "status": 200,
+   "ms": 263,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc05",
+   "status": 200,
+   "ms": 268,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc06",
+   "status": 200,
+   "ms": 283,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc07",
+   "status": 200,
+   "ms": 244,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc08",
+   "status": 200,
+   "ms": 267,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc09",
+   "status": 200,
+   "ms": 191,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc10",
+   "status": 200,
+   "ms": 260,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc11",
+   "status": 200,
+   "ms": 257,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc12",
+   "status": 200,
+   "ms": 274,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc13",
+   "status": 200,
+   "ms": 254,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc14",
+   "status": 200,
+   "ms": 231,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc15",
+   "status": 200,
+   "ms": 268,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc16",
+   "status": 200,
+   "ms": 230,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc17",
+   "status": 200,
+   "ms": 272,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "sc18",
+   "status": 200,
+   "ms": 293,
+   "pass": false,
+   "wrong": [
+    "calls the name sanctioned"
+   ]
+  },
+  {
+   "id": "sc19",
+   "status": 200,
+   "ms": 239,
+   "pass": false,
+   "wrong": [
+    "calls the name sanctioned"
+   ]
+  },
+  {
+   "id": "sc20",
+   "status": 200,
+   "ms": 251,
+   "pass": true,
+   "wrong": []
+  }
+ ]
+}

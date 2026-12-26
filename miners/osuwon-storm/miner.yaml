@@ -1,0 +1,181 @@
+version: '1'
+kind: miner
+slug: osuwon-storm
+protocol: generic
+name: Osuwon Storm (storm risk from MET Norway and NWS alerts)
+description: >-
+  Scores storm risk from 0 to 1 for a city or latitude,longitude over the next 1 to 240 hours, from MET
+  Norway's forecast wind, rain and, in the Nordic region, gusts and thunder; inside the United States the
+  National Weather Service's active alerts count too. The scoring rule is published and is ours, not an
+  official warning. Gusts are null where the source gives none. Data from MET Norway (CC BY 4.0); places from
+  Photon over OpenStreetMap (ODbL, © OpenStreetMap contributors). No language model.
+base_url: https://osuwon-storm.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /storm
+    external_path: /storm
+    method: GET
+    description: The storm risk of a place over a window, with the parts it is scored from.
+    intents:
+      - STORM_ALERT_GENERAL
+    params:
+      query:
+        required:
+          - name: location
+            type: string
+            intents:
+              - '*'
+            description: >-
+              A city or town, optionally with region or country, latitude,longitude, or a question that names
+              one.
+        optional:
+          - name: window_hours
+            type: integer
+            intents:
+              - '*'
+            description: How many hours ahead, 1 to 240, from the current hour. 24 when left out.
+semantics:
+  signal_mapping:
+    label_field: risk_level
+    reason_field: answer
+  supported_intents:
+    - STORM_ALERT_GENERAL
+intent_mapping:
+  STORM_ALERT_GENERAL:
+    endpoint: /storm
+    input:
+      location:
+        from: location
+        how: The city or place name, or latitude,longitude, exactly as given.
+      window_hours:
+        from: window_hours
+        how: The number of hours ahead, only if the request says.
+    output:
+      location:
+        path: location
+      risk_score:
+        path: risk_score
+      risk_level:
+        path: risk_level
+      peak_gust_kmh:
+        path: peak_gust_kmh
+      precipitation_mm:
+        path: precipitation_mm
+      window:
+        path: window
+input_schema:
+  type: object
+  required:
+    - location
+  properties:
+    location:
+      type: string
+      description: A city or town, optionally with region or country, latitude,longitude, or a question that names one.
+    window_hours:
+      type: integer
+      description: How many hours ahead, 1 to 240, from the current hour. 24 when left out.
+output_schema:
+  type: object
+  required:
+    - answer
+    - location
+    - risk_score
+    - risk_level
+    - peak_gust_kmh
+    - precipitation_mm
+    - window
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    location:
+      type: string
+      description: The place the score is for.
+    risk_score:
+      type:
+        - number
+        - 'null'
+      description: 0 to 1; the largest of the parts of the published rule.
+    risk_level:
+      type:
+        - string
+        - 'null'
+      enum:
+        - LOW
+        - MODERATE
+        - HIGH
+        - SEVERE
+        - null
+    peak_gust_kmh:
+      type:
+        - number
+        - 'null'
+      description: Highest forecast gust in km/h; null where MET Norway gives none.
+    precipitation_mm:
+      type:
+        - number
+        - 'null'
+      description: Total forecast over the window, mm.
+    window:
+      type:
+        - string
+        - 'null'
+      description: The hours covered, in UTC.
+    window_hours:
+      type: integer
+    place:
+      type:
+        - object
+        - 'null'
+    components:
+      type:
+        - object
+        - 'null'
+    official_alerts:
+      type:
+        - array
+        - 'null'
+      items:
+        type: object
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

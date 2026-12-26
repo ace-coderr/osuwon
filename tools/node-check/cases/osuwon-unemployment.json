@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {
+   "params": {
+    "indicator": "unemployment rate",
+    "country": "Nigeria"
+   }
+  }
+ ]
+}

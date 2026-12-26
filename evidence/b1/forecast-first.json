@@ -1,0 +1,152 @@
+{
+ "set": "forecast",
+ "run_at": "2026-12-26T05:04:02.058Z",
+ "passed": 18,
+ "of": 20,
+ "results": [
+  {
+   "id": "fc01",
+   "status": 200,
+   "ms": 3917,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc02",
+   "status": 200,
+   "ms": 468,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc03",
+   "status": 200,
+   "ms": 303,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc04",
+   "status": 200,
+   "ms": 274,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc05",
+   "status": 200,
+   "ms": 485,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc06",
+   "status": 502,
+   "ms": 232,
+   "pass": false,
+   "wrong": [
+    "status 502: photon.komoot.io answered 521"
+   ]
+  },
+  {
+   "id": "fc07",
+   "status": 200,
+   "ms": 231,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc08",
+   "status": 200,
+   "ms": 215,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc09",
+   "status": 200,
+   "ms": 409,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc10",
+   "status": 200,
+   "ms": 444,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc11",
+   "status": 200,
+   "ms": 442,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc12",
+   "status": 200,
+   "ms": 346,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc13",
+   "status": 200,
+   "ms": 486,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc14",
+   "status": 200,
+   "ms": 465,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc15",
+   "status": 200,
+   "ms": 492,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc16",
+   "status": 200,
+   "ms": 507,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc17",
+   "status": 200,
+   "ms": 419,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc18",
+   "status": 200,
+   "ms": 381,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "fc19",
+   "status": 200,
+   "ms": 479,
+   "pass": false,
+   "wrong": [
+    "temperatures without a place"
+   ]
+  },
+  {
+   "id": "fc20",
+   "status": 200,
+   "ms": 370,
+   "pass": true,
+   "wrong": []
+  }
+ ]
+}

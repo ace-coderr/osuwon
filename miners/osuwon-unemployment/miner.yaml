@@ -1,0 +1,154 @@
+version: '1'
+kind: miner
+slug: osuwon-unemployment
+protocol: generic
+name: Osuwon Unemployment (World Bank rate by country and year)
+description: >-
+  Gives a country's unemployment rate as a percentage of the total labour force, for a year or the latest
+  year, from the World Bank series SL.UEM.TOTL.ZS (modelled ILO estimates, CC BY 4.0). Says which year was
+  used when the year asked has no figure. Accepts everyday country names, codes and questions. One indicator
+  only. No language model.
+base_url: https://osuwon-unemployment.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /unemployment
+    external_path: /unemployment
+    method: GET
+    description: The unemployment rate of a country for a year, or the latest.
+    intents:
+      - MACRO_ECONOMIC_INDICATOR_GENERAL
+    params:
+      query:
+        required:
+          - name: indicator
+            type: string
+            intents:
+              - '*'
+            description: unemployment rate
+          - name: country
+            type: string
+            intents:
+              - '*'
+            description: A country or region by name or code, or a question that names one.
+        optional:
+          - name: year
+            type: integer
+            intents:
+              - '*'
+            description: 1960 to 2100. The latest year when left out.
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - MACRO_ECONOMIC_INDICATOR_GENERAL
+intent_mapping:
+  MACRO_ECONOMIC_INDICATOR_GENERAL:
+    endpoint: /unemployment
+    input:
+      indicator:
+        from: indicator
+        how: Always "unemployment rate".
+      country:
+        from: country
+        how: The country name or code, exactly as given.
+      year:
+        from: year
+        how: The year, only if the request names one.
+    output:
+      rate_pct:
+        path: rate_pct
+input_schema:
+  type: object
+  required:
+    - indicator
+    - country
+  properties:
+    indicator:
+      type: string
+      description: unemployment rate
+      enum:
+        - unemployment rate
+    country:
+      type: string
+      description: A country or region by name or code, or a question that names one.
+    year:
+      type: integer
+      description: 1960 to 2100. The latest year when left out.
+output_schema:
+  type: object
+  required:
+    - answer
+    - rate_pct
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    rate_pct:
+      type:
+        - number
+        - 'null'
+      description: Unemployment, percent of the total labour force; null when the World Bank has none.
+    country:
+      type:
+        - string
+        - 'null'
+      description: The country as matched.
+    iso3:
+      type:
+        - string
+        - 'null'
+      description: World Bank code.
+    year_used:
+      type:
+        - integer
+        - 'null'
+    year_asked:
+      type:
+        - integer
+        - 'null'
+    latest_year:
+      type:
+        - integer
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

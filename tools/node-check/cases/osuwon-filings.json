@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {
+   "params": {
+    "entity": "Apple",
+    "period": "last 12 months"
+   }
+  }
+ ]
+}

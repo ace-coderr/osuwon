@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { placeFromText, windowHours } from "../src/ask.ts";
 import { inWindow, keepSeconds, rainIn } from "../src/met.ts";
+import { countryMeant } from "../src/place.ts";
 
 test("the place is read out of a whole question, and everyday names are known", () => {
   assert.equal(placeFromText("Is there a hurricane risk in New Orleans this week?"), "New Orleans");
@@ -43,4 +44,11 @@ test("a window takes the part of each step that falls inside it", () => {
 test("the Nordic region is asked again sooner than the rest of the world", () => {
   assert.equal(keepSeconds(59.91, 10.75), 1800);
   assert.equal(keepSeconds(6.45, 3.39), 10_800);
+});
+
+test("a country's name means the country, unless a city inside it shares the name", () => {
+  const f = (name: string, type: string, value: string, countrycode: string) => ({ properties: { name, type, osm_value: value, countrycode } });
+  assert.equal(countryMeant("Brazil", [f("Brazil", "country", "country", "BR"), f("Brazil", "city", "city", "US")]), true);
+  assert.equal(countryMeant("Singapore", [f("Singapore", "country", "country", "SG"), f("Singapore", "city", "city", "SG")]), false);
+  assert.equal(countryMeant("Brazil, Indiana", [f("Brazil", "city", "city", "US")]), false);
 });

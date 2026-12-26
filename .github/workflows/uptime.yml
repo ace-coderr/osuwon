@@ -1,0 +1,48 @@
+# One real question to every miner from outside Cloudflare, every 45 minutes, kept on the uptime-log branch.
+# GitHub starts scheduled jobs hours late in this repository, so one run takes several readings in turn and the next,
+# already waiting, carries on. No secret is used but the job's own token, to save the readings.
+name: uptime
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uptime-outside
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Fetch the log branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" uptime-log >/dev/null; then
+            git clone --quiet --depth 1 --branch uptime-log "$remote" log
+          else
+            git init --quiet -b uptime-log log
+            git -C log remote add origin "$remote"
+          fi
+          git -C log config user.name "github-actions[bot]"
+          git -C log config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Read every miner, seven times, 45 minutes apart
+        run: |
+          for round in 1 2 3 4 5 6 7; do
+            [ "$round" = 1 ] || sleep 2650
+            node tools/uptime/outside.mjs log
+            git -C log add outside.jsonl summary.json
+            git -C log commit --quiet -m "uptime reading"
+            git -C log push --quiet origin uptime-log || { git -C log pull --quiet --rebase origin uptime-log && git -C log push --quiet origin uptime-log; }
+          done

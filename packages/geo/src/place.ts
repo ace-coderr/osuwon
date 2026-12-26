@@ -93,7 +93,10 @@ const places = new Map<string, Found>();
 export const PHOTON_SOURCE = { name: "Photon place search over OpenStreetMap data", url: "https://photon.komoot.io/", licence: "ODbL 1.0, © OpenStreetMap contributors" };
 
 async function search(asked: string, lang: "en" | "default", agent: string, fetcher?: Fetcher): Promise<any[]> {
-  const res = await safeFetch(`${GEOCODER}?q=${encodeURIComponent(asked)}&limit=15&lang=${lang}`, { allow: ["photon.komoot.io"], timeoutMs: 6_000, maxBytes: 200_000, cacheTtl: 86_400, headers: { "user-agent": agent, accept: "application/json" }, fetcher });
+  // The free search now and then answers 5xx once and then answers.
+  const get = () => safeFetch(`${GEOCODER}?q=${encodeURIComponent(asked)}&limit=15&lang=${lang}`, { allow: ["photon.komoot.io"], timeoutMs: 6_000, maxBytes: 200_000, cacheTtl: 86_400, headers: { "user-agent": agent, accept: "application/json" }, fetcher });
+  let res = await get().catch(() => null);
+  if (!res || res.status >= 500) res = await get();
   if (res.status === 429 || res.status === 403) throw unavailable("photon.komoot.io is refusing requests just now; try again later");
   if (res.status !== 200) throw upstreamError(`photon.komoot.io answered ${res.status}`);
   let body: any;
@@ -106,13 +109,25 @@ async function search(asked: string, lang: "en" | "default", agent: string, fetc
   return body.features;
 }
 
+/**
+ * A country asked for by its name alone. A village or town elsewhere that shares the name is not what is meant; a city of
+ * that name inside it (Singapore, Luxembourg) is.
+ */
+export function countryMeant(asked: string, features: any[]): boolean {
+  if (asked.includes(",")) return false;
+  const name = plain(asked);
+  const top = features[0]?.properties;
+  if (!top || top.type !== "country" || plain(String(top.name ?? "")) !== name) return false;
+  return !features.some((f) => isTown(f) && plain(String(f.properties.name ?? "")) === name && f.properties.countrycode === top.countrycode);
+}
+
 /** The places of the name asked, best known first; or what kind of region the name is, when it has no single point. */
 export async function findPlace(asked: string, agent: string, fetcher?: Fetcher): Promise<Found> {
   const key = asked.toLowerCase();
   const kept = places.get(key);
   if (kept) return kept;
   const features = await search(asked, "en", agent, fetcher);
-  const region = wholeRegion(asked, features);
+  const region = countryMeant(asked, features) ? "country" : wholeRegion(asked, features);
   let matches = region ? [] : pickPlaces(asked, features);
   const top = region ? null : otherwiseNamed(asked, features);
   if (top) {

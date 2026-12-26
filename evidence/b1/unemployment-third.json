@@ -1,0 +1,64 @@
+{
+ "set": "unemployment-3",
+ "run_at": "2026-12-26T05:23:20.523Z",
+ "passed": 8,
+ "of": 8,
+ "results": [
+  {
+   "id": "ug01",
+   "status": 200,
+   "ms": 1790,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug02",
+   "status": 200,
+   "ms": 851,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug03",
+   "status": 200,
+   "ms": 684,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug04",
+   "status": 200,
+   "ms": 447,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug05",
+   "status": 200,
+   "ms": 507,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug06",
+   "status": 200,
+   "ms": 455,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug07",
+   "status": 200,
+   "ms": 739,
+   "pass": true,
+   "wrong": []
+  },
+  {
+   "id": "ug08",
+   "status": 200,
+   "ms": 182,
+   "pass": true,
+   "wrong": []
+  }
+ ]
+}

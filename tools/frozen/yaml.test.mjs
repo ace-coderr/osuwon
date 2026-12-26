@@ -21,6 +21,15 @@ const REGISTERED = {
   "osuwon-threat": [6719, "9b32598a99a1f9bd2e621d51fe5c0247556026eec3ecdebd3fb145689ef0605f"],
   "osuwon-url": [6720, "b3ac63f2e5f10351d5f7b2ca8c7ef577da3180241390c34f36c84cf6d676ebbd"],
 };
+// Built but not registered yet. The hash is of the file handed over for registration; until then it may still change, and this
+// hash with it.
+const NOT_REGISTERED_YET = {
+  "osuwon-filings": "1a98457a3d7afed7a46fb430a60751d6a9fad94e3e0dc61ec3fdb74c8b0e2a77",
+  "osuwon-forecast": "7d16d37b12f2b852033e8c325bf346bf98bab93105d23ef798cb08d0977ff562",
+  "osuwon-screening": "51b62698cff436e91b8e1a022a88dfa1d64280423f8fddaf76ecdd750f581998",
+  "osuwon-storm": "a696aaf8c37880801ebf163c406660b791712829a6c5139732ab0207f66ce04a",
+  "osuwon-unemployment": "8ce18e5c4f7a58a6f7828c66b4e999faa1607f9a85c587e5168721dcc4d74cab",
+};
 const miners = new URL("../../miners/", import.meta.url);
 
 for (const [name, [registration, hash]] of Object.entries(REGISTERED)) {
@@ -30,7 +39,13 @@ for (const [name, [registration, hash]] of Object.entries(REGISTERED)) {
   });
 }
 
+for (const [name, hash] of Object.entries(NOT_REGISTERED_YET)) {
+  test(`${name}/miner.yaml, not registered yet, is the file handed over`, () => {
+    assert.equal(createHash("sha256").update(readFileSync(new URL(`${name}/miner.yaml`, miners))).digest("hex"), hash);
+  });
+}
+
 test("every miner.yaml here is on the frozen list", () => {
   const found = readdirSync(miners).filter((name) => existsSync(new URL(`${name}/miner.yaml`, miners)));
-  assert.deepEqual(found.filter((name) => !(name in REGISTERED)), []);
+  assert.deepEqual(found.filter((name) => !(name in REGISTERED) && !(name in NOT_REGISTERED_YET)), []);
 });

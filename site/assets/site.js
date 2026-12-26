@@ -246,7 +246,7 @@
   }
 
   // The same words the page was built with: a miner rejected before that is pending again has been resubmitted.
-  const state = (e, status) => ("again" in e.dataset && status === "pending" ? "Resubmitted, waiting for the node" : "parked" in e.dataset && status === "rejected" ? "Rejected, parked" : WORDS[status] || status);
+  const state = (e, status) => ("again" in e.dataset && status === "pending" ? "Resubmitted, waiting for the node" : WORDS[status] || status);
 
   function show(id, m) {
     for (const e of $(`[data-square="${id}"]`)) {

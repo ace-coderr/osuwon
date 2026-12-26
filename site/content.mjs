@@ -51,15 +51,15 @@ export const MINERS = [
   },
   {
     key: "cve", name: "CVE", id: 6665, intent: "CVE_LOOKUP_CVSS", ai: false, path: "/cve", param: "cve_id",
-    parked: "Parked on 22 December, after the node rejected it three times on its answers. On 25 December its answer was laid out flat for one last attempt. The service itself answers direct calls whatever the node decides.",
     // Rejected at least once: if the node says pending again, it has been resubmitted.
     rejectedBefore: true,
+    history: "The node rejected this miner four times on 21 and 22 December: three times because too few graded answers matched its reference, and once because the file lacked schemas it had begun to require. We parked it. On 25 December we laid the same answer out flat at <code>/cve/score</code>, and the node accepted it, with 1 of 1 graded question passed. The scores for the Intent’s four published questions did not change. One graded question is little to go on, and the node does not say why this one passed.",
     does: "Gives a vulnerability's published severity score, who set it, and whether it is known to be exploited.",
     sources: [["NVD CVE API 2.0", "NVD API terms. This product uses the NVD API but is not endorsed or certified by the NVD."], ["CISA Known Exploited Vulnerabilities", "CC0-1.0"], ["FIRST EPSS", "Free to use with attribution"], ["OSV, GitHub Advisory records", "CC-BY-4.0"]],
     limits: ["A CVE with no published score returns nothing, never an estimate.", "One identifier per request.", "Complete answers are kept for 6 hours, so a very recent change may lag."],
     checks: { title: "The Intent's fixed questions, and our answers", note: "The node publishes the four CVEs it can ask about. Each of our scores equals the one published by the NVD.", head: ["CVE", "Score", "Severity", "Set by"], row: (r) => { const a = r.receipt.result; return [a.cve_id, `${a.cvss_score} (v${a.cvss_version})`, a.severity, a.score_source]; } },
     differs: "Not by the score: the two approved miners we asked returned the same numbers we do. What Osuwon adds is the vector, who set the score, whether CISA lists the flaw as exploited, the EPSS likelihood, and a note when sources disagree.",
-    evidence: ["evidence/cve-6665-attempt3.md", "Our answers beside every public source"],
+    evidence: ["evidence/cve-6665-flat-25dec.md", "What was rejected, what changed and how it was accepted"],
   },
   {
     key: "classify", name: "Classify", id: 6717, intent: "TEXT_CLASSIFICATION_GENERAL", ai: true, model: "Always", path: "/classify",
@@ -156,10 +156,12 @@ export const MCP_CALLS = [
  * direct call are different things and are never counted together. The record is in MCP_EVIDENCE.md, sections 15 and 17.
  */
 export const USED_BY = [
-  { name: "AdversarialEval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls",
+  { name: "AdversarialEval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls", receipt: "0x344d628a427cd54d993cfdcde4767844490f678fb93f493f2b21a0c060be8e3b",
     how: "RitaCryptoTips, who builds it, paid for one call from their own account on 24 December, asking about the Yotpo incident. $0.01 in test USDC." },
-  { name: "Truvian", url: "https://github.com/mrnetwork0001/Truvian", by: "MrNetwork", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls",
+  { name: "Truvian", url: "https://github.com/mrnetwork0001/Truvian", by: "MrNetwork", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls", receipt: "0xab4df53305f67110af55b5482be5f15f4ca68880c2e3aff46f3f52bd877abe3d",
     how: "MrNetwork, who builds it, paid for one call on 24 December, asking about Woolworths Group to two steps. $0.01 in test USDC. We have paid for calls to Truvian’s miners too." },
+  { name: "Knock-on", url: "https://34-153-169-35.sslip.io/", by: "Go Hard Sensei", kind: "Paid, through Telegraph", section: "15-independent-paid-calls-to-7039-not-our-calls", receipt: "0xf81aa69ac2eb6c159c32996b07460895b4f847a9d95f1497efb6649da6f6a1a8",
+    how: "Go Hard Sensei, who builds it, paid for one call on 25 December, asking who sells to Woolworths Group and who relies on it, one step each way. Knock-on shows the saved answer with this receipt. $0.01 in test USDC." },
   { name: "Telegraph Cascade", url: "https://telegraph-cascade.vercel.app", by: "Asuran", kind: "Free, direct: not through Telegraph, no receipt", section: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid",
     how: "Asks Footing for supplier and customer links on every Woolworths run, at the miner’s public address. We have contributed a change to it, which was merged." },
 ];
@@ -184,4 +186,5 @@ export const DECISIONS = [
   ["2026-12-24 19:12", "Registry", "Accepted", "3 of 3 graded questions passed; 2 needed"],
   ["2026-12-24 19:33", "Mailguard", "Rejected", "2 of 3 questions answered; 0 of 3 graded answers scored high enough; 2 needed"],
   ["2026-12-24 19:51", "Citation", "Accepted", "5 of 5 graded questions passed; 3 needed"],
+  ["2026-12-25 17:12", "CVE", "Accepted", "1 of 1 graded question passed. This was the file with the flat answer"],
 ];

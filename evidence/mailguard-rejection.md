@@ -33,7 +33,9 @@ needed, unless the sentence also scored. Neither cause can be confirmed: we do n
 - **Money:** none; it stays on Cloudflare's free plan.
 - **Then a resubmission** of the unchanged file from our account (test-network gas only) for a new test, with no guarantee of passing.
 
-## Fixed in code, 25 December (not resubmitted)
+## Fixed in code, 25 December
+
+Resubmitted later that day with the same `miner.yaml`; still queued when read on 26 December.
 
 - `SPF` and `DMARC` are accepted as record types. SPF is read from the domain's TXT records, DMARC from `_dmarc.<domain>`.
   Other words that are not DNS types, `DKIM` among them, are still refused: a DKIM key cannot be found without its selector.

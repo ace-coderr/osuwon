@@ -2,14 +2,14 @@
 
 Written 2026-12-22 from [RULES.md](RULES.md), checked against the live [rules page](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules),
 [submission API](https://anjoman.ai/docs/using/hackathon-submission-api) and [Integrations page](https://anjoman.ai/dashboard/integrations) the same day.
-Miner states and ranks below were read on 25 December about 07:10 UTC and will move; a rank holds for its epoch only. Pool counts were read about 07:35 UTC. **Deadline: 1 January 2027, 23:59 UTC.**
+Miner states below were read on 26 December and ranks on 25 December about 07:10 UTC; both will move; a rank holds for its epoch only. Pool counts were read about 07:35 UTC. **Deadline: 1 January 2027, 23:59 UTC.**
 
 **Have** = done, with a link. **Partly** = something exists but would not satisfy a strict reviewer. **Missing** = nothing.
 
 ## Fix these first
 1. **Our pool rows and their answers were public** from 20 to 22 December and remain in git history. See "Disclosure" below. Judges exclude
    "leaked" items, so the whole Pool entry is at risk. Removing the files reduced the exposure; it did not undo it.
-2. **11 of our 13 registrations are live** (25 December). Two were rejected on their answers: CVE (parked) and Mailguard (24 December).
+2. **12 of our 13 registrations are live** (26 December). Mailguard, rejected on 24 December and resubmitted on 25 December, is waiting for the node.
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and contact details are kept outside this repository.
 4. **Classify, Covenant and Footing were accepted with no graded question** (inconclusive). Covenant scored 0 in epoch 265 and, in epoch 263, where the leader scored 0.93;
    cause not established. [Classify](evidence/classify-score.md) scored 0 in its first epoch (249) and 0.97 in epoch 262. A counted capability needs 24 of 35 on quality.
@@ -30,9 +30,9 @@ Miner states and ranks below were read on 25 December about 07:10 UTC and will m
 | [footing](miners/osuwon-footing/SPEC.md) | 7039 | DNS_RECORD_LOOKUP_GENERAL | live | none graded at registration (grade_error) | 14th, 1.00 (epoch 271) | **yes** |
 | [almanac](miners/osuwon-almanac/SPEC.md) | 7089 | WEATHER_CHECK_TEMPERATURE | live | 3 of 3 | 8th, 0.82 (epoch 271) | **yes** |
 | [registry](miners/osuwon-registry/SPEC.md) | 7088 | CORPORATE_REGISTRY_LOOKUP_GENERAL | live | 3 of 3 | 12th, 1.00 (epoch 270) | **yes** |
-| [mailguard](miners/osuwon-mailguard/SPEC.md) | 7090 | EMAIL_SECURITY_GENERAL | **rejected** 24 December 19:33 UTC | 0 of 3 (answered 2) | none | no |
+| [mailguard](miners/osuwon-mailguard/SPEC.md) | 7090 | EMAIL_SECURITY_GENERAL | **waiting** (rejected 24 December 19:33 UTC, resubmitted 25 December) | first attempt 0 of 3 (answered 2) | none | no |
 | [citation](miners/osuwon-citation/SPEC.md) | 7118 | ACADEMIC_SEARCH_GENERAL | live | 5 of 5 | 26th, **0** (epoch 271) | **yes** |
-| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | **rejected** 22 December 12:40 UTC (third time on answers); **parked**, no resubmission | 1 of 2 | none | no |
+| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | live, accepted 25 December 17:12 UTC, after rejections on 21 and 22 December | 1 of 1 | not ranked when read | **yes** |
 
 Rank and score come from `GET /api/miners` and `/leaderboard/miners` on the node, each for the epoch named. They are the network's figures, not the hackathon's scorecard.
 Cert's method is close to an existing miner's, so a judge could read it as a near-identical wrapper.
@@ -53,7 +53,7 @@ Cert's method is close to an existing miner's, so a judge could read it as a nea
 |---|---|---|
 | Independently tested quality | 35 | Depends on the judges' own tests |
 | Reliability, uptime, capacity | 20 | **Weak**: an [uptime log](https://ace-coderr.github.io/osuwon/evidence/#uptime) of `/health` every 30 minutes starts on 22 December, taken from Cloudflare itself. [CPU timings](evidence/cpu.md), [cert and krona](evidence/cert-krona.md): CVE, Extract, Cert and Krona have each gone over 10 ms |
-| Coverage and consumer outcomes | 15 | Thirteen Intents built, eleven live |
+| Coverage and consumer outcomes | 15 | Thirteen Intents built, twelve live |
 | Verified consumption through Telegraph | 10 | See below |
 | Cost, latency, serving economics | 10 | **Partly**: price and CPU time, no response-time summary |
 | Integration and documentation | 10 | Have: README, specs, schemas, site |

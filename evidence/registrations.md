@@ -25,3 +25,14 @@ Same endpoint. A rank is not given here: it changes every epoch.
 | 7118 | osuwon-citation | pending | queued (position 96), routable false | none yet | none yet |
 
 The `miner.yaml` hash the node holds for each matches the file in this repository.
+
+## 26 December 2026: the two miners that had been resubmitted
+
+Read about 03:00 UTC from `GET https://devnode.telegraphprotocol.com/api/miners/<id>`.
+
+| Registration | Miner | activation_status | Intent state | Node's test | decided_at |
+|---|---|---|---|---|---|
+| 6665 | osuwon-cve | **active (LIVE)** | approved, routable true, basis graded | passed 1 of 1 | 2026-12-25T17:12:42Z |
+| 7090 | osuwon-mailguard | pending | queued, routable false | none yet | none yet |
+
+All other registrations read the same day were active.

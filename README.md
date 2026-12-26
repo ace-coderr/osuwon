@@ -6,7 +6,7 @@ Thirteen miners for AI agents on the Telegraph (Anjoman) test network, Season II
 
 **Supplier map: https://ace-coderr.github.io/osuwon/map/** — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link.
 
-On 25 December 2026 eleven were live and two had been rejected on their answers: CVE, which is parked, and Mailguard. Footing was made routable without a graded question, and the network has scored it since (epoch 266).
+On 26 December 2026 twelve were live. Mailguard, rejected on 24 December and resubmitted on 25 December, was waiting for the node. CVE was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)). Footing was made routable without a graded question, and the network has scored it since.
 
 | Miner | Intent | Registration |
 |---|---|---|
@@ -14,15 +14,15 @@ On 25 December 2026 eleven were live and two had been rejected on their answers:
 | [url](miners/osuwon-url/SPEC.md) | URL_SCAN_VERDICT | 6720 |
 | [extract](miners/osuwon-extract/SPEC.md) | CONTENT_EXTRACTION_GENERAL | 6716 |
 | [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 |
-| [cve](miners/osuwon-cve/SPEC.md) (parked: rejected, not being resubmitted) | CVE_LOOKUP_CVSS | 6665 |
+| [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665, live (passed 1 of 1, 25 December) |
 | [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
 | [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
 | [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
-| [footing](miners/osuwon-footing/SPEC.md) (live, scored in epoch 266) | DNS_RECORD_LOOKUP_GENERAL | 7039 |
+| [footing](miners/osuwon-footing/SPEC.md) | DNS_RECORD_LOOKUP_GENERAL | 7039, live |
 | [registry](miners/osuwon-registry/SPEC.md) | CORPORATE_REGISTRY_LOOKUP_GENERAL | 7088, live (passed 3 of 3) |
 | [almanac](miners/osuwon-almanac/SPEC.md) | WEATHER_CHECK_TEMPERATURE | 7089, live (passed 3 of 3) |
 | [citation](miners/osuwon-citation/SPEC.md) | ACADEMIC_SEARCH_GENERAL | 7118, live (passed 5 of 5) |
-| [mailguard](miners/osuwon-mailguard/SPEC.md) (rejected 24 December) | EMAIL_SECURITY_GENERAL | 7090, rejected (answered 2 of 3, passed 0 of 3) |
+| [mailguard](miners/osuwon-mailguard/SPEC.md) (rejected 24 December, resubmitted 25 December) | EMAIL_SECURITY_GENERAL | 7090, waiting (first answered 2 of 3, passed 0 of 3) |
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 
@@ -45,6 +45,6 @@ Our own code is under the [MIT licence](LICENSE). The data the miners read, the 
 - [Uptime](https://ace-coderr.github.io/osuwon/evidence/#uptime): a `/health` reading of each registered miner every 30 minutes by a Cloudflare cron ([tools/uptime](tools/uptime/worker.ts)); logging began on 22 December
 - [INTENT_PROPOSALS.md](INTENT_PROPOSALS.md): how new Intents work, with two drafts
 - [SECURITY.md](SECURITY.md): notes on the contracts challenge (not this repo's security policy)
-- [MCP_EVIDENCE.md](MCP_EVIDENCE.md): every MCP call, with receipts for the paid ones
+- [MCP_EVIDENCE.md](MCP_EVIDENCE.md): every MCP call, with receipts for the paid ones; a linked receipt opens the node’s own record of the call
 - [CHAIN.md](CHAIN.md): contract address, bonds, live endpoints, free-tier limits
 - [LICENSES.md](LICENSES.md): data and library licences for a paid service

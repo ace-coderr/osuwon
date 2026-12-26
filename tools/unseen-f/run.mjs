@@ -25,7 +25,14 @@ const CHECKS = {
     if (body.attested_reserve === null || body.attested_reserve === undefined) return "no figure";
     if (String(body.contract ?? "").toLowerCase() !== c.feed.toLowerCase()) return `read ${body.contract}, not ${c.feed}`;
     if (body.unit !== c.unit) return `unit ${body.unit}, not ${c.unit}`;
-    const call = async (data) => (await getJson("https://eth.drpc.org", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: c.feed, data }, "0x" + Number(body.block_number).toString(16)] }) })).body?.result;
+    // Three nodes the miner does not use, in turn: a free node that stops answering is not a wrong answer.
+    const call = async (data) => {
+      for (const node of ["https://eth.drpc.org", "https://rpc.mevblocker.io", "https://cloudflare-eth.com"]) {
+        const result = (await getJson(node, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: c.feed, data }, "0x" + Number(body.block_number).toString(16)] }) })).body?.result;
+        if (result && result !== "0x") return result;
+        await new Promise((s) => setTimeout(s, 1200));
+      }
+    };
     const [round, places] = [await call("0xfeaf968c"), await call("0x313ce567")];
     if (!round || !places) return "the checking node did not answer";
     const raw = BigInt("0x" + round.slice(2 + 64, 2 + 128)), dec = Number(BigInt(places));

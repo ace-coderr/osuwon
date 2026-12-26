@@ -1,0 +1,109 @@
+{
+ "miner": "reserve",
+ "cases": "reserve.json",
+ "at": "2026-12-26T19:39:25.079Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "rs01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs14",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs15",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs16",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs17",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs18",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

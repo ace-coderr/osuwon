@@ -1,0 +1,123 @@
+{
+ "miner": "reserve",
+ "cases": "reserve.json",
+ "at": "2026-12-26T19:34:21.546Z",
+ "passed": 6,
+ "of": 20,
+ "results": [
+  {
+   "id": "rs01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs03",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs04",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs05",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs06",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs07",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs08",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs09",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs10",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs11",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs12",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs14",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs15",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs16",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs17",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs18",
+   "status": 200,
+   "pass": false,
+   "why": "the checking node did not answer"
+  },
+  {
+   "id": "rs19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rs20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

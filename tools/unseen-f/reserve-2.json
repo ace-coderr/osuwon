@@ -1,0 +1,14 @@
+[
+ {"id":"rn01","params":{"asset":"How much bitcoin backs WBTC right now?"},"feed":"0xa81FE04086865e63E12dD3776978E49DEEa2ea4e","unit":"BTC"},
+ {"id":"rn02","params":{"asset":"Coinbase's bitcoin wrapper reserves"},"feed":"0xcBe87Dc0Cf9d807848a3E703B01A90B28eCFb2a7","unit":"BTC"},
+ {"id":"rn03","params":{"asset":"weETH reserves"},"feed":"0xC8cd82067eA907EA4af81b625d2bB653E21b5156","unit":"ETH"},
+ {"id":"rn04","params":{"asset":"restaked swETH"},"feed":"0x0c89c488e763AC2d69cB058CCAC7A8B283EE3DbA","unit":"ETH"},
+ {"id":"rn05","params":{"asset":"0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"},"feed":"0xcBe87Dc0Cf9d807848a3E703B01A90B28eCFb2a7","unit":"BTC"},
+ {"id":"rn06","params":{"asset":"Huobi BTC"},"feed":"0x0A8cD0115B1EE87EbA5b8E06A9a15ED93e230f7a","unit":"BTC"},
+ {"id":"rn07","params":{"asset":"Is stETH 1:1 backed by ETH?"},"feed":"0xAd410E655C0fE4741F573152592eeb766e686CE7","unit":"ETH"},
+ {"id":"rn08","params":{"asset":"Wenia USDW"},"feed":"0xe2c4E28D938aA42A5c5EDD5193f7BD2a972Bf7Bf","unit":"USD"},
+ {"id":"rn09","params":{"asset":"Kinesis reserves"},"feed":null},
+ {"id":"rn10","params":{"asset":"Does Circle have reserves for its dollar coin?"},"feed":null},
+ {"id":"rn11","params":{"asset":"bitcoin reserves"},"feed":null},
+ {"id":"rn12","params":{"asset":"PayPal USD reserves"},"feed":null}
+]

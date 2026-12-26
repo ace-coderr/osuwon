@@ -39,6 +39,7 @@ const NOT_REGISTERED_YET = {
 };
 // Not handed over yet: these hashes follow the files until they are.
 const BEING_BUILT = {
+  "osuwon-reserve": "b8d75f37cd46317006c31f2bd3f735de98630ce7d695a7ae2f592ca52a78e62a",
   "osuwon-weather": "3c5c8917cd4e22c2d5fe3410c8936499031480e2ed55d6c6fdb25784c409719f",
 };
 const miners = new URL("../../miners/", import.meta.url);

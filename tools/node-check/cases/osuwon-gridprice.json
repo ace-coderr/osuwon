@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {
+   "params": {
+    "node_or_zone": "NP15",
+    "interval_start": "2026-12-20T18:00:00Z"
+   }
+  }
+ ]
+}

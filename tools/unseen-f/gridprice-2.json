@@ -1,0 +1,14 @@
+[
+ {"id":"gn01","params":{"node_or_zone":"northern CA","interval_start":"12/18/2026 18:00"},"node":"TH_NP15_GEN-APND","from":"2026-12-19T02:00:00Z"},
+ {"id":"gn02","params":{"node_or_zone":"Southern CA hub","interval_start":"Dec 17 6pm"},"node":"TH_SP15_GEN-APND","from":"2026-12-18T02:00:00Z"},
+ {"id":"gn03","params":{"node_or_zone":"North of Path 15","interval_start":"2026/12/16 07:00"},"node":"TH_NP15_GEN-APND","from":"2026-12-16T15:00:00Z"},
+ {"id":"gn04","params":{"node_or_zone":"Bay Area","interval_start":"2026-12-14 hour 18"},"node":"DLAP_PGAE-APND","from":"2026-12-15T01:00:00Z"},
+ {"id":"gn05","params":{"node_or_zone":"ZP-26","interval_start":"18:00 UTC 2026-12-13"},"node":"TH_ZP26_GEN-APND","from":"2026-12-13T18:00:00Z"},
+ {"id":"gn06","params":{"node_or_zone":"Southern California Edison","interval_start":"December 11th, 2026 at 6 p.m."},"node":"DLAP_SCE-APND","from":"2026-12-12T02:00:00Z"},
+ {"id":"gn07","params":{"node_or_zone":"NP15","interval_start":"HE18 2026-12-09"},"node":"TH_NP15_GEN-APND","from":"2026-12-10T01:00:00Z"},
+ {"id":"gn08","params":{"node_or_zone":"SP15","interval_start":"2025-11-02"},"node":"TH_SP15_GEN-APND","from":"2025-11-02T07:00:00Z","hours":25},
+ {"id":"gn09","params":{"node_or_zone":"Los Angeles","interval_start":"2026-12-20T18:00:00Z"},"node":null,"from":null},
+ {"id":"gn10","params":{"node_or_zone":"Sacramento","interval_start":"2026-12-20T18:00:00Z"},"node":null,"from":null},
+ {"id":"gn11","params":{"node_or_zone":"the ERCOT North hub","interval_start":"2026-12-20T18:00:00Z"},"node":null,"from":null},
+ {"id":"gn12","params":{"node_or_zone":"NP15","interval_start":"the other day"},"node":null,"from":null}
+]

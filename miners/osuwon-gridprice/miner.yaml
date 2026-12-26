@@ -1,0 +1,171 @@
+version: '1'
+kind: miner
+slug: osuwon-gridprice
+protocol: generic
+name: Osuwon Grid Price (CAISO day-ahead locational marginal price for a node and hour)
+description: >-
+  Gives CAISO's day-ahead locational marginal price in US dollars per MWh for a node or hub and a
+  settlement hour, with its energy, congestion, loss and greenhouse-gas parts, from CAISO's own public
+  OASIS data. Knows NP15, SP15, ZP26, PG&E, SCE and SDG&E by name and takes any CAISO node id.
+  California's market only: not ERCOT, PJM or Europe, and no real-time prices. No estimate, no
+  language model.
+base_url: https://osuwon-gridprice.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 30 requests per minute
+    property: rate
+    value_num: 30
+    window_seconds: 60
+endpoints:
+  - path: /gridprice
+    external_path: /gridprice
+    method: GET
+    description: "CAISO's day-ahead price for a node and hour."
+    intents:
+      - GRID_POWER_PRICE_GENERAL
+    params:
+      query:
+        required:
+          - name: node_or_zone
+            type: string
+            intents:
+              - '*'
+            description: "A CAISO pricing node or hub, e.g. NP15, SP15, PG&E or TH_NP15_GEN-APND."
+          - name: interval_start
+            type: string
+            intents:
+              - '*'
+            description: "Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. Pacific when no offset is written."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - GRID_POWER_PRICE_GENERAL
+intent_mapping:
+  GRID_POWER_PRICE_GENERAL:
+    endpoint: /gridprice
+    input:
+      node_or_zone:
+        from: node_or_zone
+        how: "The node, hub or area named."
+      interval_start:
+        from: interval_start
+        how: "The start of the settlement interval asked about, as an ISO 8601 date and time."
+    output:
+      lmp_usd_per_mwh:
+        path: lmp_usd_per_mwh
+      node_or_zone:
+        path: node_or_zone
+      market:
+        path: market
+      interval_start:
+        path: interval_start
+      currency:
+        path: currency
+input_schema:
+  type: object
+  required:
+    - node_or_zone
+    - interval_start
+  properties:
+    node_or_zone:
+      type: string
+      description: "A CAISO pricing node or hub, e.g. NP15, SP15, PG&E or TH_NP15_GEN-APND."
+    interval_start:
+      type: string
+      description: "Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. Pacific when no offset is written."
+output_schema:
+  type: object
+  required:
+    - answer
+    - lmp_usd_per_mwh
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    lmp_usd_per_mwh:
+      type:
+        - number
+        - 'null'
+      description: "US dollars per MWh, day-ahead; null when there is none."
+    node_or_zone:
+      type:
+        - string
+        - 'null'
+    market:
+      type: string
+    interval_start:
+      type:
+        - string
+        - 'null'
+    currency:
+      type: string
+    interval_end:
+      type:
+        - string
+        - 'null'
+    local_time:
+      type:
+        - string
+        - 'null'
+    area:
+      type:
+        - string
+        - 'null'
+    hours:
+      type:
+        - integer
+        - 'null'
+    energy_usd_per_mwh:
+      type:
+        - number
+        - 'null'
+    congestion_usd_per_mwh:
+      type:
+        - number
+        - 'null'
+    loss_usd_per_mwh:
+      type:
+        - number
+        - 'null'
+    ghg_usd_per_mwh:
+      type:
+        - number
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

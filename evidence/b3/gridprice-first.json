@@ -1,0 +1,109 @@
+{
+ "miner": "gridprice",
+ "cases": "gridprice.json",
+ "at": "2026-12-26T19:54:26.209Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "gp01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp14",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp15",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp16",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp17",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp18",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "gp20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

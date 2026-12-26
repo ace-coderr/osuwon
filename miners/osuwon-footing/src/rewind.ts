@@ -51,20 +51,22 @@ export function findIncident(asked: string, data = SAVED): [string, Incident] | 
 }
 
 /** Said when the date asked is not past the cut-off, so a reader knows why nothing later is there. It names nothing hidden. */
-const laterHint = (asOf: string, cutoff: string) => (asOf <= cutoff ? ` Nothing published after ${asOf} is shown: ask again with a later as_of for what was reported afterwards.` : "");
+const laterHint = (asOf: string, cutoff: string) => (asOf <= cutoff ? ` Nothing published after ${asOf} is shown: ask again without as_of for everything known today.` : "");
 
 /**
- * What could have been said on a date, and how it compares with what had been confirmed by then. Nothing published after
- * the date is shown: evidence also stops at the cut-off, and a shop's confirmation is a report like any other. One with
- * no date on it counts from the day it was read.
+ * What could have been said before the cut-off, and how it compares with what was confirmed afterwards.
+ *
+ * With no date (null), everything known today is given: every confirmation and the score. With a date, nothing published
+ * after it is shown: a shop's confirmation is a report like any other, and one with no date on it counts from the day it
+ * was read. Evidence stops at the cut-off either way. The field names are read by other projects: keep them.
  */
-export function rewind(id: string, incident: Incident, asOf: string) {
+export function rewind(id: string, incident: Incident, asOf: string | null) {
   const cutoff = incident.cutoff.slice(0, 10);
-  const day = asOf > cutoff ? cutoff : asOf;
+  const day = asOf === null || asOf > cutoff ? cutoff : asOf;
   const published = incident.crawls.filter((c) => c.published <= day).map((c) => c.id);
   const all = published.length === incident.crawls.length;
   const seen = (g: Group) => published.reduce((n, c) => n + (g.seen_by_crawl[c] ?? 0), 0);
-  const known = incident.confirmed_shops.filter((s) => (s.confirmation.date ?? s.confirmation.read!) <= asOf);
+  const known = incident.confirmed_shops.filter((s) => asOf === null || (s.confirmation.date ?? s.confirmation.read!) <= asOf);
   const shops = known.map((s) => ({
     shop: s.shop,
     group: s.group === "trial" ? "trial, not blind" : "blind",
@@ -77,13 +79,13 @@ export function rewind(id: string, incident: Incident, asOf: string) {
   const hit = blind.filter((s) => s.usable && s.evidence && published.includes(s.evidence.crawl)).length;
   const withPages = blind.filter((s) => s.usable).length;
   const all_known = known.length === incident.confirmed_shops.length;
-  const score = blind.length === 0 ? null : {
+  const score = {
     of: "blind list only; confirmed shops with at least one page read",
     confirmed_with_pages: withPages,
     found: hit,
     missed: withPages - hit,
     confirmed_without_usable_pages: blind.length - withPages,
-    stated_not_affected: all_known ? b.stated_not_affected : null,
+    stated_not_affected: all_known ? b.stated_not_affected : 0,
     supplier_seen_across_list: `${seen(b)} of ${b.usable} shops with a page read`,
     precision: all_known && b.stated_not_affected >= 20 ? "see the rules" : "not scored: too few shops are stated not affected",
   };
@@ -92,24 +94,23 @@ export function rewind(id: string, incident: Incident, asOf: string) {
     ? `As of ${day}, none of the evidence used had been published, so no shop could have been listed.`
     : `As of ${day}, the supplier could be seen at ${seen(b)} of the ${b.shops} shops on the blind list${all ? "" : " (at least: shops first seen in a later crawl were not looked up in this one)"}. ` +
       (withPages
-        ? `Of the shops confirmed by ${asOf} that had pages to read, ${hit} of ${withPages} were found using everything published ${day === cutoff ? `before ${cutoff}` : `by ${day}`}.${few}`
-        : `No shop on the blind list with a page to read had been confirmed by ${asOf}, so there is nothing to score.`);
+        ? `Of the shops confirmed ${asOf === null ? "afterwards" : `by ${asOf}`} that had pages to read, ${hit} of ${withPages} were found using everything published ${day === cutoff ? `before ${cutoff}` : `by ${day}`}.${few}`
+        : `No shop on the blind list that was confirmed ${asOf === null ? "afterwards" : `by ${asOf}`} had a page to read, so there is nothing to score.`);
   return {
     query: "rewind" as const,
-    reason: `${incident.name}. ${words}${laterHint(asOf, cutoff)} ${WIDGET_NOTE}`,
+    reason: `${incident.name}. ${words}${asOf === null ? "" : laterHint(asOf, cutoff)} ${WIDGET_NOTE}`,
     rewind: {
       incident: id,
       name: incident.name,
       supplier: incident.supplier,
       available: true,
       as_of: day,
-      reports_up_to: asOf,
-      ...(asOf > cutoff && { note: `Evidence stops at the cut-off, ${cutoff}; confirmations published up to ${asOf} are shown.` }),
+      ...(asOf !== null && asOf > cutoff && { note: `Evidence stops at the cut-off, ${cutoff}; confirmations published up to ${asOf} are shown.` }),
       cutoff: incident.cutoff,
       evidence_published: published,
       seen: { blind: { shops: b.shops, seen: seen(b) }, trial: { shops: incident.trial.shops, seen: seen(incident.trial) } },
       confirmed_shops: shops,
-      ...(score && { score }),
+      score,
       list_sha256: incident.list_sha256,
       first_result_sha256: incident.first_result_sha256,
     },
@@ -152,14 +153,14 @@ export function findCase(asked: string, data = CASES): [string, LinkCase] | null
 }
 
 /**
- * The case's links published by a date and before the cut-off, each with what its company had reported by that date, or
- * "unknown". No report, notice or update published after the date is shown.
+ * The case's links published before the cut-off, each with what its company reported later, or "unknown". With no date
+ * (null), every report, notice and update known today is given; with a date, none published after it.
  */
-export function linkCase(id: string, found: LinkCase, asOf: string, data: Dataset = DATASET) {
+export function linkCase(id: string, found: LinkCase, asOf: string | null, data: Dataset = DATASET) {
   const cutoff = found.cutoff.slice(0, 10);
-  const day = asOf > cutoff ? cutoff : asOf;
+  const day = asOf === null || asOf > cutoff ? cutoff : asOf;
   const known = (l: Link) => l.status !== "historical" && l.document_date !== null && l.document_date <= day && l.document_date < cutoff;
-  const reportedBy = (date: string) => date <= asOf;
+  const reportedBy = (date: string) => asOf === null || date <= asOf;
   const notice = reportedBy(found.company_reported.date) ? found.company_reported : null;
   const also = notice?.also_listed && reportedBy(notice.also_listed.date) ? notice.also_listed : undefined;
   const updates = (found.company_updates ?? []).filter((u) => reportedBy(u.date));
@@ -183,10 +184,11 @@ export function linkCase(id: string, found: LinkCase, asOf: string, data: Datase
   const reported = all.flatMap((r) => (r.reported_later === "unknown" ? [] : [`${r.organisation} (${r.reported_later.reported}, ${r.reported_later.date})`]));
   const unknown = all.filter((r) => r.reported_later === "unknown").map((r) => r.organisation);
   const list = (rows: typeof all) => (rows.length ? `${rows.length} (${rows.map((r) => r.organisation).join(", ")})` : "none");
-  const later = `${reported.length ? ` Reported afterwards: ${reported.join("; ")}.` : ""}${unknown.length && asOf > cutoff ? ` No report published by ${asOf} was found for ${unknown.join(", ")}: unknown.` : ""}`;
+  const notFound = asOf === null ? "No later report was found" : asOf > cutoff ? `No report published by ${asOf} was found` : null;
+  const later = `${reported.length ? ` Reported afterwards: ${reported.join("; ")}.` : ""}${unknown.length && notFound ? ` ${notFound} for ${unknown.join(", ")}: unknown.` : ""}`;
   return {
     query: "rewind" as const,
-    reason: `${found.name}. ${found.label} As of ${day}, documents already public recorded these relying on ${found.organisation}: ${list(relies)}; and selling to it: ${list(sells)}.${later}${laterHint(asOf, cutoff)} No accuracy score.`,
+    reason: `${found.name}. ${found.label} As of ${day}, documents already public recorded these relying on ${found.organisation}: ${list(relies)}; and selling to it: ${list(sells)}.${later}${asOf === null ? "" : laterHint(asOf, cutoff)} No accuracy score.`,
     rewind: {
       incident: id,
       name: found.name,
@@ -195,15 +197,14 @@ export function linkCase(id: string, found: LinkCase, asOf: string, data: Datase
       scored: false,
       not_scored: "The links were collected after the attack, so finding them says nothing about how complete or accurate this method is.",
       as_of: day,
-      reports_up_to: asOf,
-      ...(asOf > cutoff && { note: `Links are listed as of the cut-off, ${cutoff}; reports published up to ${asOf} are shown.` }),
+      ...(asOf !== null && asOf > cutoff && { note: `Links are listed as of the cut-off, ${cutoff}; reports published up to ${asOf} are shown.` }),
       cutoff: found.cutoff,
       // It rests on the company's own notice, so it waits for that notice.
-      ...(notice && { cutoff_basis: found.cutoff_basis }),
+      cutoff_basis: notice ? found.cutoff_basis : null,
       relies_on_it: relies,
       sells_to_it: sells,
-      ...(notice && { disrupted_company_reported: { ...notice, also_listed: also } }),
-      ...(updates.length && { disrupted_company_updates: updates }),
+      disrupted_company_reported: notice && { ...notice, also_listed: also },
+      ...(found.company_updates && { disrupted_company_updates: updates }),
       later_reports_checked: found.later_reports_checked,
     },
   };

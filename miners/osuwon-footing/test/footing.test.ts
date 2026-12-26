@@ -434,7 +434,7 @@ test("rewind shows only what had been published by the date asked", () => {
   const before = rewind("acme-2026-05", INCIDENT, "2026-02-01");
   assert.match(before.reason, /none of the evidence used had been published/);
   assert.deepEqual(before.rewind.confirmed_shops, [], "a shop confirmed later is not named");
-  assert.equal("score" in before.rewind, false);
+  assert.deepEqual([before.rewind.score.found, before.rewind.score.missed, before.rewind.score.confirmed_with_pages], [0, 0, 0]);
   const middle = rewind("acme-2026-05", INCIDENT, "2026-03-15");
   assert.equal(middle.rewind.seen.blind.seen, 1);
   assert.match(middle.reason, /at least/);
@@ -447,8 +447,14 @@ test("rewind shows only what had been published by the date asked", () => {
   // The confirmation is dated 12 May: the day before, neither it nor the score it gives is there.
   const eve = rewind("acme-2026-05", INCIDENT, "2026-05-11");
   assert.deepEqual(eve.rewind.confirmed_shops, []);
-  assert.equal("score" in eve.rewind, false);
-  assert.equal(rewind("acme-2026-05", INCIDENT, "2026-05-12").rewind.score!.found, 1);
+  assert.equal(eve.rewind.score.found, 0);
+  assert.equal(rewind("acme-2026-05", INCIDENT, "2026-05-12").rewind.score.found, 1);
+  // With no date, everything known today is given, however late it was published.
+  const now = rewind("acme-2026-05", INCIDENT, null);
+  assert.equal(now.rewind.as_of, "2026-05-10");
+  assert.equal(now.rewind.confirmed_shops[0].confirmed_later.date, "2026-05-12");
+  assert.equal(now.rewind.score.found, 1);
+  assert.equal("note" in now.rewind, false);
   assert.equal(findIncident("ACME", { incidents: { "acme-2026-05": INCIDENT } })?.[0], "acme-2026-05");
 });
 
@@ -456,7 +462,7 @@ test("rewind shows only what had been published by the date asked", () => {
 test("as_of hides everything published after it, in every answer it applies to", async () => {
   const later = (value: unknown, day: string, where = "body"): string[] => {
     if (Array.isArray(value)) return value.flatMap((v, i) => later(v, day, `${where}.${i}`));
-    if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => (["inputs", "read_at", "generated_at", "read", "later_reports_checked", "version"].includes(k) ? [] : later(v, day, `${where}.${k}`)));
+    if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => (["inputs", "read_at", "generated_at", "read", "later_reports_checked", "version", "checked"].includes(k) ? [] : later(v, day, `${where}.${k}`)));
     return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && value > day ? [`${where} ${value}`] : [];
   };
   const [id, found] = findCase("woolworths-2026-12")!;
@@ -473,16 +479,68 @@ test("as_of hides everything published after it, in every answer it applies to",
   }
   // The notices that name the attack wait for their own dates.
   const before = linkCase(id, found, "2026-12-09").rewind;
-  assert.equal("disrupted_company_reported" in before || "disrupted_company_updates" in before || "cutoff_basis" in before, false);
+  assert.deepEqual([before.disrupted_company_reported, before.disrupted_company_updates, before.cutoff_basis], [null, [], null]);
   assert.ok([...before.relies_on_it, ...before.sells_to_it].every((r) => r.reported_later === "unknown"));
   assert.doesNotMatch(linkCase(id, found, "2026-12-09").reason, /Reported afterwards|14 December/);
-  // With no as_of the date is the cut-off, so nothing reported after it is there.
-  const plain = await call("/footing?incident=woolworths", ZONE, { headers: { "cf-connecting-ip": "203.0.115.1" } });
-  assert.deepEqual(later(plain.body, found.cutoff.slice(0, 10)), []);
-  assert.doesNotMatch(plain.body.result.reason, /Reported afterwards/);
-  // The other answers have no as_of: it is refused, not ignored.
-  for (const [i, path] of ["name=example.com&record_type=A", "domains=example.com", "domains=example.com&provider=Cloudflare", "domains=example.com&provider=Cloudflare&duration=24h", "organisation=Telstra"].entries())
+  // Domain and record questions are about live DNS and have no as_of: it is refused, not ignored.
+  for (const [i, path] of ["name=example.com&record_type=A", "domains=example.com", "domains=example.com&provider=Cloudflare", "domains=example.com&provider=Cloudflare&duration=24h"].entries())
     assert.equal((await call(`/footing?${path}&as_of=2026-12-01`, ZONE, { headers: { "cf-connecting-ip": `203.0.116.${i}` } })).res.status, 400, path);
+});
+
+// Other projects call these with no as_of and read these names: they must get everything known today, in this shape.
+test("with no as_of, every incident answers with everything known today", async () => {
+  const from = (path: string, n: number) => call(path, ZONE, { headers: { "cf-connecting-ip": `203.0.117.${n}` } });
+  let n = 0;
+  for (const [id, incident] of Object.entries(SAVED.incidents)) {
+    const r = (await from(`/footing?incident=${id}`, n++)).body.result.rewind;
+    assert.deepEqual(Object.keys(r), ["incident", "name", "supplier", "available", "as_of", "cutoff", "evidence_published", "seen", "confirmed_shops", "score", "list_sha256", "first_result_sha256"]);
+    assert.equal(r.confirmed_shops.length, incident.confirmed_shops.length, `${id}: every confirmed shop`);
+    assert.ok(r.confirmed_shops.length > 0);
+    assert.deepEqual([r.score.found, r.score.missed, r.score.confirmed_without_usable_pages, r.score.stated_not_affected], [incident.blind.found, incident.blind.missed, incident.blind.no_usable_pages, incident.blind.stated_not_affected], id);
+  }
+  assert.equal((await from("/footing?incident=yotpo-2026-12", n++)).body.result.rewind.confirmed_shops.length, 23);
+  const [, found] = findCase("woolworths-2026-12")!;
+  const w = (await from("/footing?incident=woolworths-2026-12", n++)).body.result.rewind;
+  assert.deepEqual(Object.keys(w), ["incident", "name", "available", "label", "scored", "not_scored", "as_of", "cutoff", "cutoff_basis", "relies_on_it", "sells_to_it", "disrupted_company_reported", "disrupted_company_updates", "later_reports_checked"]);
+  assert.equal(w.disrupted_company_reported.date, found.company_reported.date);
+  assert.equal(w.disrupted_company_updates.length, found.company_updates!.length);
+  const reported = [...w.relies_on_it, ...w.sells_to_it].filter((r: any) => r.reported_later !== "unknown").length;
+  assert.equal(reported, Object.keys(found.later_reports).length);
+});
+
+test("a company answer is whole with no as_of, and holds only what had been published with one", async () => {
+  const from = (path: string, n: number) => call(path, ZONE, { headers: { "cf-connecting-ip": `203.0.118.${n}` } });
+  const now = (await from("/footing?organisation=Woolworths%20Group", 1)).body.result;
+  assert.equal("as_of" in now, false);
+  const then = (await from("/footing?organisation=Woolworths%20Group&as_of=2025-12-31", 2)).body;
+  assert.equal(then.result.as_of, "2025-12-31");
+  const dates = [...then.result.relies_on_it, ...then.result.sells_to_it].flatMap((d: any) => d.path.map((p: any) => p.document_date));
+  assert.ok(dates.length > 0 && dates.every((d: string) => d <= "2025-12-31"));
+  assert.ok(then.result.relies_on_it.length + then.result.sells_to_it.length < now.relies_on_it.length + now.sells_to_it.length);
+  assert.ok(then.result.coverage.links_held === undefined || then.result.coverage.links_held < now.coverage.links_held);
+  assert.match(then.result.reason, /^As of 2025-12-31/);
+  // A contract notice published by the date, for a period still running on it, is current on it.
+  const data = { version: "t", links: [{ id: "c", supplier: "S", customer: "C", supplies: "x", service: null, quote: "q", url: "https://example.org/c", source_type: "government contract notice", document_date: "2026-11-19", checked: "2026-12-01", status: "historical", status_reason: "ended", end_date: "2026-11-26" }] };
+  assert.equal(impact("S", 1, data, "2026-11-20").relies_on_it.length, 1);
+  assert.equal(impact("S", 1, data, "2026-11-30").relies_on_it.length, 0);
+  assert.equal(impact("S", 1, data, "2026-11-18").relies_on_it.length, 0);
+  assert.equal(impact("S", 1, data).relies_on_it.length, 0);
+});
+
+// Every company held, at dates across the list: no dated thing in the reply is later than the date asked.
+test("no company answer shows anything dated after as_of", async () => {
+  const later = (value: unknown, day: string): string[] => {
+    if (Array.isArray(value)) return value.flatMap((v) => later(v, day));
+    if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => (["inputs", "as_of", "read", "version", "checked", "sources_checked", "end_date", "generated_at", "read_at"].includes(k) ? [] : later(v, day)));
+    return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && value > day ? [value] : [];
+  };
+  let n = 0;
+  for (const name of ["Woolworths Group", "Coles", "Telstra", "Optus", "Medibank", "BHP", "NAB", "Microsoft"])
+    for (const day of ["2019-01-01", "2022-06-30", "2024-12-31", "2026-06-01", "2026-12-14"]) {
+      const { res, body } = await call(`/footing?organisation=${encodeURIComponent(name)}&as_of=${day}`, ZONE, { headers: { "cf-connecting-ip": `203.0.119.${n++}` } });
+      assert.equal(res.status, 200);
+      assert.deepEqual(later(body, day), [], `${name} as of ${day}`);
+    }
 });
 
 test("an unknown incident is not available, and a bad date is refused", async () => {

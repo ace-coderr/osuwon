@@ -38,7 +38,7 @@ Drawn on a page: https://ace-coderr.github.io/osuwon/map/?company=Woolworths. A 
 
 ```bash
 curl -s "https://osuwon-footing.ace-won.workers.dev/footing?domains=seek.com.au,bunnings.com.au&provider=AWS%20Sydney&duration=24h"
-curl -s "https://osuwon-footing.ace-won.workers.dev/footing?incident=bazaarvoice-2026-11&as_of=2026-12-26"
+curl -s "https://osuwon-footing.ace-won.workers.dev/footing?incident=bazaarvoice-2026-11"
 ```
 
 ## When it refuses

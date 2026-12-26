@@ -1,6 +1,6 @@
 // Who depends on an organisation or service, following recorded public links only. No name is guessed and no effect is inferred.
 import dataset from "./links.json" with { type: "json" };
-import { OPERATES_NAMES, operatesAt, operatesWords } from "./operates.ts";
+import { OPERATES_NAMES, OPERATES_SOURCE, operatesAt, operatesWords } from "./operates.ts";
 
 export interface Link {
   id: string;
@@ -15,6 +15,8 @@ export interface Link {
   checked: string;
   status: string;
   status_reason: string;
+  /** The end of a contract period, where the notice states one. */
+  end_date?: string;
   /** What the loss of the supplier does, only where a source says so. */
   effect?: { quote: string; url: string };
   /** What a disruption of the customer does to the supplier, only where a source says so. */
@@ -113,8 +115,11 @@ export interface Exposed {
   question: string | null;
 }
 
-export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset = DATASET) {
-  const known = names(data);
+export function impact(asked: string, depth: number = MAX_DEPTH, full: Dataset = DATASET, asOf: string | null = null) {
+  // With as_of, only links whose documents had been published by then are walked, listed or counted; a contract still
+  // running on that date was current on it. Names are recognised from the whole list.
+  const data: Dataset = asOf === null ? full : { ...full, links: full.links.filter((l) => l.document_date !== null && l.document_date <= asOf).map((l) => (l.status === "historical" && l.end_date && l.end_date > asOf ? { ...l, status: "current" } : l)) };
+  const known = names(full);
   const k = key(asked);
   // A name held comes first; then an exchange code, which the answer says it has read as one.
   const code = codes(asked, data);
@@ -175,7 +180,8 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
 
   const ended = data.links.filter((l) => l.status === "historical" && (l.supplier === organisation || l.customer === organisation || serving.includes(l))).map(step);
   // Read from its own list, after both walks, and never fed back into them.
-  const operates = operatesAt(key, asked);
+  const held = operatesAt(key, asked);
+  const operates = asOf !== null && asOf < OPERATES_SOURCE.released ? { name: null, entries: [] as typeof held.entries } : held;
   const candidates = [...known, ...OPERATES_NAMES.map((n) => [key(n), n] as const)];
   const offered = [...(data.suggest?.[k] ?? []), ...(organisation ? [] : code.unsure)];
   const similar = k.length < 3 ? [] : candidates.filter(([other]) => ` ${other}`.includes(` ${k}`) || (other.length > 3 && ` ${k} `.includes(` ${other} `))).map(([, n]) => n);
@@ -196,12 +202,13 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
       ? `No supplier or customer link is recorded for ${operates.name}.`
       : `"${asked.trim()}" is not in the dataset, so nothing can be said about who depends on it.${providers.length > 1 ? ` The words appear in links from several suppliers (${providers.slice(0, 5).join(", ")}): name the supplier.` : ""}${close.length ? ` Names held that look similar, not assumed to be the same: ${close.join(", ")}.` : ""}`
     : !relies.length && !sells.length
-      ? `No organisation is recorded as relying on or selling to ${name} now.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
+      ? `No organisation is recorded as relying on or selling to ${name} ${asOf === null ? "now" : `in a document published by ${asOf}`}.${ended.length ? ` ${ended.length} ended link(s) are listed separately.` : ""} That is not evidence that none does.`
       : `${name}. ${words("Relies on it", relies)}${matched_as === "service" ? "" : ` ${words("Sells to it", sells)}`} A link does not show that a disruption reaches either side; its effect is unknown where no source says.`;
 
   const beside = namesakes.length ? `Also held under its own name, and not assumed to be the same: ${namesakes.join(", ")}.` : "";
   const readAs = ticker ? `"${asked.trim()}" is read as the ${ticker.exchange} code for ${ticker.name}.` : "";
-  const reason = [readAs, linked, beside, operatesWords(operates)].filter(Boolean).join(" ");
+  const dated = asOf === null ? "" : `As of ${asOf}, from documents published by then only.`;
+  const reason = [dated, readAs, linked, beside, operatesWords(operates)].filter(Boolean).join(" ");
 
   const ids = new Set<string>();
   const nodes: { id: string; type: "organisation" | "service"; name: string; lei?: string }[] = [];
@@ -224,6 +231,7 @@ export function impact(asked: string, depth: number = MAX_DEPTH, data: Dataset =
   return {
     query: "impact" as const,
     asked: asked.trim(),
+    ...(asOf !== null && { as_of: asOf }),
     recognised: matched_as !== null,
     matched_as,
     ...(ticker && { read_as: { exchange: ticker.exchange, code: ticker.code } }),

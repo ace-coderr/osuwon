@@ -165,6 +165,13 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
   };
 }
 
+/** The as_of date of a question, or null when none is given. */
+function asOfGiven(params: Record<string, string>): string | null {
+  const asOf = params.as_of?.trim() || null;
+  if (asOf !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || Number.isNaN(Date.parse(asOf)) || new Date(asOf).toISOString().slice(0, 10) !== asOf)) throw invalidInput("as_of must be a date written YYYY-MM-DD");
+  return asOf;
+}
+
 /** Who is recorded as depending on an organisation or service, from public documents only. */
 function impactAnswer(params: Record<string, string>) {
   if (params.provider?.trim() || params.duration?.trim()) throw invalidInput("provider and duration belong to questions about domains, not about an organisation");
@@ -172,7 +179,8 @@ function impactAnswer(params: Record<string, string>) {
   const raw = params.depth?.trim();
   const depth = raw ? Number(raw) : MAX_DEPTH;
   if (!Number.isInteger(depth) || depth < 1 || depth > MAX_DEPTH) throw invalidInput(`depth must be a whole number from 1 to ${MAX_DEPTH}`);
-  const result = impact(organisation, depth);
+  const asOf = asOfGiven(params);
+  const result = impact(organisation, depth, DATASET, asOf);
   const used = [...result.relies_on_it.flatMap((d) => d.path), ...result.sells_to_it.flatMap((d) => d.path), ...result.ended_links_not_followed];
   const sources: Source[] = [...new Map(used.map((l) => [l.source_url, l])).values()].slice(0, 40).map((l) => ({
     name: l.source_type,
@@ -181,31 +189,31 @@ function impactAnswer(params: Record<string, string>) {
     licence: l.source_type === "government contract notice" ? "CC BY 3.0 AU (AusTender, Department of Finance)" : "a short quotation, credited by its link; the page stays its publisher's",
   }));
   const leis = result.map.nodes.flatMap((n) => (n.lei ? [DATASET.lei![n.name]] : []));
-  sources.push(...leis.map((l) => ({ name: `GLEIF LEI record: ${l.legal_name}`, url: `https://api.gleif.org/api/v1/lei-records/${l.code}`, date: l.checked, licence: "CC0 1.0", note: `registration ${l.registration.toLowerCase()}; identifier suggested by Anthony (Countersign)` })));
+  // The day we checked a record is no publication date, so under as_of it is given as the day read.
+  sources.push(...leis.map((l) => ({ name: `GLEIF LEI record: ${l.legal_name}`, url: `https://api.gleif.org/api/v1/lei-records/${l.code}`, ...(asOf ? { read: l.checked } : { date: l.checked }), licence: "CC0 1.0", note: `registration ${l.registration.toLowerCase()}; identifier suggested by Anthony (Countersign)` })));
   if (result.operates_at.length)
     sources.push({ name: OPERATES_SOURCE.title, url: OPERATES_SOURCE.url, date: OPERATES_SOURCE.dated, licence: "CC BY 4.0", note: `${OPERATES_SOURCE.attribution} PDF page ${OPERATES_SOURCE.pdf_page}; released ${OPERATES_SOURCE.released}. Collected by ${OPERATES_CREDIT}; each sentence checked against the report on ${OPERATES_SOURCE.checked}.` });
   const lapsed = leis.filter((l) => l.registration !== "ISSUED").map((l) => `GLEIF lists the LEI registration of ${l.legal_name} as ${l.registration.toLowerCase()}, so its record may be out of date.`);
   return {
-    inputs: { organisation, depth: String(depth) },
+    inputs: { organisation, depth: String(depth), ...(asOf !== null && { as_of: asOf }) },
     sources: [{ name: "Osuwon supplier and customer link list", url: `${REPO}/blob/main/miners/osuwon-footing/src/links.json`, version: DATASET.version, licence: "MIT for the list; quoted words belong to their publishers" }, ...sources],
     method: "Follows recorded links in two directions, kept apart: down to who relies on the organisation, and up to who sells to it. A path never turns round. No name is matched loosely and no effect is inferred. No language model.",
     result: { ...result, exposure: EXPOSURE },
-    limits: [result.coverage.note, CHAIN_NOTE, "An effect is stated only where a source states it; otherwise it is unknown.", "Status is as of the date each source was checked.", ...lapsed, ...(result.operates_at.length ? [`operates_at is as of ${result.operates_at[0]!.as_of}: operators, owners and terminals may have changed since. It is not a supplier or customer link.`] : []), EXPOSURE],
+    limits: [result.coverage.note, CHAIN_NOTE, "An effect is stated only where a source states it; otherwise it is unknown.", asOf === null ? "Status is as of the date each source was checked." : `Only documents published by ${asOf} are used. Apart from a contract still running on that date, a link's status is today's judgement.`, ...lapsed, ...(result.operates_at.length ? [`operates_at is as of ${result.operates_at[0]!.as_of}: operators, owners and terminals may have changed since. It is not a supplier or customer link.`] : []), EXPOSURE],
   };
 }
 
 /** Saved results only: nothing is looked up. */
 function rewindAnswer(params: Record<string, string>) {
   const asked = requireText(params, "incident", 80);
-  const asOf = params.as_of?.trim() || null;
-  if (asOf !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || Number.isNaN(Date.parse(asOf)) || new Date(asOf).toISOString().slice(0, 10) !== asOf)) throw invalidInput("as_of must be a date written YYYY-MM-DD");
+  const asOf = asOfGiven(params);
   const found = findIncident(asked);
   const linked = found ? null : findCase(asked);
   const inputs = { incident: asked, ...(asOf !== null && { as_of: asOf }) };
   const method = "Returns a result saved from one run under rules published beforehand. Nothing is looked up now, and no language model is used.";
   if (linked) {
     const [id, links] = linked;
-    const result = linkCase(id, links, asOf ?? links.cutoff.slice(0, 10));
+    const result = linkCase(id, links, asOf);
     const rows = [...result.rewind.relies_on_it, ...result.rewind.sells_to_it];
     const later = rows.flatMap((r) => (r.reported_later === "unknown" ? [] : [r.reported_later]));
     const notice = result.rewind.disrupted_company_reported;
@@ -216,7 +224,7 @@ function rewindAnswer(params: Record<string, string>) {
         // Only what the answer itself shows: a source dated after as_of would give away what the answer holds back.
         ...[...later, ...(notice ? [notice] : [])].map((r) => ({ name: `Later report: ${r.by}`, url: r.url, date: r.date, licence: "a short quotation from a company announcement, credited by its link" })),
         ...(result.rewind.disrupted_company_updates ?? []).map((u) => ({ name: `Later notice: ${u.by}`, url: u.url, date: u.date, licence: "a short quotation from a company announcement, credited by its link" })),
-        ...(notice?.also_listed ? [{ name: `Title and date of ${notice.by}'s notice, as listed by ${notice.also_listed.by}`, url: "https://github.com/ace-coderr/osuwon/blob/main/evidence/truvian-filings-6479.md", read: notice.also_listed.read, licence: "facts only: a title and a date" }] : []),
+        ...(notice?.also_listed ? [{ name: `Title and date of ${notice.by}'s notice, as listed by ${notice.also_listed.by}`, url: "https://github.com/ace-coderr/osuwon/blob/main/evidence/truvian-filings-6479.md", ...(asOf ? { read: notice.also_listed.read } : { date: notice.also_listed.read }), licence: "facts only: a title and a date" }] : []),
       ],
       method: "Lists recorded links whose documents were published by the date and before the cut-off, then what each company reported afterwards. Saved data only, and no language model.",
       result,
@@ -229,7 +237,7 @@ function rewindAnswer(params: Record<string, string>) {
     return { inputs, sources: [], method, result: { query: "rewind", reason, rewind: { incident: asked, available: false, incidents: known } }, limits: ["Only incidents that have been run are answered."] };
   }
   const [id, incident] = found;
-  const result = rewind(id, incident, asOf ?? incident.cutoff.slice(0, 10));
+  const result = rewind(id, incident, asOf);
   return {
     inputs,
     sources: [
@@ -254,7 +262,7 @@ const miner = createMiner<Env>({
   browser: true,
   health: () => ({ provider_list: LIST_VERSION }),
   async answer(params, env) {
-    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null, params.organisation?.trim() ? "organisation" : null, params.incident?.trim() || params.as_of?.trim() ? "incident" : null].filter(Boolean);
+    const asks = [params.name?.trim() || params.record_type?.trim() ? "record" : null, params.domains?.trim() ? "domains" : null, params.organisation?.trim() ? "organisation" : null, params.incident?.trim() || (params.as_of?.trim() && !params.organisation?.trim()) ? "incident" : null].filter(Boolean);
     if (asks.length > 1) throw invalidInput("send one kind of question: name and record_type, or domains, or organisation, or incident");
     if (asks[0] === "incident") return rewindAnswer(params);
     if (asks[0] === "organisation") return impactAnswer(params);

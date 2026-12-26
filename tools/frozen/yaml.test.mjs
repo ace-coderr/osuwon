@@ -24,6 +24,9 @@ const REGISTERED = {
 // Built on 26 December and handed over for registration that day: not on the node when this was written, but treated as
 // registered from then, so no byte may change.
 const NOT_REGISTERED_YET = {
+  "osuwon-sensor": "07eb4eed95a9a7cbf3c391c7c725b068bec162c578202a296e3e41efaec76e32",
+  "osuwon-sla": "b46da04d422b490e57dab3b976023dc02680d412c6fb7268af24d982352b53d4",
+  "osuwon-tx": "d97b0471ece18c71fea2933ae4cc9093c2173f1add729ca65b7b619575ebb45a",
   "osuwon-balance": "ce2c828d769240df8634f60ef21f832bc374b987faad8cf5ba0bfcbb01a9704e",
   "osuwon-gas": "c768a6d0f412f4f821593159484d4f64d2c543ecd5bf0d5855bccc39b0a08dad",
   "osuwon-hashprice": "465764a299e567f0af607d7f90af329ed4858ca14ad6c9c115d692b2cab39f1b",
@@ -34,11 +37,8 @@ const NOT_REGISTERED_YET = {
   "osuwon-storm": "a696aaf8c37880801ebf163c406660b791712829a6c5139732ab0207f66ce04a",
   "osuwon-unemployment": "8ce18e5c4f7a58a6f7828c66b4e999faa1607f9a85c587e5168721dcc4d74cab",
 };
-// The second batch, not handed over yet: these hashes follow the files until they are.
+// Not handed over yet: these hashes follow the files until they are.
 const BEING_BUILT = {
-  "osuwon-sensor": "07eb4eed95a9a7cbf3c391c7c725b068bec162c578202a296e3e41efaec76e32",
-  "osuwon-sla": "b46da04d422b490e57dab3b976023dc02680d412c6fb7268af24d982352b53d4",
-  "osuwon-tx": "d97b0471ece18c71fea2933ae4cc9093c2173f1add729ca65b7b619575ebb45a",
   "osuwon-weather": "ca98f5324f340881c99941d5d7752ae99d779bc6e5fafde9a96087cb8a4c1b48",
 };
 const miners = new URL("../../miners/", import.meta.url);

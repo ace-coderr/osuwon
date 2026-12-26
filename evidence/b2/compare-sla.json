@@ -1,0 +1,132 @@
+{
+ "read": "2026-12-26",
+ "against": "githubstatus.com's own 30 and 90 day figures",
+ "cases": [
+  {
+   "component": "Git Operations",
+   "days": 30,
+   "miner": 100,
+   "github": 100,
+   "difference": 0
+  },
+  {
+   "component": "Git Operations",
+   "days": 90,
+   "miner": null,
+   "github": 99.99,
+   "difference": null
+  },
+  {
+   "component": "Webhooks",
+   "days": 30,
+   "miner": 100,
+   "github": 100,
+   "difference": 0
+  },
+  {
+   "component": "Webhooks",
+   "days": 90,
+   "miner": null,
+   "github": 99.98,
+   "difference": null
+  },
+  {
+   "component": "API Requests",
+   "days": 30,
+   "miner": 100,
+   "github": 100,
+   "difference": 0
+  },
+  {
+   "component": "API Requests",
+   "days": 90,
+   "miner": null,
+   "github": 100,
+   "difference": null
+  },
+  {
+   "component": "Issues",
+   "days": 30,
+   "miner": 99.985,
+   "github": 99.98,
+   "difference": 0
+  },
+  {
+   "component": "Issues",
+   "days": 90,
+   "miner": null,
+   "github": 99.97,
+   "difference": null
+  },
+  {
+   "component": "Pull Requests",
+   "days": 30,
+   "miner": 99.9789,
+   "github": 99.97,
+   "difference": 0.01
+  },
+  {
+   "component": "Pull Requests",
+   "days": 90,
+   "miner": null,
+   "github": 99.9,
+   "difference": null
+  },
+  {
+   "component": "Actions",
+   "days": 30,
+   "miner": 99.5978,
+   "github": 99.61,
+   "difference": -0.01
+  },
+  {
+   "component": "Actions",
+   "days": 90,
+   "miner": null,
+   "github": 99.67,
+   "difference": null
+  },
+  {
+   "component": "Packages",
+   "days": 30,
+   "miner": 100,
+   "github": 100,
+   "difference": 0
+  },
+  {
+   "component": "Packages",
+   "days": 90,
+   "miner": null,
+   "github": 99.99,
+   "difference": null
+  },
+  {
+   "component": "Pages",
+   "days": 30,
+   "miner": 100,
+   "github": 100,
+   "difference": 0
+  },
+  {
+   "component": "Pages",
+   "days": 90,
+   "miner": null,
+   "github": 99.98,
+   "difference": null
+  },
+  {
+   "component": "Copilot",
+   "days": 30,
+   "miner": 100,
+   "github": 100,
+   "difference": 0
+  },
+  {
+   "component": "Copilot",
+   "days": 90,
+   "miner": null,
+   "github": 99.99,
+   "difference": null
+  }
+ ]
+}

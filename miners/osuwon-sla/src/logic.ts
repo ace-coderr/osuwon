@@ -41,15 +41,26 @@ export interface Span {
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const DAY = 86_400_000;
+const WORDS: Record<string, number> = { seven: 7, fourteen: 14, thirty: 30, sixty: 60, ninety: 90 };
 
 /** The stretch of time named, up to now. Null when the words name none, or one that has not begun. */
 export function spanFrom(text: string, now = Date.now()): Span | null {
-  const t = text.toLowerCase().replace(/\s+/g, " ").trim().replace(/^(the|over the|in|during|for) /, "");
+  const t = text.toLowerCase().replace(/\s+/g, " ").trim().replace(/^(over the|the|in|during|for|over) /, "").replace(/\b(seven|fourteen|thirty|sixty|ninety)\b/g, (w) => String(WORDS[w]));
   const d = new Date(now), y = d.getUTCFullYear(), m = d.getUTCMonth();
   const months = (year: number, month: number, count = 1): Span | null => {
     const from = Date.UTC(year, month, 1), to = Math.min(now, Date.UTC(year, month + count, 1));
     return from < to ? { from, to } : null;
   };
+  // Two dates, the last day included; or everything since one.
+  const range = /^(?:from |between )?(\d{4}-\d\d-\d\d) (?:to|and|until|through|-) (\d{4}-\d\d-\d\d)$/.exec(t);
+  const since = /^since (\d{4}-\d\d-\d\d)$/.exec(t);
+  if (range || since) {
+    const from = Date.parse((range ?? since)![1]!), to = range ? Math.min(now, Date.parse(range[2]!) + DAY) : now;
+    return from < to ? { from, to } : null;
+  }
+  // A month named without a year is the latest one that has begun.
+  const alone = MONTHS.indexOf(t);
+  if (alone >= 0) return months(alone <= m ? y : y - 1, alone);
   const rolling = /^(?:last|past|previous|trailing) (\d{1,4}) ?(hour|day|week|month|d)s?$/.exec(t) ?? /^(\d{1,4}) ?(hour|day|week|month|d)s?$/.exec(t);
   if (rolling) {
     const n = Number(rolling[1]), unit = rolling[2]!;
@@ -60,8 +71,8 @@ export function spanFrom(text: string, now = Date.now()): Span | null {
   if (/^past week$|^last week$/.test(t)) return { from: now - 7 * DAY, to: now };
   if (/^past month$/.test(t)) return { from: now - 30 * DAY, to: now };
   if (/^past year$/.test(t)) return { from: now - 365 * DAY, to: now };
-  if (/^(last|previous) month$/.test(t)) return months(y, m - 1);
-  if (/^(this month|month to date)$/.test(t)) return months(y, m);
+  if (/^(last|previous)( calendar)? month$/.test(t)) return months(y, m - 1);
+  if (/^((this|current)( calendar)? month|month to date)$/.test(t)) return months(y, m);
   if (/^(last|previous) quarter$/.test(t)) return months(y, Math.floor(m / 3) * 3 - 3, 3);
   if (/^this quarter$/.test(t)) return months(y, Math.floor(m / 3) * 3, 3);
   if (/^(this year|year to date|ytd)$/.test(t)) return months(y, 0, 12);
@@ -81,16 +92,60 @@ export interface Incident {
   to: number;
   parts: string[];
   counted: boolean;
+  /** How much of this time is downtime: 1 unless a provider's own count says less. */
+  weight?: number;
+  /** The provider's incident, where it is given in several stretches. */
+  id?: string;
 }
 
-/** Time inside the span covered by the incidents, overlaps counted once, and how many touched it. */
-export function downtime(incidents: Incident[], span: Span): { ms: number; count: number } {
-  let ms = 0, count = 0, end = span.from;
-  for (const i of [...incidents].sort((a, b) => a.from - b.from)) {
-    if (i.to <= span.from || i.from >= span.to) continue;
-    count++;
-    const start = Math.max(i.from, end), stop = Math.min(i.to, span.to);
-    if (stop > start) (ms += stop - start), (end = stop);
+/** How GitHub's status page counts a component's time: a major outage in full, a partial one at three tenths, "degraded" at nothing. */
+const GITHUB_WEIGHT: Record<string, number> = { major_outage: 1, partial_outage: 0.3 };
+
+/**
+ * One GitHub incident as stretches of downtime, from the status each component had between the incident's updates. An
+ * incident that gives no component status is counted whole when GitHub calls it major or critical, for GitHub as a whole.
+ */
+export function githubStretches(incident: any, now: number): Incident[] {
+  const id = String(incident.id ?? incident.created_at);
+  const end = Date.parse(incident.resolved_at ?? "") || now;
+  const severe = incident.impact === "major" || incident.impact === "critical";
+  const found: Incident[] = [];
+  const held = new Map<string, { status: string; at: number }>();
+  const named = new Set<string>((incident.components ?? []).map((c: any) => String(c.name)));
+  const close = (part: string, to: number) => {
+    const was = held.get(part);
+    const weight = was && GITHUB_WEIGHT[was.status];
+    if (weight && to > was.at) found.push({ from: was.at, to, parts: [part], counted: true, weight, id });
+  };
+  let stated = false;
+  const updates = [...(incident.incident_updates ?? [])].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+  for (const update of updates) {
+    for (const component of update.affected_components ?? []) {
+      const part = String(component.name), at = Date.parse(update.created_at);
+      stated = true;
+      named.add(part);
+      close(part, at);
+      held.set(part, { status: String(component.new_status), at });
+    }
   }
-  return { ms, count };
+  for (const part of held.keys()) close(part, end);
+  const from = Date.parse(incident.started_at ?? incident.created_at ?? "");
+  if (!stated && severe) return [{ from, to: end, parts: [...named], counted: true, weight: 1, id }];
+  // A service the incident names without any outage is kept, to be said as an incident that was not counted.
+  const without = [...named].filter((part) => !found.some((f) => f.parts.includes(part)));
+  if (without.length || !named.size) found.push({ from, to: end, parts: without, counted: false, id });
+  return found;
+}
+
+/** Time inside the span covered by the incidents and how many touched it. Where stretches overlap, the heaviest counts once. */
+export function downtime(incidents: Incident[], span: Span): { ms: number; count: number } {
+  const live = incidents.filter((i) => i.to > span.from && i.from < span.to);
+  const edges = [...new Set(live.flatMap((i) => [Math.max(i.from, span.from), Math.min(i.to, span.to)]))].sort((a, b) => a - b);
+  let ms = 0;
+  for (let k = 1; k < edges.length; k++) {
+    let heaviest = 0;
+    for (const i of live) if (i.from <= edges[k - 1]! && i.to >= edges[k]!) heaviest = Math.max(heaviest, i.weight ?? 1);
+    ms += heaviest * (edges[k]! - edges[k - 1]!);
+  }
+  return { ms, count: new Set(live.map((i, n) => i.id ?? n)).size };
 }

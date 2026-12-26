@@ -1,0 +1,119 @@
+{
+ "name": "sensor",
+ "set": "sensor-2",
+ "at": "2026-12-26T16:08:39Z",
+ "passed": 11,
+ "of": 11,
+ "results": [
+  {
+   "id": "sf01",
+   "ask": {
+    "sensor": "NOAA station KJFK (New York)",
+    "metric": "temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8823
+  },
+  {
+   "id": "sf02",
+   "ask": {
+    "sensor": "buoy 44013 off Boston",
+    "metric": "water temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2989
+  },
+  {
+   "id": "sf03",
+   "ask": {
+    "sensor": "USGS gauge 01646500 on the Potomac",
+    "metric": "discharge"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 22987
+  },
+  {
+   "id": "sf04",
+   "ask": {
+    "sensor": "weather station at KSEA",
+    "metric": "relative humidity"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1983
+  },
+  {
+   "id": "sf05",
+   "ask": {
+    "sensor": "09380000",
+    "metric": "river level"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 13275
+  },
+  {
+   "id": "sf06",
+   "ask": {
+    "sensor": "KORD",
+    "metric": "barometric_pressure"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1935
+  },
+  {
+   "id": "sf07",
+   "ask": {
+    "sensor": "46026",
+    "metric": "significant wave height"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1148
+  },
+  {
+   "id": "sf08",
+   "ask": {
+    "sensor": "KDEN",
+    "metric": "windspeed"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3012
+  },
+  {
+   "id": "sf09",
+   "ask": {
+    "sensor": "KMIA",
+    "metric": "wave height"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 305
+  },
+  {
+   "id": "sf10",
+   "ask": {
+    "sensor": "my home sensor",
+    "metric": "temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 303
+  },
+  {
+   "id": "sf11",
+   "ask": {
+    "sensor": "12345678",
+    "metric": "discharge"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 10890
+  }
+ ]
+}

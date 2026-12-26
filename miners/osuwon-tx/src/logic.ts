@@ -27,4 +27,8 @@ export function seen(tx: any, receipt: any): Seen {
 export const RANK: Record<string, number> = { confirmed: 4, reverted: 4, null: 3, pending: 2, not_found: 1 };
 export const best = (all: Seen[]) => [...all].sort((a, b) => RANK[String(b.status)]! - RANK[String(a.status)]!)[0]!;
 
-export const isHash = (text: string) => /^0x[0-9a-fA-F]{64}$/.test(text);
+/** The one transaction hash in the words given, with or without its 0x; null when there is none, or more than one. */
+export function hashFrom(text: string): string | null {
+  const found = new Set((text.match(/(?<![0-9a-zA-Z])(?:0x)?[0-9a-fA-F]{64}(?![0-9a-zA-Z])/g) ?? []).map((h) => "0x" + h.slice(-64).toLowerCase()));
+  return found.size === 1 ? [...found][0]! : null;
+}

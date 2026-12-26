@@ -5,7 +5,7 @@ import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts"
 import { checksum, formatUnits, isAddress } from "../../../packages/chain/src/abi.ts";
 import { COVERED, findChain, type Chain } from "../../../packages/chain/src/chains.ts";
 import { memo, PROVIDERS, read, sources } from "../../../packages/chain/src/rpc.ts";
-import { best, isHash, seen, type Seen } from "./logic.ts";
+import { best, hashFrom, seen, type Seen } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -39,15 +39,17 @@ export const miner = createMiner<Env>({
   flat: true,
   health: () => ({ upstreams: ["publicnode.com", "api.pocket.network"] }),
   async answer(params, env) {
-    const hash = requireText(params, "tx_hash", 200).trim();
+    const asked = requireText(params, "tx_hash", 200).trim();
+    const found = hashFrom(asked);
+    const hash = found ?? asked;
     const chainText = requireText(params, "chain", 100);
     const chain = findChain(chainText);
-    const inputs = { tx_hash: hash, chain: chainText };
+    const inputs = { tx_hash: asked, chain: chainText };
     const method = "Asks two independent public providers for the transaction and its receipt, and compares what they say. No language model.";
     const blank = { from: null, to: null, block_number: null, value_eth: null, native_symbol: chain?.symbol ?? null };
     const nothing = (why: string) => ({ inputs, method, sources: [], limits: LIMITS, result: { answer: `No transaction status is given: ${why}.`, tx_hash: hash, status: null, ...blank, chain: chain?.name ?? chainText, chain_id: chain?.id ?? null, agree: null } });
     if (!chain) return nothing(`"${chainText}" is not a chain read here. The chains are ${COVERED}`);
-    if (!isHash(hash)) return nothing("a transaction hash is 0x followed by 64 hexadecimal characters");
+    if (!found) return nothing("a transaction hash is 0x followed by 64 hexadecimal characters");
 
     const accounts = await memo(`tx:${chain.key}:${hash.toLowerCase()}`, 600_000, () => Promise.all([account(chain, 0, hash, env.FETCHER), account(chain, 1, hash, env.FETCHER)]), (a) => a.every((x) => x.value?.status === "confirmed" || x.value?.status === "reverted"));
     const answered = accounts.filter((a) => a.value !== null) as { provider: string; value: Seen }[];

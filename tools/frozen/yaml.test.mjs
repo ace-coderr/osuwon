@@ -21,8 +21,13 @@ const REGISTERED = {
   "osuwon-threat": [6719, "9b32598a99a1f9bd2e621d51fe5c0247556026eec3ecdebd3fb145689ef0605f"],
   "osuwon-url": [6720, "b3ac63f2e5f10351d5f7b2ca8c7ef577da3180241390c34f36c84cf6d676ebbd"],
 };
-// The first five built on 26 December are not on the node yet, but are treated as registered from that day: no byte may change.
+// Built on 26 December and handed over for registration that day: not on the node when this was written, but treated as
+// registered from then, so no byte may change.
 const NOT_REGISTERED_YET = {
+  "osuwon-balance": "ce2c828d769240df8634f60ef21f832bc374b987faad8cf5ba0bfcbb01a9704e",
+  "osuwon-gas": "c768a6d0f412f4f821593159484d4f64d2c543ecd5bf0d5855bccc39b0a08dad",
+  "osuwon-hashprice": "465764a299e567f0af607d7f90af329ed4858ca14ad6c9c115d692b2cab39f1b",
+  "osuwon-supply": "150f690b1a14a24fea8edd455b78f1cbfd12706d62b825cabbf73804aa9a5e05",
   "osuwon-filings": "1a98457a3d7afed7a46fb430a60751d6a9fad94e3e0dc61ec3fdb74c8b0e2a77",
   "osuwon-forecast": "7d16d37b12f2b852033e8c325bf346bf98bab93105d23ef798cb08d0977ff562",
   "osuwon-screening": "51b62698cff436e91b8e1a022a88dfa1d64280423f8fddaf76ecdd750f581998",
@@ -32,13 +37,9 @@ const NOT_REGISTERED_YET = {
 // The second batch, not handed over yet: these hashes follow the files until they are.
 const BEING_BUILT = {
   "osuwon-sensor": "07eb4eed95a9a7cbf3c391c7c725b068bec162c578202a296e3e41efaec76e32",
-  "osuwon-sla": "d172dcfa55376f8485108dcf2f4b8d5b0b956e1c4e10148b4344ae001dcc9ac3",
+  "osuwon-sla": "b46da04d422b490e57dab3b976023dc02680d412c6fb7268af24d982352b53d4",
   "osuwon-tx": "d97b0471ece18c71fea2933ae4cc9093c2173f1add729ca65b7b619575ebb45a",
-  "osuwon-weather": "3793831ff4a8170ad16707ccd40f7ef5ea7616b11163d6600a28898245131416",
-  "osuwon-balance": "ce2c828d769240df8634f60ef21f832bc374b987faad8cf5ba0bfcbb01a9704e",
-  "osuwon-gas": "c768a6d0f412f4f821593159484d4f64d2c543ecd5bf0d5855bccc39b0a08dad",
-  "osuwon-hashprice": "465764a299e567f0af607d7f90af329ed4858ca14ad6c9c115d692b2cab39f1b",
-  "osuwon-supply": "150f690b1a14a24fea8edd455b78f1cbfd12706d62b825cabbf73804aa9a5e05",
+  "osuwon-weather": "ca98f5324f340881c99941d5d7752ae99d779bc6e5fafde9a96087cb8a4c1b48",
 };
 const miners = new URL("../../miners/", import.meta.url);
 

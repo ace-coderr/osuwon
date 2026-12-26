@@ -1,0 +1,212 @@
+{
+ "name": "sensor",
+ "set": "sensor",
+ "at": "2026-12-26T16:17:59Z",
+ "passed": 19,
+ "of": 20,
+ "results": [
+  {
+   "id": "se01",
+   "ask": {
+    "sensor": "KJFK",
+    "metric": "temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8759
+  },
+  {
+   "id": "se02",
+   "ask": {
+    "sensor": "KORD",
+    "metric": "wind speed"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1684
+  },
+  {
+   "id": "se03",
+   "ask": {
+    "sensor": "KSEA",
+    "metric": "pressure"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1229
+  },
+  {
+   "id": "se04",
+   "ask": {
+    "sensor": "KMIA",
+    "metric": "humidity"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1002
+  },
+  {
+   "id": "se05",
+   "ask": {
+    "sensor": "PANC",
+    "metric": "temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1575
+  },
+  {
+   "id": "se06",
+   "ask": {
+    "sensor": "KSFO",
+    "metric": "temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1105
+  },
+  {
+   "id": "se07",
+   "ask": {
+    "sensor": "KDEN",
+    "metric": "dew point"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1122
+  },
+  {
+   "id": "se08",
+   "ask": {
+    "sensor": "44013",
+    "metric": "wave height"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2431
+  },
+  {
+   "id": "se09",
+   "ask": {
+    "sensor": "NDBC buoy 44013",
+    "metric": "water temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 939
+  },
+  {
+   "id": "se10",
+   "ask": {
+    "sensor": "46026",
+    "metric": "wind speed"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 878
+  },
+  {
+   "id": "se11",
+   "ask": {
+    "sensor": "51201",
+    "metric": "water temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 541
+  },
+  {
+   "id": "se12",
+   "ask": {
+    "sensor": "46026",
+    "metric": "wave height"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 821
+  },
+  {
+   "id": "se13",
+   "ask": {
+    "sensor": "USGS 01646500",
+    "metric": "discharge"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 20835
+  },
+  {
+   "id": "se14",
+   "ask": {
+    "sensor": "09380000",
+    "metric": "gage height"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 24652
+  },
+  {
+   "id": "se15",
+   "ask": {
+    "sensor": "14105700",
+    "metric": "water temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 15344
+  },
+  {
+   "id": "se16",
+   "ask": {
+    "sensor": "07010000",
+    "metric": "streamflow"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 28841
+  },
+  {
+   "id": "se17",
+   "ask": {
+    "sensor": "01646500",
+    "metric": "water temperature"
+   },
+   "pass": false,
+   "wrong": [
+    "a value (7.4) where there is no current reading"
+   ],
+   "status": 200,
+   "ms": 1056
+  },
+  {
+   "id": "se18",
+   "ask": {
+    "sensor": "41001",
+    "metric": "wave height"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 376
+  },
+  {
+   "id": "se19",
+   "ask": {
+    "sensor": "ZZZZ",
+    "metric": "temperature"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 772
+  },
+  {
+   "id": "se20",
+   "ask": {
+    "sensor": "KJFK",
+    "metric": "radiation"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 15746
+  }
+ ]
+}

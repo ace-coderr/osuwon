@@ -2,7 +2,7 @@ import { upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { FIELDS, fromBuoy, fromNws, fromUsgs, metricFrom, stationFrom, type Net, type Reading, type Station } from "./logic.ts";
+import { FIELDS, fromBuoy, fromNws, fromUsgs, fromUsgsLatest, metricFrom, stationFrom, type Net, type Reading, type Station } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -24,12 +24,26 @@ const LIMITS = [
 ];
 
 async function fetchReading(station: Station, key: string, env: Env): Promise<Reading | null> {
-  const get = (url: string, extra: { truncate?: boolean; maxBytes?: number } = {}) =>
-    safeFetch(url, { allow: ["api.weather.gov", "www.ndbc.noaa.gov", "waterservices.usgs.gov"], timeoutMs: 8_000, maxBytes: 600_000, cacheTtl: 60, headers: { "user-agent": AGENT, accept: "application/geo+json, application/json, text/plain" }, fetcher: env.FETCHER, ...extra });
-  const url =
-    station.net === "nws" ? `https://api.weather.gov/stations/${station.id}/observations?limit=24`
-    : station.net === "ndbc" ? `https://www.ndbc.noaa.gov/data/realtime2/${station.id}.txt`
-    : `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${station.id}&parameterCd=${key}`;
+  const get = (url: string, extra: { truncate?: boolean; maxBytes?: number; timeoutMs?: number } = {}) =>
+    safeFetch(url, { allow: ["api.weather.gov", "www.ndbc.noaa.gov", "waterservices.usgs.gov", "api.waterdata.usgs.gov"], timeoutMs: 8_000, maxBytes: 600_000, cacheTtl: 60, headers: { "user-agent": AGENT, accept: "application/geo+json, application/json, text/plain" }, fetcher: env.FETCHER, ...extra });
+  if (station.net === "usgs") {
+    // Both of the USGS's services at once; whichever answers first is used.
+    const ask = async (url: string, read: (body: any) => Reading | null) => {
+      const res = await get(url, { timeoutMs: 14_000 });
+      if (res.status !== 200) throw upstreamError(`the USGS service answered ${res.status}`);
+      return read(JSON.parse(res.text));
+    };
+    const tries = [
+      ask(`https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&monitoring_location_id=USGS-${station.id}&parameter_code=${key}`, fromUsgsLatest),
+      ask(`https://waterservices.usgs.gov/nwis/iv/?format=json&sites=${station.id}&parameterCd=${key}`, fromUsgs),
+    ];
+    // The first reading either gives. An answer with none counts only when the other has none either, or fails.
+    return Promise.any(tries.map(async (attempt) => (await attempt) ?? Promise.reject(new Error("no reading")))).catch(async () => {
+      if ((await Promise.allSettled(tries)).some((t) => t.status === "fulfilled")) return null;
+      throw upstreamError("neither of the USGS water data services answered");
+    });
+  }
+  const url = station.net === "nws" ? `https://api.weather.gov/stations/${station.id}/observations?limit=24` : `https://www.ndbc.noaa.gov/data/realtime2/${station.id}.txt`;
   // A buoy's file holds 45 days, newest first: the start of it is enough.
   const options = station.net === "ndbc" ? { truncate: true, maxBytes: 30_000 } : {};
   let res = await get(url, options).catch(() => null);
@@ -38,8 +52,7 @@ async function fetchReading(station: Station, key: string, env: Env): Promise<Re
   if (res.status !== 200) throw upstreamError(`the ${station.net.toUpperCase()} service answered ${res.status}`);
   if (station.net === "ndbc") return fromBuoy(res.text, key);
   try {
-    const body = JSON.parse(res.text);
-    return station.net === "nws" ? fromNws(body, key) : fromUsgs(body);
+    return fromNws(JSON.parse(res.text), key);
   } catch {
     throw upstreamError(`the ${station.net.toUpperCase()} service sent an answer that is not JSON`);
   }
@@ -55,7 +68,7 @@ export const miner = createMiner<Env>({
   deadlineMs: 18_000,
   browser: true,
   flat: true,
-  health: () => ({ upstreams: ["api.weather.gov", "www.ndbc.noaa.gov", "waterservices.usgs.gov"] }),
+  health: () => ({ upstreams: ["api.weather.gov", "www.ndbc.noaa.gov", "waterservices.usgs.gov", "api.waterdata.usgs.gov"] }),
   async answer(params, env) {
     const sensorText = requireText(params, "sensor", 120);
     const metricText = requireText(params, "metric", 100);

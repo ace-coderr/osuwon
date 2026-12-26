@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker, { read } from "../src/index.ts";
-import { downtime, serviceFrom, spanFrom } from "../src/logic.ts";
+import { downtime, githubStretches, serviceFrom, spanFrom } from "../src/logic.ts";
 
 const now = Date.parse("2026-12-26T12:00:00Z");
 const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -16,6 +16,12 @@ test("services and periods are read from the words, and nothing else is taken fo
   assert.deepEqual(span("last month"), ["2026-11-01", "2026-11-30"]);
   assert.deepEqual(span("December 2026"), ["2026-12-01", "2026-12-26"]);
   for (const text of ["January 2027", "next month", "recently", "last 0 days"]) assert.equal(span(text), null, text);
+  assert.deepEqual(span("2026-11-01 to 2026-11-30"), ["2026-11-01", "2026-11-30"]);
+  assert.deepEqual(span("since 2026-12-01"), ["2026-12-01", "2026-12-26"]);
+  assert.deepEqual(span("November"), ["2026-11-01", "2026-11-30"]);
+  assert.deepEqual(span("last thirty days"), span("last 30 days"));
+  assert.deepEqual(span("current month"), ["2026-12-01", "2026-12-26"]);
+  assert.deepEqual(span("last calendar month"), ["2026-11-01", "2026-11-30"]);
 });
 
 test("overlapping incidents are counted once and only inside the period", () => {
@@ -35,6 +41,20 @@ const ask = async (service: string, period: string) => {
   const res = await worker.fetch(new Request(`https://m.test/sla?${new URLSearchParams({ service, period })}`, { headers: { "cf-connecting-ip": `10.5.0.${++caller}` } }), { FETCHER: async () => new Response(JSON.stringify(feed)) } as any);
   return (await res.json()) as any;
 };
+
+test("a component is charged for its own outage, not for the incident's", () => {
+  const update = (created_at: string, ...states: [string, string][]) => ({ created_at, affected_components: states.map(([name, new_status]) => ({ name, new_status })) });
+  const incident = {
+    id: "x", created_at: "2026-11-02T10:00:00Z", resolved_at: "2026-11-02T14:00:00Z", impact: "critical", components: [{ name: "Actions" }, { name: "Webhooks" }],
+    incident_updates: [update("2026-11-02T10:00:00Z", ["Actions", "major_outage"], ["Webhooks", "degraded_performance"]), update("2026-11-02T11:00:00Z", ["Actions", "partial_outage"]), update("2026-11-02T13:00:00Z", ["Actions", "operational"], ["Webhooks", "operational"])],
+  };
+  const span = { from: Date.parse("2026-11-01"), to: Date.parse("2026-12-01") };
+  const of = (part: string | null) => downtime(githubStretches(incident, span.to).filter((i) => i.counted && (part === null || i.parts.includes(part))), span);
+  // An hour of major outage, then two hours of partial outage at three tenths.
+  assert.deepEqual(of("Actions"), { ms: 1.6 * 3_600_000, count: 1 });
+  assert.deepEqual(of(null), { ms: 1.6 * 3_600_000, count: 1 });
+  assert.deepEqual(of("Webhooks"), { ms: 0, count: 0 });
+});
 
 test("uptime is worked out from the provider's record and set against its target", async () => {
   assert.equal(read("github", feed, now).incidents.filter((i) => i.counted).length, 1);

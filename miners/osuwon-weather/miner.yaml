@@ -28,7 +28,7 @@ endpoints:
   - path: /weather
     external_path: /weather
     method: GET
-    description: "The recorded high on a past date, at the nearest station."
+    description: "The recorded high on a past date, at a named station nearby."
     intents:
       - WEATHER_FORECAST_VERIFY_GENERAL
     params:

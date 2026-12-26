@@ -1,0 +1,109 @@
+{
+ "name": "weather",
+ "set": "weather-2",
+ "at": "2026-12-26T16:52:54Z",
+ "passed": 10,
+ "of": 10,
+ "results": [
+  {
+   "id": "wy01",
+   "ask": {
+    "location": "What was the high in Chicago on 2025-01-20?",
+    "date": "2025-01-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2333
+  },
+  {
+   "id": "wy02",
+   "ask": {
+    "location": "New York on July 4, 2026",
+    "date": "2026-07-04"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1492
+  },
+  {
+   "id": "wy03",
+   "ask": {
+    "location": "Miami",
+    "date": "2026-08-10T00:00:00Z"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1384
+  },
+  {
+   "id": "wy04",
+   "ask": {
+    "location": "Denver",
+    "date": "2025/12/01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1343
+  },
+  {
+   "id": "wy05",
+   "ask": {
+    "location": "Phoenix, AZ",
+    "date": "15 Jul 2025"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1281
+  },
+  {
+   "id": "wy06",
+   "ask": {
+    "location": "What was the maximum temperature recorded in Sydney on 1 July 2025?",
+    "date": "2025-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1369
+  },
+  {
+   "id": "wy07",
+   "ask": {
+    "location": "Boston",
+    "date": "2025-03-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1209
+  },
+  {
+   "id": "wy08",
+   "ask": {
+    "location": "Atlanta",
+    "date": "2026-05-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2475
+  },
+  {
+   "id": "wy09",
+   "ask": {
+    "location": "Dallas",
+    "date": "07/01/2025"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 266
+  },
+  {
+   "id": "wy10",
+   "ask": {
+    "location": "Germany",
+    "date": "2025-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 254
+  }
+ ]
+}

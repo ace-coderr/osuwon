@@ -1,0 +1,109 @@
+{
+ "name": "sla",
+ "set": "sla-3",
+ "at": "2026-12-26T16:39:52Z",
+ "passed": 10,
+ "of": 10,
+ "results": [
+  {
+   "id": "sn01",
+   "ask": {
+    "service": "GitHub Webhooks",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7377
+  },
+  {
+   "id": "sn02",
+   "ask": {
+    "service": "GitHub Issues",
+    "period": "November 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 703
+  },
+  {
+   "id": "sn03",
+   "ask": {
+    "service": "GitHub Pull Requests",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 296
+  },
+  {
+   "id": "sn04",
+   "ask": {
+    "service": "GitHub Actions",
+    "period": "last calendar month"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 297
+  },
+  {
+   "id": "sn05",
+   "ask": {
+    "service": "GitHub Actions",
+    "period": "2026-12-01 to 2026-12-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 328
+  },
+  {
+   "id": "sn06",
+   "ask": {
+    "service": "GitHub Pages",
+    "period": "last 14 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 399
+  },
+  {
+   "id": "sn07",
+   "ask": {
+    "service": "GitHub",
+    "period": "last 30 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 281
+  },
+  {
+   "id": "sn08",
+   "ask": {
+    "service": "GitHub",
+    "period": "November"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 440
+  },
+  {
+   "id": "sn09",
+   "ask": {
+    "service": "GitHub API",
+    "period": "last 45 days"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 259
+  },
+  {
+   "id": "sn10",
+   "ask": {
+    "service": "GitHub Copilot",
+    "period": "since 2026-12-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 310
+  }
+ ]
+}

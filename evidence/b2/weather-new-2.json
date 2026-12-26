@@ -1,0 +1,109 @@
+{
+ "name": "weather",
+ "set": "weather-3",
+ "at": "2026-12-26T16:51:11Z",
+ "passed": 10,
+ "of": 10,
+ "results": [
+  {
+   "id": "wz01",
+   "ask": {
+    "location": "New York",
+    "date": "2026-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4346
+  },
+  {
+   "id": "wz02",
+   "ask": {
+    "location": "Chicago",
+    "date": "2025-01-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2487
+  },
+  {
+   "id": "wz03",
+   "ask": {
+    "location": "Miami",
+    "date": "2026-08-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2885
+  },
+  {
+   "id": "wz04",
+   "ask": {
+    "location": "Boston",
+    "date": "2025-03-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4162
+  },
+  {
+   "id": "wz05",
+   "ask": {
+    "location": "Atlanta",
+    "date": "2026-05-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2962
+  },
+  {
+   "id": "wz06",
+   "ask": {
+    "location": "Denver",
+    "date": "2025-12-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3242
+  },
+  {
+   "id": "wz07",
+   "ask": {
+    "location": "Phoenix, AZ",
+    "date": "2025-07-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3486
+  },
+  {
+   "id": "wz08",
+   "ask": {
+    "location": "Seattle",
+    "date": "2026-10-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3787
+  },
+  {
+   "id": "wz09",
+   "ask": {
+    "location": "New York",
+    "date": "2026-12-21"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 708
+  },
+  {
+   "id": "wz10",
+   "ask": {
+    "location": "Chicago",
+    "date": "2026-12-21"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 211
+  }
+ ]
+}

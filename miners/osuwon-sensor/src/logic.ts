@@ -6,11 +6,16 @@ export interface Station {
   id: string;
 }
 
+/** A word that can only be an id: a buoy's or gauge's number, or a weather station's four capitals as US and Canadian ones begin. */
+const PLAIN_ID = /^-?(\d{5}|\d{8,15})$|^[A-Z]{4}\d$|^[KPTC][A-Z]{3}$/;
+
 export function stationFrom(text: string): Station | null {
   const hinted = /\b(usgs|ndbc|buoy|nws|noaa|metar)\b/i.exec(text)?.[1]?.toLowerCase();
   const rest = text.replace(/\b(usgs|ndbc|nws|noaa|metar|buoy|weather|station|sensor|site|gauge|gage|id|no|number)\b/gi, " ").replace(/[#:.,()]/g, " ").trim().split(/\s+/);
-  if (rest.length !== 1) return null;
-  const id = rest[0]!.replace(/^-/, "").toUpperCase();
+  // Where more words come with it, the id must be unmistakable and the only one.
+  const ids = rest.length === 1 ? rest : rest.filter((word) => PLAIN_ID.test(word));
+  if (ids.length !== 1) return null;
+  const id = ids[0]!.replace(/^-/, "").toUpperCase();
   if (/^\d{8,15}$/.test(id)) return { net: "usgs", id };
   if (/^\d{5}$|^[A-Z]{4}\d$/.test(id)) return { net: "ndbc", id };
   if (/^[A-Z][A-Z0-9]{3}$/.test(id) && hinted !== "buoy" && hinted !== "usgs") return { net: "nws", id };
@@ -22,7 +27,7 @@ export type Metric = "temperature" | "water_temperature" | "dew_point" | "humidi
 const METRICS: [RegExp, Metric][] = [
   [/water temp|sea temp|sea surface|^wtmp$/, "water_temperature"], [/dew ?point|^dewp$/, "dew_point"], [/humidity/, "humidity"],
   [/gust/, "wind_gust"], [/wind dir/, "wind_direction"], [/wind/, "wind_speed"], [/pressure|barometer/, "pressure"], [/wave/, "wave_height"],
-  [/discharge|stream ?flow|flow rate|^flow$|^00060$/, "discharge"], [/ga(u)?ge height|water level|river stage|^stage$|^00065$/, "gage_height"], [/temp|^atmp$/, "temperature"],
+  [/discharge|stream ?flow|flow rate|^flow$|^00060$/, "discharge"], [/ga(u)?ge height|water level|river (stage|level|height)|^stage$|^00065$/, "gage_height"], [/temp|^atmp$/, "temperature"],
 ];
 export function metricFrom(text: string): Metric | null {
   const t = text.toLowerCase().replace(/_/g, " ").trim();
@@ -79,12 +84,22 @@ export function fromNws(body: any, field: string): Reading | null {
   return null;
 }
 
+/** The newer service's reply: one feature for each of the gauge's series, the newest taken. It carries no station name. */
+export function fromUsgsLatest(body: any): Reading | null {
+  const all: Reading[] = (body?.features ?? []).map((f: any) => ({ value: f?.properties?.value == null ? NaN : Number(f.properties.value), time: Date.parse(f?.properties?.time), name: null })).filter((r: Reading) => Number.isFinite(r.value) && Number.isFinite(r.time) && r.value !== -999999);
+  return all.sort((a, b) => b.time - a.time)[0] ?? null;
+}
+
 export function fromUsgs(body: any): Reading | null {
+  // A gauge can list several series for one measurement, discontinued ones first: the newest reading of them all is taken.
+  let newest: Reading | null = null;
   for (const series of body?.value?.timeSeries ?? []) {
-    const last = series.values?.[0]?.value?.at(-1);
-    const value = Number(last?.value);
-    const time = Date.parse(last?.dateTime);
-    if (last && Number.isFinite(value) && value !== Number(series.variable?.noDataValue) && Number.isFinite(time)) return { value, time, name: series.sourceInfo?.siteName ?? null };
+    for (const block of series.values ?? []) {
+      const last = block?.value?.at(-1);
+      const value = Number(last?.value);
+      const time = Date.parse(last?.dateTime);
+      if (last && Number.isFinite(value) && value !== Number(series.variable?.noDataValue) && Number.isFinite(time) && !(newest && newest.time >= time)) newest = { value, time, name: series.sourceInfo?.siteName ?? null };
+    }
   }
-  return null;
+  return newest;
 }

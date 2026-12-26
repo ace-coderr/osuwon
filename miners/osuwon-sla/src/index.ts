@@ -2,7 +2,7 @@ import { upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { COVERED, downtime, serviceFrom, spanFrom, type Incident, type Provider } from "./logic.ts";
+import { COVERED, downtime, githubStretches, serviceFrom, spanFrom, type Incident, type Provider } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -10,13 +10,13 @@ export interface Env extends CoreEnv {
 
 const AGENT = "osuwon-sla/1.0 github.com/ace-coderr/osuwon";
 const RECORD: Record<Provider, { owner: string; name: string; url: string; feed: string; counts: string }> = {
-  github: { owner: "GitHub", name: "GitHub Status API", url: "https://www.githubstatus.com/history", feed: "https://www.githubstatus.com/api/v2/incidents.json", counts: "major and critical incidents" },
+  github: { owner: "GitHub", name: "GitHub Status API", url: "https://www.githubstatus.com/history", feed: "https://www.githubstatus.com/api/v2/incidents.json", counts: "a component's major outage in full and its partial outage at three tenths, as GitHub's status page counts them" },
   google: { owner: "Google", name: "Google Cloud Service Health", url: "https://status.cloud.google.com/summary", feed: "https://status.cloud.google.com/incidents.json", counts: "outages and disruptions, in any region" },
   slack: { owner: "Slack", name: "Slack Status API", url: "https://slack-status.com/", feed: "https://slack-status.com/api/v2.0.0/history", counts: "incidents and outages" },
 };
 const LIMITS = [
   "It is the provider's own record: what GitHub, Google or Slack posted on its status page. Problems it did not post are not counted, and no one here monitors the service.",
-  "The whole of each counted incident is taken as downtime, for the whole service, so the figure is the lowest the posted record supports. The provider's agreement measures downtime in its own way, often per region or per customer, and decides any credit by that.",
+  "GitHub: each component's own status is followed, a major outage counted in full, a partial one at three tenths and degraded performance not at all. For GitHub as a whole, any component's outage counts. Google and Slack: the whole of each counted incident, for the whole service. A provider's agreement measures downtime in its own way and decides any credit by that.",
   "A provider lists only so many past incidents. A period that starts before its oldest listed incident is not measured.",
   "The target is the figure in the provider's published agreement for its most redundant setup; other plans and setups have other figures.",
   `Services covered: ${COVERED}.`,
@@ -29,9 +29,9 @@ const at = (text: unknown) => Date.parse(String(text ?? ""));
 export function read(provider: Provider, body: any, now: number): { incidents: Incident[]; oldest: number } {
   const list: any[] = provider === "github" ? body?.incidents : body;
   if (!Array.isArray(list) || !list.length) throw upstreamError(`${RECORD[provider].owner} sent a status history in an unknown shape`);
-  const incidents = list.map((i): Incident =>
+  const incidents = list.flatMap((i): Incident | Incident[] =>
     provider === "github"
-      ? { from: at(i.started_at ?? i.created_at), to: at(i.resolved_at) || now, parts: (i.components ?? []).map((c: any) => String(c.name)), counted: i.impact === "major" || i.impact === "critical" }
+      ? githubStretches(i, now)
       : provider === "google"
         ? { from: at(i.begin), to: at(i.end) || now, parts: (i.affected_products ?? []).map((p: any) => String(p.title)), counted: i.status_impact === "SERVICE_OUTAGE" || i.status_impact === "SERVICE_DISRUPTION" }
         : { from: at(i.date_created), to: i.status === "resolved" ? at(i.date_updated) : now, parts: [], counted: i.type === "incident" || i.type === "outage" });
@@ -74,7 +74,7 @@ export const miner = createMiner<Env>({
     const service = serviceFrom(serviceText);
     const span = spanFrom(periodText);
     const inputs = { service: serviceText, period: periodText };
-    const method = "Reads the provider's own status history, adds up the time its counted incidents cover in the period (overlaps once), and sets it against the figure in its published agreement. No language model.";
+    const method = "Reads the provider's own status history, adds up the downtime it records in the period (overlaps once; GitHub's partial outages at three tenths, as its page does), and sets it against the figure in its published agreement. No language model.";
     const source = service ? [{ name: RECORD[service.provider].name, url: RECORD[service.provider].url, date: day(Date.now()), licence: `${RECORD[service.provider].owner}'s public status record` }] : [];
     const nothing = (why: string) => ({
       inputs, method, sources: source, limits: LIMITS,
@@ -86,8 +86,10 @@ export const miner = createMiner<Env>({
     const { incidents, oldest } = await history(service.provider, env);
     if (oldest > span.from) return nothing(`${owner}'s list of past incidents begins on ${day(oldest)}, so a period from ${day(span.from)} cannot be measured`);
     const mine = incidents.filter((i) => service.part === null || i.parts.includes(service.part));
-    const down = downtime(mine.filter((i) => i.counted), span);
-    const lesser = downtime(mine.filter((i) => !i.counted), span).count;
+    const counted = mine.filter((i) => i.counted);
+    const down = downtime(counted, span);
+    // Incidents of the service that added no downtime.
+    const lesser = downtime(mine.filter((i) => !i.counted && !counted.some((c) => i.id !== undefined && c.id === i.id)), span).count;
     const uptime = Math.round((100 - (100 * down.ms) / (span.to - span.from)) * 10_000) / 10_000;
     const minutes = Math.round(down.ms / 60_000);
     const compliant = service.target === null ? null : uptime >= service.target;

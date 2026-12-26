@@ -1,12 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
+import { hashFrom } from "../src/logic.ts";
 import { ask, providers } from "../../../packages/chain/test/fake.ts";
 
 const sender = "0x000000000000000000000000000000000000dead", receiver = "0x0000000000000000000000000000000000000001";
 const tx = (block: string | null) => ({ from: sender, to: receiver, blockNumber: block, value: "0xde0b6b3a7640000" });
 const hash = (n: number) => "0x" + n.toString(16).padStart(64, "0");
 const node = (seen: unknown, receipt: unknown) => ({ eth_getTransactionByHash: seen, eth_getTransactionReceipt: receipt });
+
+test("a hash is found in the words, with or without its 0x", () => {
+  const h = "0x" + "ab".repeat(32);
+  assert.deepEqual([`tx ${h}`, "AB".repeat(32), h].map(hashFrom), [h, h, h]);
+  for (const text of [h.slice(0, -1), h + "0", `${h} and 0x${"cd".repeat(32)}`, "0x1234"]) assert.equal(hashFrom(text), null, text);
+});
 
 test("a confirmed and a reverted transaction are told apart", async () => {
   const ok = (await ask(worker, "/tx", { tx_hash: hash(1), chain: "ethereum" }, providers(node(tx("0x10"), { status: "0x1" })).fetcher)).body;

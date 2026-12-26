@@ -6,8 +6,9 @@ name: Osuwon SLA (uptime from a provider's own status record, against its target
 description: >-
   Works out a service's uptime over a period from the provider's own public status history and sets it
   against the figure in the provider's published agreement. GitHub and its parts, Slack, and six
-  Google Cloud products. It is the provider's own record, and says so: whole counted incidents are
-  taken as downtime. A period older than the record gets no figure. No language model.
+  Google Cloud products. It is the provider's own record, and says so: GitHub's outages are counted
+  component by component as its status page counts them, other incidents in full. A period older
+  than the record gets no figure. No language model.
 base_url: https://osuwon-sla.ace-won.workers.dev
 docs:
   repository: https://github.com/ace-coderr/osuwon

@@ -1,0 +1,87 @@
+{
+ "read": "2026-12-26",
+ "cases": [
+  {
+   "city": "Chicago",
+   "date": "2026-12-21",
+   "miner": 9.4,
+   "miner_station": "LISLE MORTON ARBORETUM, IL US",
+   "nws_station": "KORD",
+   "nws": 7.2,
+   "readings": 102,
+   "difference": 2.2
+  },
+  {
+   "city": "New York",
+   "date": "2026-12-21",
+   "miner": 6.1,
+   "miner_station": "HARRISON, NJ US",
+   "nws_station": "KNYC",
+   "nws": 11.1,
+   "readings": 22,
+   "difference": -5
+  },
+  {
+   "city": "Miami",
+   "date": "2026-12-21",
+   "miner": 23.9,
+   "miner_station": "FORT LAUDERDALE, FL US",
+   "nws_station": "KMIA",
+   "nws": 26,
+   "readings": 103,
+   "difference": -2.1
+  },
+  {
+   "city": "Denver",
+   "date": "2026-12-21",
+   "miner": 17.2,
+   "miner_station": "NORTHGLENN, CO US",
+   "nws_station": "KDEN",
+   "nws": 17.2,
+   "readings": 99,
+   "difference": 0
+  },
+  {
+   "city": "Phoenix",
+   "date": "2026-12-21",
+   "miner": null,
+   "miner_station": null,
+   "nws_station": "KPHX",
+   "nws": 21,
+   "readings": 96,
+   "difference": null
+  },
+  {
+   "city": "Boston",
+   "date": "2026-12-21",
+   "miner": 3.9,
+   "miner_station": "JAMAICA PLAIN, MA US",
+   "nws_station": "KBOS",
+   "nws": 9,
+   "readings": 100,
+   "difference": -5.1
+  },
+  {
+   "city": "Atlanta",
+   "date": "2026-12-21",
+   "miner": null,
+   "miner_station": null,
+   "nws_station": "KATL",
+   "nws": 17,
+   "readings": 88,
+   "difference": null
+  },
+  {
+   "city": "Seattle",
+   "date": "2026-12-21",
+   "miner": null,
+   "miner_station": null,
+   "nws_station": "KSEA",
+   "nws": 4,
+   "readings": 110,
+   "difference": null
+  }
+ ],
+ "against": "api.weather.gov station observations, highest reading of the local day",
+ "note": "Read before the station choice was fixed."
+}

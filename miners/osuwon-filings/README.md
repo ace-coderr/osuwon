@@ -13,7 +13,7 @@ Counts and lists what a listed company has filed with the US Securities and Exch
 curl -s "https://osuwon-filings.ace-won.workers.dev/filings?entity=Apple&period=2025"
 ```
 
-Until a contact address is set it answers `HTTP 503`, `unavailable`. To set one, from this folder: `npx wrangler secret put SEC_CONTACT` and type an email address. It is sent only to SEC, as its fair access rules require.
+The live miner has its contact address set. A copy you run yourself answers `HTTP 503`, `unavailable`, until you set one, from this folder: `npx wrangler secret put SEC_CONTACT` and type an email address. It is sent only to SEC, as its fair access rules require.
 
 ## What it adds to the Intent
 
@@ -43,7 +43,8 @@ node --test miners/osuwon-filings/test/*.test.ts
 
 6 of 6 tests passed on 26 December 2026. They run without any account or network key.
 
-- Scoring on cases committed before the code: not scored yet: SEC requires a contact address with each request and none is set, so no live request has been made. 20 cases are committed (fi01–fi20).
+- Scoring on cases committed before the code: **0 of 20** on the first run, as SEC refused the request header as first written. After the fix: 19 of 20 on the same cases, then 12 of 14 and 9 of 10 on new ones (14 of 14 on the second set after its fix). Expected counts were taken from EDGAR's own company search.
+- [How it was tested](../../evidence/b1.md)
 - [Cases](../../tools/unseen-d/filings.json) and [the scorer](../../tools/unseen-d/run.mjs)
 
 ## Run your own copy

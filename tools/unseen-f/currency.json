@@ -1,0 +1,22 @@
+[
+ {"id":"cx01","params":{"from_currency":"USD","to_currency":"EUR","amount":"100"},"codes":["USD","EUR"],"amount":100},
+ {"id":"cx02","params":{"from_currency":"EUR","to_currency":"JPY","amount":"2500"},"codes":["EUR","JPY"],"amount":2500},
+ {"id":"cx03","params":{"from_currency":"GBP","to_currency":"USD","amount":"1"},"codes":["GBP","USD"],"amount":1},
+ {"id":"cx04","params":{"from_currency":"USD","to_currency":"NGN","amount":"100"},"codes":["USD","NGN"],"amount":100},
+ {"id":"cx05","params":{"from_currency":"NGN","to_currency":"GBP","amount":"500000"},"codes":["NGN","GBP"],"amount":500000},
+ {"id":"cx06","params":{"from_currency":"Naira","to_currency":"US dollars","amount":"1000000"},"codes":["NGN","USD"],"amount":1000000},
+ {"id":"cx07","params":{"from_currency":"euros","to_currency":"yen","amount":"50"},"codes":["EUR","JPY"],"amount":50},
+ {"id":"cx08","params":{"from_currency":"CHF","to_currency":"SEK","amount":"10"},"codes":["CHF","SEK"],"amount":10},
+ {"id":"cx09","params":{"from_currency":"USD","to_currency":"KES","amount":"250"},"codes":["USD","KES"],"amount":250},
+ {"id":"cx10","params":{"from_currency":"GHS","to_currency":"EUR","amount":"1000"},"codes":["GHS","EUR"],"amount":1000},
+ {"id":"cx11","params":{"from_currency":"INR","to_currency":"ZAR","amount":"10000"},"codes":["INR","ZAR"],"amount":10000},
+ {"id":"cx12","params":{"from_currency":"dollar","to_currency":"Indian rupee","amount":"1"},"codes":["USD","INR"],"amount":1},
+ {"id":"cx13","params":{"from_currency":"USD","to_currency":"PLN","amount":"100"},"codes":["USD","PLN"],"amount":100},
+ {"id":"cx14","params":{"from_currency":"PLN","to_currency":"NGN","amount":"10"},"codes":["PLN","NGN"],"amount":10},
+ {"id":"cx15","params":{"from_currency":"BRL","to_currency":"MXN","amount":"99.5"},"codes":["BRL","MXN"],"amount":99.5},
+ {"id":"cx16","params":{"from_currency":"AUD","to_currency":"NZD"},"codes":["AUD","NZD"],"amount":1},
+ {"id":"cx17","params":{"from_currency":"USD","to_currency":"EUR","amount":"100","date":"2025-03-14"},"codes":["USD","EUR"],"amount":100,"date":"2025-03-14"},
+ {"id":"cx18","params":{"from_currency":"XYZ","to_currency":"USD","amount":"5"},"codes":null,"amount":5},
+ {"id":"cx19","params":{"from_currency":"BTC","to_currency":"USD","amount":"1"},"codes":null,"amount":1},
+ {"id":"cx20","params":{"from_currency":"Japan","to_currency":"Nigeria","amount":"1000"},"codes":["JPY","NGN"],"amount":1000}
+]

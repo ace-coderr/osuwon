@@ -110,7 +110,53 @@ CHECKS.travel = async (c, body) => {
   return body.disrupted === want ? null : `disrupted ${body.disrupted}, the FAA feed gives ${want}`;
 };
 
-const PATHS = { reserve: "/reserve", gridprice: "/gridprice", travel: "/travel" };
+// The rate worked out here from the banks' own pages: the ECB's cross when it quotes both currencies, else the Polish
+// central bank's tables. Its weekly table B dates both sides of a pair that needs it.
+const ECB = new Set("EUR AUD BRL CAD CHF CNY CZK DKK GBP HKD HUF IDR ILS INR ISK JPY KRW MXN MYR NOK NZD PHP PLN RON SEK SGD THB TRY USD ZAR".split(" "));
+const shift = (day, days) => new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10);
+async function ecbCross(from, to, date) {
+  const series = [from, to].filter((c) => c !== "EUR");
+  const url = `https://data-api.ecb.europa.eu/service/data/EXR/D.${[...new Set(series)].join("+")}.EUR.SP00.A?startPeriod=${shift(date, -12)}&endPeriod=${date}&format=csvdata`;
+  const text = await (await fetch(url, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(40_000) })).text();
+  const [head, ...rows] = text.trim().split(/\r?\n/).map((l) => l.split(","));
+  const [cur, day, value] = ["CURRENCY", "TIME_PERIOD", "OBS_VALUE"].map((h) => head.indexOf(h));
+  const days = {};
+  for (const r of rows) (days[r[day]] ??= {})[r[cur]] = Number(r[value]);
+  const last = Object.keys(days).sort().reverse().find((d) => series.every((s) => days[d][s]));
+  const per = (c) => (c === "EUR" ? 1 : days[last][c]);
+  return last ? { rate: per(to) / per(from), date: last } : null;
+}
+async function nbpRow(table, date) {
+  const r = await fetch(`https://api.nbp.pl/api/exchangerates/tables/${table}/${shift(date, -20)}/${date}/?format=json`, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(40_000) });
+  return r.ok ? (await r.json()).at(-1) : null;
+}
+async function nbpCross(from, to, date) {
+  let a = await nbpRow("A", date);
+  const inA = (c) => c === "PLN" || a.rates.some((x) => x.code === c);
+  let b = null;
+  if (!inA(from) || !inA(to)) {
+    b = await nbpRow("B", date);
+    a = await nbpRow("A", b.effectiveDate);
+  }
+  const mid = (c) => (c === "PLN" ? 1 : (a.rates.find((x) => x.code === c) ?? b?.rates.find((x) => x.code === c))?.mid);
+  return mid(from) && mid(to) ? { rate: mid(from) / mid(to), date: (b ?? a).effectiveDate } : null;
+}
+
+CHECKS.currency = async (c, body) => {
+  const got = body.converted_amount;
+  if (c.codes === null) return got === null ? null : `expected no figure, got ${got}`;
+  if (got === null || got === undefined) return "no figure";
+  const [from, to] = c.codes;
+  if (body.from_currency !== from || body.to_currency !== to) return `read ${body.from_currency} to ${body.to_currency}`;
+  const date = c.date ?? new Date().toISOString().slice(0, 10);
+  const cross = ECB.has(from) && ECB.has(to) ? await ecbCross(from, to, date) : await nbpCross(from, to, date);
+  if (!cross) return "the check could not work out the rate";
+  if (body.rate_date !== cross.date) return `rate date ${body.rate_date}, not ${cross.date}`;
+  const want = c.amount * cross.rate;
+  return Math.abs(got - want) <= Math.max(want * 0.0002, 0.005) ? null : `${got}, the check gets ${want}`;
+};
+
+const PATHS = { reserve: "/reserve", gridprice: "/gridprice", travel: "/travel", currency: "/currency" };
 const url = base ?? `https://osuwon-${miner}.ace-won.workers.dev`;
 const results = [];
 for (const c of cases) {

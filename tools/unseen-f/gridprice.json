@@ -1,0 +1,22 @@
+[
+ {"id":"gp01","params":{"node_or_zone":"TH_NP15_GEN-APND","interval_start":"2026-12-26T18:00:00Z"},"node":"TH_NP15_GEN-APND","from":"2026-12-26T18:00:00Z"},
+ {"id":"gp02","params":{"node_or_zone":"TH_SP15_GEN-APND","interval_start":"2026-12-25T02:00:00Z"},"node":"TH_SP15_GEN-APND","from":"2026-12-25T02:00:00Z"},
+ {"id":"gp03","params":{"node_or_zone":"NP15","interval_start":"2026-12-20T00:00:00-08:00"},"node":"TH_NP15_GEN-APND","from":"2026-12-20T08:00:00Z"},
+ {"id":"gp04","params":{"node_or_zone":"SP15 hub","interval_start":"2026-12-15 17:00"},"node":"TH_SP15_GEN-APND","from":"2026-12-16T01:00:00Z"},
+ {"id":"gp05","params":{"node_or_zone":"ZP26","interval_start":"2026-11-01T08:00:00Z"},"node":"TH_ZP26_GEN-APND","from":"2026-11-01T08:00:00Z"},
+ {"id":"gp06","params":{"node_or_zone":"PG&E","interval_start":"2026-10-05T19:00:00Z"},"node":"DLAP_PGAE-APND","from":"2026-10-05T19:00:00Z"},
+ {"id":"gp07","params":{"node_or_zone":"SCE","interval_start":"2026-09-01T23:00:00Z"},"node":"DLAP_SCE-APND","from":"2026-09-01T23:00:00Z"},
+ {"id":"gp08","params":{"node_or_zone":"SDG&E","interval_start":"2026-07-15 14:00"},"node":"DLAP_SDGE-APND","from":"2026-07-15T21:00:00Z"},
+ {"id":"gp09","params":{"node_or_zone":"San Diego","interval_start":"July 4, 2026 6pm"},"node":"DLAP_SDGE-APND","from":"2026-07-05T01:00:00Z"},
+ {"id":"gp10","params":{"node_or_zone":"DLAP_PGAE-APND","interval_start":"2025-12-26T20:00:00Z"},"node":"DLAP_PGAE-APND","from":"2025-12-26T20:00:00Z"},
+ {"id":"gp11","params":{"node_or_zone":"TH_NP15_GEN-APND","interval_start":"2024-06-20T03:00:00Z"},"node":"TH_NP15_GEN-APND","from":"2024-06-20T03:00:00Z"},
+ {"id":"gp12","params":{"node_or_zone":"NP15","interval_start":"2026-12-10"},"node":"TH_NP15_GEN-APND","from":"2026-12-10T08:00:00Z","hours":24},
+ {"id":"gp13","params":{"node_or_zone":"SP15","interval_start":"2026-12-12T10:30:00Z"},"node":"TH_SP15_GEN-APND","from":"2026-12-12T10:00:00Z"},
+ {"id":"gp14","params":{"node_or_zone":"What was the day-ahead price at NP15?","interval_start":"2026-12-01T12:00:00-08:00"},"node":"TH_NP15_GEN-APND","from":"2026-12-01T20:00:00Z"},
+ {"id":"gp15","params":{"node_or_zone":"TH_ZP26_GEN-APND","interval_start":"2026-08-08T00:00:00Z"},"node":"TH_ZP26_GEN-APND","from":"2026-08-08T00:00:00Z"},
+ {"id":"gp16","params":{"node_or_zone":"ERCOT Houston hub","interval_start":"2026-12-20T18:00:00Z"},"node":null,"from":null},
+ {"id":"gp17","params":{"node_or_zone":"PJM Western Hub","interval_start":"2026-12-20T18:00:00Z"},"node":null,"from":null},
+ {"id":"gp18","params":{"node_or_zone":"NP15","interval_start":"2027-01-15T18:00:00Z"},"node":null,"from":null},
+ {"id":"gp19","params":{"node_or_zone":"NOT_A_NODE_123","interval_start":"2026-12-20T18:00:00Z"},"node":null,"from":null},
+ {"id":"gp20","params":{"node_or_zone":"CAISO","interval_start":"2026-12-26T18:00:00Z"},"node":null,"from":null}
+]

@@ -1,6 +1,7 @@
 // Scores a batch 3 miner against its cases. node tools/unseen-f/run.mjs <miner> <cases.json> <out.json> [base url]
 // Only row ids, states and figures are printed and saved.
 import { readFileSync, writeFileSync } from "node:fs";
+import { inflateRawSync } from "node:zlib";
 
 const [miner, file, out, base] = process.argv.slice(2);
 const cases = JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
@@ -41,7 +42,45 @@ const CHECKS = {
   },
 };
 
-const PATHS = { reserve: "/reserve" };
+// CAISO's own file, fetched and unpacked here apart from the miner. It refuses a second request inside five seconds.
+let caisoAt = 0;
+async function caiso(node, start, hours) {
+  const stamp = (t) => new Date(t).toISOString().slice(0, 16).replace(/-/g, "") + "-0000";
+  const url = `https://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&market_run_id=DAM&version=12&resultformat=6&node=${node}&startdatetime=${stamp(Date.parse(start))}&enddatetime=${stamp(Date.parse(start) + hours * 3_600_000)}`;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    await new Promise((s) => setTimeout(s, Math.max(0, caisoAt + 6000 - Date.now())));
+    caisoAt = Date.now();
+    try {
+      const r = await fetch(url, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(40_000) });
+      if (r.status !== 200) continue;
+      const b = Buffer.from(await r.arrayBuffer());
+      let e = b.length - 22;
+      while (e >= 0 && b.readUInt32LE(e) !== 0x06054b50) e--;
+      const cd = b.readUInt32LE(e + 16), local = b.readUInt32LE(cd + 42);
+      const from = local + 30 + b.readUInt16LE(local + 26) + b.readUInt16LE(local + 28);
+      const text = inflateRawSync(b.subarray(from, from + b.readUInt32LE(cd + 20))).toString();
+      const [head, ...rows] = text.trim().split(/\r?\n/).map((l) => l.split(","));
+      const type = head.indexOf("LMP_TYPE"), price = head.indexOf("MW");
+      return rows.filter((x) => x[type] === "LMP").map((x) => Number(x[price]));
+    } catch {}
+  }
+  return null;
+}
+
+CHECKS.gridprice = async (c, body) => {
+  const got = body.lmp_usd_per_mwh;
+  if (c.node === null) return got === null ? null : `expected no price, got ${got}`;
+  if (got === null || got === undefined) return "no price";
+  if (body.node_or_zone !== c.node) return `node ${body.node_or_zone}, not ${c.node}`;
+  if (Date.parse(body.interval_start) !== Date.parse(c.from)) return `interval ${body.interval_start}, not ${c.from}`;
+  const prices = await caiso(c.node, c.from, c.hours ?? 1);
+  if (!prices?.length) return "the check could not read CAISO";
+  if (prices.length !== (c.hours ?? 1)) return `CAISO gave ${prices.length} prices`;
+  const want = prices.reduce((a, x) => a + x, 0) / prices.length;
+  return Math.abs(got - want) < 0.000002 ? null : `price ${got}, CAISO has ${want}`;
+};
+
+const PATHS = { reserve: "/reserve", gridprice: "/gridprice" };
 const url = base ?? `https://osuwon-${miner}.ace-won.workers.dev`;
 const results = [];
 for (const c of cases) {
@@ -49,7 +88,7 @@ for (const c of cases) {
   const why = status !== 200 || !body?.answer ? `status ${status}` : await CHECKS[miner](c, body);
   results.push({ id: c.id, status, pass: why === null, ...(why ? { why } : {}) });
   console.log(c.id, why ?? "pass");
-  await new Promise((s) => setTimeout(s, 1600));
+  await new Promise((s) => setTimeout(s, miner === "gridprice" ? 7000 : 1600));
 }
 const passed = results.filter((r) => r.pass).length;
 writeFileSync(out, JSON.stringify({ miner, cases: file, at: new Date().toISOString(), passed, of: results.length, results }, null, 1) + "\n");

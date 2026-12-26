@@ -32,7 +32,17 @@ const HINTS: Record<string, string> = {
 
 const STOP = new Set("a an the and or if of on in at to for with from by is are was were be been being am do does did done i we you he she it they me us them my your our their its this that these those there here what which who whom whose how when where why can could should would will shall may might must much many some any no not get gets got getting need needs have has had happen happens work works use used using about per tell explain please telegraph anjoman protocol network date long time day today current currently new one two also so than then into onto up out more most often mean means called find apply applies anyone become make".split(" "));
 
+// The free plan gives a request 10 ms of processor time, so a word is stemmed once and a page's words only when needed.
+const STEMS = new Map<string, string>();
 export function stem(word: string): string {
+  let out = STEMS.get(word);
+  if (out === undefined) {
+    if (STEMS.size > 20_000) STEMS.clear();
+    STEMS.set(word, (out = stemOf(word)));
+  }
+  return out;
+}
+function stemOf(word: string): string {
   const w = word.toLowerCase();
   if (/^regist/.test(w)) return "regist";
   if (/^disqualif/.test(w)) return "disqualif";
@@ -88,10 +98,12 @@ export const aboutTelegraph = (q: string) => SELF.test(q) || OURS.test(q);
 /** A question whose every word, two or more, is in one page's headings is about that page though it names nothing. */
 export const inHeadings = (q: Question) => q.terms.length >= 2 && PAGES.some(([, title, headings]) => { const has = new Set(words(`${title} ${headings}`)); return q.terms.every((t) => has.has(t)); });
 
+let PAGE_WORDS: { path: string; headings: string; t: Set<string>; h: Set<string>; k: Set<string> }[] | undefined;
+const pageWords = () => (PAGE_WORDS ??= PAGES.map(([path, title, headings]) => ({ path, headings, t: new Set(words(title)), h: new Set(words(headings)), k: new Set(words(HINTS[path] ?? "")) })));
+
 /** The pages most likely to hold an answer, best first. */
 export function route(q: Question, howMany = 3): string[] {
-  const scored = PAGES.map(([path, title, headings]) => {
-    const t = new Set(words(title)), h = new Set(words(headings)), k = new Set(words(HINTS[path] ?? ""));
+  const scored = pageWords().map(({ path, headings, t, h, k }) => {
     let score = 0;
     for (const term of q.terms) {
       const any = [term, ...(ALSO[term] ?? [])];
@@ -111,26 +123,35 @@ export interface Block {
   section: string;
   anchor: string;
   text: string;
-  has: Set<string>;
+  lower: string;
+  /** The passage's words, worked out when first asked for. */
+  readonly has: Set<string>;
   around: Set<string>;
   /** The first passage under its heading. */
   lead: boolean;
 }
 
-const plain = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>\s][^>]*>/g, "").replace(/\*\*|__|`/g, "").replace(/(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*])/g, "").replace(/\s+/g, " ").trim();
+const marked = /[[*`<_]/;
+const plain = (s: string) => (marked.test(s) ? unmarked(s) : s.replace(/\s+/g, " ").trim());
+const unmarked = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>\s][^>]*>/g, "").replace(/\*\*|__|`/g, "").replace(/(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*])/g, "").replace(/\s+/g, " ").trim();
 export const anchorOf = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9 -]/g, "").trim().replace(/ /g, "-");
 
 /** A page's Markdown as passages: paragraphs, list items and table rows, each knowing its heading. Code is left out. */
 export function blocks(path: string, markdown: string): Block[] {
   const lines = markdown.replace(/\r/g, "").replace(/^---\n[\s\S]*?\n---\n/, "").split("\n");
   const out: Block[] = [];
+  const headed = new Map<string, Set<string>>();
   let title = PAGES.find((p) => p[0] === path)?.[1] ?? path, h2 = "", h3 = "", kept: string[] = [], code = false, lead = true;
   const flush = () => {
     const text = plain(kept.join(" "));
     kept = [];
     if (text.length < 25) return;
     const section = [h2, h3].filter(Boolean).join(" › ");
-    out.push({ page: path, title, section, anchor: h3 || h2 ? anchorOf(h3 || h2) : "", text, has: new Set(words(text)), around: new Set(words(`${title} ${section}`)), lead });
+    const heading = `${title} ${section}`;
+    let around = headed.get(heading);
+    if (!around) headed.set(heading, (around = new Set(words(heading))));
+    let has: Set<string> | undefined;
+    out.push({ page: path, title, section, anchor: h3 || h2 ? anchorOf(h3 || h2) : "", text, lower: text.toLowerCase(), get has() { return (has ??= new Set(words(text))); }, around, lead });
     lead = false;
   };
   for (const [at, line] of lines.entries()) {
@@ -170,7 +191,10 @@ export interface Found {
 /** `order` is the pages as they were picked, the likeliest first. */
 export function best(q: Question, all: Block[], order: string[] = []): Found | null {
   if (!q.terms.length || !all.length) return null;
-  const holds = (b: Block, term: string) => [term, ...(ALSO[term] ?? [])].some((w) => b.has.has(w));
+  // A passage can hold a word only if its letters are there, which is far cheaper to ask than splitting it into words.
+  const start = (w: string) => (w === "pay" ? "pa" : w.length <= 3 ? w : w.slice(0, Math.max(3, w.length - 2)));
+  const starts = new Map(q.terms.map((t) => [t, [t, ...(ALSO[t] ?? [])].map(start)]));
+  const holds = (b: Block, term: string) => starts.get(term)!.some((s) => b.lower.includes(s)) && [term, ...(ALSO[term] ?? [])].some((w) => b.has.has(w));
   const near = (b: Block, term: string) => [term, ...(ALSO[term] ?? [])].some((w) => b.around.has(w));
   const weight = new Map(q.terms.map((t) => [t, Math.log(1 + all.length / (1 + all.filter((b) => holds(b, t) || near(b, t)).length))]));
   const total = [...weight.values()].reduce((a, b) => a + b, 0);

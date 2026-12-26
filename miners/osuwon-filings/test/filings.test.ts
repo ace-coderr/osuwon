@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
-import { companyFromText, findCompany, olderFiles, readPeriod, readRecord } from "../src/logic.ts";
+import { companyFromText, enoughFor, findCompany, olderFiles, readPeriod, readRecord } from "../src/logic.ts";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // The record is laid out as SEC documents it; the companies and filings are made up.
@@ -64,4 +64,27 @@ test("the count, the titles and links, newest first, and the hash", async () => 
 test("an unlisted name and a period before EDGAR give no number", async () => {
   assert.equal((await ask("entity=Fenwick&period=2026", "contact-for-tests")).body.filing_count, null);
   assert.equal((await ask("entity=Zorvan&period=1985", "contact-for-tests")).body.filing_count, null);
+});
+
+test("the name people use finds the registrant, and a longer name that is something else does not", () => {
+  const names = JSON.stringify({ 0: { cik_str: 21, ticker: "UBR", title: "Quillon Technologies, Inc" }, 1: { cik_str: 22, ticker: "FQ", title: "FENN MOTOR CO" }, 2: { cik_str: 23, ticker: "QAH", title: "Vale Hospitality Trust" } });
+  assert.deepEqual(["Quillon", "Fenn", "Vale"].map((n) => findCompany(names, n)?.cik ?? null), [21, 22, null]);
+});
+
+test("a record that starts after the period began says so, and one that starts after it ended gives no number", async () => {
+  const part = (await ask("entity=Zorvan&period=2000-01-01+to+2026-12-26", "contact-for-tests")).body;
+  assert.match(part.answer, /begins on 2010-01-01/);
+  const none = (await ask("entity=Zorvan&period=2005", "contact-for-tests")).body;
+  assert.deepEqual([none.filing_count, /begins on 2010-01-01/.test(none.answer)], [null, true]);
+});
+
+test("a large record is left after the forms only when its recent block reaches back before the period", () => {
+  const n = 60_000;
+  const dates = Array.from({ length: n }, (_, i) => (i < n - 1 ? "2026-12-01" : "2026-01-01"));
+  const big = JSON.stringify({ filings: { recent: { accessionNumber: dates.map(() => "0000000011-26-000000"), filingDate: dates, form: dates.map(() => "4"), primaryDocument: dates.map(() => "d.htm") }, files: [] } });
+  const cut = big.indexOf('"primaryDocument"');
+  const stops = (from: string) => { const enough = enoughFor(from); for (let at = 0; at < cut + 100; at += 4096) if (enough(big.slice(at, at + 4096), () => big.slice(0, at + 4096))) return at; return null; };
+  assert.notEqual(stops("2026-06-01"), null);
+  assert.equal(stops("2025-06-01"), null);
+  assert.equal(readRecord(big.slice(0, cut), "2026-06-01", "2026-12-31", 2).count, n - 1);
 });

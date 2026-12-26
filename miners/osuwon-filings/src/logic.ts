@@ -71,8 +71,11 @@ export function bare(name: string): string {
 /** Names people use for companies SEC lists under another. */
 export const KNOWN_AS: Record<string, string> = {
   google: "alphabet", facebook: "meta platforms", meta: "meta platforms", "jp morgan": "jpmorgan chase", jpmorgan: "jpmorgan chase", "jp morgan chase": "jpmorgan chase",
-  berkshire: "berkshire hathaway", exxon: "exxon mobil", exxonmobil: "exxon mobil", coke: "coca cola", ibm: "international business machines", att: "at and t",
+  berkshire: "berkshire hathaway", exxon: "exxonmobil", "exxon mobil": "exxonmobil", disney: "walt disney", coke: "coca cola", ibm: "international business machines", att: "at and t",
 };
+
+/** Words that may follow the name people use: "Uber" is Uber Technologies, "Ford" is Ford Motor. */
+const TRADE = new Set(["technologies", "technology", "motor", "motors", "systems", "platforms", "communications", "airlines", "air", "lines", "international", "brands", "stores", "industries", "enterprises", "networks"]);
 
 export interface Company {
   cik: number;
@@ -107,7 +110,7 @@ export function findCompany(list: string, asked: string): Company | null {
     const company = around(m.index);
     if (!company) continue;
     const name = bare(company.title);
-    if (name === want) return company;
+    if (name === want || (name.startsWith(`${want} `) && want.length >= 4 && name.slice(want.length + 1).split(" ").every((w) => TRADE.has(w)))) return company;
     if (!starts && name.startsWith(`${want} `) && want.length >= 5) starts = company;
   }
   return starts;
@@ -134,26 +137,109 @@ export interface Read {
   /** The newest of them, at most `keep`. */
   filings: Filing[];
   forms: Map<string, number>;
+  /** The date of the oldest filing in this record, when it has any. */
+  earliest: string | null;
 }
 
-const items = (text: string) => (text ? (JSON.parse(`[${text}]`) as string[]) : []);
+/** The values of one column from its start, as far as they are asked for. */
+function* values(text: string): Generator<string> {
+  for (let open = text.indexOf('"'); open >= 0; ) {
+    let close = text.indexOf('"', open + 1);
+    while (text[close - 1] === "\\") close = text.indexOf('"', close + 1);
+    yield text.slice(open + 1, close);
+    open = text.indexOf('"', close + 1);
+  }
+}
+
+/** The values at the given rows, which are in rising order. The column is walked no further than the last of them. */
+function at(text: string, rows: readonly number[]): string[] {
+  const out: string[] = [];
+  let row = 0, next = 0;
+  for (const value of values(text)) {
+    if (next >= rows.length) break;
+    if (row++ === rows[next]) (out.push(value), next++);
+  }
+  return out;
+}
+
+/** A column of values that are all `width` long, as SEC writes dates and accession numbers, is read by position. */
+function fixed(text: string, width: number): (row: number) => string {
+  const step = width + 3;
+  if ((text.length + 1) % step === 0 && text[width + 1] === '"') return (row) => text.slice(row * step + 1, row * step + 1 + width);
+  const all = [...values(text)];
+  return (row) => all[row] ?? "";
+}
+
+const count = (text: string, width: number) => ((text.length + 1) % (width + 3) === 0 && text[width + 1] === '"' ? (text.length + 1) / (width + 3) : [...values(text)].length);
 
 /**
  * The filings dated within the period in one record: the `recent` block of a company's submissions, or one of its older files.
- * The columns are read one at a time from the text, as a large company's record is several megabytes.
+ * A large company's record is several megabytes and a filer like a bank has tens of thousands of rows, so no column is parsed
+ * whole: only the dates are walked, and the other columns as far as the rows that are wanted.
  */
 export function readRecord(record: string, from: string, to: string, keep: number): Read {
   const start = Math.max(0, record.indexOf('"recent":'));
-  const dates = items(column(record, start, "filingDate"));
-  const forms = items(column(record, start, "form"));
+  const dates = column(record, start, "filingDate");
+  const rows = dates ? count(dates, 10) : 0, date = fixed(dates, 10);
   const inside: number[] = [];
-  for (let i = 0; i < dates.length; i++) if (dates[i]! >= from && dates[i]! <= to) inside.push(i);
+  let earliest: string | null = null, ordered = true, previous = "9";
+  for (let i = 0; i < rows; i++) {
+    const d = date(i);
+    if (d >= from && d <= to) inside.push(i);
+    if (d > previous) ordered = false;
+    previous = d;
+    if (earliest === null || d < earliest) earliest = d;
+  }
   const byForm = new Map<string, number>();
-  for (const i of inside) byForm.set(forms[i] ?? "?", (byForm.get(forms[i] ?? "?") ?? 0) + 1);
-  if (!inside.length) return { count: 0, filings: [], forms: byForm };
-  const accession = items(column(record, start, "accessionNumber")), report = items(column(record, start, "reportDate")), document = items(column(record, start, "primaryDocument"));
-  const newest = [...inside].sort((a, b) => dates[b]!.localeCompare(dates[a]!) || a - b).slice(0, keep);
-  return { count: inside.length, filings: newest.map((i) => ({ date: dates[i]!, form: forms[i] ?? "?", accession: accession[i] ?? "", document: document[i] ?? "", report: report[i] ?? "" })), forms: byForm };
+  if (!inside.length) return { count: 0, filings: [], forms: byForm, earliest };
+  const forms = at(column(record, start, "form"), inside);
+  for (const form of forms) byForm.set(form, (byForm.get(form) ?? 0) + 1);
+  // SEC lists the newest first; the rows are sorted only when a record does not.
+  const order = inside.map((row, n) => n);
+  if (!ordered) order.sort((a, b) => (date(inside[a]!) < date(inside[b]!) ? 1 : date(inside[a]!) > date(inside[b]!) ? -1 : a - b));
+  const shown = order.slice(0, keep);
+  const wanted = shown.map((n) => inside[n]!).sort((a, b) => a - b);
+  const place = new Map(wanted.map((row, n) => [row, n]));
+  const accession = fixed(column(record, start, "accessionNumber"), 20), report = at(column(record, start, "reportDate"), wanted), document = at(column(record, start, "primaryDocument"), wanted);
+  return {
+    count: inside.length,
+    filings: shown.map((n) => {
+      const row = inside[n]!, k = place.get(row)!;
+      return { date: date(row), form: forms[n] ?? "?", accession: accession(row), document: document[k] ?? "", report: report[k] ?? "" };
+    }),
+    forms: byForm,
+    earliest,
+  };
+}
+
+/** Records smaller than this are read whole, which keeps the link to each filing's own document. */
+const LARGE = 1_000_000;
+
+/**
+ * Says when enough of a large record has been read: the columns up to `form` hold every date, form and accession number, and
+ * if the oldest date there is before the period began, the older files listed at the end are not needed either. A filing is
+ * then linked to its index page, as the column of document names comes later.
+ */
+export function enoughFor(from: string): (piece: string, soFar: () => string) => boolean {
+  let tail = "", length = 0, inForms = false, decided = false;
+  return (piece, soFar) => {
+    length += piece.length;
+    if (decided) return false;
+    let seen = tail + piece;
+    tail = piece.slice(-16);
+    if (!inForms) {
+      const at = seen.indexOf('"form":[');
+      if (at < 0) return false;
+      inForms = true;
+      seen = seen.slice(at + 8);
+    }
+    if (length < LARGE || !seen.includes("]")) return false;
+    decided = true;
+    const text = soFar();
+    const dates = column(text, Math.max(0, text.indexOf('"recent":')), "filingDate");
+    const oldest = dates.slice(dates.lastIndexOf('"', dates.length - 2) + 1, -1);
+    return /^\d{4}-\d\d-\d\d$/.test(oldest) && oldest < from;
+  };
 }
 
 export interface OlderFile {

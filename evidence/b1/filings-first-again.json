@@ -1,151 +1,151 @@
 {
  "set": "filings",
- "run_at": "2026-12-26T12:12:03.582Z",
+ "run_at": "2026-12-26T12:25:06.792Z",
  "passed": 19,
  "of": 20,
  "results": [
   {
    "id": "fi01",
    "status": 200,
-   "ms": 744,
+   "ms": 1654,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi02",
    "status": 200,
-   "ms": 260,
+   "ms": 331,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi03",
    "status": 200,
-   "ms": 279,
+   "ms": 316,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi04",
    "status": 200,
-   "ms": 286,
+   "ms": 308,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi05",
    "status": 200,
-   "ms": 273,
+   "ms": 841,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi06",
    "status": 200,
-   "ms": 400,
+   "ms": 327,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi07",
    "status": 200,
-   "ms": 271,
+   "ms": 356,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi08",
    "status": 200,
-   "ms": 444,
+   "ms": 791,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi09",
    "status": 200,
-   "ms": 326,
+   "ms": 428,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi10",
    "status": 200,
-   "ms": 222,
+   "ms": 334,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi11",
    "status": 200,
-   "ms": 214,
+   "ms": 348,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi12",
    "status": 200,
-   "ms": 191,
+   "ms": 284,
    "pass": false,
    "wrong": [
-    "cik: null, expected 34088",
-    "filing_count: null, expected 11",
-    "filings listed: 0, expected 11",
-    "urls listed: 0, expected 11"
+    "cik: 2115436, expected 34088",
+    "filing_count: 34, expected 11",
+    "filings listed: 34, expected 11",
+    "urls listed: 34, expected 11"
    ]
   },
   {
    "id": "fi13",
    "status": 200,
-   "ms": 353,
+   "ms": 358,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi14",
    "status": 200,
-   "ms": 373,
+   "ms": 872,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi15",
    "status": 200,
-   "ms": 378,
+   "ms": 854,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi16",
    "status": 200,
-   "ms": 243,
+   "ms": 391,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi17",
    "status": 200,
-   "ms": 170,
+   "ms": 320,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi18",
    "status": 200,
-   "ms": 234,
+   "ms": 386,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi19",
    "status": 200,
-   "ms": 203,
+   "ms": 428,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fi20",
    "status": 200,
-   "ms": 236,
+   "ms": 280,
    "pass": true,
    "wrong": []
   }

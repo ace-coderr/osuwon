@@ -2,7 +2,7 @@ import { unavailable, upstreamError } from "../../../packages/core/src/errors.ts
 import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { companyFromText, findCompany, olderFiles, readPeriod, readRecord, titleOf, urlOf, type Read } from "./logic.ts";
+import { companyFromText, enoughFor, findCompany, olderFiles, readPeriod, readRecord, titleOf, urlOf, type Read } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   /** A contact address, set as a Worker secret. SEC's fair access rules require one in the User-Agent. */
@@ -15,13 +15,15 @@ const LIMITS = [
   "US filings only: what companies have filed with the US Securities and Exchange Commission (EDGAR). Filings made to other countries' regulators are not covered.",
   "The count is every submission EDGAR lists under the company with a filing date in the period: all form types, amendments included, and the Forms 3, 4, 5 and 144 that insiders file about the company.",
   "Companies are found by the name or ticker of SEC's list of listed companies. A product, a private company or a fund without a ticker is not found.",
+  "Only the registrant SEC lists today is counted. A company that reorganised can have its earlier filings under an older registrant number.",
 ];
 let companies: { at: number; text: string } | null = null;
 
-async function sec(url: string, env: Env, maxBytes: number, cacheTtl: number): Promise<string> {
-  const headers = { "user-agent": `osuwon-filings/1.0 github.com/ace-coderr/osuwon ${env.SEC_CONTACT!.trim()}`, accept: "application/json" };
-  const res = await safeFetch(url, { allow: ["www.sec.gov", "data.sec.gov"], timeoutMs: 9_000, maxBytes, cacheTtl, headers, fetcher: env.FETCHER });
-  if (res.status === 429 || res.status === 403) throw unavailable("SEC is refusing requests just now; try again later");
+async function sec(url: string, env: Env, maxBytes: number, cacheTtl: number, enough?: (piece: string, soFar: () => string) => boolean): Promise<string> {
+  // The form SEC's access page gives: a name, then the contact address. Nothing else goes in it.
+  const headers = { "user-agent": `Osuwon Filings ${env.SEC_CONTACT!.trim()}`, accept: "application/json" };
+  const res = await safeFetch(url, { allow: ["www.sec.gov", "data.sec.gov"], timeoutMs: 9_000, maxBytes, cacheTtl, headers, enough, fetcher: env.FETCHER });
+  if (res.status === 429 || res.status === 403) throw unavailable(`SEC is refusing requests just now (${res.status} from ${new URL(url).hostname}); try again later`);
   if (res.status !== 200) throw upstreamError(`SEC answered ${res.status}`);
   return res.text;
 }
@@ -58,7 +60,7 @@ export const miner = createMiner<Env>({
     if (period.to < "1993-01-01") {
       return { inputs, method, sources, limits: LIMITS, result: { answer: `No filing count is given for ${company.title} ${span}: EDGAR's electronic records start in 1993.`, ...about, ...empty, forms: null } };
     }
-    const record = await sec(sources[0]!.url, env, 12_000_000, 600);
+    const record = await sec(sources[0]!.url, env, 12_000_000, 600, enoughFor(period.from));
     const read: Read = readRecord(record, period.from, period.to, SHOWN);
     let { count } = read;
     let unread = false;
@@ -76,12 +78,18 @@ export const miner = createMiner<Env>({
       } else if (whole) count += file.filingCount;
       else unread = true;
     }
+    // Where the registrant's record begins: a new holding company has nothing from before it was formed.
+    const earliest = [read.earliest, ...olderFiles(record).map((f) => f.filingFrom)].filter((d): d is string => Boolean(d)).sort()[0];
+    const begins = earliest && earliest > period.from ? ` EDGAR's record for this registrant begins on ${earliest}, so nothing before that is counted.` : "";
+    if (earliest && earliest > period.to) {
+      return { inputs, method, sources, limits: LIMITS, result: { answer: `No filing count is given for ${company.title} ${span}: EDGAR's record for this registrant begins on ${earliest}. A company that reorganised has its earlier filings under an older registrant number.`, ...about, ...empty, forms: null } };
+    }
     const forms = Object.fromEntries([...read.forms].sort((a, b) => b[1] - a[1]).slice(0, 8));
     const most = Object.entries(forms).slice(0, 3).map(([form, n]) => `${n} of Form ${form}`).join(", ");
     return {
       inputs, method, sources, limits: LIMITS,
       result: {
-        answer: `${company.title} has ${unread ? "at least " : ""}${count} US SEC filing${count === 1 ? "" : "s"} dated ${span}${count ? `, among them ${most}; the newest is ${titleOf(read.filings[0]!)}` : ""}. This counts every form type, including insiders' Forms 3, 4 and 5, and covers US filings only.`,
+        answer: `${company.title} has ${unread ? "at least " : ""}${count} US SEC filing${count === 1 ? "" : "s"} dated ${span}${count ? `, among them ${most}; the newest is ${titleOf(read.filings[0]!)}` : ""}. This counts every form type, including insiders' Forms 3, 4 and 5, and covers US filings only.${begins}`,
         entity: company.title,
         filing_count: count,
         filings: read.filings.map(titleOf),

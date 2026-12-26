@@ -1,7 +1,7 @@
 import { invalidInput, tooLarge } from "./errors.ts";
 
 /** Read a stream, refusing to buffer more than maxBytes. */
-export async function readCapped(body: ReadableStream<Uint8Array> | null, maxBytes: number, onTooLarge: () => Error, onTruncate?: () => void): Promise<string> {
+export async function readCapped(body: ReadableStream<Uint8Array> | null, maxBytes: number, onTooLarge: () => Error, onTruncate?: () => void, enough?: (piece: string, soFar: () => string) => boolean): Promise<string> {
   if (!body) return "";
   const reader = body.getReader();
   const decoder = new TextDecoder();
@@ -17,7 +17,13 @@ export async function readCapped(body: ReadableStream<Uint8Array> | null, maxByt
       onTruncate();
       return out + decoder.decode(value.subarray(0, value.byteLength - (size - maxBytes)));
     }
-    out += decoder.decode(value, { stream: true });
+    const piece = decoder.decode(value, { stream: true });
+    out += piece;
+    // The caller has what it needs: the rest is not read, which saves unpacking and decoding it.
+    if (enough?.(piece, () => out)) {
+      await reader.cancel();
+      return out;
+    }
   }
   return out + decoder.decode();
 }

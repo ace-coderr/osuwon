@@ -10,6 +10,8 @@ export interface SafeFetchOptions {
   maxBytes: number;
   /** Keep the first `maxBytes` of a longer response instead of failing. */
   truncate?: boolean;
+  /** Asked after each piece: true stops the reading there, and the text so far is returned. */
+  enough?: (piece: string, soFar: () => string) => boolean;
   headers?: Record<string, string>;
   /** Cache successful responses at the edge for this many seconds. */
   cacheTtl?: number;
@@ -58,7 +60,7 @@ export async function safeFetch(raw: string, options: SafeFetchOptions): Promise
       }
       let truncated = false;
       const text = await readCapped(response.body, options.maxBytes, () =>
-        upstreamError(`${url.hostname} response is over ${options.maxBytes} bytes`), options.truncate ? () => { truncated = true; } : undefined);
+        upstreamError(`${url.hostname} response is over ${options.maxBytes} bytes`), options.truncate ? () => { truncated = true; } : undefined, options.enough);
       return {
         truncated,
         status: response.status,

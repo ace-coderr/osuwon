@@ -1,114 +1,104 @@
 {
  "set": "filings-2",
- "run_at": "2026-12-26T12:11:15.194Z",
- "passed": 12,
+ "run_at": "2026-12-26T12:25:45.806Z",
+ "passed": 14,
  "of": 14,
  "results": [
   {
    "id": "fj01",
    "status": 200,
-   "ms": 7446,
+   "ms": 2350,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj02",
    "status": 200,
-   "ms": 268,
+   "ms": 331,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj03",
    "status": 200,
-   "ms": 245,
-   "pass": false,
-   "wrong": [
-    "cik: null, expected 1744489",
-    "filing_count: null, expected 73",
-    "filings listed: 0, expected 40",
-    "urls listed: 0, expected 40"
-   ]
+   "ms": 415,
+   "pass": true,
+   "wrong": []
   },
   {
    "id": "fj04",
    "status": 200,
-   "ms": 236,
+   "ms": 795,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj05",
    "status": 200,
-   "ms": 267,
+   "ms": 497,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj06",
    "status": 200,
-   "ms": 343,
+   "ms": 1241,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj07",
    "status": 200,
-   "ms": 458,
+   "ms": 302,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj08",
    "status": 200,
-   "ms": 214,
-   "pass": false,
-   "wrong": [
-    "cik: null, expected 1543151",
-    "filing_count: null, expected 50",
-    "filings listed: 0, expected 40",
-    "urls listed: 0, expected 40"
-   ]
+   "ms": 411,
+   "pass": true,
+   "wrong": []
   },
   {
    "id": "fj09",
    "status": 200,
-   "ms": 199,
+   "ms": 326,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj10",
    "status": 200,
-   "ms": 442,
+   "ms": 301,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj11",
    "status": 200,
-   "ms": 316,
+   "ms": 775,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj12",
    "status": 200,
-   "ms": 457,
+   "ms": 1004,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj13",
    "status": 200,
-   "ms": 281,
+   "ms": 324,
    "pass": true,
    "wrong": []
   },
   {
    "id": "fj14",
    "status": 200,
-   "ms": 632,
+   "ms": 288,
    "pass": true,
    "wrong": []
   }

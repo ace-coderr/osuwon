@@ -1,0 +1,22 @@
+[
+ {"id": "ga01", "ask": {"chain": "ethereum"}, "expect": {"chain_id": 1}},
+ {"id": "ga02", "ask": {"chain": "Ethereum"}, "expect": {"chain_id": 1}},
+ {"id": "ga03", "ask": {"chain": "ETH mainnet"}, "expect": {"chain_id": 1}},
+ {"id": "ga04", "ask": {"chain": "1"}, "expect": {"chain_id": 1}},
+ {"id": "ga05", "ask": {"chain": "base"}, "expect": {"chain_id": 8453}},
+ {"id": "ga06", "ask": {"chain": "Base mainnet"}, "expect": {"chain_id": 8453}},
+ {"id": "ga07", "ask": {"chain": "arbitrum"}, "expect": {"chain_id": 42161}},
+ {"id": "ga08", "ask": {"chain": "Arbitrum One"}, "expect": {"chain_id": 42161}},
+ {"id": "ga09", "ask": {"chain": "optimism"}, "expect": {"chain_id": 10}},
+ {"id": "ga10", "ask": {"chain": "OP Mainnet"}, "expect": {"chain_id": 10}},
+ {"id": "ga11", "ask": {"chain": "polygon"}, "expect": {"chain_id": 137}},
+ {"id": "ga12", "ask": {"chain": "matic"}, "expect": {"chain_id": 137}},
+ {"id": "ga13", "ask": {"chain": "bsc"}, "expect": {"chain_id": 56}},
+ {"id": "ga14", "ask": {"chain": "BNB Smart Chain"}, "expect": {"chain_id": 56}},
+ {"id": "ga15", "ask": {"chain": "avalanche"}, "expect": {"chain_id": 43114}},
+ {"id": "ga16", "ask": {"chain": "Avalanche C-Chain"}, "expect": {"chain_id": 43114}},
+ {"id": "ga17", "ask": {"chain": "what is the gas price on base?"}, "expect": {"chain_id": 8453}},
+ {"id": "ga18", "ask": {"chain": "solana"}, "expect": {"chain_id": null}},
+ {"id": "ga19", "ask": {"chain": "bitcoin"}, "expect": {"chain_id": null}},
+ {"id": "ga20", "ask": {"chain": "zzznotachain"}, "expect": {"chain_id": null}}
+]

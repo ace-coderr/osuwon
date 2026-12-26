@@ -1,0 +1,22 @@
+[
+ {"id": "hp01", "ask": {"block_height": 0}, "expect": {"mined": true}},
+ {"id": "hp02", "ask": {"block_height": 1}, "expect": {"mined": true}},
+ {"id": "hp03", "ask": {"block_height": 100000}, "expect": {"mined": true}},
+ {"id": "hp04", "ask": {"block_height": 209999}, "expect": {"mined": true}},
+ {"id": "hp05", "ask": {"block_height": 210000}, "expect": {"mined": true}},
+ {"id": "hp06", "ask": {"block_height": 420000}, "expect": {"mined": true}},
+ {"id": "hp07", "ask": {"block_height": 481824}, "expect": {"mined": true}},
+ {"id": "hp08", "ask": {"block_height": 630000}, "expect": {"mined": true}},
+ {"id": "hp09", "ask": {"block_height": 700000}, "expect": {"mined": true}},
+ {"id": "hp10", "ask": {"block_height": 750000}, "expect": {"mined": true}},
+ {"id": "hp11", "ask": {"block_height": 800000}, "expect": {"mined": true}},
+ {"id": "hp12", "ask": {"block_height": 839999}, "expect": {"mined": true}},
+ {"id": "hp13", "ask": {"block_height": 840000}, "expect": {"mined": true}},
+ {"id": "hp14", "ask": {"block_height": 870000}, "expect": {"mined": true}},
+ {"id": "hp15", "ask": {"block_height": 880000}, "expect": {"mined": true}},
+ {"id": "hp16", "ask": {"block_height": 900000}, "expect": {"mined": true}},
+ {"id": "hp17", "ask": {"block_height": 950000}, "expect": {"mined": true}},
+ {"id": "hp18", "ask": {"block_height": 980000}, "expect": {"mined": true}},
+ {"id": "hp19", "ask": {"block_height": 5000000}, "expect": {"mined": false}},
+ {"id": "hp20", "ask": {"block_height": 99999999}, "expect": {"mined": false}}
+]

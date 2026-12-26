@@ -1,0 +1,22 @@
+[
+ {"id": "bb01", "ask": {"address": "0x00000000219ab540356cBB839Cbe05303d7705Fa", "chain": "ethereum"}, "expect": {"chain_id": 1, "contract": null, "known": true}},
+ {"id": "bb02", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum"}, "expect": {"chain_id": 1, "contract": null, "known": true}},
+ {"id": "bb03", "ask": {"address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", "chain": "Ethereum mainnet"}, "expect": {"chain_id": 1, "contract": null, "known": true}},
+ {"id": "bb04", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "base"}, "expect": {"chain_id": 8453, "contract": null, "known": true}},
+ {"id": "bb05", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "arbitrum"}, "expect": {"chain_id": 42161, "contract": null, "known": true}},
+ {"id": "bb06", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "optimism"}, "expect": {"chain_id": 10, "contract": null, "known": true}},
+ {"id": "bb07", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "polygon"}, "expect": {"chain_id": 137, "contract": null, "known": true}},
+ {"id": "bb08", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "bsc"}, "expect": {"chain_id": 56, "contract": null, "known": true}},
+ {"id": "bb09", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "avalanche"}, "expect": {"chain_id": 43114, "contract": null, "known": true}},
+ {"id": "bb10", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum", "token": "USDC"}, "expect": {"chain_id": 1, "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "known": true}},
+ {"id": "bb11", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "base", "token": "usdc"}, "expect": {"chain_id": 8453, "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "known": true}},
+ {"id": "bb12", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "arbitrum", "token": "USDC"}, "expect": {"chain_id": 42161, "contract": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", "known": true}},
+ {"id": "bb13", "ask": {"address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", "chain": "ethereum", "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"}, "expect": {"chain_id": 1, "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "known": true}},
+ {"id": "bb14", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum", "token": "DAI"}, "expect": {"chain_id": 1, "contract": "0x6B175474E89094C44Da98b954EedeAC495271d0F", "known": true}},
+ {"id": "bb15", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "bsc", "token": "USDT"}, "expect": {"chain_id": 56, "contract": "0x55d398326f99059fF775485246999027B3197955", "known": true}},
+ {"id": "bb16", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum", "token": ""}, "expect": {"chain_id": 1, "contract": null, "known": true}},
+ {"id": "bb17", "ask": {"address": "ens.eth", "chain": "ethereum"}, "expect": {"chain_id": 1, "contract": null, "known": true}},
+ {"id": "bb18", "ask": {"address": "no-such-name-osuwon-test.eth", "chain": "ethereum"}, "expect": {"chain_id": 1, "contract": null, "known": false}},
+ {"id": "bb19", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "solana"}, "expect": {"chain_id": null, "contract": null, "known": false}},
+ {"id": "bb20", "ask": {"address": "0x000000000000000000000000000000000000dEaD", "chain": "ethereum", "token": "NOTATOKEN"}, "expect": {"chain_id": 1, "contract": null, "known": false}}
+]

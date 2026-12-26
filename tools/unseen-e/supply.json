@@ -1,0 +1,22 @@
+[
+ {"id": "su01", "ask": {"token": "USDC"}, "expect": {"chain_id": 1, "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "symbol": "USDC", "known": true}},
+ {"id": "su02", "ask": {"token": "USDC on Ethereum"}, "expect": {"chain_id": 1, "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "symbol": "USDC", "known": true}},
+ {"id": "su03", "ask": {"token": "USDC on Base"}, "expect": {"chain_id": 8453, "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "symbol": "USDC", "known": true}},
+ {"id": "su04", "ask": {"token": "USDC on Arbitrum"}, "expect": {"chain_id": 42161, "contract": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", "symbol": "USDC", "known": true}},
+ {"id": "su05", "ask": {"token": "usdc on optimism"}, "expect": {"chain_id": 10, "contract": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", "symbol": "USDC", "known": true}},
+ {"id": "su06", "ask": {"token": "USDC on Polygon"}, "expect": {"chain_id": 137, "contract": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", "symbol": "USDC", "known": true}},
+ {"id": "su07", "ask": {"token": "USDC on Avalanche"}, "expect": {"chain_id": 43114, "contract": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E", "symbol": "USDC", "known": true}},
+ {"id": "su08", "ask": {"token": "USDT on Ethereum"}, "expect": {"chain_id": 1, "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7", "symbol": "USDT", "known": true}},
+ {"id": "su09", "ask": {"token": "Tether on BSC"}, "expect": {"chain_id": 56, "contract": "0x55d398326f99059fF775485246999027B3197955", "symbol": "USDT", "known": true}},
+ {"id": "su10", "ask": {"token": "DAI"}, "expect": {"chain_id": 1, "contract": "0x6B175474E89094C44Da98b954EedeAC495271d0F", "symbol": "DAI", "known": true}},
+ {"id": "su11", "ask": {"token": "WETH on Base"}, "expect": {"chain_id": 8453, "contract": "0x4200000000000000000000000000000000000006", "symbol": "WETH", "known": true}},
+ {"id": "su12", "ask": {"token": "WBTC"}, "expect": {"chain_id": 1, "contract": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599", "symbol": "WBTC", "known": true}},
+ {"id": "su13", "ask": {"token": "LINK on ethereum"}, "expect": {"chain_id": 1, "contract": "0x514910771AF9Ca656af840dff83E8264EcF986CA", "symbol": "LINK", "known": true}},
+ {"id": "su14", "ask": {"token": "UNI"}, "expect": {"chain_id": 1, "contract": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984", "symbol": "UNI", "known": true}},
+ {"id": "su15", "ask": {"token": "ARB on Arbitrum"}, "expect": {"chain_id": 42161, "contract": "0x912CE59144191C1204E64559FE8253a0e49E6548", "symbol": "ARB", "known": true}},
+ {"id": "su16", "ask": {"token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 on ethereum"}, "expect": {"chain_id": 1, "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "symbol": "USDC", "known": true}},
+ {"id": "su17", "ask": {"token": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"}, "expect": {"chain_id": 1, "contract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8", "symbol": "PYUSD", "known": true}},
+ {"id": "su18", "ask": {"token": "total supply of the OP token on Optimism"}, "expect": {"chain_id": 10, "contract": "0x4200000000000000000000000000000000000042", "symbol": "OP", "known": true}},
+ {"id": "su19", "ask": {"token": "NOTATOKEN on ethereum"}, "expect": {"chain_id": 1, "contract": null, "symbol": null, "known": false}},
+ {"id": "su20", "ask": {"token": "USDC on solana"}, "expect": {"chain_id": null, "contract": null, "symbol": null, "known": false}}
+]

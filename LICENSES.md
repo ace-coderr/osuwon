@@ -126,3 +126,23 @@ written. The descriptor cannot be withdrawn by the uploader. If the Shodan terms
 | World Bank indicator `SL.UEM.TOTL.ZS` ([series metadata](https://api.worldbank.org/v2/sources/2/series/SL.UEM.TOTL.ZS/metadata?format=json), [dataset terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)) | unemployment | CC BY 4.0; the figures are ILO modelled estimates | "The World Bank: World Development Indicators: ILO Modelled Estimates database (ILOEST)"; said to be modelled estimates; no endorsement implied |
 | SEC EDGAR company list and submissions ([fair access](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)) | filings | public filing content is free to access and reuse | at most 10 requests a second; a declared User-Agent. SEC refuses a User-Agent without a contact email (tried 26 December), so the owner sets one as a secret; no SEC seal or logo, and neither "SEC" nor "EDGAR" is in the miner's name |
 | Eurostat, `une_rt_a` ([copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice)) | comparison only (`tools/unseen-d/compare.mjs`); no miner reads it | reuse authorised, commercial or not, with the source acknowledged | Eurostat named where the figures are compared (`evidence/b1.md`) |
+
+## Sources for the second batch (terms read 2026-12-26)
+
+Used by osuwon-gas, -balance, -supply, -tx (chain data), -hashprice, -weather, -sensor and -sla. None of them uses a language model or a key.
+
+| Item | Used by | Terms | Condition met |
+|---|---|---|---|
+| PublicNode RPC endpoints, Allnodes Inc. ([terms](https://www.publicnode.com/terms)) | gas, balance, supply, tx | free; "You may access the Endpoints by automated means ... for development and production purposes"; usage limits, not to be evaded | first of two providers; no key; results cached in memory |
+| Pocket Network public RPC endpoints ([endpoints](https://api.pocket.network), [terms](https://pocket.network/terms-of-use/)) | gas, balance, supply, tx | free, no API key; the terms set no non-commercial or automation limit that we found | second, independent provider |
+| mempool.space API ([terms](https://mempool.space/terms-of-service)) | hashprice | no limit on API use found in the terms; no guarantee of accuracy | two requests a question, cached; compared with Blockstream |
+| Blockstream Explorer API ([terms](https://blockstream.com/terms)) | hashprice | no non-commercial or automation limit found | second source for the same block |
+| NOAA GHCN-Daily, through NCEI's access services ([licence](https://registry.opendata.aws/noaa-ghcn/)) | weather | CC0 1.0, "no restrictions on the use of the data" | NOAA and the station named. Values whose source flag is E (from ECA&D, which limits them to non-commercial use) are not used |
+| US National Weather Service observations (`api.weather.gov`) and NDBC buoys ([disclaimer](https://www.weather.gov/disclaimer)) | sensor | public domain | named as the source |
+| USGS Water Data ([copyrights](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)) | sensor | public domain, credit asked | "U.S. Geological Survey" credited |
+| Photon place search, over OpenStreetMap data | weather | data ODbL 1.0; free for fair use | contributors credited; searches cached a day |
+| Google Cloud Service Health, `incidents.json` ([Google terms](https://policies.google.com/terms), robots.txt allows all) and the product SLA pages | sla | automated access is barred only against robots.txt | said to be Google's own record; only dates and severity used |
+| GitHub Status API ([page](https://www.githubstatus.com/api)) and [GitHub Online Services SLA](https://github.com/customer-terms/github-online-services-sla) | sla | a documented public API. The page's robots.txt disallows `/api/` to crawlers; we ask only when someone asks us | said to be GitHub's own record |
+| Slack Status API ([reference](https://docs.slack.dev/reference/slack-status-api/)) | sla | documented, unauthenticated; its API terms bar collection unrelated to a user's question | asked only for a question; no target given, as Slack's agreement states no figure |
+
+Looked at and not used: **VIES** (its disclaimer forbids retransmission and any use beyond a trader checking its own customers), **HMRC VAT API** (needs a registered application), the **Base** and **Optimism** foundations' endpoints and **Avalanche**'s site (their terms say personal, non-commercial use), **dRPC** (an account is required), **ChainSafe**'s public beacon node (no terms found for it), **Cloudflare**'s status page (its website terms reserve use), **ECA&D** values in GHCN-Daily.

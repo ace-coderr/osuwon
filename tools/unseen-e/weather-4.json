@@ -1,0 +1,22 @@
+[
+{"id": "wc01", "ask": {"location": "London", "date": "2026-07-15"}, "expect": {"date": "2026-07-15", "lat": 51.51, "lon": -0.13, "recorded": true, "worldwide": true, "ghcn": "UKI0000EGLL"}},
+{"id": "wc02", "ask": {"location": "Lagos", "date": "2026-11-01"}, "expect": {"date": "2026-11-01", "lat": 6.45, "lon": 3.39, "recorded": true, "worldwide": true, "ghcn": "NII0000DNMM"}},
+{"id": "wc03", "ask": {"location": "What was the high in Nairobi on 2026-07-15?", "date": "2026-07-15"}, "expect": {"date": "2026-07-15", "lat": -1.29, "lon": 36.82, "recorded": true, "worldwide": true, "ghcn": "KEI0000HKJK"}},
+{"id": "wc04", "ask": {"location": "Delhi", "date": "2026-12-19"}, "expect": {"date": "2026-12-19", "lat": 28.65, "lon": 77.23, "recorded": true, "worldwide": true, "ghcn": "INI0000VIDP"}},
+{"id": "wc05", "ask": {"location": "Cairo", "date": "2026-06-26"}, "expect": {"date": "2026-06-26", "lat": 30.04, "lon": 31.24, "recorded": true, "worldwide": true}},
+{"id": "wc06", "ask": {"location": "Accra", "date": "2026-11-26"}, "expect": {"date": "2026-11-26", "lat": 5.56, "lon": -0.2, "recorded": true, "worldwide": true}},
+{"id": "wc07", "ask": {"location": "Istanbul", "date": "2026-07-01"}, "expect": {"date": "2026-07-01", "lat": 41.01, "lon": 28.98, "recorded": true, "worldwide": true, "ghcn": "TUI0000LTFM"}},
+{"id": "wc08", "ask": {"location": "Sao Paulo", "date": "2026-12-19"}, "expect": {"date": "2026-12-19", "lat": -23.55, "lon": -46.63, "recorded": true, "worldwide": true, "ghcn": "BRI0000SBSP"}},
+{"id": "wc09", "ask": {"location": "Buenos Aires", "date": "2026-11-26"}, "expect": {"date": "2026-11-26", "lat": -34.61, "lon": -58.38, "recorded": true, "worldwide": true, "ghcn": "ARI0000SABE"}},
+{"id": "wc10", "ask": {"location": "Berlin", "date": "2026-05-20"}, "expect": {"date": "2026-05-20", "lat": 52.52, "lon": 13.4, "recorded": true, "worldwide": true, "ghcn": "GMI0000EDDB"}},
+{"id": "wc11", "ask": {"location": "Stockholm", "date": "2026-08-10"}, "expect": {"date": "2026-08-10", "lat": 59.33, "lon": 18.07, "recorded": true, "worldwide": true}},
+{"id": "wc12", "ask": {"location": "maximum temperature Addis Ababa, 4 September 2026", "date": "2026-09-04"}, "expect": {"date": "2026-09-04", "lat": 9.03, "lon": 38.74, "recorded": true, "worldwide": true, "ghcn": "ETI0000HAAB"}},
+{"id": "wc13", "ask": {"location": "Mumbai, India", "date": "2026-10-02"}, "expect": {"date": "2026-10-02", "lat": 19.08, "lon": 72.88, "recorded": true, "worldwide": true, "ghcn": "INI0000VABB"}},
+{"id": "wc14", "ask": {"location": "Bogota", "date": "2024-12-26"}, "expect": {"date": "2024-12-26", "lat": 4.71, "lon": -74.07, "recorded": true, "worldwide": true, "ghcn": "COI0000SKBO"}},
+{"id": "wc15", "ask": {"location": "Casablanca, Morocco", "date": "2024-12-26"}, "expect": {"date": "2024-12-26", "lat": 33.57, "lon": -7.59, "recorded": true, "worldwide": true, "ghcn": "MOI0000GMMN"}},
+{"id": "wc16", "ask": {"location": "New York", "date": "2024-12-26"}, "expect": {"date": "2024-12-26", "lat": 40.71, "lon": -74.01, "recorded": true, "worldwide": true, "ghcn": "USW00014732"}},
+{"id": "wc17", "ask": {"location": "Seattle", "date": "2026-12-23"}, "expect": {"date": "2026-12-23", "lat": 47.61, "lon": -122.33, "recorded": true, "worldwide": true, "ghcn": "USW00024233"}},
+{"id": "wc18", "ask": {"location": "Jakarta", "date": "2026-06-26"}, "expect": {"date": "2026-06-26", "lat": -6.21, "lon": 106.85, "recorded": true, "worldwide": true, "ghcn": "IDU096749-1"}},
+{"id": "wc19", "ask": {"location": "London", "date": "2027-01-05"}, "expect": {"date": "2027-01-05", "lat": 51.51, "lon": -0.13, "recorded": false, "worldwide": true}},
+{"id": "wc20", "ask": {"location": "Tokyo", "date": "2024-12-26"}, "expect": {"date": "2024-12-26", "lat": 35.68, "lon": 139.69, "recorded": true, "worldwide": true, "ghcn": "JAI0000RJTT"}}
+]

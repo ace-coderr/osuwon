@@ -194,8 +194,28 @@ async function readingAt(e, when) {
   return newer ? Number(newer.properties.value) : null;
 }
 
+// The worldwide cases are compared with a second record of the same day: NOAA's hourly reports at the case's airport.
+const HOURLY = "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-historical-climatology-network-hourly&format=json&dataTypes=temperature,DATE";
+async function worldwide(e, b, wrong) {
+  if (e.recorded === false) return void (b.temp_max_c === null || wrong.push(`a high (${b.temp_max_c}) where none is recorded`));
+  eq(wrong, "date", b.date, e.date);
+  if (!(typeof b.temp_max_c === "number" && typeof b.station_id === "string")) return void wrong.push(`temp_max_c ${b.temp_max_c} from station ${b.station_id}`);
+  if (!(typeof b.station_distance_km === "number" && b.station_distance_km <= 80)) wrong.push(`station_distance_km ${b.station_distance_km}`);
+  if (typeof b.answer !== "string" || !b.answer.includes("km") || !/NOAA|Iowa/.test(b.answer)) wrong.push("the answer does not give the station's distance and source");
+  if (!e.ghcn) return;
+  // The local day, by the longitude: enough for the warmest hours, which are what is compared.
+  const from = Date.parse(`${e.date}T00:00:00Z`) - Math.round(e.lon / 15) * 3_600_000;
+  const at = (ms) => new Date(ms).toISOString().slice(0, 19);
+  const got = (await request(`${HOURLY}&stations=${e.ghcn}&startDate=${at(from)}&endDate=${at(from + 86_399_000)}`)).body;
+  const temps = (Array.isArray(got) ? got : []).map((r) => Number(r.temperature)).filter(Number.isFinite);
+  if (temps.length < 8) return;
+  const high = Math.max(...temps);
+  if (!(Math.abs(b.temp_max_c - high) <= 2.5)) wrong.push(`temp_max_c ${b.temp_max_c}, NOAA's hourly reports at ${e.ghcn} reach ${high}`);
+}
+
 Object.assign(checks, {
   async weather(e, q, b, wrong) {
+    if (e.worldwide) return worldwide(e, b, wrong);
     if (e.recorded === false || (e.recorded === "any" && b.temp_max_c === null)) return void (b.temp_max_c === null || wrong.push(`a high (${b.temp_max_c}) where none is recorded`));
     eq(wrong, "date", b.date, e.date);
     if (!(typeof b.temp_max_c === "number" && typeof b.station_id === "string")) return void wrong.push(`temp_max_c ${b.temp_max_c} from station ${b.station_id}`);

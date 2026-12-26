@@ -1,0 +1,22 @@
+[
+ {"id": "st01", "q": {"location": "Oslo"}, "expect": {"found": true, "country_code": "NO", "nordic": true}},
+ {"id": "st02", "q": {"location": "Bergen, Norway", "window_hours": 48}, "expect": {"found": true, "country_code": "NO", "nordic": true}},
+ {"id": "st03", "q": {"location": "Tromsø"}, "expect": {"found": true, "country_code": "NO", "nordic": true}},
+ {"id": "st04", "q": {"location": "Lagos"}, "expect": {"found": true, "country_code": "NG"}},
+ {"id": "st05", "q": {"location": "Miami"}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "st06", "q": {"location": "NYC", "window_hours": 72}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "st07", "q": {"location": "London", "window_hours": 1}, "expect": {"found": true, "country_code": "GB"}},
+ {"id": "st08", "q": {"location": "Tokyo"}, "expect": {"found": true, "country_code": "JP"}},
+ {"id": "st09", "q": {"location": "Manila", "window_hours": 120}, "expect": {"found": true, "country_code": "PH"}},
+ {"id": "st10", "q": {"location": "Reykjavik"}, "expect": {"found": true, "country_code": "IS"}},
+ {"id": "st11", "q": {"location": "27.95,-82.46"}, "expect": {"found": true}},
+ {"id": "st12", "q": {"location": "Is there a hurricane risk in New Orleans this week?", "window_hours": 168}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "st13", "q": {"location": "Bombay"}, "expect": {"found": true, "country_code": "IN"}},
+ {"id": "st14", "q": {"location": "Chennai", "window_hours": 240}, "expect": {"found": true, "country_code": "IN"}},
+ {"id": "st15", "q": {"location": "Chicago", "window_hours": 72}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "st16", "q": {"location": "Denver, Colorado"}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "st17", "q": {"location": "Will there be a storm in Karachi tomorrow?"}, "expect": {"found": true, "country_code": "PK", "hours": 48}},
+ {"id": "st18", "q": {"location": "Japan"}, "expect": {"found": false}},
+ {"id": "st19", "q": {"location": "Xqzzyville"}, "expect": {"found": false}},
+ {"id": "st20", "q": {"location": "Cape Town", "window_hours": 36}, "expect": {"found": true, "country_code": "ZA"}}
+]

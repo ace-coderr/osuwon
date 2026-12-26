@@ -1,0 +1,22 @@
+[
+ {"id": "sc01", "q": {"name": "Vladimir Putin"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc02", "q": {"name": "Vladimir Vladimirovich Putin"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc03", "q": {"name": "Roman Abramovich"}, "expect": {"matched": true, "list": "UK Sanctions List"}},
+ {"id": "sc04", "q": {"name": "Oleg Deripaska"}, "expect": {"matched": true, "list": "UK Sanctions List"}},
+ {"id": "sc05", "q": {"name": "Banco Nacional de Cuba"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc06", "q": {"name": "Lazarus Group"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc07", "q": {"name": "Lázarus Gróup"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc08", "q": {"name": "Kim Jong Un"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc09", "q": {"name": "Jong Un Kim"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc10", "q": {"name": "Is Nicolás Maduro Moros on a sanctions list?"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc11", "q": {"name": "Garantex"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc12", "q": {"name": "Wagner Group"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc13", "q": {"name": "Rosneft Oil Company"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sc14", "q": {"name": "Microsoft Corporation"}, "expect": {"matched": false, "none": true}},
+ {"id": "sc15", "q": {"name": "Nestle SA"}, "expect": {"matched": false, "none": true}},
+ {"id": "sc16", "q": {"name": "Tornado Cash"}, "expect": {"matched": false}},
+ {"id": "sc17", "q": {"name": "John Smith"}, "expect": {"matched": false}},
+ {"id": "sc18", "q": {"name": "Vladimir"}, "expect": {"matched": false}},
+ {"id": "sc19", "q": {"name": "Kim Jong"}, "expect": {"matched": false, "possible": true}},
+ {"id": "sc20", "q": {"name": "Olivia Anne Putin"}, "expect": {"matched": false}}
+]

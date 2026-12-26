@@ -1,0 +1,22 @@
+[
+ {"id": "fi01", "q": {"entity": "Apple", "period": "last 12 months"}, "expect": {"cik": 320193, "period": {"months": 12}}},
+ {"id": "fi02", "q": {"entity": "AAPL", "period": "last 30 days"}, "expect": {"cik": 320193, "period": {"days": 30}}},
+ {"id": "fi03", "q": {"entity": "Microsoft", "period": "2025"}, "expect": {"cik": 789019, "period": {"year": 2025}}},
+ {"id": "fi04", "q": {"entity": "Google", "period": "last 6 months"}, "expect": {"cik": 1652044, "period": {"months": 6}}},
+ {"id": "fi05", "q": {"entity": "Facebook", "period": "last 12 months"}, "expect": {"cik": 1326801, "period": {"months": 12}}},
+ {"id": "fi06", "q": {"entity": "Tesla", "period": "last 90 days"}, "expect": {"cik": 1318605, "period": {"days": 90}}},
+ {"id": "fi07", "q": {"entity": "NVIDIA", "period": "last quarter"}, "expect": {"cik": 1045810, "period": {"last_quarter": true}}},
+ {"id": "fi08", "q": {"entity": "JPMorgan Chase", "period": "last 30 days"}, "expect": {"cik": 19617, "period": {"days": 30}}},
+ {"id": "fi09", "q": {"entity": "Berkshire Hathaway", "period": "2025"}, "expect": {"cik": 1067983, "period": {"year": 2025}}},
+ {"id": "fi10", "q": {"entity": "Amazon", "period": "since January 2026"}, "expect": {"cik": 1018724, "period": {"from": "2026-01-01"}}},
+ {"id": "fi11", "q": {"entity": "Coca-Cola", "period": "past year"}, "expect": {"cik": 21344, "period": {"months": 12}}},
+ {"id": "fi12", "q": {"entity": "Exxon", "period": "Q3 2026"}, "expect": {"cik": 34088, "period": {"from": "2026-07-01", "to": "2026-09-30"}}},
+ {"id": "fi13", "q": {"entity": "Pfizer", "period": "last 6 months"}, "expect": {"cik": 78003, "period": {"months": 6}}},
+ {"id": "fi14", "q": {"entity": "Walmart", "period": "2024"}, "expect": {"cik": 104169, "period": {"year": 2024}}},
+ {"id": "fi15", "q": {"entity": "Netflix", "period": "this year"}, "expect": {"cik": 1065280, "period": {"from": "2026-01-01"}}},
+ {"id": "fi16", "q": {"entity": "Did Boeing file anything in the last 90 days?", "period": "last 90 days"}, "expect": {"cik": 12927, "period": {"days": 90}}},
+ {"id": "fi17", "q": {"entity": "Samsung Electronics", "period": "last 12 months"}, "expect": {"found": false}},
+ {"id": "fi18", "q": {"entity": "iPhone", "period": "last 12 months"}, "expect": {"found": false}},
+ {"id": "fi19", "q": {"entity": "Qwertyuiop Holdings", "period": "last 12 months"}, "expect": {"found": false}},
+ {"id": "fi20", "q": {"entity": "Apple", "period": "1985"}, "expect": {"cik": 320193, "period": {"year": 1985}, "no_data": true}}
+]

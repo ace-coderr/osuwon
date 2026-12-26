@@ -1,0 +1,22 @@
+[
+ {"id": "fc01", "q": {"location": "Oslo"}, "expect": {"found": true, "country_code": "NO", "nordic": true}},
+ {"id": "fc02", "q": {"location": "Helsinki", "window_hours": 48}, "expect": {"found": true, "country_code": "FI", "nordic": true}},
+ {"id": "fc03", "q": {"location": "Lagos"}, "expect": {"found": true, "country_code": "NG"}},
+ {"id": "fc04", "q": {"location": "New York"}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fc05", "q": {"location": "Phoenix", "window_hours": 48}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fc06", "q": {"location": "Seattle"}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fc07", "q": {"location": "Miami", "window_hours": 72}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fc08", "q": {"location": "London"}, "expect": {"found": true, "country_code": "GB"}},
+ {"id": "fc09", "q": {"location": "Sydney", "window_hours": 12}, "expect": {"found": true, "country_code": "AU"}},
+ {"id": "fc10", "q": {"location": "Nairobi", "window_hours": 240}, "expect": {"found": true, "country_code": "KE"}},
+ {"id": "fc11", "q": {"location": "Moscow"}, "expect": {"found": true, "country_code": "RU"}},
+ {"id": "fc12", "q": {"location": "-33.45,-70.66"}, "expect": {"found": true}},
+ {"id": "fc13", "q": {"location": "What's the high and low in Cairo over the next 3 days?"}, "expect": {"found": true, "country_code": "EG", "hours": 72}},
+ {"id": "fc14", "q": {"location": "Do I need an umbrella in Dublin tomorrow?"}, "expect": {"found": true, "country_code": "IE", "hours": 48}},
+ {"id": "fc15", "q": {"location": "SF"}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fc16", "q": {"location": "Peking"}, "expect": {"found": true, "country_code": "CN"}},
+ {"id": "fc17", "q": {"location": "São Paulo", "window_hours": 96}, "expect": {"found": true, "country_code": "BR"}},
+ {"id": "fc18", "q": {"location": "Ulaanbaatar"}, "expect": {"found": true, "country_code": "MN"}},
+ {"id": "fc19", "q": {"location": "Brazil"}, "expect": {"found": false}},
+ {"id": "fc20", "q": {"location": "Blorptown Junction"}, "expect": {"found": false}}
+]

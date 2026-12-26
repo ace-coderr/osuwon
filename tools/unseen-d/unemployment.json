@@ -1,0 +1,22 @@
+[
+ {"id": "un01", "q": {"indicator": "unemployment rate", "country": "Nigeria"}, "expect": {"iso3": "NGA", "year": "latest"}},
+ {"id": "un02", "q": {"indicator": "unemployment rate", "country": "United States", "year": 2019}, "expect": {"iso3": "USA", "year": 2019}},
+ {"id": "un03", "q": {"indicator": "unemployment rate", "country": "UK"}, "expect": {"iso3": "GBR", "year": "latest"}},
+ {"id": "un04", "q": {"indicator": "unemployment rate", "country": "America", "year": 2009}, "expect": {"iso3": "USA", "year": 2009}},
+ {"id": "un05", "q": {"indicator": "unemployment rate", "country": "South Korea"}, "expect": {"iso3": "KOR", "year": "latest"}},
+ {"id": "un06", "q": {"indicator": "unemployment rate", "country": "Ivory Coast", "year": 2015}, "expect": {"iso3": "CIV", "year": 2015}},
+ {"id": "un07", "q": {"indicator": "unemployment rate", "country": "Türkiye"}, "expect": {"iso3": "TUR", "year": "latest"}},
+ {"id": "un08", "q": {"indicator": "unemployment rate", "country": "Turkey", "year": 2020}, "expect": {"iso3": "TUR", "year": 2020}},
+ {"id": "un09", "q": {"indicator": "unemployment rate", "country": "DR Congo"}, "expect": {"iso3": "COD", "year": "latest"}},
+ {"id": "un10", "q": {"indicator": "unemployment rate", "country": "NGA", "year": 2001}, "expect": {"iso3": "NGA", "year": 2001}},
+ {"id": "un11", "q": {"indicator": "unemployment rate", "country": "de"}, "expect": {"iso3": "DEU", "year": "latest"}},
+ {"id": "un12", "q": {"indicator": "unemployment rate", "country": "World"}, "expect": {"iso3": "WLD", "year": "latest"}},
+ {"id": "un13", "q": {"indicator": "unemployment rate", "country": "European Union", "year": 2022}, "expect": {"iso3": "EUU", "year": 2022}},
+ {"id": "un14", "q": {"indicator": "unemployment rate", "country": "Japan", "year": 2027}, "expect": {"iso3": "JPN", "year": "latest"}},
+ {"id": "un15", "q": {"indicator": "unemployment rate", "country": "France", "year": 1970}, "expect": {"iso3": "FRA", "year": null}},
+ {"id": "un16", "q": {"indicator": "unemployment rate", "country": "Atlantis"}, "expect": {"found": false}},
+ {"id": "un17", "q": {"indicator": "unemployment rate", "country": "What was the unemployment rate in Spain in 2013?"}, "expect": {"iso3": "ESP", "year": 2013}},
+ {"id": "un18", "q": {"indicator": "unemployment rate", "country": "Czech Republic"}, "expect": {"iso3": "CZE", "year": "latest"}},
+ {"id": "un19", "q": {"indicator": "unemployment rate", "country": "Russia", "year": 2021}, "expect": {"iso3": "RUS", "year": 2021}},
+ {"id": "un20", "q": {"indicator": "unemployment rate", "country": "Vatican City"}, "expect": {"year": null}}
+]

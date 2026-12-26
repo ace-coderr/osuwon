@@ -13,7 +13,7 @@ Miner states below were read on 26 December and ranks on 25 December about 07:10
 3. **No hackathon entry has been filed** that we know of, there is no demo video, and contact details are kept outside this repository.
 4. **Classify, Covenant and Footing were accepted with no graded question** (inconclusive). Covenant scored 0 in epoch 265 and, in epoch 263, where the leader scored 0.93;
    cause not established. [Classify](evidence/classify-score.md) scored 0 in its first epoch (249) and 0.97 in epoch 262. A counted capability needs 24 of 35 on quality.
-5. **Every live miner now has a Telegraph MCP call of ours** ([MCP_EVIDENCE.md](MCP_EVIDENCE.md)); Krona's and Footing's are in section 13, Almanac's in section 16.
+5. **Every live miner now has a Telegraph MCP call of ours** ([MCP_EVIDENCE.md](MCP_EVIDENCE.md)); Krona's and Footing's are in section 13, Almanac's in section 16, CVE's in section 20.
 
 ## Miners track (6 awards of $250, one per entrant; ranked by the count of distinct working miners)
 
@@ -32,7 +32,7 @@ Miner states below were read on 26 December and ranks on 25 December about 07:10
 | [registry](miners/osuwon-registry/SPEC.md) | 7088 | CORPORATE_REGISTRY_LOOKUP_GENERAL | live | 3 of 3 | 12th, 1.00 (epoch 270) | **yes** |
 | [mailguard](miners/osuwon-mailguard/SPEC.md) | 7090 | EMAIL_SECURITY_GENERAL | **waiting** (rejected 24 December 19:33 UTC, resubmitted 25 December) | first attempt 0 of 3 (answered 2) | none | no |
 | [citation](miners/osuwon-citation/SPEC.md) | 7118 | ACADEMIC_SEARCH_GENERAL | live | 5 of 5 | 26th, **0** (epoch 271) | **yes** |
-| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | live, accepted 25 December 17:12 UTC, after rejections on 21 and 22 December | 1 of 1 | not ranked when read | **yes** |
+| [cve](miners/osuwon-cve/SPEC.md) | 6665 | CVE_LOOKUP_CVSS | live, accepted 25 December 17:12 UTC, after rejections on 21 and 22 December | 1 of 1 | 17th, 1.00 (epoch 278, 26 December) | **yes** |
 
 Rank and score come from `GET /api/miners` and `/leaderboard/miners` on the node, each for the epoch named. They are the network's figures, not the hackathon's scorecard.
 Cert's method is close to an existing miner's, so a judge could read it as a near-identical wrapper.

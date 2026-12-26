@@ -40,6 +40,10 @@ test("names, node ids and other operators", () => {
   );
 });
 
+test("a hub or load area id without its ending is completed", () => {
+  assert.deepEqual(["TH_NP15", "th_sp15_gen", "DLAP_PGAE"].map((t) => (nodeIn(t) as { node: string }).node), ["TH_NP15_GEN-APND", "TH_SP15_GEN-APND", "DLAP_PGAE-APND"]);
+});
+
 test("times are read as written, Pacific when no offset is given", () => {
   const at = (text: string) => { const w = when(text, Date.parse("2026-12-26T20:30:00Z")); return w && [new Date(w.start).toISOString().slice(0, 16), w.hours]; };
   assert.deepEqual(at("2026-12-20T18:00:00Z"), ["2026-12-20T18:00", 1]);
@@ -58,6 +62,8 @@ test("times are read as written, Pacific when no offset is given", () => {
   assert.deepEqual(at("2026-12-20 hour 18"), ["2026-12-21T01:00", 1]);
   assert.equal(at("2026-02-30"), null);
   assert.equal(at("soon"), null);
+  assert.deepEqual(at("20261220T1800Z"), ["2026-12-20T18:00", 1]);
+  assert.deepEqual(at("20261220T10:00-0800"), ["2026-12-20T18:00", 1]);
   assert.equal(new Date(fromPacific(2026, 3, 8, 12)).toISOString().slice(11, 16), "19:00");
 });
 

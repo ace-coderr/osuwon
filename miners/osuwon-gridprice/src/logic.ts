@@ -24,6 +24,9 @@ export function nodeIn(text: string): Node {
   const t = text.toLowerCase();
   const id = /\b(?:th|dlap)_[a-z0-9_]+-apnd\b/i.exec(text)?.[0];
   if (id) return { node: id.toUpperCase() };
+  // A hub or load area written as an id without its ending.
+  const short = /\b(?:th_(np15|sp15|zp26)(?:_gen)?|dlap_(pgae|sce|sdge))\b/i.exec(text);
+  if (short) return { node: short[1] ? `TH_${short[1].toUpperCase()}_GEN-APND` : `DLAP_${short[2]!.toUpperCase()}-APND` };
   const away = ELSEWHERE.exec(text)?.[0];
   if (away) return { elsewhere: away };
   for (const [words, node] of ALIASES) if (words.test(t)) return { node };
@@ -75,6 +78,9 @@ export function when(text: string, now = Date.now()): When | null {
   };
   if (!t || t === "now" || t === "current") return hourOf(now, "no time was given, so this is the current hour");
   if (/^1\d{9}$/.test(t)) return hourOf(Number(t) * 1000);
+  // The compact form CAISO itself writes: 20261225T1800Z, 20261225T18:00-0000.
+  const compact = /^(\d{4})(\d{2})(\d{2})t(\d{2}):?(\d{2})(?::?\d{2})? ?(z|[+-]\d{2}:?\d{2})?$/.exec(t);
+  if (compact) return when(`${compact[1]}-${compact[2]}-${compact[3]}T${compact[4]}:${compact[5]}${compact[6] ?? ""}`, now);
 
   const zoned = /(\d{4}-\d{2}-\d{2})[t ](\d{2}(?::\d{2}(?::\d{2}(?:\.\d+)?)?)?) ?(z|utc|gmt|[+-]\d{2}:?\d{2})/.exec(t);
   if (zoned) {

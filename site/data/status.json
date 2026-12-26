@@ -9,13 +9,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 16,
     "score": 1,
     "epoch": 284,
     "leader": 1,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6716": {
@@ -27,13 +27,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 6,
     "score": 0,
     "epoch": 283,
     "leader": 0,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6717": {
@@ -45,13 +45,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 3,
     "score": 0.99,
     "epoch": 284,
     "leader": 0.9922,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6718": {
@@ -63,13 +63,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 5,
     "score": 0,
     "epoch": 284,
     "leader": 0.9257,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6719": {
@@ -81,13 +81,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 20,
     "score": 0,
     "epoch": 264,
     "leader": 0.597,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6720": {
@@ -99,13 +99,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 3,
     "score": 0.593133,
     "epoch": 283,
     "leader": 0.599566,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6896": {
@@ -117,13 +117,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 11,
     "score": 1,
     "epoch": 284,
     "leader": 1,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "6897": {
@@ -135,13 +135,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 15,
     "score": 0.97,
     "epoch": 284,
     "leader": 1,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7039": {
@@ -153,13 +153,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 1,
     "score": 1,
     "epoch": 283,
     "leader": 1,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7088": {
@@ -171,13 +171,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 16,
     "score": 0,
     "epoch": 284,
     "leader": 1,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7089": {
@@ -189,13 +189,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 23,
     "score": 0.875,
     "epoch": 284,
     "leader": 1,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7090": {
@@ -207,13 +207,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 3,
     "score": 0.9098,
     "epoch": 284,
     "leader": 0.9224,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7118": {
@@ -225,13 +225,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 5,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 14,
     "score": 0,
     "epoch": 284,
     "leader": 0.9072,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7274": {
@@ -243,7 +243,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7275": {
@@ -255,7 +255,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7276": {
@@ -267,7 +267,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7277": {
@@ -279,13 +279,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 7,
     "score": 0,
     "epoch": 284,
     "leader": 0.001,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7278": {
@@ -297,7 +297,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7279": {
@@ -309,13 +309,13 @@
    "state": "approved",
    "asked": 4,
    "passed": 4,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 26,
     "score": 0,
     "epoch": 284,
     "leader": 0.9998,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7280": {
@@ -327,7 +327,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7281": {
@@ -339,13 +339,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 14,
     "score": 0.83,
     "epoch": 284,
     "leader": 0.9222,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7282": {
@@ -357,13 +357,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": {
     "rank": 13,
     "score": 0,
     "epoch": 284,
     "leader": 0.9997,
-    "read_at": "2026-12-26T22:30:03Z"
+    "read_at": "2026-12-26T22:59:50Z"
    }
   },
   "7290": {
@@ -375,7 +375,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7291": {
@@ -387,7 +387,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7292": {
@@ -399,7 +399,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7299": {
@@ -408,22 +408,22 @@
    "reason": null,
    "yaml_hash": "3c5c8917cd4e22c2d5fe3410c8936499031480e2ed55d6c6fdb25784c409719f",
    "updated_at": "2026-12-26T22:06:27Z",
-   "state": "queued",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "state": "approved",
+   "asked": 5,
+   "passed": 3,
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7300": {
    "slug": "osuwon-gridprice",
-   "status": "pending",
-   "reason": null,
+   "status": "rejected",
+   "reason": "failed validation for GRID_POWER_PRICE_GENERAL: answered 4 of 4; 1 of 4 graded answers scored at least halfway from the known-bad to the known-good answer; needs 3. This will NOT be retried: fix the miner and re-submit the registration with updateMiner().",
    "yaml_hash": "209aed160f68f9d70e5bcf26e042047c1df76593f4b93d337d2bff1ce452cb0c",
-   "updated_at": "2026-12-26T22:06:39Z",
-   "state": "queued",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "updated_at": "2026-12-26T22:56:13Z",
+   "state": "rejected",
+   "asked": 4,
+   "passed": 1,
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7301": {
@@ -432,10 +432,10 @@
    "reason": null,
    "yaml_hash": "a8818ca44e9de3c3208275f6d83521ffe7d41aa21045a50f9737495ae48c6e4f",
    "updated_at": "2026-12-26T22:06:40Z",
-   "state": "queued",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "state": "approved",
+   "asked": 5,
+   "passed": 3,
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7302": {
@@ -447,7 +447,7 @@
    "state": "approved",
    "asked": 2,
    "passed": 2,
-   "read_at": "2026-12-26T22:30:03Z",
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   },
   "7303": {
@@ -456,15 +456,15 @@
    "reason": null,
    "yaml_hash": "fa2d9e2f23460c28b16b8ccee9b9cfe126ae16796f4b88a131bccff869cd0c26",
    "updated_at": "2026-12-26T22:06:50Z",
-   "state": "queued",
-   "asked": null,
-   "passed": null,
-   "read_at": "2026-12-26T22:30:03Z",
+   "state": "approved",
+   "asked": 5,
+   "passed": 4,
+   "read_at": "2026-12-26T22:59:50Z",
    "ranking": null
   }
  },
  "pool": {
-  "read_at": "2026-12-26T22:30:03Z",
+  "read_at": "2026-12-26T22:59:50Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",

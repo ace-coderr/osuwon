@@ -1,6 +1,6 @@
 # Once a day: download the OFAC and UK sanctions lists, index them and, only when a list has changed, write them to the KV
-# namespace the osuwon-screening Worker reads. A change costs 129 KV writes of the 1,000 a day the account has free, so it is
-# not run more often. Uses the same two repository secrets as refresh-feeds.
+# namespace the osuwon-screening Worker reads. Only the shards that differ are written (129 keys at most, out of the 1,000
+# writes a day the account has free), so it is not run more often. Uses the same two repository secrets as refresh-feeds.
 name: refresh-sanctions
 
 on:

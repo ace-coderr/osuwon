@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import worker from "../src/index.ts";
 import { compare, nameFromText, oneEdit, parseLine } from "../src/logic.ts";
 import { core, shardOf, canon, words } from "../src/names.ts";
-import { index, ofac, uk } from "../../../tools/screening/build.mjs";
+import { changed, index, ofac, uk } from "../../../tools/screening/build.mjs";
+import { createHash } from "node:crypto";
 import { verifyEnvelope } from "../../../packages/core/src/receipt.ts";
 
 // Made-up entries: no real person or company.
@@ -77,4 +78,12 @@ test("a word of particles only still finds its shard", () => {
   assert.deepEqual(core(words("Al Bin")), ["al", "bin"]);
   assert.equal(shardOf(canon("mohammed")), shardOf("muhammad"));
   assert.equal(compare(["x"], parseLine(" y z \tY Z\tp\tO\t1\ti\t\t")), null);
+});
+
+test("a refresh writes only the shards that differ from those stored", () => {
+  const digest = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
+  const before = ["alpha", "beta", "gamma"];
+  assert.deepEqual(changed(before).map((p) => p.key), ["s:0", "s:1", "s:2"]);
+  assert.deepEqual(changed(["alpha", "beta two", "gamma"], before.map(digest)), [{ key: "s:1", value: "beta two" }]);
+  assert.deepEqual(changed(before, before.map(digest)), []);
 });

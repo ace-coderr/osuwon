@@ -93,6 +93,11 @@ export function index(lines) {
   return shards.map((s) => s.sort().join("\n"));
 }
 
+const digest = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);
+
+/** The shards that differ from what the last record says is stored, as `kv bulk` pairs. With no such record, all of them. */
+export const changed = (shards, stored) => shards.flatMap((value, n) => (stored?.[n] === digest(value) ? [] : [{ key: `s:${n}`, value }]));
+
 async function main() {
   const files = {};
   for (const f of ["SDN.CSV", "ALT.CSV", "CONS_PRIM.CSV", "CONS_ALT.CSV"]) files[f] = await download(OFAC + f);
@@ -106,7 +111,8 @@ async function main() {
   }
   const shards = index([...sdn, ...cons, ...british.entries]);
   const meta = {
-    version: createHash("sha256").update(shards.join("\f")).digest("hex").slice(0, 16),
+    version: digest(shards.join("\f")),
+    parts: shards.map(digest),
     built_at: new Date().toISOString(),
     lists: [
       { code: "O", date: day(files["SDN.CSV"].modified), names: sdn.length },
@@ -117,10 +123,10 @@ async function main() {
   const sizes = shards.map((s) => Buffer.byteLength(s));
   console.log(`names: SDN ${sdn.length}, Consolidated ${cons.length}, UK ${british.entries.length}; ${SHARDS} shards, largest ${Math.max(...sizes)} bytes, total ${sizes.reduce((a, b) => a + b, 0)}; version ${meta.version}`);
   console.log(`list dates: ${meta.lists.map((l) => `${l.code} ${l.date}`).join(", ")}`);
-  const pairs = [...shards.map((value, n) => ({ key: `s:${n}`, value })), { key: "meta", value: JSON.stringify(meta) }];
+  const record = { key: "meta", value: JSON.stringify(meta) };
 
   const out = process.argv.indexOf("--out");
-  if (out >= 0) return void writeFileSync(process.argv[out + 1], JSON.stringify(pairs));
+  if (out >= 0) return void writeFileSync(process.argv[out + 1], JSON.stringify([...changed(shards), record]));
 
   const token = process.env.CLOUDFLARE_API_TOKEN, account = process.env.CLOUDFLARE_ACCOUNT_ID;
   if (!token || !account) throw new Error("CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set");
@@ -130,13 +136,15 @@ async function main() {
   const api = `https://api.cloudflare.com/client/v4/accounts/${account}/storage/kv/namespaces/${namespace}`;
   const headers = { authorization: `Bearer ${token}` };
   const old = await fetch(`${api}/values/meta`, { headers });
-  if (old.ok && (await old.json()).version === meta.version) return void console.log("unchanged: nothing written");
+  const stored = old.ok ? await old.json() : null;
+  if (stored?.version === meta.version) return void console.log("unchanged: nothing written");
+  const fresh = changed(shards, stored?.parts);
   // The shards first and the record of them last.
-  for (const batch of [pairs.slice(0, -1), pairs.slice(-1)]) {
+  for (const batch of [fresh, [record]]) {
     const res = await fetch(`${api}/bulk`, { method: "PUT", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(batch) });
     if (!res.ok) throw new Error(`Cloudflare API answered ${res.status} to the write`);
   }
-  console.log(`${pairs.length} keys written`);
+  console.log(`${fresh.length + 1} keys written`);
 }
 
 if (process.argv[1]?.endsWith("build.mjs")) await main();

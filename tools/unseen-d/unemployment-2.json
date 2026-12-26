@@ -1,0 +1,14 @@
+[
+ {"id": "ue01", "q": {"indicator": "unemployment rate", "country": "Kenya"}, "expect": {"iso3": "KEN", "year": "latest"}},
+ {"id": "ue02", "q": {"indicator": "unemployment rate", "country": "Great Britain", "year": 2016}, "expect": {"iso3": "GBR", "year": 2016}},
+ {"id": "ue03", "q": {"indicator": "unemployment rate", "country": "Holland"}, "expect": {"iso3": "NLD", "year": "latest"}},
+ {"id": "ue04", "q": {"indicator": "unemployment rate", "country": "Egypt", "year": 2012}, "expect": {"iso3": "EGY", "year": 2012}},
+ {"id": "ue05", "q": {"indicator": "unemployment rate", "country": "BR"}, "expect": {"iso3": "BRA", "year": "latest"}},
+ {"id": "ue06", "q": {"indicator": "unemployment rate", "country": "How high is unemployment in Greece right now?"}, "expect": {"iso3": "GRC", "year": "latest"}},
+ {"id": "ue07", "q": {"indicator": "unemployment rate", "country": "South Africa", "year": 2030}, "expect": {"iso3": "ZAF", "year": "latest"}},
+ {"id": "ue08", "q": {"indicator": "unemployment rate", "country": "Iran", "year": 1995}, "expect": {"iso3": "IRN", "year": 1995}},
+ {"id": "ue09", "q": {"indicator": "unemployment rate", "country": "Wakanda"}, "expect": {"found": false}},
+ {"id": "ue10", "q": {"indicator": "unemployment rate", "country": "Hong Kong"}, "expect": {"iso3": "HKG", "year": "latest"}},
+ {"id": "ue11", "q": {"indicator": "unemployment rate", "country": "Sub-Saharan Africa", "year": 2018}, "expect": {"iso3": "SSF", "year": 2018}},
+ {"id": "ue12", "q": {"indicator": "unemployment rate", "country": "Argentina", "year": 1985}, "expect": {"iso3": "ARG", "year": null}}
+]

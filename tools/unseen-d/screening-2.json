@@ -1,0 +1,14 @@
+[
+ {"id": "sd01", "q": {"name": "Alisher Usmanov"}, "expect": {"matched": true, "list": "UK Sanctions List"}},
+ {"id": "sd02", "q": {"name": "Igor Ivanovich Sechin"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sd03", "q": {"name": "Hamas"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sd04", "q": {"name": "Islamic Revolutionary Guard Corps"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sd05", "q": {"name": "Gazprombank"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sd06", "q": {"name": "Are there sanctions on Sberbank?"}, "expect": {"matched": true}},
+ {"id": "sd07", "q": {"name": "Apple Inc"}, "expect": {"matched": false, "none": true}},
+ {"id": "sd08", "q": {"name": "Maria Gonzalez Lopez Fernandez"}, "expect": {"matched": false}},
+ {"id": "sd09", "q": {"name": "Putin"}, "expect": {"matched": false, "possible": true}},
+ {"id": "sd10", "q": {"name": "Jane Abramovich"}, "expect": {"matched": false}},
+ {"id": "sd11", "q": {"name": "Toyota Motor Corporation"}, "expect": {"matched": false}},
+ {"id": "sd12", "q": {"name": "Cartel de Sinaloa"}, "expect": {"matched": true, "list": "OFAC SDN"}}
+]

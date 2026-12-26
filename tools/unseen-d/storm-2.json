@@ -1,0 +1,14 @@
+[
+ {"id": "sb01", "q": {"location": "Stockholm"}, "expect": {"found": true, "country_code": "SE", "nordic": true}},
+ {"id": "sb02", "q": {"location": "Argentina"}, "expect": {"found": false}},
+ {"id": "sb03", "q": {"location": "Singapore"}, "expect": {"found": true, "country_code": "SG"}},
+ {"id": "sb04", "q": {"location": "Canada"}, "expect": {"found": false}},
+ {"id": "sb05", "q": {"location": "Houston"}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "sb06", "q": {"location": "Boston", "window_hours": 96}, "expect": {"found": true, "country_code": "US"}},
+ {"id": "sb07", "q": {"location": "Jakarta"}, "expect": {"found": true, "country_code": "ID"}},
+ {"id": "sb08", "q": {"location": "Any storm expected in Buenos Aires over the next 2 days?"}, "expect": {"found": true, "country_code": "AR", "hours": 48}},
+ {"id": "sb09", "q": {"location": "Luxembourg"}, "expect": {"found": true, "country_code": "LU"}},
+ {"id": "sb10", "q": {"location": "Perth, Australia"}, "expect": {"found": true, "country_code": "AU"}},
+ {"id": "sb11", "q": {"location": "Dhaka", "window_hours": 200}, "expect": {"found": true, "country_code": "BD"}},
+ {"id": "sb12", "q": {"location": "14.60,120.98"}, "expect": {"found": true}}
+]

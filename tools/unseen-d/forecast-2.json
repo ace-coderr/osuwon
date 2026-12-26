@@ -1,0 +1,14 @@
+[
+ {"id": "fd01", "q": {"location": "Copenhagen"}, "expect": {"found": true, "country_code": "DK", "nordic": true}},
+ {"id": "fd02", "q": {"location": "India"}, "expect": {"found": false}},
+ {"id": "fd03", "q": {"location": "Singapore"}, "expect": {"found": true, "country_code": "SG"}},
+ {"id": "fd04", "q": {"location": "Australia"}, "expect": {"found": false}},
+ {"id": "fd05", "q": {"location": "Atlanta"}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fd06", "q": {"location": "Anchorage", "window_hours": 48}, "expect": {"found": true, "country_code": "US", "compare": "nws"}},
+ {"id": "fd07", "q": {"location": "Accra"}, "expect": {"found": true, "country_code": "GH"}},
+ {"id": "fd08", "q": {"location": "Will it rain in Lisbon today?"}, "expect": {"found": true, "country_code": "PT"}},
+ {"id": "fd09", "q": {"location": "Monaco"}, "expect": {"found": true, "country_code": "MC"}},
+ {"id": "fd10", "q": {"location": "Quito", "window_hours": 72}, "expect": {"found": true, "country_code": "EC"}},
+ {"id": "fd11", "q": {"location": "Toronto", "window_hours": 168}, "expect": {"found": true, "country_code": "CA"}},
+ {"id": "fd12", "q": {"location": "35.68,139.69"}, "expect": {"found": true}}
+]

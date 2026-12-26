@@ -80,7 +80,37 @@ CHECKS.gridprice = async (c, body) => {
   return Math.abs(got - want) < 0.000002 ? null : `price ${got}, CAISO has ${want}`;
 };
 
-const PATHS = { reserve: "/reserve", gridprice: "/gridprice" };
+// The FAA's own feed, read here when the case is scored: an airport is disrupted when it is in a ground stop, ground delay or
+// delay list, or is closed to all traffic. A closure "to" one class of aircraft is not counted.
+async function faaDisrupted(codes) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      const xml = await (await fetch("https://nasstatus.faa.gov/api/airport-status-information", { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(30_000) })).text();
+      if (!xml.includes("<AIRPORT_STATUS_INFORMATION>")) throw new Error("not the feed");
+      const hit = new Set();
+      for (const list of ["Ground_Delay_List", "Ground_Stop_List", "Arrival_Departure_Delay_List"]) for (const part of xml.split(`<${list}>`).slice(1)) for (const m of part.split(`</${list}>`)[0].matchAll(/<ARPT>([^<]+)/g)) hit.add(m[1]);
+      for (const m of xml.matchAll(/<Airport><ARPT>([^<]+)<\/ARPT><Reason>([^<]*)/g)) if (!/CLSD\s+TO\b/.test(m[2])) hit.add(m[1]);
+      return codes.some((c) => hit.has(c));
+    } catch {
+      await new Promise((s) => setTimeout(s, 4000 * attempt));
+    }
+  }
+  return null;
+}
+
+CHECKS.travel = async (c, body) => {
+  if (c.kind === "none") return body.disrupted === null ? null : `expected no answer, got ${body.disrupted}`;
+  const given = (body.airports ?? []).map((a) => a.code).join(",");
+  if (given !== c.airports.join(",")) return `airports ${given || "none"}, not ${c.airports.join(",") || "none"}`;
+  if (!c.airports.length) return body.disrupted === null ? null : `expected no verdict on a flight, got ${body.disrupted}`;
+  const now = await faaDisrupted(c.airports);
+  if (now === null) return "the check could not read the FAA";
+  // A flight is not known: a disrupted airport is reported, a clear one says nothing of the flight.
+  const want = c.kind === "flight" ? (now ? true : null) : now;
+  return body.disrupted === want ? null : `disrupted ${body.disrupted}, the FAA feed gives ${want}`;
+};
+
+const PATHS = { reserve: "/reserve", gridprice: "/gridprice", travel: "/travel" };
 const url = base ?? `https://osuwon-${miner}.ace-won.workers.dev`;
 const results = [];
 for (const c of cases) {

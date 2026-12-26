@@ -1,0 +1,22 @@
+[
+ {"id":"tr01","params":{"route_or_flight":"ATL"},"kind":"airports","airports":["ATL"]},
+ {"id":"tr02","params":{"route_or_flight":"SFO"},"kind":"airports","airports":["SFO"]},
+ {"id":"tr03","params":{"route_or_flight":"KJFK"},"kind":"airports","airports":["JFK"]},
+ {"id":"tr04","params":{"route_or_flight":"New York"},"kind":"airports","airports":["JFK","LGA","EWR"]},
+ {"id":"tr05","params":{"route_or_flight":"JFK-LAX"},"kind":"airports","airports":["JFK","LAX"]},
+ {"id":"tr06","params":{"route_or_flight":"Chicago O'Hare"},"kind":"airports","airports":["ORD"]},
+ {"id":"tr07","params":{"route_or_flight":"Is there a ground stop at ATL?"},"kind":"airports","airports":["ATL"]},
+ {"id":"tr08","params":{"route_or_flight":"Orlando International Airport"},"kind":"airports","airports":["MCO"]},
+ {"id":"tr09","params":{"route_or_flight":"Aspen"},"kind":"airports","airports":["ASE"]},
+ {"id":"tr10","params":{"route_or_flight":"APF"},"kind":"airports","airports":["APF"]},
+ {"id":"tr11","params":{"route_or_flight":"lax"},"kind":"airports","airports":["LAX"]},
+ {"id":"tr12","params":{"route_or_flight":"Washington Dulles"},"kind":"airports","airports":["IAD"]},
+ {"id":"tr13","params":{"route_or_flight":"DL404"},"kind":"flight","airports":[]},
+ {"id":"tr14","params":{"route_or_flight":"Is DL404 delayed today, and is there an FAA ground stop at ATL?"},"kind":"flight","airports":["ATL"]},
+ {"id":"tr15","params":{"route_or_flight":"LHR"},"kind":"none","airports":[]},
+ {"id":"tr16","params":{"route_or_flight":"Heathrow"},"kind":"none","airports":[]},
+ {"id":"tr17","params":{"route_or_flight":"Lagos"},"kind":"none","airports":[]},
+ {"id":"tr18","params":{"route_or_flight":"Miami to Boston"},"kind":"airports","airports":["MIA","BOS"]},
+ {"id":"tr19","params":{"route_or_flight":"HNL"},"kind":"airports","airports":["HNL"]},
+ {"id":"tr20","params":{"route_or_flight":"Will flights at Denver be delayed tomorrow?"},"kind":"none","airports":[]}
+]

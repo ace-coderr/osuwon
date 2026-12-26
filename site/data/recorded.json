@@ -8415,5 +8415,211 @@
     "sha256": "be2b33330b26422ac87423cfbb6b4aadf7603c99859db4c59e849506d2e03e2e"
    }
   }
+ ],
+ "reserve": [
+  {
+   "path": "/reserve",
+   "params": {
+    "asset": "WBTC"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The attested reserve for WBTC (Wrapped Bitcoin) is 117,499.2484 BTC, by its Chainlink proof-of-reserve feed at Ethereum block 26716687, last updated 2026-12-26T17:15:47Z. An attestation is not an audit. WBTC supply on Ethereum is 117,484.6229; the attested reserve is 100.01% of it. Supply on other chains is not counted, so this is not proof of full backing.",
+    "attested_reserve": 117499248416,
+    "attested_reserve_units": "117499.24841613",
+    "unit": "BTC",
+    "asset": "WBTC",
+    "asset_name": "Wrapped Bitcoin",
+    "issuer": "BitGo",
+    "attested_from": "wallet addresses, across chains",
+    "block": "26716687",
+    "block_number": 26716687,
+    "contract": "0xa81FE04086865e63E12dD3776978E49DEEa2ea4e",
+    "round_id": "36893488147419104371",
+    "updated_at": "2026-12-26T17:15:47Z",
+    "age_hours": 2.5,
+    "token_supply_ethereum": "117484.62297102",
+    "source": "Chainlink proof-of-reserve feed 0xa81FE04086865e63E12dD3776978E49DEEa2ea4e on Ethereum",
+    "agree": true,
+    "attestation_not_audit": "An attestation is not an audit.",
+    "miner": "osuwon-reserve",
+    "version": "1.0.0",
+    "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+    "inputs": {
+     "asset": "WBTC"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T19:44:16Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T19:44:16Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads latestRoundData() and decimals() from the asset's proof-of-reserve feed at one Ethereum block from two independent public providers and compares them; reads the token's totalSupply() on Ethereum at the same block. attested_reserve is the figure in millionths of the reserve's unit. No language model.",
+    "limits": [
+     "A reserve figure is what a proof-of-reserve feed reports: an attestation by the parties named, not an audit, and not checked here against banks, vaults or wallets.",
+     "Only assets with a feed on Chainlink's Ethereum list of 26 December 2026 get a figure: WBTC, cbBTC, stETH, TUSD, eETH, LBTC, FBTC, SolvBTC, xSolvBTC, uniBTC, swETH, rswETH, HBTC, BGBTC, svBTC, C1USD, USDW, KAU, KAG, ION, SPIRO, Nexus wETH.",
+     "The token supply given is the supply on Ethereum alone. A token issued on several chains has more, so the comparison does not prove that reserves cover all of it.",
+     "A feed updates on its own schedule; its figure can be hours or days old, and the answer gives the time."
+    ],
+    "generated_at": "2026-12-26T19:44:16.154Z",
+    "sha256": "c6646171babba5948fdf054dc557eb8f40568f6c770692a244649a9f88bb65ec"
+   }
+  },
+  {
+   "path": "/reserve",
+   "params": {
+    "asset": "stETH"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The attested reserve for stETH (Lido Staked Ether) is 9,607,663.8873 ETH, by its Chainlink proof-of-reserve feed at Ethereum block 26716688, last updated 2026-12-26T18:46:59Z. An attestation is not an audit. stETH supply on Ethereum is 9,613,540.3151; the attested reserve is 99.94% of it. Supply on other chains is not counted, so this is not proof of full backing.",
+    "attested_reserve": 9607663887394,
+    "attested_reserve_units": "9607663.887394328796199691",
+    "unit": "ETH",
+    "asset": "stETH",
+    "asset_name": "Lido Staked Ether",
+    "issuer": "Lido",
+    "attested_from": "the Beacon Chain and wallet addresses",
+    "block": "26716688",
+    "block_number": 26716688,
+    "contract": "0xAd410E655C0fE4741F573152592eeb766e686CE7",
+    "round_id": "18446744073709554928",
+    "updated_at": "2026-12-26T18:46:59Z",
+    "age_hours": 1,
+    "token_supply_ethereum": "9613540.315155580061828999",
+    "source": "Chainlink proof-of-reserve feed 0xAd410E655C0fE4741F573152592eeb766e686CE7 on Ethereum",
+    "agree": true,
+    "attestation_not_audit": "An attestation is not an audit.",
+    "miner": "osuwon-reserve",
+    "version": "1.0.0",
+    "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+    "inputs": {
+     "asset": "stETH"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T19:44:16Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T19:44:16Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads latestRoundData() and decimals() from the asset's proof-of-reserve feed at one Ethereum block from two independent public providers and compares them; reads the token's totalSupply() on Ethereum at the same block. attested_reserve is the figure in millionths of the reserve's unit. No language model.",
+    "limits": [
+     "A reserve figure is what a proof-of-reserve feed reports: an attestation by the parties named, not an audit, and not checked here against banks, vaults or wallets.",
+     "Only assets with a feed on Chainlink's Ethereum list of 26 December 2026 get a figure: WBTC, cbBTC, stETH, TUSD, eETH, LBTC, FBTC, SolvBTC, xSolvBTC, uniBTC, swETH, rswETH, HBTC, BGBTC, svBTC, C1USD, USDW, KAU, KAG, ION, SPIRO, Nexus wETH.",
+     "The token supply given is the supply on Ethereum alone. A token issued on several chains has more, so the comparison does not prove that reserves cover all of it.",
+     "A feed updates on its own schedule; its figure can be hours or days old, and the answer gives the time."
+    ],
+    "generated_at": "2026-12-26T19:44:16.511Z",
+    "sha256": "8803e2295eb595bf6b965f200c981e1b6cdae5a0954fc3490275cda0451a26ee"
+   }
+  },
+  {
+   "path": "/reserve",
+   "params": {
+    "asset": "TUSD"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The attested reserve for TUSD (TrueUSD) is 501,928,900.88 USD, by its Chainlink proof-of-reserve feed at Ethereum block 26716688, last updated 2026-12-26T04:38:35Z. An attestation is not an audit. TUSD supply on Ethereum is 315,125,540.9523; the attested reserve is 159.28% of it. Supply on other chains is not counted, so this is not proof of full backing.",
+    "attested_reserve": 501928900880000,
+    "attested_reserve_units": "501928900.88",
+    "unit": "USD",
+    "asset": "TUSD",
+    "asset_name": "TrueUSD",
+    "issuer": "TrueUSD",
+    "attested_from": "MooreHK, a third party, off chain",
+    "block": "26716688",
+    "block_number": 26716688,
+    "contract": "0xBE456fd14720C3aCCc30A2013Bffd782c9Cb75D5",
+    "round_id": "55340232221128655745",
+    "updated_at": "2026-12-26T04:38:35Z",
+    "age_hours": 15.1,
+    "token_supply_ethereum": "315125540.952349698425178789",
+    "source": "Chainlink proof-of-reserve feed 0xBE456fd14720C3aCCc30A2013Bffd782c9Cb75D5 on Ethereum",
+    "agree": true,
+    "attestation_not_audit": "An attestation is not an audit.",
+    "miner": "osuwon-reserve",
+    "version": "1.0.0",
+    "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+    "inputs": {
+     "asset": "TUSD"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T19:44:19Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T19:44:19Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads latestRoundData() and decimals() from the asset's proof-of-reserve feed at one Ethereum block from two independent public providers and compares them; reads the token's totalSupply() on Ethereum at the same block. attested_reserve is the figure in millionths of the reserve's unit. No language model.",
+    "limits": [
+     "A reserve figure is what a proof-of-reserve feed reports: an attestation by the parties named, not an audit, and not checked here against banks, vaults or wallets.",
+     "Only assets with a feed on Chainlink's Ethereum list of 26 December 2026 get a figure: WBTC, cbBTC, stETH, TUSD, eETH, LBTC, FBTC, SolvBTC, xSolvBTC, uniBTC, swETH, rswETH, HBTC, BGBTC, svBTC, C1USD, USDW, KAU, KAG, ION, SPIRO, Nexus wETH.",
+     "The token supply given is the supply on Ethereum alone. A token issued on several chains has more, so the comparison does not prove that reserves cover all of it.",
+     "A feed updates on its own schedule; its figure can be hours or days old, and the answer gives the time."
+    ],
+    "generated_at": "2026-12-26T19:44:19.861Z",
+    "sha256": "bb61ef11240da7005b94eea08d3ba3f831f397ceacf75b0cb6313329aa01533d"
+   }
+  },
+  {
+   "path": "/reserve",
+   "params": {
+    "asset": "USDC"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No attested reserve is given: there is no on-chain proof-of-reserve feed for USDC on the list read here; an issuer's own reports are not read. Assets with a feed: WBTC, cbBTC, stETH, TUSD, eETH, LBTC, FBTC, SolvBTC, xSolvBTC, uniBTC, swETH, rswETH, HBTC, BGBTC, svBTC, C1USD, USDW, KAU, KAG, ION, SPIRO, Nexus wETH.",
+    "attested_reserve": null,
+    "asset": null,
+    "unit": null,
+    "block": null,
+    "source": null,
+    "attestation_not_audit": "An attestation is not an audit.",
+    "miner": "osuwon-reserve",
+    "version": "1.0.0",
+    "intent": "ASSET_RESERVE_ATTESTATION_GENERAL",
+    "inputs": {
+     "asset": "USDC"
+    },
+    "sources": [],
+    "method": "Reads latestRoundData() and decimals() from the asset's proof-of-reserve feed at one Ethereum block from two independent public providers and compares them; reads the token's totalSupply() on Ethereum at the same block. attested_reserve is the figure in millionths of the reserve's unit. No language model.",
+    "limits": [
+     "A reserve figure is what a proof-of-reserve feed reports: an attestation by the parties named, not an audit, and not checked here against banks, vaults or wallets.",
+     "Only assets with a feed on Chainlink's Ethereum list of 26 December 2026 get a figure: WBTC, cbBTC, stETH, TUSD, eETH, LBTC, FBTC, SolvBTC, xSolvBTC, uniBTC, swETH, rswETH, HBTC, BGBTC, svBTC, C1USD, USDW, KAU, KAG, ION, SPIRO, Nexus wETH.",
+     "The token supply given is the supply on Ethereum alone. A token issued on several chains has more, so the comparison does not prove that reserves cover all of it.",
+     "A feed updates on its own schedule; its figure can be hours or days old, and the answer gives the time."
+    ],
+    "generated_at": "2026-12-26T19:44:20.113Z",
+    "sha256": "fb6026bae165af36927a0e575d35827a766b3b4db8edae2f7bb3695673564e74"
+   }
+  }
  ]
 }

@@ -1,0 +1,69 @@
+{
+ "miner": "reserve",
+ "cases": "reserve-2.json",
+ "at": "2026-12-26T19:43:21.634Z",
+ "passed": 12,
+ "of": 12,
+ "results": [
+  {
+   "id": "rn01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "rn12",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

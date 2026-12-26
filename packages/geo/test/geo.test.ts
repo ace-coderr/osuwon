@@ -1,0 +1,46 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { placeFromText, windowHours } from "../src/ask.ts";
+import { inWindow, keepSeconds, rainIn } from "../src/met.ts";
+
+test("the place is read out of a whole question, and everyday names are known", () => {
+  assert.equal(placeFromText("Is there a hurricane risk in New Orleans this week?"), "New Orleans");
+  assert.equal(placeFromText("Will there be a storm in Karachi tomorrow?"), "Karachi");
+  assert.equal(placeFromText("What's the high and low in Cairo over the next 3 days?"), "Cairo");
+  assert.equal(placeFromText("Do I need an umbrella in Dublin tomorrow?"), "Dublin");
+  assert.equal(placeFromText("weather forecast for the city of Leeds on Friday"), "Leeds");
+  assert.equal(placeFromText("Miami storm risk?"), "Miami");
+  assert.equal(placeFromText("Stoke-on-Trent"), "Stoke-on-Trent");
+  assert.equal(placeFromText("Paris, Texas"), "Paris, Texas");
+  assert.equal(placeFromText("NYC"), "New York");
+  assert.equal(placeFromText("Bombay today"), "Mumbai");
+});
+
+test("the window comes from the parameter, then from the words, then is a day", () => {
+  assert.equal(windowHours("48", "London"), 48);
+  assert.equal(windowHours(undefined, "London"), 24);
+  assert.equal(windowHours(undefined, "rain in London tomorrow"), 48);
+  assert.equal(windowHours(undefined, "London over the next 3 days"), 72);
+  assert.equal(windowHours(undefined, "London this week"), 168);
+  assert.equal(windowHours(undefined, "next 30 days in London"), 240);
+  assert.equal(windowHours(undefined, "London this weekend", new Date("2026-12-26T10:00:00Z")), 38);
+  for (const bad of ["0", "241", "3.5", "soon"]) assert.throws(() => windowHours(bad, "London"), /whole number/);
+});
+
+test("a window takes the part of each step that falls inside it", () => {
+  const at = (h: number) => new Date(Date.UTC(2026, 11, 26, h)).toISOString();
+  const series = [
+    { time: at(10), data: { instant: { details: {} }, next_1_hours: { details: { precipitation_amount: 2 } } } },
+    { time: at(11), data: { instant: { details: {} }, next_6_hours: { details: { precipitation_amount: 6 } } } },
+    { time: at(17), data: { instant: { details: {} }, next_6_hours: { details: { precipitation_amount: 60 } } } },
+  ];
+  const w = inWindow(series, 3, Date.parse(at(10)) + 1_000_000);
+  assert.deepEqual(w.steps.map((s) => [s.length, s.inside]), [[1, 1], [6, 2]]);
+  assert.equal(w.steps.reduce((t, s) => t + rainIn(s), 0), 4);
+  assert.equal(w.covered, 3);
+});
+
+test("the Nordic region is asked again sooner than the rest of the world", () => {
+  assert.equal(keepSeconds(59.91, 10.75), 1800);
+  assert.equal(keepSeconds(6.45, 3.39), 10_800);
+});

@@ -52,6 +52,12 @@ export async function buildEnvelope<R>(body: Omit<Envelope<R>, "sha256" | "gener
   return { ...full, sha256: await sha256Hex(canonicalJson(full)) };
 }
 
+/** The same record with the result's fields at the top level and first. A field of ours never overwrites one of the result's. */
+export async function sealFlat(result: Record<string, unknown>, about: Record<string, unknown>, now = new Date()): Promise<Record<string, unknown>> {
+  const full = { ...result, ...Object.fromEntries(Object.entries(about).filter(([k]) => !(k in result))), generated_at: now.toISOString() };
+  return { ...full, sha256: await sha256Hex(canonicalJson(full)) };
+}
+
 /** True when the envelope's sha256 matches its contents. */
 export async function verifyEnvelope(envelope: Envelope<unknown>): Promise<boolean> {
   const { sha256, ...rest } = envelope;

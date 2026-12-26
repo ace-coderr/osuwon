@@ -3,7 +3,7 @@ import { recordCall } from "./calls.ts";
 import { MinerError } from "./errors.ts";
 import { readParams } from "./input.ts";
 import type { Ai } from "./llm.ts";
-import { buildEnvelope, describeInputs, type Source } from "./receipt.ts";
+import { buildEnvelope, describeInputs, sealFlat, type Source } from "./receipt.ts";
 
 export interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
@@ -30,6 +30,8 @@ export interface MinerConfig<Env> {
   deadlineMs: number;
   /** Lets a web page on another site read the answers (the public status page's console). Only for miners that spend no model allowance. */
   browser?: boolean;
+  /** Answers with the result's fields at the top level, beside the source and hash fields, for an Intent whose reader expects them there. */
+  flat?: boolean;
   /** Set to the miner's parameter names to have the code and reason of every 4xx written to the call log. */
   logRefusals?: readonly string[];
   health: (env: Env) => Record<string, unknown> | Promise<Record<string, unknown>>;
@@ -150,16 +152,16 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
             ? { ...env, AI: { run: async () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons (mocked by the test switch)"); } } }
             : env.AI && env.BUDGET ? { ...env, AI: budgeted(env.AI, env.BUDGET, fromNode ? "node" : reviewer ? "reviewer" : { address: ip }) } : env;
           const answer = await within(readParams(request, config.maxBodyBytes).then((params) => config.answer(params, scoped)), config.deadlineMs);
-          return json(await buildEnvelope({
+          const about = {
             miner: config.miner,
             version: config.version,
             intent: config.intent,
             inputs: await describeInputs(answer.inputs),
             sources: answer.sources,
             method: answer.method,
-            result: answer.result,
             limits: answer.limits,
-          }));
+          };
+          return json(config.flat ? await sealFlat(answer.result, about) : await buildEnvelope({ ...about, result: answer.result }));
         } catch (error) {
           if (error instanceof MinerError) return errorResponse(error);
           console.error("unhandled", (error as Error)?.name, (error as Error)?.message);

@@ -1,0 +1,28 @@
+name = "osuwon-storm"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "2014"
+
+[ratelimits.simple]
+limit = 30
+period = 60
+
+[observability]
+enabled = true
+
+# Who called, so the node's address can be read; no body or query string is kept (packages/core/src/calls.ts).
+[[d1_databases]]
+binding = "BUDGET"
+database_name = "osuwon-budget"
+database_id = "28e7a0fb-62af-4477-971d-18bf64aaf61d"
+
+[vars]
+NODE_IPS = "13.237.89.59"
+
+# Type check and all tests run before every deploy; a failure stops it.
+[build]
+command = "node ../../tools/deploy-gate.mjs"

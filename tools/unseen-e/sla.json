@@ -1,0 +1,22 @@
+[
+{"id": "sl01", "ask": {"service": "GitHub", "period": "last 30 days"}, "expect": {"provider": "github", "name": null, "target": 99.9}},
+{"id": "sl02", "ask": {"service": "GitHub Actions", "period": "last 30 days"}, "expect": {"provider": "github", "name": "Actions", "target": 99.9}},
+{"id": "sl03", "ask": {"service": "GitHub Pages", "period": "November 2026"}, "expect": {"provider": "github", "name": "Pages", "target": 99.9}},
+{"id": "sl04", "ask": {"service": "GitHub Git Operations", "period": "last 7 days"}, "expect": {"provider": "github", "name": "Git Operations", "target": 99.9}},
+{"id": "sl05", "ask": {"service": "GitHub", "period": "2025"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sl06", "ask": {"service": "Slack", "period": "last 30 days"}, "expect": {"provider": "slack", "name": null, "target": null}},
+{"id": "sl07", "ask": {"service": "Slack", "period": "last 90 days"}, "expect": {"provider": "slack", "name": null, "target": null}},
+{"id": "sl08", "ask": {"service": "Slack", "period": "November 2026"}, "expect": {"provider": "slack", "name": null, "target": null}},
+{"id": "sl09", "ask": {"service": "Google Cloud Storage", "period": "last 90 days"}, "expect": {"provider": "google", "name": "Google Cloud Storage", "target": 99.95}},
+{"id": "sl10", "ask": {"service": "Cloud SQL", "period": "last 90 days"}, "expect": {"provider": "google", "name": "Google Cloud SQL", "target": 99.99}},
+{"id": "sl11", "ask": {"service": "BigQuery", "period": "Q3 2026"}, "expect": {"provider": "google", "name": "Google BigQuery", "target": 99.99}},
+{"id": "sl12", "ask": {"service": "Cloud Run", "period": "last 30 days"}, "expect": {"provider": "google", "name": "Cloud Run", "target": 99.95}},
+{"id": "sl13", "ask": {"service": "Google Kubernetes Engine", "period": "last 90 days"}, "expect": {"provider": "google", "name": "Google Kubernetes Engine", "target": 99.95}},
+{"id": "sl14", "ask": {"service": "Google Compute Engine", "period": "last 30 days"}, "expect": {"provider": "google", "name": "Google Compute Engine", "target": 99.99}},
+{"id": "sl15", "ask": {"service": "AWS S3", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sl16", "ask": {"service": "Cloudflare", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sl17", "ask": {"service": "GitHub", "period": "next month"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sl18", "ask": {"service": "GitHub API", "period": "last 30 days"}, "expect": {"provider": "github", "name": "API Requests", "target": 99.9}},
+{"id": "sl19", "ask": {"service": "GitHub Pull Requests", "period": "December 2026"}, "expect": {"provider": "github", "name": "Pull Requests", "target": 99.9}},
+{"id": "sl20", "ask": {"service": "Frobnicator Cloud", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}}
+]

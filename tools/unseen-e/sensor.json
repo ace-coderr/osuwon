@@ -1,0 +1,22 @@
+[
+{"id": "se01", "ask": {"sensor": "KJFK", "metric": "temperature"}, "expect": {"net": "nws", "station": "KJFK", "kind": "temperature", "available": true}},
+{"id": "se02", "ask": {"sensor": "KORD", "metric": "wind speed"}, "expect": {"net": "nws", "station": "KORD", "kind": "wind_speed", "available": true}},
+{"id": "se03", "ask": {"sensor": "KSEA", "metric": "pressure"}, "expect": {"net": "nws", "station": "KSEA", "kind": "pressure", "available": true}},
+{"id": "se04", "ask": {"sensor": "KMIA", "metric": "humidity"}, "expect": {"net": "nws", "station": "KMIA", "kind": "humidity", "available": true}},
+{"id": "se05", "ask": {"sensor": "PANC", "metric": "temperature"}, "expect": {"net": "nws", "station": "PANC", "kind": "temperature", "available": true}},
+{"id": "se06", "ask": {"sensor": "KSFO", "metric": "temperature"}, "expect": {"net": "nws", "station": "KSFO", "kind": "temperature", "available": true}},
+{"id": "se07", "ask": {"sensor": "KDEN", "metric": "dew point"}, "expect": {"net": "nws", "station": "KDEN", "kind": "dew_point", "available": true}},
+{"id": "se08", "ask": {"sensor": "44013", "metric": "wave height"}, "expect": {"net": "ndbc", "station": "44013", "kind": "wave_height", "available": true}},
+{"id": "se09", "ask": {"sensor": "NDBC buoy 44013", "metric": "water temperature"}, "expect": {"net": "ndbc", "station": "44013", "kind": "water_temperature", "available": true}},
+{"id": "se10", "ask": {"sensor": "46026", "metric": "wind speed"}, "expect": {"net": "ndbc", "station": "46026", "kind": "wind_speed", "available": true}},
+{"id": "se11", "ask": {"sensor": "51201", "metric": "water temperature"}, "expect": {"net": "ndbc", "station": "51201", "kind": "water_temperature", "available": true}},
+{"id": "se12", "ask": {"sensor": "46026", "metric": "wave height"}, "expect": {"net": "ndbc", "station": "46026", "kind": "wave_height", "available": true}},
+{"id": "se13", "ask": {"sensor": "USGS 01646500", "metric": "discharge"}, "expect": {"net": "usgs", "station": "01646500", "kind": "discharge", "available": true}},
+{"id": "se14", "ask": {"sensor": "09380000", "metric": "gage height"}, "expect": {"net": "usgs", "station": "09380000", "kind": "gage_height", "available": true}},
+{"id": "se15", "ask": {"sensor": "14105700", "metric": "water temperature"}, "expect": {"net": "usgs", "station": "14105700", "kind": "water_temperature", "available": true}},
+{"id": "se16", "ask": {"sensor": "07010000", "metric": "streamflow"}, "expect": {"net": "usgs", "station": "07010000", "kind": "discharge", "available": true}},
+{"id": "se17", "ask": {"sensor": "01646500", "metric": "water temperature"}, "expect": {"net": "usgs", "station": "01646500", "kind": "water_temperature", "available": false}},
+{"id": "se18", "ask": {"sensor": "41001", "metric": "wave height"}, "expect": {"net": "ndbc", "station": "41001", "kind": "wave_height", "available": false}},
+{"id": "se19", "ask": {"sensor": "ZZZZ", "metric": "temperature"}, "expect": {"net": null, "station": null, "kind": null, "available": false}},
+{"id": "se20", "ask": {"sensor": "KJFK", "metric": "radiation"}, "expect": {"net": null, "station": null, "kind": null, "available": false}}
+]

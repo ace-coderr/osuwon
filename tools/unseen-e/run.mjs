@@ -1,11 +1,11 @@
-// Scores one of the second batch's miners against its twenty cases: node run.mjs <name> <base url> [out.json] [set]
+// Scores one of the second batch's miners against its cases: node run.mjs <name> <base url> [out.json] [set]
 // The cases and these checks were committed before the code they score was written. Each truth is read here, with its own code,
 // from the chain or the public record itself: for Ethereum, Base and Arbitrum through Nodies, which no miner here reads.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [name, base, out, set = name] = process.argv.slice(2);
 const cases = JSON.parse(readFileSync(new URL(`${set}.json`, import.meta.url), "utf8"));
-const PATHS = { gas: "/gas", balance: "/balance", supply: "/supply", hashprice: "/hashprice" };
+const PATHS = { gas: "/gas", balance: "/balance", supply: "/supply", hashprice: "/hashprice", weather: "/weather", sla: "/sla", sensor: "/sensor", tx: "/tx" };
 const UA = "research-client/1.0 github.com/ace-coderr/osuwon";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function request(url, init = {}) {
@@ -87,6 +87,116 @@ const checks = {
     near(wrong, "hashprice", b.hashprice_sats_per_ph_day, (reward * 144) / ((block.difficulty * 2 ** 32) / 600 / 1e15), 1e-6);
   },
 };
+
+const NCEI = "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&dataTypes=TMAX&units=metric&includeAttributes=1&includeStationLocation=1&format=json";
+const km = (a, b, c, d) => {
+  const r = Math.PI / 180;
+  return 12742 * Math.asin(Math.sqrt(Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2));
+};
+
+/** The window a period names, worked out here and not taken from the miner. Null for one that cannot be measured. */
+function windowOf(period, now = Date.now()) {
+  const day = 86_400_000, utc = (y, m) => Date.UTC(y, m, 1), today = new Date(now), y = today.getUTCFullYear();
+  const last = /^last (\d+) days$/.exec(period)?.[1];
+  if (last) return [now - last * day, now];
+  const months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  const named = /^(\w+) (\d{4})$/.exec(period);
+  if (named && months.includes(named[1].toLowerCase())) return [utc(+named[2], months.indexOf(named[1].toLowerCase())), Math.min(now, utc(+named[2], months.indexOf(named[1].toLowerCase()) + 1))];
+  const quarter = /^Q([1-4]) (\d{4})$/.exec(period);
+  if (quarter) return [utc(+quarter[2], (quarter[1] - 1) * 3), Math.min(now, utc(+quarter[2], quarter[1] * 3))];
+  if (/^\d{4}$/.test(period) && +period <= y) return [utc(+period, 0), Math.min(now, utc(+period + 1, 0))];
+  return null;
+}
+
+/** Percentage of the window outside the provider's posted incidents, or null when its list does not reach the window's start. */
+async function uptimeFrom(e, [from, to]) {
+  let oldest, spans;
+  if (e.provider === "github") {
+    const list = (await request("https://www.githubstatus.com/api/v2/incidents.json")).body.incidents;
+    oldest = Math.min(...list.map((i) => Date.parse(i.created_at)));
+    spans = list.filter((i) => ["major", "critical"].includes(i.impact) && (!e.name || (i.components ?? []).some((c) => c.name === e.name))).map((i) => [Date.parse(i.started_at ?? i.created_at), Date.parse(i.resolved_at ?? "") || Date.now()]);
+  } else if (e.provider === "google") {
+    const list = (await request("https://status.cloud.google.com/incidents.json")).body;
+    oldest = Math.min(...list.map((i) => Date.parse(i.begin)));
+    spans = list.filter((i) => ["SERVICE_OUTAGE", "SERVICE_DISRUPTION"].includes(i.status_impact) && i.affected_products.some((p) => p.title === e.name)).map((i) => [Date.parse(i.begin), Date.parse(i.end ?? "") || Date.now()]);
+  } else {
+    const list = (await request("https://slack-status.com/api/v2.0.0/history")).body;
+    oldest = Math.min(...list.map((i) => Date.parse(i.date_created)));
+    spans = list.filter((i) => ["incident", "outage"].includes(i.type)).map((i) => [Date.parse(i.date_created), Date.parse(i.date_updated)]);
+  }
+  if (oldest > from) return null;
+  let down = 0, end = from;
+  for (const [a, b] of spans.sort((x, y) => x[0] - y[0])) {
+    const start = Math.max(a, end), stop = Math.min(b, to);
+    if (stop > start) (down += stop - start), (end = stop);
+  }
+  return 100 * (1 - down / (to - from));
+}
+
+const NWS_FIELD = { temperature: "temperature", wind_speed: "windSpeed", pressure: "barometricPressure", humidity: "relativeHumidity", dew_point: "dewpoint" };
+const NDBC_COLUMN = { wave_height: "WVHT", water_temperature: "WTMP", wind_speed: "WSPD", pressure: "PRES", temperature: "ATMP" };
+const USGS_CODE = { discharge: "00060", gage_height: "00065", water_temperature: "00010" };
+
+/** The station's own reading at the time the miner says it was made. */
+async function readingAt(e, when) {
+  if (e.net === "nws") {
+    const list = (await request(`https://api.weather.gov/stations/${e.station}/observations?limit=200`)).body.features;
+    const v = list.find((f) => Date.parse(f.properties.timestamp) === when)?.properties[NWS_FIELD[e.kind]]?.value;
+    return v == null ? null : e.kind === "pressure" ? v / 100 : v;
+  }
+  if (e.net === "ndbc") {
+    const lines = String((await request(`https://www.ndbc.noaa.gov/data/realtime2/${e.station}.txt`)).body).split("\n");
+    const at = lines[0].replace("#", "").trim().split(/\s+/).indexOf(NDBC_COLUMN[e.kind]);
+    const row = lines.slice(2).map((l) => l.trim().split(/\s+/)).find((c) => Date.UTC(+c[0], c[1] - 1, +c[2], +c[3], +c[4]) === when);
+    return row && row[at] !== "MM" ? Number(row[at]) : null;
+  }
+  const series = (await request(`https://waterservices.usgs.gov/nwis/iv/?format=json&period=P7D&sites=${e.station}&parameterCd=${USGS_CODE[e.kind]}`)).body.value.timeSeries;
+  const found = series.flatMap((s) => s.values[0].value).find((v) => Date.parse(v.dateTime) === when);
+  return found ? Number(found.value) : null;
+}
+
+Object.assign(checks, {
+  async weather(e, q, b, wrong) {
+    if (e.recorded === false || (e.recorded === "any" && b.temp_max_c === null)) return void (b.temp_max_c === null || wrong.push(`a high (${b.temp_max_c}) where none is recorded`));
+    eq(wrong, "date", b.date, e.date);
+    if (!(typeof b.temp_max_c === "number" && typeof b.station_id === "string")) return void wrong.push(`temp_max_c ${b.temp_max_c} from station ${b.station_id}`);
+    const row = (await request(`${NCEI}&stations=${b.station_id}&startDate=${e.date}&endDate=${e.date}`)).body[0];
+    near(wrong, "temp_max_c", b.temp_max_c, Number(row?.TMAX), 0.001);
+    if (String(row?.TMAX_ATTRIBUTES).split(",")[2] === "E") wrong.push("the value is an ECA&D one, which may not be used");
+    const far = km(e.lat, e.lon, Number(row?.LATITUDE), Number(row?.LONGITUDE));
+    if (!(far <= 100)) wrong.push(`the station is ${Math.round(far)} km from the place`);
+    if (!(Math.abs(b.station_distance_km - far) <= 25)) wrong.push(`station_distance_km ${b.station_distance_km}, measured here ${far.toFixed(1)}`);
+    if (typeof b.answer !== "string" || !b.answer.includes("km")) wrong.push("the answer does not give the station's distance");
+  },
+  async sla(e, q, b, wrong) {
+    const span = e.provider && windowOf(q.period);
+    const want = span ? await uptimeFrom(e, span) : null;
+    if (want === null) return void (b.uptime_pct === null || wrong.push(`an uptime (${b.uptime_pct}) that cannot be known`));
+    near(wrong, "uptime_pct", b.uptime_pct, want, 0.0001);
+    eq(wrong, "sla_target_pct", b.sla_target_pct, e.target);
+    eq(wrong, "compliant", b.compliant, e.target === null ? null : b.uptime_pct >= e.target);
+    if (typeof b.answer !== "string" || !/own (status )?record/i.test(b.answer)) wrong.push("the answer does not say it is the provider's own record");
+  },
+  async sensor(e, q, b, wrong) {
+    if (!e.available) return void (b.value === null || wrong.push(`a value (${b.value}) where there is no current reading`));
+    if (!(typeof b.value === "number" && typeof b.unit === "string")) return void wrong.push(`value ${b.value} ${b.unit}`);
+    const when = Date.parse(b.observed_at);
+    if (!(Date.now() - when < 2 * 86_400_000)) wrong.push(`observed_at ${b.observed_at} is not current`);
+    const want = await readingAt(e, when);
+    if (want === null) return void wrong.push(`the station has no reading at ${b.observed_at}`);
+    if (!(Math.abs(b.value - want) <= Math.abs(want) * 0.002 + 0.05)) wrong.push(`value ${b.value}, the station gives ${want}`);
+  },
+  async tx(e, q, b, wrong) {
+    eq(wrong, "status", b.status, e.status);
+    if (e.status !== "confirmed" && e.status !== "reverted") return void (b.block_number === null || wrong.push(`a block (${b.block_number}) for a transaction with none`));
+    const [seen, receipt] = [await rpc(e.chain_id, "eth_getTransactionByHash", [q.tx_hash]), await rpc(e.chain_id, "eth_getTransactionReceipt", [q.tx_hash])];
+    eq(wrong, "block_number", b.block_number, Number(BigInt(receipt.blockNumber)));
+    if (e.block) eq(wrong, "block_number", b.block_number, e.block);
+    eq(wrong, "from", b.from?.toLowerCase(), seen.from.toLowerCase());
+    eq(wrong, "to", b.to?.toLowerCase() ?? null, seen.to?.toLowerCase() ?? null);
+    near(wrong, "value_eth", b.value_eth, Number(BigInt(seen.value)) / 1e18, 1e-9);
+  },
+});
 
 const results = [];
 for (const c of cases) {

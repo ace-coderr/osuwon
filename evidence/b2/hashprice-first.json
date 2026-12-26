@@ -1,0 +1,249 @@
+{
+ "name": "hashprice",
+ "set": "hashprice",
+ "at": "2026-12-26T13:59:50Z",
+ "passed": 0,
+ "of": 20,
+ "results": [
+  {
+   "id": "hp01",
+   "ask": {
+    "block_height": 0
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12206
+  },
+  {
+   "id": "hp02",
+   "ask": {
+    "block_height": 1
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12057
+  },
+  {
+   "id": "hp03",
+   "ask": {
+    "block_height": 100000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12055
+  },
+  {
+   "id": "hp04",
+   "ask": {
+    "block_height": 209999
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12052
+  },
+  {
+   "id": "hp05",
+   "ask": {
+    "block_height": 210000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12047
+  },
+  {
+   "id": "hp06",
+   "ask": {
+    "block_height": 420000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12026
+  },
+  {
+   "id": "hp07",
+   "ask": {
+    "block_height": 481824
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12026
+  },
+  {
+   "id": "hp08",
+   "ask": {
+    "block_height": 630000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 33556
+  },
+  {
+   "id": "hp09",
+   "ask": {
+    "block_height": 700000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 51829
+  },
+  {
+   "id": "hp10",
+   "ask": {
+    "block_height": 750000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 22542
+  },
+  {
+   "id": "hp11",
+   "ask": {
+    "block_height": 800000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12054
+  },
+  {
+   "id": "hp12",
+   "ask": {
+    "block_height": 839999
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12034
+  },
+  {
+   "id": "hp13",
+   "ask": {
+    "block_height": 840000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12069
+  },
+  {
+   "id": "hp14",
+   "ask": {
+    "block_height": 870000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12024
+  },
+  {
+   "id": "hp15",
+   "ask": {
+    "block_height": 880000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12288
+  },
+  {
+   "id": "hp16",
+   "ask": {
+    "block_height": 900000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12129
+  },
+  {
+   "id": "hp17",
+   "ask": {
+    "block_height": 950000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12118
+  },
+  {
+   "id": "hp18",
+   "ask": {
+    "block_height": 980000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12131
+  },
+  {
+   "id": "hp19",
+   "ask": {
+    "block_height": 5000000
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12065
+  },
+  {
+   "id": "hp20",
+   "ask": {
+    "block_height": 99999999
+   },
+   "pass": false,
+   "wrong": [
+    "check failed: fetch failed"
+   ],
+   "status": 0,
+   "ms": 12167
+  }
+ ]
+}

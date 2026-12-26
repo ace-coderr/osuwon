@@ -1,0 +1,189 @@
+{
+ "name": "gas",
+ "set": "gas",
+ "at": "2026-12-26T13:36:48Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "ga01",
+   "ask": {
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 9042
+  },
+  {
+   "id": "ga02",
+   "ask": {
+    "chain": "Ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 14676
+  },
+  {
+   "id": "ga03",
+   "ask": {
+    "chain": "ETH mainnet"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 6113
+  },
+  {
+   "id": "ga04",
+   "ask": {
+    "chain": "1"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 657
+  },
+  {
+   "id": "ga05",
+   "ask": {
+    "chain": "base"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3138
+  },
+  {
+   "id": "ga06",
+   "ask": {
+    "chain": "Base mainnet"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1450
+  },
+  {
+   "id": "ga07",
+   "ask": {
+    "chain": "arbitrum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5993
+  },
+  {
+   "id": "ga08",
+   "ask": {
+    "chain": "Arbitrum One"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1353
+  },
+  {
+   "id": "ga09",
+   "ask": {
+    "chain": "optimism"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1515
+  },
+  {
+   "id": "ga10",
+   "ask": {
+    "chain": "OP Mainnet"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1087
+  },
+  {
+   "id": "ga11",
+   "ask": {
+    "chain": "polygon"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 20983
+  },
+  {
+   "id": "ga12",
+   "ask": {
+    "chain": "matic"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 11541
+  },
+  {
+   "id": "ga13",
+   "ask": {
+    "chain": "bsc"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5297
+  },
+  {
+   "id": "ga14",
+   "ask": {
+    "chain": "BNB Smart Chain"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2078
+  },
+  {
+   "id": "ga15",
+   "ask": {
+    "chain": "avalanche"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7602
+  },
+  {
+   "id": "ga16",
+   "ask": {
+    "chain": "Avalanche C-Chain"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 6202
+  },
+  {
+   "id": "ga17",
+   "ask": {
+    "chain": "what is the gas price on base?"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5762
+  },
+  {
+   "id": "ga18",
+   "ask": {
+    "chain": "solana"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 312
+  },
+  {
+   "id": "ga19",
+   "ask": {
+    "chain": "bitcoin"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 287
+  },
+  {
+   "id": "ga20",
+   "ask": {
+    "chain": "zzznotachain"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 297
+  }
+ ]
+}

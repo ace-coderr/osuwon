@@ -13,6 +13,8 @@ export interface SafeFetchOptions {
   /** Asked after each piece: true stops the reading there, and the text so far is returned. */
   enough?: (piece: string, soFar: () => string) => boolean;
   headers?: Record<string, string>;
+  /** Sent as a POST, for a source that is asked that way (JSON-RPC). A POST is not cached at the edge. */
+  body?: string;
   /** Cache successful responses at the edge for this many seconds. */
   cacheTtl?: number;
   fetcher?: Fetcher;
@@ -53,7 +55,8 @@ export async function safeFetch(raw: string, options: SafeFetchOptions): Promise
   try {
     for (let hop = 0; hop < 4; hop++) {
       const init: Record<string, unknown> = { redirect: "manual", signal, headers: options.headers ?? {} };
-      if (options.cacheTtl) init.cf = { cacheTtlByStatus: { "200-299": options.cacheTtl, "300-599": 0 }, cacheEverything: true };
+      if (options.body !== undefined) Object.assign(init, { method: "POST", body: options.body });
+      else if (options.cacheTtl) init.cf = { cacheTtlByStatus: { "200-299": options.cacheTtl, "300-599": 0 }, cacheEverything: true };
       const response = await fetcher(url.toString(), init);
       const location = response.headers.get("location");
       if (response.status >= 300 && response.status < 400 && location) {

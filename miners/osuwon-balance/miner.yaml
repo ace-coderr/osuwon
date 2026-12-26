@@ -1,0 +1,183 @@
+version: '1'
+kind: miner
+slug: osuwon-balance
+protocol: generic
+name: Osuwon Balance (native or token balance of an address, by chain)
+description: >-
+  Gives the balance of an address or ENS name on a named chain, in the chain's own coin or in a token,
+  read at one stated block from two independent public RPC providers. A token symbol means one listed
+  contract per chain; any other token is given by its contract address. Says when the providers
+  disagree or one is down. No language model.
+base_url: https://osuwon-balance.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /balance
+    external_path: /balance
+    method: GET
+    description: "The balance an address holds on a chain, in whole units."
+    intents:
+      - WALLET_BALANCE_CHECK_GENERAL
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents:
+              - '*'
+            description: "A 0x address or a .eth name."
+          - name: chain
+            type: string
+            intents:
+              - '*'
+            description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+        optional:
+          - name: token
+            type: string
+            intents:
+              - '*'
+            description: "Token symbol or contract address; left out for the chain's own coin."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - WALLET_BALANCE_CHECK_GENERAL
+intent_mapping:
+  WALLET_BALANCE_CHECK_GENERAL:
+    endpoint: /balance
+    input:
+      address:
+        from: address
+        how: "The address or ENS name, exactly as given."
+      chain:
+        from: chain
+        how: "The blockchain named, e.g. ethereum or base."
+      token:
+        from: token
+        how: "The token named, only if one is named."
+    output:
+      address:
+        path: address
+      chain:
+        path: chain
+      balance:
+        path: balance
+      token_symbol:
+        path: token_symbol
+      as_of:
+        path: as_of
+input_schema:
+  type: object
+  required:
+    - address
+    - chain
+  properties:
+    address:
+      type: string
+      description: "A 0x address or a .eth name."
+    chain:
+      type: string
+      description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+    token:
+      type: string
+      description: "Token symbol or contract address; left out for the chain's own coin."
+output_schema:
+  type: object
+  required:
+    - answer
+    - balance
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    balance:
+      type:
+        - number
+        - 'null'
+      description: "Balance in whole units; null when it cannot be read."
+    address:
+      type:
+        - string
+        - 'null'
+    ens_name:
+      type:
+        - string
+        - 'null'
+    chain:
+      type:
+        - string
+        - 'null'
+    chain_id:
+      type:
+        - integer
+        - 'null'
+    balance_exact:
+      type:
+        - string
+        - 'null'
+      description: "The balance with every decimal, as text."
+    token_symbol:
+      type:
+        - string
+        - 'null'
+    token_contract:
+      type:
+        - string
+        - 'null'
+    token_note:
+      type:
+        - string
+        - 'null'
+    block_number:
+      type:
+        - integer
+        - 'null'
+    agree:
+      type:
+        - boolean
+        - 'null'
+    as_of:
+      type:
+        - string
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

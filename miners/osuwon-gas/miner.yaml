@@ -1,0 +1,153 @@
+version: '1'
+kind: miner
+slug: osuwon-gas
+protocol: generic
+name: Osuwon Gas (current gas price in gwei by chain, two providers)
+description: >-
+  Gives the current gas price of a chain in gwei, read from two independent public RPC providers at
+  once, and says when they disagree or one is down. Ethereum, Base, Arbitrum One, OP Mainnet, Polygon,
+  BNB Smart Chain and Avalanche C-Chain. Also the base fee, the block and the fee of a plain transfer
+  in the chain's own coin. No US dollar estimate. No language model.
+base_url: https://osuwon-gas.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 10
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 60 requests per minute
+    property: rate
+    value_num: 60
+    window_seconds: 60
+endpoints:
+  - path: /gas
+    external_path: /gas
+    method: GET
+    description: "The gas price of a chain now, in gwei."
+    intents:
+      - GAS_PRICE_GENERAL
+    params:
+      query:
+        required:
+          - name: chain
+            type: string
+            intents:
+              - '*'
+            description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - GAS_PRICE_GENERAL
+intent_mapping:
+  GAS_PRICE_GENERAL:
+    endpoint: /gas
+    input:
+      chain:
+        from: chain
+        how: "The blockchain named, e.g. ethereum or base."
+    output:
+      chain:
+        path: chain
+      gas_price_gwei:
+        path: gas_price_gwei
+      transfer_fee_usd:
+        path: transfer_fee_usd
+      as_of:
+        path: as_of
+input_schema:
+  type: object
+  required:
+    - chain
+  properties:
+    chain:
+      type: string
+      description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+output_schema:
+  type: object
+  required:
+    - answer
+    - gas_price_gwei
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    gas_price_gwei:
+      type:
+        - number
+        - 'null'
+      description: "Suggested gas price now, in gwei; null for a chain not read."
+    chain:
+      type:
+        - string
+        - 'null'
+    chain_id:
+      type:
+        - integer
+        - 'null'
+    base_fee_gwei:
+      type:
+        - number
+        - 'null'
+    block_number:
+      type:
+        - integer
+        - 'null'
+    transfer_fee_native:
+      type:
+        - number
+        - 'null'
+      description: "Fee of a 21,000-gas transfer in the chain's own coin."
+    native_symbol:
+      type:
+        - string
+        - 'null'
+    transfer_fee_usd:
+      type: 'null'
+      description: "Always null: no price feed is read."
+    providers:
+      type: array
+      items:
+        type: object
+    agree:
+      type:
+        - boolean
+        - 'null'
+      description: "Whether the two providers agree within 25%; null when only one answered."
+    as_of:
+      type:
+        - string
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

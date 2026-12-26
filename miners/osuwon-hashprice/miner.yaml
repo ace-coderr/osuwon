@@ -1,0 +1,156 @@
+version: '1'
+kind: miner
+slug: osuwon-hashprice
+protocol: generic
+name: Osuwon Hashprice (Bitcoin sats per PH per day at a block height)
+description: >-
+  Gives Bitcoin's hashprice at a block height in satoshis per PH/s per day, by one published formula:
+  that block's subsidy and fees, times 144, over the network's PH/s implied by its difficulty.
+  Difficulty and reward are read from mempool.space and Blockstream and compared. Also the figure
+  without fees. No US dollar price. No language model.
+base_url: https://osuwon-hashprice.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 3600
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /hashprice
+    external_path: /hashprice
+    method: GET
+    description: "The Bitcoin hashprice at a block height."
+    intents:
+      - MINING_HASHPRICE_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: block_height
+            type: integer
+            intents:
+              - '*'
+            description: "Bitcoin block height, from 0."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - MINING_HASHPRICE_VERIFY_GENERAL
+intent_mapping:
+  MINING_HASHPRICE_VERIFY_GENERAL:
+    endpoint: /hashprice
+    input:
+      block_height:
+        from: block_height
+        how: "The block height named."
+    output:
+      hashprice_sats_per_ph_day:
+        path: hashprice_sats_per_ph_day
+      block_height:
+        path: block_height
+      hashrate_eh_s:
+        path: hashrate_eh_s
+      hashprice_usd_per_ph_day:
+        path: hashprice_usd_per_ph_day
+input_schema:
+  type: object
+  required:
+    - block_height
+  properties:
+    block_height:
+      type: integer
+      description: "Bitcoin block height, from 0."
+output_schema:
+  type: object
+  required:
+    - answer
+    - hashprice_sats_per_ph_day
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    hashprice_sats_per_ph_day:
+      type:
+        - number
+        - 'null'
+      description: "Satoshis per PH/s per day at that block; null when the block is not mined."
+    block_height:
+      type:
+        - integer
+        - 'null'
+    hashrate_eh_s:
+      type:
+        - number
+        - 'null'
+      description: "Network hashrate implied by the difficulty, EH/s."
+    hashprice_usd_per_ph_day:
+      type: 'null'
+      description: "Always null: no price feed is read."
+    difficulty:
+      type:
+        - number
+        - 'null'
+    reward_sats:
+      type:
+        - integer
+        - 'null'
+    subsidy_sats:
+      type:
+        - integer
+        - 'null'
+    fees_sats:
+      type:
+        - integer
+        - 'null'
+    hashprice_sats_subsidy_only:
+      type:
+        - number
+        - 'null'
+    block_hash:
+      type:
+        - string
+        - 'null'
+    block_time:
+      type:
+        - string
+        - 'null'
+    agree:
+      type:
+        - boolean
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

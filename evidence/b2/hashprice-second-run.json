@@ -1,0 +1,189 @@
+{
+ "name": "hashprice",
+ "set": "hashprice",
+ "at": "2026-12-26T15:00:43Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "hp01",
+   "ask": {
+    "block_height": 0
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5029
+  },
+  {
+   "id": "hp02",
+   "ask": {
+    "block_height": 1
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4766
+  },
+  {
+   "id": "hp03",
+   "ask": {
+    "block_height": 100000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4714
+  },
+  {
+   "id": "hp04",
+   "ask": {
+    "block_height": 209999
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7928
+  },
+  {
+   "id": "hp05",
+   "ask": {
+    "block_height": 210000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3333
+  },
+  {
+   "id": "hp06",
+   "ask": {
+    "block_height": 420000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2824
+  },
+  {
+   "id": "hp07",
+   "ask": {
+    "block_height": 481824
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8788
+  },
+  {
+   "id": "hp08",
+   "ask": {
+    "block_height": 630000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4461
+  },
+  {
+   "id": "hp09",
+   "ask": {
+    "block_height": 700000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3167
+  },
+  {
+   "id": "hp10",
+   "ask": {
+    "block_height": 750000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3279
+  },
+  {
+   "id": "hp11",
+   "ask": {
+    "block_height": 800000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3374
+  },
+  {
+   "id": "hp12",
+   "ask": {
+    "block_height": 839999
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3431
+  },
+  {
+   "id": "hp13",
+   "ask": {
+    "block_height": 840000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3147
+  },
+  {
+   "id": "hp14",
+   "ask": {
+    "block_height": 870000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 6556
+  },
+  {
+   "id": "hp15",
+   "ask": {
+    "block_height": 880000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3122
+  },
+  {
+   "id": "hp16",
+   "ask": {
+    "block_height": 900000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8032
+  },
+  {
+   "id": "hp17",
+   "ask": {
+    "block_height": 950000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8813
+  },
+  {
+   "id": "hp18",
+   "ask": {
+    "block_height": 980000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3148
+  },
+  {
+   "id": "hp19",
+   "ask": {
+    "block_height": 5000000
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1515
+  },
+  {
+   "id": "hp20",
+   "ask": {
+    "block_height": 99999999
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 889
+  }
+ ]
+}

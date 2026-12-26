@@ -1,0 +1,155 @@
+version: '1'
+kind: miner
+slug: osuwon-supply
+protocol: generic
+name: Osuwon Supply (a token's total supply in whole tokens, read on chain)
+description: >-
+  Gives a token's total supply in whole tokens from its contract's totalSupply() and decimals(), at
+  one stated block, from two independent public RPC providers. A symbol means one listed contract per
+  chain, so same-name tokens are not mixed up; any other token is given by contract address and chain.
+  Reports the implementation behind a proxy. Not the circulating supply. No language model.
+base_url: https://osuwon-supply.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 30
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /supply
+    external_path: /supply
+    method: GET
+    description: "The total supply of a token, in whole tokens."
+    intents:
+      - TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: token
+            type: string
+            intents:
+              - '*'
+            description: "Token symbol or contract address, and its chain, e.g. USDC on Base. Ethereum when no chain is named."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL
+intent_mapping:
+  TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL:
+    endpoint: /supply
+    input:
+      token:
+        from: token
+        how: "The token and the chain, together, as written in the request."
+    output:
+      total_supply:
+        path: total_supply
+input_schema:
+  type: object
+  required:
+    - token
+  properties:
+    token:
+      type: string
+      description: "Token symbol or contract address, and its chain, e.g. USDC on Base. Ethereum when no chain is named."
+output_schema:
+  type: object
+  required:
+    - answer
+    - total_supply
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    total_supply:
+      type:
+        - number
+        - 'null'
+      description: "Total supply in whole tokens; null when it cannot be read."
+    total_supply_exact:
+      type:
+        - string
+        - 'null'
+    symbol:
+      type:
+        - string
+        - 'null'
+    name:
+      type:
+        - string
+        - 'null'
+    decimals:
+      type:
+        - integer
+        - 'null'
+    chain:
+      type:
+        - string
+        - 'null'
+    chain_id:
+      type:
+        - integer
+        - 'null'
+    contract:
+      type:
+        - string
+        - 'null'
+    contract_note:
+      type:
+        - string
+        - 'null'
+    proxy_implementation:
+      type:
+        - string
+        - 'null'
+      description: "The contract a proxy hands its calls to, or null."
+    block_number:
+      type:
+        - integer
+        - 'null'
+    agree:
+      type:
+        - boolean
+        - 'null'
+    as_of:
+      type:
+        - string
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

@@ -1,0 +1,217 @@
+{
+ "name": "balance",
+ "set": "balance",
+ "at": "2026-12-26T13:38:49Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "bb01",
+   "ask": {
+    "address": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 10115
+  },
+  {
+   "id": "bb02",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 724
+  },
+  {
+   "id": "bb03",
+   "ask": {
+    "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "chain": "Ethereum mainnet"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 629
+  },
+  {
+   "id": "bb04",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "base"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4118
+  },
+  {
+   "id": "bb05",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "arbitrum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1035
+  },
+  {
+   "id": "bb06",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "optimism"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 925
+  },
+  {
+   "id": "bb07",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "polygon"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1317
+  },
+  {
+   "id": "bb08",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "bsc"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 10440
+  },
+  {
+   "id": "bb09",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "avalanche"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1441
+  },
+  {
+   "id": "bb10",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum",
+    "token": "USDC"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4651
+  },
+  {
+   "id": "bb11",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "base",
+    "token": "usdc"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3716
+  },
+  {
+   "id": "bb12",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "arbitrum",
+    "token": "USDC"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 14250
+  },
+  {
+   "id": "bb13",
+   "ask": {
+    "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "chain": "ethereum",
+    "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5029
+  },
+  {
+   "id": "bb14",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum",
+    "token": "DAI"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8289
+  },
+  {
+   "id": "bb15",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "bsc",
+    "token": "USDT"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 9183
+  },
+  {
+   "id": "bb16",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum",
+    "token": ""
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7128
+  },
+  {
+   "id": "bb17",
+   "ask": {
+    "address": "ens.eth",
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5941
+  },
+  {
+   "id": "bb18",
+   "ask": {
+    "address": "no-such-name-osuwon-test.eth",
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 325
+  },
+  {
+   "id": "bb19",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "solana"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 897
+  },
+  {
+   "id": "bb20",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum",
+    "token": "NOTATOKEN"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 897
+  }
+ ]
+}

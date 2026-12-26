@@ -11,6 +11,10 @@ const get = (path, params) => ({ path: `${path}?${new URLSearchParams(params)}` 
 const post = (path, body) => ({ path, body });
 export const CHECKS = {
   almanac: get("/almanac", { location: "Oslo" }),
+  balance: get("/balance", { address: "0x00000000219ab540356cBB839Cbe05303d7705Fa", chain: "ethereum" }),
+  gas: get("/gas", { chain: "base" }),
+  hashprice: get("/hashprice", { block_height: "840000" }),
+  supply: get("/supply", { token: "USDC on Ethereum" }),
   cert: get("/cert", { host: "github.com" }),
   citation: get("/citation", { query: "graph neural networks for drug discovery" }),
   classify: post("/classify", { text: "I was charged twice for my subscription this month.", categories: "billing, technical, account issue" }),

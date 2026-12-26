@@ -97,7 +97,7 @@ const km = (a, b, c, d) => {
 /** The window a period names, worked out here and not taken from the miner. Null for one that cannot be measured. */
 function windowOf(period, now = Date.now()) {
   const day = 86_400_000, utc = (y, m) => Date.UTC(y, m, 1), today = new Date(now), y = today.getUTCFullYear();
-  const last = /^(?:(?:over )?the past |last )(\d+|thirty) days$/.exec(period)?.[1];
+  const last = /^(?:(?:over )?the past |last |past )(\d+|thirty) days$/.exec(period)?.[1];
   if (last) return [now - (last === "thirty" ? 30 : +last) * day, now];
   const range = /^(\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)$/.exec(period);
   if (range) return [Date.parse(range[1]), Math.min(now, Date.parse(range[2]) + day)];

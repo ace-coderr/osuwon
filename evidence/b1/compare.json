@@ -1,0 +1,213 @@
+{
+ "run_at": "2026-12-26T11:51:55.199Z",
+ "weather": [
+  {
+   "city": "New York",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 6.5,
+    "nws": 8.3
+   },
+   "low_c": {
+    "ours": -0.2,
+    "nws": 3.9
+   },
+   "wind_kmh": {
+    "ours": 19.8,
+    "nws": 20.9
+   }
+  },
+  {
+   "city": "Chicago",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 3.9,
+    "nws": 6.7
+   },
+   "low_c": {
+    "ours": 1,
+    "nws": 2.8
+   },
+   "wind_kmh": {
+    "ours": 17.6,
+    "nws": 24.1
+   }
+  },
+  {
+   "city": "Houston",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 20.8,
+    "nws": 21.1
+   },
+   "low_c": {
+    "ours": 8.5,
+    "nws": 11.1
+   },
+   "wind_kmh": {
+    "ours": 20.9,
+    "nws": 16.1
+   }
+  },
+  {
+   "city": "Miami",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 23.1,
+    "nws": 23.9
+   },
+   "low_c": {
+    "ours": 18.8,
+    "nws": 18.9
+   },
+   "wind_kmh": {
+    "ours": 36.7,
+    "nws": 29
+   }
+  },
+  {
+   "city": "Denver",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 5,
+    "nws": 7.2
+   },
+   "low_c": {
+    "ours": -4.8,
+    "nws": -3.3
+   },
+   "wind_kmh": {
+    "ours": 17.6,
+    "nws": 16.1
+   }
+  },
+  {
+   "city": "Seattle",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 8.5,
+    "nws": 7.8
+   },
+   "low_c": {
+    "ours": 4.9,
+    "nws": 5
+   },
+   "wind_kmh": {
+    "ours": 34.9,
+    "nws": 22.5
+   }
+  },
+  {
+   "city": "Phoenix",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 20.3,
+    "nws": 20
+   },
+   "low_c": {
+    "ours": 3.2,
+    "nws": 3.3
+   },
+   "wind_kmh": {
+    "ours": 8.3,
+    "nws": 8
+   }
+  },
+  {
+   "city": "Boston",
+   "window": "the next 24 hours, 2026-12-26 11:00 to 2026-12-27 11:00 UTC",
+   "nws_hours": 24,
+   "high_c": {
+    "ours": 6.3,
+    "nws": 6.7
+   },
+   "low_c": {
+    "ours": -0.1,
+    "nws": 0.6
+   },
+   "wind_kmh": {
+    "ours": 21.2,
+    "nws": 16.1
+   }
+  }
+ ],
+ "unemployment": [
+  {
+   "country": "Germany",
+   "year": 2024,
+   "ours": 3.4,
+   "eurostat": 3.5
+  },
+  {
+   "country": "France",
+   "year": 2024,
+   "ours": 7.4,
+   "eurostat": 7.4
+  },
+  {
+   "country": "Spain",
+   "year": 2024,
+   "ours": 11.4,
+   "eurostat": 11.4
+  },
+  {
+   "country": "Italy",
+   "year": 2024,
+   "ours": 6.5,
+   "eurostat": 6.5
+  },
+  {
+   "country": "Netherlands",
+   "year": 2024,
+   "ours": 3.7,
+   "eurostat": 3.7
+  },
+  {
+   "country": "Poland",
+   "year": 2024,
+   "ours": 2.807,
+   "eurostat": 2.9
+  },
+  {
+   "country": "Sweden",
+   "year": 2024,
+   "ours": 8.4,
+   "eurostat": 8.4
+  },
+  {
+   "country": "Greece",
+   "year": 2024,
+   "ours": 10.02,
+   "eurostat": 10.1
+  }
+ ],
+ "differences": {
+  "high_c": {
+   "cases": 8,
+   "median": 0.7,
+   "largest": 2.8
+  },
+  "low_c": {
+   "cases": 8,
+   "median": 1.1,
+   "largest": 4.1
+  },
+  "wind_kmh": {
+   "cases": 8,
+   "median": 4.9,
+   "largest": 12.4
+  },
+  "unemployment_points": {
+   "cases": 8,
+   "median": 0,
+   "largest": 0.1
+  }
+ }
+}

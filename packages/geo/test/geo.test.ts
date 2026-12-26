@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { placeFromText, windowHours } from "../src/ask.ts";
 import { inWindow, keepSeconds, rainIn } from "../src/met.ts";
-import { countryMeant } from "../src/place.ts";
+import { countryMeant, findPlace } from "../src/place.ts";
 
 test("the place is read out of a whole question, and everyday names are known", () => {
   assert.equal(placeFromText("Is there a hurricane risk in New Orleans this week?"), "New Orleans");
@@ -51,4 +51,15 @@ test("a country's name means the country, unless a city inside it shares the nam
   assert.equal(countryMeant("Brazil", [f("Brazil", "country", "country", "BR"), f("Brazil", "city", "city", "US")]), true);
   assert.equal(countryMeant("Singapore", [f("Singapore", "country", "country", "SG"), f("Singapore", "city", "city", "SG")]), false);
   assert.equal(countryMeant("Brazil, Indiana", [f("Brazil", "city", "city", "US")]), false);
+});
+
+test("a place search that fails for one address is asked again at another", async () => {
+  const asked: string[] = [];
+  const town = { geometry: { coordinates: [3.4, 6.5] }, properties: { name: "Retryville", type: "city", osm_value: "city", countrycode: "NG", country: "Nigeria" } };
+  const found = await findPlace("Retryville", "test", async (url) => {
+    asked.push(url);
+    return url.includes("q=Retryville") ? new Response("down", { status: 521 }) : Response.json({ features: [town] });
+  });
+  assert.equal(found.places[0]?.name, "Retryville");
+  assert.equal(new Set(asked).size, 2);
 });

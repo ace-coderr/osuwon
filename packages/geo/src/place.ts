@@ -93,10 +93,11 @@ const places = new Map<string, Found>();
 export const PHOTON_SOURCE = { name: "Photon place search over OpenStreetMap data", url: "https://photon.komoot.io/", licence: "ODbL 1.0, © OpenStreetMap contributors" };
 
 async function search(asked: string, lang: "en" | "default", agent: string, fetcher?: Fetcher): Promise<any[]> {
-  // The free search now and then answers 5xx once and then answers.
-  const get = () => safeFetch(`${GEOCODER}?q=${encodeURIComponent(asked)}&limit=15&lang=${lang}`, { allow: ["photon.komoot.io"], timeoutMs: 6_000, maxBytes: 200_000, cacheTtl: 86_400, headers: { "user-agent": agent, accept: "application/json" }, fetcher });
-  let res = await get().catch(() => null);
-  if (!res || res.status >= 500) res = await get();
+  // The free search now and then answers 5xx. From a Worker the failure can stay with one spelling for a while (seen for
+  // q=Seattle, while q=seattle answered), so the second try changes the case, which the search itself ignores.
+  const get = (q: string) => safeFetch(`${GEOCODER}?q=${encodeURIComponent(q)}&limit=15&lang=${lang}`, { allow: ["photon.komoot.io"], timeoutMs: 6_000, maxBytes: 200_000, cacheTtl: 86_400, headers: { "user-agent": agent, accept: "application/json" }, fetcher });
+  let res = await get(asked).catch(() => null);
+  if (!res || res.status >= 500) res = await get(asked === asked.toLowerCase() ? asked.toUpperCase() : asked.toLowerCase());
   if (res.status === 429 || res.status === 403) throw unavailable("photon.komoot.io is refusing requests just now; try again later");
   if (res.status !== 200) throw upstreamError(`photon.komoot.io answered ${res.status}`);
   let body: any;

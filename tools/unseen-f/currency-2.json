@@ -1,0 +1,14 @@
+[
+ {"id":"cn01","params":{"from_currency":"UK pounds","to_currency":"Aussie dollars","amount":"100"},"codes":["GBP","AUD"],"amount":100},
+ {"id":"cn02","params":{"from_currency":"canadian","to_currency":"USD","amount":"100"},"codes":["CAD","USD"],"amount":100},
+ {"id":"cn03","params":{"from_currency":"Haitian gourdes","to_currency":"Dominican pesos","amount":"100"},"codes":["HTG","DOP"],"amount":100},
+ {"id":"cn04","params":{"from_currency":"CFA","to_currency":"euros","amount":"10000"},"codes":["XOF","EUR"],"amount":10000},
+ {"id":"cn05","params":{"from_currency":"Zimbabwe","to_currency":"USD","amount":"100"},"codes":["ZWG","USD"],"amount":100},
+ {"id":"cn06","params":{"from_currency":"dollars","to_currency":"naira","amount":"2.5k"},"codes":["USD","NGN"],"amount":2500},
+ {"id":"cn07","params":{"from_currency":"Mauritius","to_currency":"Seychelles rupee","amount":"100"},"codes":["MUR","SCR"],"amount":100},
+ {"id":"cn08","params":{"from_currency":"Bermudan dollar","to_currency":"USD","amount":"100"},"codes":null,"amount":100},
+ {"id":"cn09","params":{"from_currency":"peso","to_currency":"USD","amount":"100"},"codes":null,"amount":100},
+ {"id":"cn10","params":{"from_currency":"USD","to_currency":"BGN","amount":"100"},"codes":null,"amount":100},
+ {"id":"cn11","params":{"from_currency":"gold","to_currency":"USD","amount":"1"},"codes":null,"amount":1},
+ {"id":"cn12","params":{"from_currency":"yen","to_currency":"cedis","amount":"1,000,000"},"codes":["JPY","GHS"],"amount":1000000}
+]

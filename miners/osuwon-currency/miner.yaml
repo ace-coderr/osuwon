@@ -1,0 +1,187 @@
+version: '1'
+kind: miner
+slug: osuwon-currency
+protocol: generic
+name: Osuwon Currency (convert an amount between any two currencies at central banks' dated rates)
+description: >-
+  Converts an amount from one currency to another at a central bank's published rate, with the rate
+  and its date: the European Central Bank's euro reference rates, checked against Narodowy Bank
+  Polski's, and for about 110 further currencies, the naira, cedi and shilling among them, NBP's own
+  tables. Takes codes, names, symbols and countries, and past dates. Reference rates, not dealing
+  rates: no fee or margin. No crypto. No language model.
+base_url: https://osuwon-currency.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /currency
+    external_path: /currency
+    method: GET
+    description: "An amount converted at a central bank's rate, with its date."
+    intents:
+      - CURRENCY_EXCHANGE_CONVERT
+    params:
+      query:
+        required:
+          - name: from_currency
+            type: string
+            intents:
+              - '*'
+            description: "Currency to convert from: a code such as USD, or a name."
+          - name: to_currency
+            type: string
+            intents:
+              - '*'
+            description: "Currency to convert into: a code such as EUR, or a name."
+        optional:
+          - name: amount
+            type: number
+            intents:
+              - '*'
+            description: "Amount in the source currency; 1 when left out."
+          - name: date
+            type: string
+            intents:
+              - '*'
+            description: "A past day, YYYY-MM-DD; the latest rate when left out."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - CURRENCY_EXCHANGE_CONVERT
+intent_mapping:
+  CURRENCY_EXCHANGE_CONVERT:
+    endpoint: /currency
+    input:
+      from_currency:
+        from: from_currency
+        how: "The currency converted from, as an ISO 4217 code when known."
+      to_currency:
+        from: to_currency
+        how: "The currency converted into, as an ISO 4217 code when known."
+      amount:
+        from: amount
+        how: "The amount to convert."
+      date:
+        from: date
+        how: "A past date, only if the request names one."
+    output:
+      converted_amount:
+        path: converted_amount
+      from_currency:
+        path: from_currency
+      to_currency:
+        path: to_currency
+      rate:
+        path: rate
+      rate_date:
+        path: rate_date
+input_schema:
+  type: object
+  required:
+    - from_currency
+    - to_currency
+  properties:
+    from_currency:
+      type: string
+      description: "Currency to convert from: a code such as USD, or a name."
+    to_currency:
+      type: string
+      description: "Currency to convert into: a code such as EUR, or a name."
+    amount:
+      type: number
+      description: "Amount in the source currency; 1 when left out."
+    date:
+      type: string
+      description: "A past day, YYYY-MM-DD; the latest rate when left out."
+output_schema:
+  type: object
+  required:
+    - answer
+    - converted_amount
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    converted_amount:
+      type:
+        - number
+        - 'null'
+      description: "The amount in the target currency; null when it cannot be given."
+    amount:
+      type:
+        - number
+        - 'null'
+    from_currency:
+      type:
+        - string
+        - 'null'
+    to_currency:
+      type:
+        - string
+        - 'null'
+    rate:
+      type:
+        - number
+        - 'null'
+      description: "Units of the target currency for one of the source."
+    rate_date:
+      type:
+        - string
+        - 'null'
+    rate_source:
+      type:
+        - string
+        - 'null'
+    check_converted_amount:
+      type:
+        - number
+        - 'null'
+    check_difference_pct:
+      type:
+        - number
+        - 'null'
+    data_retrieved_at:
+      type:
+        - string
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

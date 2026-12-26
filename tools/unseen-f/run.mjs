@@ -161,7 +161,16 @@ const url = base ?? `https://osuwon-${miner}.ace-won.workers.dev`;
 const results = [];
 for (const c of cases) {
   const { status, body } = await getJson(`${url}${PATHS[miner]}?${new URLSearchParams(c.params)}`);
-  const why = status !== 200 || !body?.answer ? `status ${status}` : await CHECKS[miner](c, body);
+  // A source the check itself cannot reach (this computer's name lookups fail at times) is tried again, not judged wrong.
+  let why = status !== 200 || !body?.answer ? `status ${status}` : undefined;
+  for (let attempt = 1; why === undefined; attempt++) {
+    try {
+      why = await CHECKS[miner](c, body);
+    } catch {
+      if (attempt === 5) why = "the check could not reach its source";
+      else await new Promise((s) => setTimeout(s, 5000 * attempt));
+    }
+  }
   results.push({ id: c.id, status, pass: why === null, ...(why ? { why } : {}) });
   console.log(c.id, why ?? "pass");
   await new Promise((s) => setTimeout(s, miner === "gridprice" ? 7000 : 1600));

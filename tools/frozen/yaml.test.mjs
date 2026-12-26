@@ -39,6 +39,7 @@ const NOT_REGISTERED_YET = {
 };
 // Not handed over yet: these hashes follow the files until they are.
 const BEING_BUILT = {
+  "osuwon-currency": "8bcbe908fc2ba12486563f03d75a23c9c5e4b89491deb01cab32101eab5a4052",
   "osuwon-travel": "a8818ca44e9de3c3208275f6d83521ffe7d41aa21045a50f9737495ae48c6e4f",
   "osuwon-gridprice": "209aed160f68f9d70e5bcf26e042047c1df76593f4b93d337d2bff1ce452cb0c",
   "osuwon-reserve": "b8d75f37cd46317006c31f2bd3f735de98630ce7d695a7ae2f592ca52a78e62a",

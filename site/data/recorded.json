@@ -6954,5 +6954,1466 @@
     "sha256": "a1c3000b188c8ef6240dfd4d86fe36bc5f6e5bba18540eba77f9546ad9210e59"
    }
   }
+ ],
+ "filings": [
+  {
+   "path": "/filings",
+   "params": {
+    "entity": "Apple",
+    "period": "last 12 months"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Apple Inc. has 104 US SEC filings dated from 2025-12-26 to 2026-12-26, among them 3 of Form 3, 62 of Form 4, 16 of Form 144; the newest is 4 (insider trade) filed 2026-12-23, for 2026-12-22. This counts every form type, including insiders' Forms 3, 4 and 5, and covers US filings only.",
+    "entity": "Apple Inc.",
+    "filing_count": 104,
+    "filings": [
+     "4 (insider trade) filed 2026-12-23, for 2026-12-22",
+     "144 (notice of proposed sale) filed 2026-12-22",
+     "4 (insider trade) filed 2026-12-17, for 2026-12-15",
+     "4 (insider trade) filed 2026-12-17, for 2026-12-15",
+     "4 (insider trade) filed 2026-12-10, for 2026-12-08",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-11-30, for 2026-11-25",
+     "144 (notice of proposed sale) filed 2026-11-27",
+     "4 (insider trade) filed 2026-11-25, for 2026-11-24",
+     "144 (notice of proposed sale) filed 2026-11-25",
+     "4 (insider trade) filed 2026-11-19, for 2026-11-17",
+     "4 (insider trade) filed 2026-11-18, for 2026-11-16",
+     "144 (notice of proposed sale) filed 2026-11-16",
+     "4 (insider trade) filed 2026-11-12, for 2026-11-10",
+     "25-NSE filed 2026-11-09",
+     "8-K (current report) filed 2026-11-09, for 2026-11-05",
+     "424B2 (prospectus) filed 2026-11-06",
+     "FWP filed 2026-11-06",
+     "4 (insider trade) filed 2026-11-05, for 2026-11-03",
+     "424B2 (prospectus) filed 2026-11-05",
+     "10-K (annual report) filed 2026-11-03, for 2026-09-26",
+     "8-K (current report) filed 2026-11-02",
+     "4 (insider trade) filed 2026-10-29, for 2026-10-27",
+     "4 (insider trade) filed 2026-10-22, for 2026-10-20",
+     "4 (insider trade) filed 2026-10-19, for 2026-10-15",
+     "4 (insider trade) filed 2026-10-19, for 2026-10-15",
+     "144 (notice of proposed sale) filed 2026-10-16",
+     "4 (insider trade) filed 2026-10-15, for 2026-10-13",
+     "4 (insider trade) filed 2026-10-08, for 2026-10-06",
+     "4 (insider trade) filed 2026-10-05, for 2026-10-01",
+     "4 (insider trade) filed 2026-10-05, for 2026-10-01",
+     "4 (insider trade) filed 2026-10-05, for 2026-10-01",
+     "4 (insider trade) filed 2026-10-05, for 2026-10-01",
+     "144 (notice of proposed sale) filed 2026-10-02",
+     "144 (notice of proposed sale) filed 2026-10-02",
+     "144 (notice of proposed sale) filed 2026-10-02",
+     "4 (insider trade) filed 2026-10-01, for 2026-09-29",
+     "4 (insider trade) filed 2026-09-29, for 2026-09-27",
+     "4 (insider trade) filed 2026-09-29, for 2026-09-27",
+     "4 (insider trade) filed 2026-09-29, for 2026-09-27"
+    ],
+    "urls": [
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000195004726012600/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126048649/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126048647/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126047716/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126046868/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126046128/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000195004726011560/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126045775/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000195004726011519/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126044952/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126044773/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000192109426001188/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126043484/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000135445726001062/xslF25X02/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126042505/ny20084621x2_424b2.htm",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126042173/ny20084621x3_fwp.htm",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126042149/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126042046/ny20084621x1_424b2.htm",
+     "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+     "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126041201/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126040540/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126040127/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126040126/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000195004726010286/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126039785/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126039158/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038674/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038672/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038669/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038667/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000195824426000636/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000195917326007235/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000196922326001055/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038307/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038028/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038027/xslF345X06/form4.xml",
+     "https://www.sec.gov/Archives/edgar/data/320193/000114036126038026/xslF345X06/form4.xml"
+    ],
+    "cik": 320193,
+    "period_from": "2025-12-26",
+    "period_to": "2026-12-26",
+    "forms": {
+     "3": 3,
+     "4": 62,
+     "144": 16,
+     "8-K": 8,
+     "10-Q": 3,
+     "424B2": 2,
+     "25-NSE": 1,
+     "FWP": 1
+    },
+    "miner": "osuwon-filings",
+    "version": "1.0.0",
+    "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+    "inputs": {
+     "entity": "Apple",
+     "period": "last 12 months"
+    },
+    "sources": [
+     {
+      "name": "SEC EDGAR, company submissions",
+      "licence": "US government data, free to access and reuse",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json"
+     }
+    ],
+    "method": "Finds the company in SEC's list, reads its EDGAR submission record and counts the filings dated in the period. No language model.",
+    "limits": [
+     "US filings only: what companies have filed with the US Securities and Exchange Commission (EDGAR). Filings made to other countries' regulators are not covered.",
+     "The count is every submission EDGAR lists under the company with a filing date in the period: all form types, amendments included, and the Forms 3, 4, 5 and 144 that insiders file about the company.",
+     "Companies are found by the name or ticker of SEC's list of listed companies. A product, a private company or a fund without a ticker is not found.",
+     "Only the registrant SEC lists today is counted. A company that reorganised can have its earlier filings under an older registrant number."
+    ],
+    "generated_at": "2026-12-26T16:59:21.389Z",
+    "sha256": "7a982f88eadd7dc55df6df69cf815095c029616b16b5f21a10d30a17b58d97f2"
+   }
+  },
+  {
+   "path": "/filings",
+   "params": {
+    "entity": "Boeing",
+    "period": "last 12 months"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "BOEING CO has 112 US SEC filings dated from 2025-12-26 to 2026-12-26, among them 2 of Form 3, 80 of Form 4, 5 of Form 144; the newest is 3 (new insider) filed 2026-12-08, for 2026-12-01. This counts every form type, including insiders' Forms 3, 4 and 5, and covers US filings only.",
+    "entity": "BOEING CO",
+    "filing_count": 112,
+    "filings": [
+     "3 (new insider) filed 2026-12-08, for 2026-12-01",
+     "SCHEDULE 13D filed 2026-12-08",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-12-03, for 2026-12-01",
+     "4 (insider trade) filed 2026-11-18, for 2026-11-17",
+     "SCHEDULE 13G/A (large holding, amended) filed 2026-11-13",
+     "4 (insider trade) filed 2026-11-12, for 2026-11-09",
+     "144 (notice of proposed sale) filed 2026-11-09",
+     "4 (insider trade) filed 2026-11-03, for 2026-10-30",
+     "4 (insider trade) filed 2026-11-03, for 2026-10-30",
+     "10-Q (quarterly report) filed 2026-10-27, for 2026-09-30",
+     "8-K (current report) filed 2026-10-27",
+     "4 (insider trade) filed 2026-09-01, for 2026-08-28",
+     "8-K (current report) filed 2026-08-28, for 2026-08-24",
+     "8-K (current report) filed 2026-08-21, for 2026-08-19",
+     "4 (insider trade) filed 2026-08-19, for 2026-08-17",
+     "4 (insider trade) filed 2026-08-18, for 2026-08-14",
+     "4 (insider trade) filed 2026-08-12, for 2026-08-10",
+     "10-Q (quarterly report) filed 2026-07-28, for 2026-06-30",
+     "8-K (current report) filed 2026-07-28",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "4 (insider trade) filed 2026-07-06, for 2026-07-01",
+     "3 (new insider) filed 2026-06-26, for 2026-06-23",
+     "11-K filed 2026-06-16, for 2025-12-31"
+    ],
+    "urls": [
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009530/xslF345X06/doc3.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000119312526491269/xslSCHEDULE_13D_X02/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009443/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009442/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009441/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009440/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009439/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009438/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009437/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009436/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009435/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826009059/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000142284926000200/xslSCHEDULE_13G_X02/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826008886/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000195779926000197/xsl144X01/primary_doc.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826008642/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826008641/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/ba-20261027.htm",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826007500/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026059427/ba-20260824.htm",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026058481/ba-20260819.htm",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826007209/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826007192/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826007098/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026050038/ba-20260630.htm",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026049929/ba-20260728.htm",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006514/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006513/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006512/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006511/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006510/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006509/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006508/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006507/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006506/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006505/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006504/xslF345X06/doc4.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000122520826006200/xslF345X06/doc3.xml",
+     "https://www.sec.gov/Archives/edgar/data/12927/000162828026043510/ba-20260616.htm"
+    ],
+    "cik": 12927,
+    "period_from": "2025-12-26",
+    "period_to": "2026-12-26",
+    "forms": {
+     "3": 2,
+     "4": 80,
+     "144": 5,
+     "8-K": 7,
+     "SCHEDULE 13G/A": 4,
+     "10-Q": 3,
+     "DEFA14A": 3,
+     "SCHEDULE 13G": 2
+    },
+    "miner": "osuwon-filings",
+    "version": "1.0.0",
+    "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+    "inputs": {
+     "entity": "Boeing",
+     "period": "last 12 months"
+    },
+    "sources": [
+     {
+      "name": "SEC EDGAR, company submissions",
+      "licence": "US government data, free to access and reuse",
+      "url": "https://data.sec.gov/submissions/CIK0000012927.json"
+     }
+    ],
+    "method": "Finds the company in SEC's list, reads its EDGAR submission record and counts the filings dated in the period. No language model.",
+    "limits": [
+     "US filings only: what companies have filed with the US Securities and Exchange Commission (EDGAR). Filings made to other countries' regulators are not covered.",
+     "The count is every submission EDGAR lists under the company with a filing date in the period: all form types, amendments included, and the Forms 3, 4, 5 and 144 that insiders file about the company.",
+     "Companies are found by the name or ticker of SEC's list of listed companies. A product, a private company or a fund without a ticker is not found.",
+     "Only the registrant SEC lists today is counted. A company that reorganised can have its earlier filings under an older registrant number."
+    ],
+    "generated_at": "2026-12-26T16:59:21.830Z",
+    "sha256": "ef9425d94bb27764e898f447ed96021900bf1e64939c028ee4e5e632f8297d1e"
+   }
+  }
+ ],
+ "gas": [
+  {
+   "path": "/gas",
+   "params": {
+    "chain": "base"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The gas price on Base is 0.006 gwei (block 75569929, read 2026-12-26T16:59:21Z). PublicNode and Pocket Network agree.",
+    "chain": "Base",
+    "chain_id": 8453,
+    "gas_price_gwei": 0.006,
+    "base_fee_gwei": 0.005,
+    "block_number": 75569929,
+    "transfer_fee_native": 1.26e-7,
+    "transfer_fee_usd": null,
+    "native_symbol": "ETH",
+    "providers": [
+     {
+      "name": "PublicNode",
+      "gas_price_gwei": 0.006
+     },
+     {
+      "name": "Pocket Network",
+      "gas_price_gwei": 0.006
+     }
+    ],
+    "agree": true,
+    "as_of": "2026-12-26T16:59:21Z",
+    "miner": "osuwon-gas",
+    "version": "1.0.0",
+    "intent": "GAS_PRICE_GENERAL",
+    "inputs": {
+     "chain": "base"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Base",
+      "url": "https://base-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:21Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Base",
+      "url": "https://base.api.pocket.network",
+      "date": "2026-12-26T16:59:21Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads eth_gasPrice and the latest block's base fee from two independent public providers. No language model.",
+    "limits": [
+     "The gas price is what the node suggests for a transaction now (eth_gasPrice): the last block's base fee and a tip. A wallet may choose a higher tip to be included sooner.",
+     "It changes with every block; the figure belongs to the block and time given.",
+     "On Base, OP Mainnet and Arbitrum a transaction also pays for posting its data to Ethereum, which this price does not include.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:21.415Z",
+    "sha256": "fcadba6f4b72d62952de5375a86e23ed9db81b77ef140a1750c4342fa8b2c76a"
+   }
+  },
+  {
+   "path": "/gas",
+   "params": {
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The gas price on Ethereum is 0.075623372 gwei (block 26715865, read 2026-12-26T16:59:22Z). PublicNode and Pocket Network agree.",
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "gas_price_gwei": 0.075623372,
+    "base_fee_gwei": 0.075616806,
+    "block_number": 26715865,
+    "transfer_fee_native": 0.00000158809081,
+    "transfer_fee_usd": null,
+    "native_symbol": "ETH",
+    "providers": [
+     {
+      "name": "PublicNode",
+      "gas_price_gwei": 0.075623372
+     },
+     {
+      "name": "Pocket Network",
+      "gas_price_gwei": 0.075623372
+     }
+    ],
+    "agree": true,
+    "as_of": "2026-12-26T16:59:22Z",
+    "miner": "osuwon-gas",
+    "version": "1.0.0",
+    "intent": "GAS_PRICE_GENERAL",
+    "inputs": {
+     "chain": "ethereum"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads eth_gasPrice and the latest block's base fee from two independent public providers. No language model.",
+    "limits": [
+     "The gas price is what the node suggests for a transaction now (eth_gasPrice): the last block's base fee and a tip. A wallet may choose a higher tip to be included sooner.",
+     "It changes with every block; the figure belongs to the block and time given.",
+     "On Base, OP Mainnet and Arbitrum a transaction also pays for posting its data to Ethereum, which this price does not include.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:22.002Z",
+    "sha256": "6bd7ff7afc9f2f98b411b1d87df5446b12dd36db8786f7caa711e36e780548b4"
+   }
+  },
+  {
+   "path": "/gas",
+   "params": {
+    "chain": "polygon"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The gas price on Polygon is 280 gwei (block 99732553, read 2026-12-26T16:59:22Z). PublicNode and Pocket Network agree.",
+    "chain": "Polygon",
+    "chain_id": 137,
+    "gas_price_gwei": 280,
+    "base_fee_gwei": 250,
+    "block_number": 99732553,
+    "transfer_fee_native": 0.00588,
+    "transfer_fee_usd": null,
+    "native_symbol": "POL",
+    "providers": [
+     {
+      "name": "PublicNode",
+      "gas_price_gwei": 280
+     },
+     {
+      "name": "Pocket Network",
+      "gas_price_gwei": 280
+     }
+    ],
+    "agree": true,
+    "as_of": "2026-12-26T16:59:22Z",
+    "miner": "osuwon-gas",
+    "version": "1.0.0",
+    "intent": "GAS_PRICE_GENERAL",
+    "inputs": {
+     "chain": "polygon"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Polygon",
+      "url": "https://polygon-bor-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Polygon",
+      "url": "https://poly.api.pocket.network",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads eth_gasPrice and the latest block's base fee from two independent public providers. No language model.",
+    "limits": [
+     "The gas price is what the node suggests for a transaction now (eth_gasPrice): the last block's base fee and a tip. A wallet may choose a higher tip to be included sooner.",
+     "It changes with every block; the figure belongs to the block and time given.",
+     "On Base, OP Mainnet and Arbitrum a transaction also pays for posting its data to Ethereum, which this price does not include.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:22.321Z",
+    "sha256": "876a84a93adcc53b779ea783341b73b3d3925509341d3026d49d871b2d48b7d1"
+   }
+  },
+  {
+   "path": "/gas",
+   "params": {
+    "chain": "solana"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No gas price is given for \"solana\": the chains read here are Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain.",
+    "chain": "solana",
+    "chain_id": null,
+    "gas_price_gwei": null,
+    "transfer_fee_usd": null,
+    "as_of": null,
+    "agree": null,
+    "miner": "osuwon-gas",
+    "version": "1.0.0",
+    "intent": "GAS_PRICE_GENERAL",
+    "inputs": {
+     "chain": "solana"
+    },
+    "sources": [],
+    "method": "Reads eth_gasPrice and the latest block's base fee from two independent public providers. No language model.",
+    "limits": [
+     "The gas price is what the node suggests for a transaction now (eth_gasPrice): the last block's base fee and a tip. A wallet may choose a higher tip to be included sooner.",
+     "It changes with every block; the figure belongs to the block and time given.",
+     "On Base, OP Mainnet and Arbitrum a transaction also pays for posting its data to Ethereum, which this price does not include.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:22.498Z",
+    "sha256": "e78b2d4d877a5817ed3ec75667e6525062ae036173572348891f62805eee458f"
+   }
+  }
+ ],
+ "balance": [
+  {
+   "path": "/balance",
+   "params": {
+    "address": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "0x00000000219ab540356cBB839Cbe05303d7705Fa holds 95106055.544492220326075607 ETH on Ethereum at block 26715865. PublicNode and Pocket Network agree.",
+    "address": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+    "ens_name": null,
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "balance": 95106055.54449221,
+    "balance_exact": "95106055.544492220326075607",
+    "token_symbol": "ETH",
+    "token_contract": null,
+    "token_note": "Ethereum's native coin",
+    "block_number": 26715865,
+    "agree": true,
+    "as_of": "2026-12-26T16:59:21Z",
+    "miner": "osuwon-balance",
+    "version": "1.0.0",
+    "intent": "WALLET_BALANCE_CHECK_GENERAL",
+    "inputs": {
+     "address": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+     "chain": "ethereum"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:21Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T16:59:21Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads eth_getBalance, or the token's balanceOf, at one block from two independent public providers. No language model.",
+    "limits": [
+     "The balance at the block given, read from two public providers. It can change with the next block.",
+     "A token symbol is read only for the tokens on our short list, one contract per symbol and chain. Any other token is read by its contract address.",
+     "ENS names are resolved on Ethereum mainnet, for plain ASCII names with a resolver on chain. Names kept off chain are not resolved.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "Balances of staking, lending or vesting contracts held on someone's behalf are not included."
+    ],
+    "generated_at": "2026-12-26T16:59:21.605Z",
+    "sha256": "18dfc925eabbef002425b978a5d95b42d9ac6818d97bbf4e8d74d55ef72cd2b0"
+   }
+  },
+  {
+   "path": "/balance",
+   "params": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "base",
+    "token": "USDC"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "0x000000000000000000000000000000000000dEaD holds 26297.97114 USDC on Base at block 75569932. PublicNode and Pocket Network agree.",
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "ens_name": null,
+    "chain": "Base",
+    "chain_id": 8453,
+    "balance": 26297.97114,
+    "balance_exact": "26297.97114",
+    "token_symbol": "USDC",
+    "token_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "token_note": "the contract Circle publishes for USDC on this chain",
+    "block_number": 75569932,
+    "agree": true,
+    "as_of": "2026-12-26T16:59:22Z",
+    "miner": "osuwon-balance",
+    "version": "1.0.0",
+    "intent": "WALLET_BALANCE_CHECK_GENERAL",
+    "inputs": {
+     "address": "0x000000000000000000000000000000000000dEaD",
+     "chain": "base",
+     "token": "USDC"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Base",
+      "url": "https://base-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Base",
+      "url": "https://base.api.pocket.network",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads eth_getBalance, or the token's balanceOf, at one block from two independent public providers. No language model.",
+    "limits": [
+     "The balance at the block given, read from two public providers. It can change with the next block.",
+     "A token symbol is read only for the tokens on our short list, one contract per symbol and chain. Any other token is read by its contract address.",
+     "ENS names are resolved on Ethereum mainnet, for plain ASCII names with a resolver on chain. Names kept off chain are not resolved.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "Balances of staking, lending or vesting contracts held on someone's behalf are not included."
+    ],
+    "generated_at": "2026-12-26T16:59:22.045Z",
+    "sha256": "727ace4edc0a1ac6678a24eeeb05e0bcc230f930d6da7c4d09357339d7d4fddb"
+   }
+  },
+  {
+   "path": "/balance",
+   "params": {
+    "address": "ens.eth",
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "ens.eth (0xFe89cc7aBB2C4183683ab71653C4cdc9B02D44b7) holds 49.789518485555923108 ETH on Ethereum at block 26715865. PublicNode and Pocket Network agree.",
+    "address": "0xFe89cc7aBB2C4183683ab71653C4cdc9B02D44b7",
+    "ens_name": "ens.eth",
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "balance": 49.789518485555924,
+    "balance_exact": "49.789518485555923108",
+    "token_symbol": "ETH",
+    "token_contract": null,
+    "token_note": "Ethereum's native coin",
+    "block_number": 26715865,
+    "agree": true,
+    "as_of": "2026-12-26T16:59:22Z",
+    "miner": "osuwon-balance",
+    "version": "1.0.0",
+    "intent": "WALLET_BALANCE_CHECK_GENERAL",
+    "inputs": {
+     "address": "ens.eth",
+     "chain": "ethereum"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T16:59:22Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads eth_getBalance, or the token's balanceOf, at one block from two independent public providers. No language model.",
+    "limits": [
+     "The balance at the block given, read from two public providers. It can change with the next block.",
+     "A token symbol is read only for the tokens on our short list, one contract per symbol and chain. Any other token is read by its contract address.",
+     "ENS names are resolved on Ethereum mainnet, for plain ASCII names with a resolver on chain. Names kept off chain are not resolved.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read.",
+     "Balances of staking, lending or vesting contracts held on someone's behalf are not included."
+    ],
+    "generated_at": "2026-12-26T16:59:22.688Z",
+    "sha256": "5227df9b6245d189ad77b40b80cd5a15ff9775a25029f9adf0dfdf97c7c294f4"
+   }
+  }
+ ],
+ "supply": [
+  {
+   "path": "/supply",
+   "params": {
+    "token": "USDC on Base"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The total supply of USDC on Base is 4216481663.574759 tokens at block 75569929, for contract 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Only Pocket Network answered (PublicNode did not), so this is not cross-checked.",
+    "total_supply": 4216481663.574759,
+    "total_supply_exact": "4216481663.574759",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "chain": "Base",
+    "chain_id": 8453,
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "contract_note": "the contract Circle publishes for USDC on this chain",
+    "proxy_implementation": "0x2Ce6311ddAE708829bc0784C967b7d77D19FD779",
+    "block_number": 75569929,
+    "agree": null,
+    "as_of": "2026-12-26T16:59:27Z",
+    "miner": "osuwon-supply",
+    "version": "1.0.0",
+    "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+    "inputs": {
+     "token": "USDC on Base"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Base",
+      "url": "https://base-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:27Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Base",
+      "url": "https://base.api.pocket.network",
+      "date": "2026-12-26T16:59:27Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads totalSupply() from the token's contract at one block from two independent public providers and compares them; decimals, symbol and name are read from one of them. No language model.",
+    "limits": [
+     "Total supply is what the contract's totalSupply() reports, with its decimals applied. It counts tokens held by the issuer or sent to a burn address: it is not the circulating supply.",
+     "It is for one contract on one chain. The same token on other chains is counted there, not here.",
+     "Many contracts can use one symbol. A symbol is read only for our short list, one contract per symbol and chain; any other token needs its contract address.",
+     "A proxy's supply is read at the proxy address, where the balances are kept.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read."
+    ],
+    "generated_at": "2026-12-26T16:59:27.660Z",
+    "sha256": "35232ca189a8f94c3840fbfa7cfba58f2cd78fbf1d5ffceeef9344037824c4f5"
+   }
+  },
+  {
+   "path": "/supply",
+   "params": {
+    "token": "DAI"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The total supply of DAI on Ethereum (no chain was named) is 4296352481.856761349566851472 tokens at block 26715865, for contract 0x6B175474E89094C44Da98b954EedeAC495271d0F. PublicNode and Pocket Network agree.",
+    "total_supply": 4296352481.856761,
+    "total_supply_exact": "4296352481.856761349566851472",
+    "symbol": "DAI",
+    "name": "Dai Stablecoin",
+    "decimals": 18,
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "contract": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+    "contract_note": "the Dai contract",
+    "proxy_implementation": null,
+    "block_number": 26715865,
+    "agree": true,
+    "as_of": "2026-12-26T16:59:28Z",
+    "miner": "osuwon-supply",
+    "version": "1.0.0",
+    "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+    "inputs": {
+     "token": "DAI"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:28Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T16:59:28Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads totalSupply() from the token's contract at one block from two independent public providers and compares them; decimals, symbol and name are read from one of them. No language model.",
+    "limits": [
+     "Total supply is what the contract's totalSupply() reports, with its decimals applied. It counts tokens held by the issuer or sent to a burn address: it is not the circulating supply.",
+     "It is for one contract on one chain. The same token on other chains is counted there, not here.",
+     "Many contracts can use one symbol. A symbol is read only for our short list, one contract per symbol and chain; any other token needs its contract address.",
+     "A proxy's supply is read at the proxy address, where the balances are kept.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read."
+    ],
+    "generated_at": "2026-12-26T16:59:28.058Z",
+    "sha256": "f6f9dec538ee408908c857b0783c870478edfd16784b72042f0aedb64b88816b"
+   }
+  },
+  {
+   "path": "/supply",
+   "params": {
+    "token": "USDT on Ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The total supply of USDT on Ethereum is 80279376348.6282 tokens at block 26715866, for contract 0xdAC17F958D2ee523a2206206994597C13D831ec7. PublicNode and Pocket Network agree.",
+    "total_supply": 80279376348.6282,
+    "total_supply_exact": "80279376348.6282",
+    "symbol": "USDT",
+    "name": "Tether USD",
+    "decimals": 6,
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "contract_note": "the contract Tether publishes for USDT on this chain",
+    "proxy_implementation": null,
+    "block_number": 26715866,
+    "agree": true,
+    "as_of": "2026-12-26T16:59:28Z",
+    "miner": "osuwon-supply",
+    "version": "1.0.0",
+    "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+    "inputs": {
+     "token": "USDT on Ethereum"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2026-12-26T16:59:28Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2026-12-26T16:59:28Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Reads totalSupply() from the token's contract at one block from two independent public providers and compares them; decimals, symbol and name are read from one of them. No language model.",
+    "limits": [
+     "Total supply is what the contract's totalSupply() reports, with its decimals applied. It counts tokens held by the issuer or sent to a burn address: it is not the circulating supply.",
+     "It is for one contract on one chain. The same token on other chains is counted there, not here.",
+     "Many contracts can use one symbol. A symbol is read only for our short list, one contract per symbol and chain; any other token needs its contract address.",
+     "A proxy's supply is read at the proxy address, where the balances are kept.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read."
+    ],
+    "generated_at": "2026-12-26T16:59:28.418Z",
+    "sha256": "4fec8a1846a7fbc5e49b949d4f8ccf79be8768179b1d64c90b14f495f890176e"
+   }
+  },
+  {
+   "path": "/supply",
+   "params": {
+    "token": "NOTATOKEN"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No total supply is given: no token on our list is named in \"NOTATOKEN\"; give the contract address and the chain.",
+    "total_supply": null,
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "contract": null,
+    "symbol": null,
+    "agree": null,
+    "miner": "osuwon-supply",
+    "version": "1.0.0",
+    "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+    "inputs": {
+     "token": "NOTATOKEN"
+    },
+    "sources": [],
+    "method": "Reads totalSupply() from the token's contract at one block from two independent public providers and compares them; decimals, symbol and name are read from one of them. No language model.",
+    "limits": [
+     "Total supply is what the contract's totalSupply() reports, with its decimals applied. It counts tokens held by the issuer or sent to a burn address: it is not the circulating supply.",
+     "It is for one contract on one chain. The same token on other chains is counted there, not here.",
+     "Many contracts can use one symbol. A symbol is read only for our short list, one contract per symbol and chain; any other token needs its contract address.",
+     "A proxy's supply is read at the proxy address, where the balances are kept.",
+     "Chains read: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read."
+    ],
+    "generated_at": "2026-12-26T16:59:28.650Z",
+    "sha256": "cebbf7b1025f24cd12fb07f43f3696071b5f8963c57cc132ef5e02c95b8c4257"
+   }
+  }
+ ],
+ "hashprice": [
+  {
+   "path": "/hashprice",
+   "params": {
+    "block_height": "880000"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Bitcoin's hashprice at block 880000 was 57248.8780748 satoshis per PH/s per day (block reward 314330352 sats, difficulty 110451907375000). mempool.space and Blockstream agree.",
+    "hashprice_sats_per_ph_day": 57248.8780748,
+    "hashprice_usd_per_ph_day": null,
+    "block_height": 880000,
+    "hashrate_eh_s": 790.645549925,
+    "difficulty": 110451907374649.5,
+    "reward_sats": 314330352,
+    "subsidy_sats": 312500000,
+    "fees_sats": 1830352,
+    "hashprice_sats_subsidy_only": 56915.5166993,
+    "block_hash": "000000000000000000010b17283c3c400507969a9c2afd1dcf2082ec5cca2880",
+    "block_time": "2025-01-20T01:42:23Z",
+    "agree": true,
+    "miner": "osuwon-hashprice",
+    "version": "1.0.0",
+    "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+    "inputs": {
+     "block_height": "880000"
+    },
+    "sources": [
+     {
+      "name": "mempool.space API",
+      "url": "https://mempool.space/block/000000000000000000010b17283c3c400507969a9c2afd1dcf2082ec5cca2880",
+      "date": "2025-01-20T01:42:23Z",
+      "licence": "public API, used within its terms"
+     },
+     {
+      "name": "Blockstream Explorer API",
+      "url": "https://blockstream.info/block/000000000000000000010b17283c3c400507969a9c2afd1dcf2082ec5cca2880",
+      "date": "2025-01-20T01:42:23Z",
+      "licence": "public API, used within its terms"
+     }
+    ],
+    "method": "Reads the block's difficulty and reward from mempool.space and from Blockstream and applies one formula: hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × 144 ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15). No language model.",
+    "limits": [
+     "Formula: hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × 144 ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15).",
+     "It is the expected earning at that block's difficulty, not what any miner was paid. Pool fees, electricity and hardware are not counted.",
+     "The fees are those of the one block asked for, which vary a great deal from block to block; the figure without fees is given beside it. Sites that average fees over a day or longer give other numbers.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:22.482Z",
+    "sha256": "7a7461529412a1a8f151bb1ed4306c7668a95a8b7ac21b310b03278c222cd01e"
+   }
+  },
+  {
+   "path": "/hashprice",
+   "params": {
+    "block_height": "840000"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Bitcoin's hashprice at block 840000 was 948924.848225 satoshis per PH/s per day (block reward 4075061499 sats, difficulty 86388558925200). mempool.space and Blockstream agree.",
+    "hashprice_sats_per_ph_day": 948924.848225,
+    "hashprice_usd_per_ph_day": null,
+    "block_height": 840000,
+    "hashrate_eh_s": 618.39339222,
+    "difficulty": 86388558925171.02,
+    "reward_sats": 4075061499,
+    "subsidy_sats": 312500000,
+    "fees_sats": 3762561499,
+    "hashprice_sats_subsidy_only": 72769.2122298,
+    "block_hash": "0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+    "block_time": "2024-04-20T00:09:27Z",
+    "agree": true,
+    "miner": "osuwon-hashprice",
+    "version": "1.0.0",
+    "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+    "inputs": {
+     "block_height": "840000"
+    },
+    "sources": [
+     {
+      "name": "mempool.space API",
+      "url": "https://mempool.space/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+      "date": "2024-04-20T00:09:27Z",
+      "licence": "public API, used within its terms"
+     },
+     {
+      "name": "Blockstream Explorer API",
+      "url": "https://blockstream.info/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+      "date": "2024-04-20T00:09:27Z",
+      "licence": "public API, used within its terms"
+     }
+    ],
+    "method": "Reads the block's difficulty and reward from mempool.space and from Blockstream and applies one formula: hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × 144 ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15). No language model.",
+    "limits": [
+     "Formula: hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × 144 ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15).",
+     "It is the expected earning at that block's difficulty, not what any miner was paid. Pool fees, electricity and hardware are not counted.",
+     "The fees are those of the one block asked for, which vary a great deal from block to block; the figure without fees is given beside it. Sites that average fees over a day or longer give other numbers.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:22.821Z",
+    "sha256": "81a7ed47bfde3d36951f3769146d8a09bc785b46a299ab3ea7dfa5059afea131"
+   }
+  },
+  {
+   "path": "/hashprice",
+   "params": {
+    "block_height": "99999999"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No hashprice is given: block 99999999 has not been mined yet (the newest block is 981707).",
+    "hashprice_sats_per_ph_day": null,
+    "block_height": 99999999,
+    "hashrate_eh_s": null,
+    "hashprice_usd_per_ph_day": null,
+    "agree": null,
+    "miner": "osuwon-hashprice",
+    "version": "1.0.0",
+    "intent": "MINING_HASHPRICE_VERIFY_GENERAL",
+    "inputs": {
+     "block_height": "99999999"
+    },
+    "sources": [],
+    "method": "Reads the block's difficulty and reward from mempool.space and from Blockstream and applies one formula: hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × 144 ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15). No language model.",
+    "limits": [
+     "Formula: hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × 144 ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15).",
+     "It is the expected earning at that block's difficulty, not what any miner was paid. Pool fees, electricity and hardware are not counted.",
+     "The fees are those of the one block asked for, which vary a great deal from block to block; the figure without fees is given beside it. Sites that average fees over a day or longer give other numbers.",
+     "No US dollar figure is given: no price feed is read."
+    ],
+    "generated_at": "2026-12-26T16:59:24.554Z",
+    "sha256": "7859c361313704dbb358c558c62683ca02b0438dfed0a9c68cacfebfd899c90b"
+   }
+  }
+ ],
+ "weather": [
+  {
+   "path": "/weather",
+   "params": {
+    "location": "New York",
+    "date": "2025-07-01"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The recorded high for New York, United States on 2025-07-01 was 31.7 °C, at NY CITY CENTRAL PARK, NY US (USW00094728), 8 km away.",
+    "location": "New York, United States",
+    "date": "2025-07-01",
+    "temp_max_c": 31.7,
+    "temp_min_c": 22.2,
+    "precipitation_mm": 10.9,
+    "condition": "precipitation recorded",
+    "station_id": "USW00094728",
+    "station_name": "NY CITY CENTRAL PARK, NY US",
+    "station_distance_km": 8,
+    "station_source_flag": "W",
+    "place": {
+     "latitude": 40.7127,
+     "longitude": -74.006
+    },
+    "miner": "osuwon-weather",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+    "inputs": {
+     "location": "New York",
+     "date": "2025-07-01"
+    },
+    "sources": [
+     {
+      "name": "NOAA NCEI, Global Historical Climatology Network daily (GHCN-Daily)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "date": "2025-07-01",
+      "licence": "CC0 1.0"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors",
+      "date": "2026-12-26"
+     }
+    ],
+    "method": "Finds the place, then reads NOAA's GHCN-Daily records within 80 km: a US airport station first where one is near, otherwise the nearest station with a usable high for that day, morning-read volunteer stations last. No forecast and no language model.",
+    "limits": [
+     "The high recorded at one station, named with its distance, no further than 80 km. It can differ from the high at the exact spot asked.",
+     "A recorded value, not a forecast: a day that is not over, or not yet reported to NOAA, has no figure. Reports arrive days to weeks late, later outside the United States.",
+     "Values NOAA marked as failing its quality check are not used, nor values from ECA&D (much of Europe), whose terms allow non-commercial use only; some places therefore have no usable station.",
+     "An airport station, which records midnight to midnight, is preferred. A US volunteer station is read once a day, often in the morning, so its high can be that of the day before: one is used only where no airport station is at work within range, and the answer says so."
+    ],
+    "generated_at": "2026-12-26T16:59:21.753Z",
+    "sha256": "38f5b923932910a4ac1341ea46c5cf88d21e3f18c76c1767bd05675cbd06a20b"
+   }
+  },
+  {
+   "path": "/weather",
+   "params": {
+    "location": "Sydney",
+    "date": "2025-07-01"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The recorded high for Sydney, New South Wales, Australia on 2025-07-01 was 17.8 °C, at SYDNEY HARBOUR WEDDING CAKE W, AS (ASN00066196), 6 km away.",
+    "location": "Sydney, New South Wales, Australia",
+    "date": "2025-07-01",
+    "temp_max_c": 17.8,
+    "temp_min_c": 11.3,
+    "precipitation_mm": null,
+    "condition": null,
+    "station_id": "ASN00066196",
+    "station_name": "SYDNEY HARBOUR WEDDING CAKE W, AS",
+    "station_distance_km": 6,
+    "station_source_flag": "a",
+    "place": {
+     "latitude": -33.8698,
+     "longitude": 151.2083
+    },
+    "miner": "osuwon-weather",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+    "inputs": {
+     "location": "Sydney",
+     "date": "2025-07-01"
+    },
+    "sources": [
+     {
+      "name": "NOAA NCEI, Global Historical Climatology Network daily (GHCN-Daily)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "date": "2025-07-01",
+      "licence": "CC0 1.0"
+     },
+     {
+      "name": "Photon place search over OpenStreetMap data",
+      "url": "https://photon.komoot.io/",
+      "licence": "ODbL 1.0, © OpenStreetMap contributors",
+      "date": "2026-12-26"
+     }
+    ],
+    "method": "Finds the place, then reads NOAA's GHCN-Daily records within 80 km: a US airport station first where one is near, otherwise the nearest station with a usable high for that day, morning-read volunteer stations last. No forecast and no language model.",
+    "limits": [
+     "The high recorded at one station, named with its distance, no further than 80 km. It can differ from the high at the exact spot asked.",
+     "A recorded value, not a forecast: a day that is not over, or not yet reported to NOAA, has no figure. Reports arrive days to weeks late, later outside the United States.",
+     "Values NOAA marked as failing its quality check are not used, nor values from ECA&D (much of Europe), whose terms allow non-commercial use only; some places therefore have no usable station.",
+     "An airport station, which records midnight to midnight, is preferred. A US volunteer station is read once a day, often in the morning, so its high can be that of the day before: one is used only where no airport station is at work within range, and the answer says so."
+    ],
+    "generated_at": "2026-12-26T16:59:22.030Z",
+    "sha256": "682bedc0c466a077f7e9d0a6d6c01ce95449ebfdca48aba8a99c166daa418667"
+   }
+  },
+  {
+   "path": "/weather",
+   "params": {
+    "location": "London",
+    "date": "2027-06-01"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No recorded high is given: 2027-06-01 is not over, so nothing has been recorded for it.",
+    "location": "London",
+    "date": "2027-06-01",
+    "temp_max_c": null,
+    "temp_min_c": null,
+    "precipitation_mm": null,
+    "condition": null,
+    "station_id": null,
+    "station_name": null,
+    "station_distance_km": null,
+    "miner": "osuwon-weather",
+    "version": "1.0.0",
+    "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+    "inputs": {
+     "location": "London",
+     "date": "2027-06-01"
+    },
+    "sources": [],
+    "method": "Finds the place, then reads NOAA's GHCN-Daily records within 80 km: a US airport station first where one is near, otherwise the nearest station with a usable high for that day, morning-read volunteer stations last. No forecast and no language model.",
+    "limits": [
+     "The high recorded at one station, named with its distance, no further than 80 km. It can differ from the high at the exact spot asked.",
+     "A recorded value, not a forecast: a day that is not over, or not yet reported to NOAA, has no figure. Reports arrive days to weeks late, later outside the United States.",
+     "Values NOAA marked as failing its quality check are not used, nor values from ECA&D (much of Europe), whose terms allow non-commercial use only; some places therefore have no usable station.",
+     "An airport station, which records midnight to midnight, is preferred. A US volunteer station is read once a day, often in the morning, so its high can be that of the day before: one is used only where no airport station is at work within range, and the answer says so."
+    ],
+    "generated_at": "2026-12-26T16:59:22.259Z",
+    "sha256": "6f1827837c5373a56eb1b25dba408a7b14bc3dbb91beadaa2c446a6a50d7ffee"
+   }
+  }
+ ],
+ "sla": [
+  {
+   "path": "/sla",
+   "params": {
+    "service": "GitHub Actions",
+    "period": "last 30 days"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "GitHub Actions had 99.5978% uptime from 2026-11-26 to 2026-12-26, by GitHub's own status record: 2 counted incidents, 174 minutes. That is below the published target of 99.9%.",
+    "service": "GitHub Actions",
+    "uptime_pct": 99.5978,
+    "sla_target_pct": 99.9,
+    "compliant": false,
+    "period": "2026-11-26 to 2026-12-26",
+    "window_start": "2026-11-26T16:59:21Z",
+    "window_end": "2026-12-26T16:59:21Z",
+    "counted": "a component's major outage in full and its partial outage at three tenths, as GitHub's status page counts them",
+    "incidents": 2,
+    "downtime_minutes": 174,
+    "other_incidents_not_counted": 3,
+    "record_begins": "2026-10-30",
+    "miner": "osuwon-sla",
+    "version": "1.0.0",
+    "intent": "SLA_COMPLIANCE_GENERAL",
+    "inputs": {
+     "service": "GitHub Actions",
+     "period": "last 30 days"
+    },
+    "sources": [
+     {
+      "name": "GitHub Status API",
+      "url": "https://www.githubstatus.com/history",
+      "date": "2026-12-26",
+      "licence": "GitHub's public status record"
+     }
+    ],
+    "method": "Reads the provider's own status history, adds up the downtime it records in the period (overlaps once; GitHub's partial outages at three tenths, as its page does), and sets it against the figure in its published agreement. No language model.",
+    "limits": [
+     "It is the provider's own record: what GitHub, Google or Slack posted on its status page. Problems it did not post are not counted, and no one here monitors the service.",
+     "GitHub: each component's own status is followed, a major outage counted in full, a partial one at three tenths and degraded performance not at all. For GitHub as a whole, any component's outage counts. Google and Slack: the whole of each counted incident, for the whole service. A provider's agreement measures downtime in its own way and decides any credit by that.",
+     "A provider lists only so many past incidents. A period that starts before its oldest listed incident is not measured.",
+     "The target is the figure in the provider's published agreement for its most redundant setup; other plans and setups have other figures.",
+     "Services covered: GitHub (and its Actions, Pages, Issues, Pull Requests, Git Operations, Webhooks, API Requests, Packages and Copilot), Slack, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine."
+    ],
+    "generated_at": "2026-12-26T16:59:21.682Z",
+    "sha256": "76837c18280a946ecfc13e4855794168cb93dba2dd638ad6f0666d410d0a07bc"
+   }
+  },
+  {
+   "path": "/sla",
+   "params": {
+    "service": "Cloud Storage",
+    "period": "last 90 days"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Google Cloud Storage had 98.338% uptime from 2026-09-27 to 2026-12-26, by Google's own status record: 2 counted incidents, 2154 minutes. That is below the published target of 99.95%.",
+    "service": "Google Cloud Storage",
+    "uptime_pct": 98.338,
+    "sla_target_pct": 99.95,
+    "compliant": false,
+    "period": "2026-09-27 to 2026-12-26",
+    "window_start": "2026-09-27T16:59:21Z",
+    "window_end": "2026-12-26T16:59:21Z",
+    "counted": "outages and disruptions, in any region",
+    "incidents": 2,
+    "downtime_minutes": 2154,
+    "other_incidents_not_counted": 0,
+    "record_begins": "2026-02-27",
+    "miner": "osuwon-sla",
+    "version": "1.0.0",
+    "intent": "SLA_COMPLIANCE_GENERAL",
+    "inputs": {
+     "service": "Cloud Storage",
+     "period": "last 90 days"
+    },
+    "sources": [
+     {
+      "name": "Google Cloud Service Health",
+      "url": "https://status.cloud.google.com/summary",
+      "date": "2026-12-26",
+      "licence": "Google's public status record"
+     }
+    ],
+    "method": "Reads the provider's own status history, adds up the downtime it records in the period (overlaps once; GitHub's partial outages at three tenths, as its page does), and sets it against the figure in its published agreement. No language model.",
+    "limits": [
+     "It is the provider's own record: what GitHub, Google or Slack posted on its status page. Problems it did not post are not counted, and no one here monitors the service.",
+     "GitHub: each component's own status is followed, a major outage counted in full, a partial one at three tenths and degraded performance not at all. For GitHub as a whole, any component's outage counts. Google and Slack: the whole of each counted incident, for the whole service. A provider's agreement measures downtime in its own way and decides any credit by that.",
+     "A provider lists only so many past incidents. A period that starts before its oldest listed incident is not measured.",
+     "The target is the figure in the provider's published agreement for its most redundant setup; other plans and setups have other figures.",
+     "Services covered: GitHub (and its Actions, Pages, Issues, Pull Requests, Git Operations, Webhooks, API Requests, Packages and Copilot), Slack, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine."
+    ],
+    "generated_at": "2026-12-26T16:59:22.011Z",
+    "sha256": "5fd707e1686b84dc6ff7c84872ce00f0f8ea33c94a02eda694149636f71fdf68"
+   }
+  },
+  {
+   "path": "/sla",
+   "params": {
+    "service": "Slack",
+    "period": "last 90 days"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Slack had 96.1359% uptime from 2026-09-27 to 2026-12-26, by Slack's own status record: 6 counted incidents, 5008 minutes. Slack's agreement states no uptime figure.",
+    "service": "Slack",
+    "uptime_pct": 96.1359,
+    "sla_target_pct": null,
+    "compliant": null,
+    "period": "2026-09-27 to 2026-12-26",
+    "window_start": "2026-09-27T16:59:22Z",
+    "window_end": "2026-12-26T16:59:22Z",
+    "counted": "incidents and outages",
+    "incidents": 6,
+    "downtime_minutes": 5008,
+    "other_incidents_not_counted": 1,
+    "record_begins": "2026-07-24",
+    "miner": "osuwon-sla",
+    "version": "1.0.0",
+    "intent": "SLA_COMPLIANCE_GENERAL",
+    "inputs": {
+     "service": "Slack",
+     "period": "last 90 days"
+    },
+    "sources": [
+     {
+      "name": "Slack Status API",
+      "url": "https://slack-status.com/",
+      "date": "2026-12-26",
+      "licence": "Slack's public status record"
+     }
+    ],
+    "method": "Reads the provider's own status history, adds up the downtime it records in the period (overlaps once; GitHub's partial outages at three tenths, as its page does), and sets it against the figure in its published agreement. No language model.",
+    "limits": [
+     "It is the provider's own record: what GitHub, Google or Slack posted on its status page. Problems it did not post are not counted, and no one here monitors the service.",
+     "GitHub: each component's own status is followed, a major outage counted in full, a partial one at three tenths and degraded performance not at all. For GitHub as a whole, any component's outage counts. Google and Slack: the whole of each counted incident, for the whole service. A provider's agreement measures downtime in its own way and decides any credit by that.",
+     "A provider lists only so many past incidents. A period that starts before its oldest listed incident is not measured.",
+     "The target is the figure in the provider's published agreement for its most redundant setup; other plans and setups have other figures.",
+     "Services covered: GitHub (and its Actions, Pages, Issues, Pull Requests, Git Operations, Webhooks, API Requests, Packages and Copilot), Slack, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine."
+    ],
+    "generated_at": "2026-12-26T16:59:22.324Z",
+    "sha256": "43d2a700d1f4186ddbf2923ed7a2b9ab234052aa78d5e07cb65194c0f925a57b"
+   }
+  },
+  {
+   "path": "/sla",
+   "params": {
+    "service": "AWS S3",
+    "period": "last 30 days"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No uptime figure is given: \"AWS S3\" is not a service measured here. Covered: GitHub (and its Actions, Pages, Issues, Pull Requests, Git Operations, Webhooks, API Requests, Packages and Copilot), Slack, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine.",
+    "service": "AWS S3",
+    "uptime_pct": null,
+    "sla_target_pct": null,
+    "compliant": null,
+    "period": "last 30 days",
+    "miner": "osuwon-sla",
+    "version": "1.0.0",
+    "intent": "SLA_COMPLIANCE_GENERAL",
+    "inputs": {
+     "service": "AWS S3",
+     "period": "last 30 days"
+    },
+    "sources": [],
+    "method": "Reads the provider's own status history, adds up the downtime it records in the period (overlaps once; GitHub's partial outages at three tenths, as its page does), and sets it against the figure in its published agreement. No language model.",
+    "limits": [
+     "It is the provider's own record: what GitHub, Google or Slack posted on its status page. Problems it did not post are not counted, and no one here monitors the service.",
+     "GitHub: each component's own status is followed, a major outage counted in full, a partial one at three tenths and degraded performance not at all. For GitHub as a whole, any component's outage counts. Google and Slack: the whole of each counted incident, for the whole service. A provider's agreement measures downtime in its own way and decides any credit by that.",
+     "A provider lists only so many past incidents. A period that starts before its oldest listed incident is not measured.",
+     "The target is the figure in the provider's published agreement for its most redundant setup; other plans and setups have other figures.",
+     "Services covered: GitHub (and its Actions, Pages, Issues, Pull Requests, Git Operations, Webhooks, API Requests, Packages and Copilot), Slack, and Google Cloud's Compute Engine, Cloud Storage, Cloud SQL, BigQuery, Cloud Run and Kubernetes Engine."
+    ],
+    "generated_at": "2026-12-26T16:59:22.563Z",
+    "sha256": "ebbed4909718b43735f54dd8c8f58133ba575da7cb5c6144b824bbd192dc692c"
+   }
+  }
+ ],
+ "sensor": [
+  {
+   "path": "/sensor",
+   "params": {
+    "sensor": "KJFK",
+    "metric": "temperature"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The temperature at New York, Kennedy International Airport was 6 degC at 2026-12-26T16:35:00Z (24 minutes ago).",
+    "sensor": "KJFK",
+    "metric": "temperature",
+    "value": 6,
+    "unit": "degC",
+    "observed_at": "2026-12-26T16:35:00Z",
+    "station_name": "New York, Kennedy International Airport",
+    "age_minutes": 24,
+    "miner": "osuwon-sensor",
+    "version": "1.0.0",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "inputs": {
+     "sensor": "KJFK",
+     "metric": "temperature"
+    },
+    "sources": [
+     {
+      "name": "US National Weather Service observations",
+      "url": "https://api.weather.gov/stations/KJFK/observations/latest",
+      "date": "2026-12-26",
+      "licence": "public domain"
+     }
+    ],
+    "method": "Reads the named station's newest published observation that has the measurement asked. No estimate, no interpolation and no language model.",
+    "limits": [
+     "The station's own latest reading, as published and not yet quality controlled; it can be revised.",
+     "Sensors read: National Weather Service stations (such as KJFK), NDBC buoys (such as 44013) and USGS water gauges (such as 01646500). A reading older than 48 hours is not given as current.",
+     "Temperature, water temperature, dew point, humidity, wind speed, gust and direction, pressure, wave height, discharge and gage height, where the station measures them.",
+     "No private or home sensors."
+    ],
+    "generated_at": "2026-12-26T16:59:21.733Z",
+    "sha256": "27f90766c25484d96873b797dd797b1ad9a293259d6025b6bb2ce5f1faea7bf1"
+   }
+  },
+  {
+   "path": "/sensor",
+   "params": {
+    "sensor": "44013",
+    "metric": "wave height"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The wave height at station 44013 was 1 m at 2026-12-26T16:20:00Z (39 minutes ago).",
+    "sensor": "44013",
+    "metric": "wave_height",
+    "value": 1,
+    "unit": "m",
+    "observed_at": "2026-12-26T16:20:00Z",
+    "station_name": null,
+    "age_minutes": 39,
+    "miner": "osuwon-sensor",
+    "version": "1.0.0",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "inputs": {
+     "sensor": "44013",
+     "metric": "wave height"
+    },
+    "sources": [
+     {
+      "name": "NOAA National Data Buoy Center",
+      "url": "https://www.ndbc.noaa.gov/station_page.php?station=44013",
+      "date": "2026-12-26",
+      "licence": "public domain"
+     }
+    ],
+    "method": "Reads the named station's newest published observation that has the measurement asked. No estimate, no interpolation and no language model.",
+    "limits": [
+     "The station's own latest reading, as published and not yet quality controlled; it can be revised.",
+     "Sensors read: National Weather Service stations (such as KJFK), NDBC buoys (such as 44013) and USGS water gauges (such as 01646500). A reading older than 48 hours is not given as current.",
+     "Temperature, water temperature, dew point, humidity, wind speed, gust and direction, pressure, wave height, discharge and gage height, where the station measures them.",
+     "No private or home sensors."
+    ],
+    "generated_at": "2026-12-26T16:59:22.077Z",
+    "sha256": "9f979d9fa768d5ca21cd06c8e75c1dbb1f91a8269553be650b9eb5ee3287ebee"
+   }
+  },
+  {
+   "path": "/sensor",
+   "params": {
+    "sensor": "01646500",
+    "metric": "discharge"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The discharge at station 01646500 was 67700 ft3/s at 2026-12-26T16:50:00Z (9 minutes ago).",
+    "sensor": "01646500",
+    "metric": "discharge",
+    "value": 67700,
+    "unit": "ft3/s",
+    "observed_at": "2026-12-26T16:50:00Z",
+    "station_name": null,
+    "age_minutes": 9,
+    "miner": "osuwon-sensor",
+    "version": "1.0.0",
+    "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+    "inputs": {
+     "sensor": "01646500",
+     "metric": "discharge"
+    },
+    "sources": [
+     {
+      "name": "U.S. Geological Survey water data",
+      "url": "https://waterdata.usgs.gov/monitoring-location/01646500/",
+      "date": "2026-12-26",
+      "licence": "public domain"
+     }
+    ],
+    "method": "Reads the named station's newest published observation that has the measurement asked. No estimate, no interpolation and no language model.",
+    "limits": [
+     "The station's own latest reading, as published and not yet quality controlled; it can be revised.",
+     "Sensors read: National Weather Service stations (such as KJFK), NDBC buoys (such as 44013) and USGS water gauges (such as 01646500). A reading older than 48 hours is not given as current.",
+     "Temperature, water temperature, dew point, humidity, wind speed, gust and direction, pressure, wave height, discharge and gage height, where the station measures them.",
+     "No private or home sensors."
+    ],
+    "generated_at": "2026-12-26T16:59:23.234Z",
+    "sha256": "be2b33330b26422ac87423cfbb6b4aadf7603c99859db4c59e849506d2e03e2e"
+   }
+  }
  ]
 }

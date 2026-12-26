@@ -184,6 +184,14 @@ const TRY = {
   screening: { label: "Name of a person, company or vessel", examples: ["Banco Nacional de Cuba", "Vladimir Putin", "John Smith"] },
   unemployment: { label: "Country", examples: ["Nigeria", "United Kingdom", "Kenya"], fixed: { indicator: "unemployment rate" } },
   filings: { label: "Listed company or ticker, last 12 months", examples: ["Apple", "Boeing"], fixed: { period: "last 12 months" } },
+  gas: { label: "Chain", examples: ["base", "ethereum", "polygon"] },
+  balance: { label: "Address or ENS name, on Ethereum", examples: ["0x00000000219ab540356cBB839Cbe05303d7705Fa", "ens.eth"], fixed: { chain: "ethereum" } },
+  supply: { label: "Token and chain", examples: ["USDC on Base", "DAI", "USDT on Ethereum"] },
+  hashprice: { label: "Bitcoin block height", examples: ["880000", "840000", "700000"] },
+  weather: { label: "City, on 1 July 2025", examples: ["New York", "Sydney", "Toronto"], fixed: { date: "2025-07-01" } },
+  sla: { label: "Service, over the last 30 days", examples: ["GitHub Actions", "Slack", "Cloud Storage"], fixed: { period: "last 30 days" } },
+  sensor: { label: "Station id, for temperature", examples: ["KJFK", "KSEA", "44013"], fixed: { metric: "temperature" } },
+  tx: { label: "Transaction hash, on Ethereum", examples: ["0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060"], fixed: { chain: "ethereum" } },
 };
 
 const trying = (m) => { if (m.waiting) return m.waiting; const way = m.ai ? "recorded" : "answers here"; return m.node?.status === "rejected" ? `${way}, rejected by the node` : m.ai ? way : m.node?.status === "active" ? "live" : way; };
@@ -246,6 +254,14 @@ const SHOWN = {
   forecast: () => { const r = recordedRow("forecast", (x) => x.params.location === "Accra"); const a = r.receipt; return [r, r.params.location, `${a.temp_max_c} °C to ${a.temp_min_c} °C`, `<p>${esc(clip(a.answer, 170))}</p>`, { temp_max_c: a.temp_max_c, temp_min_c: a.temp_min_c, condition: a.condition }]; },
   screening: () => { const r = recordedRow("screening"); const a = r.receipt; return [r, r.params.name, a.matched ? "Exact list match" : "No exact match", `<p>${esc(clip(a.answer, 170))}</p>`, { matched: a.matched, match_score: a.match_score, lists: a.lists }]; },
   unemployment: () => { const r = recordedRow("unemployment"); const a = r.receipt; return [r, r.params.country, `${a.rate_pct}% in ${a.year_used}`, `<p>${esc(clip(a.answer, 170))}</p>`, { rate_pct: a.rate_pct, year_used: a.year_used, iso3: a.iso3 }]; },
+  filings: () => { const r = recordedRow("filings"); const a = r.receipt; return [r, `${r.params.entity} · ${r.params.period}`, `${a.filing_count} filings`, `<p>${esc(clip(a.answer, 170))}</p>`, { filing_count: a.filing_count, latest_form: a.latest_form }]; },
+  gas: () => { const r = recordedRow("gas"); const a = r.receipt; return [r, r.params.chain, `${a.gas_price_gwei} gwei`, `<p>${esc(clip(a.answer, 170))}</p>`, { gas_price_gwei: a.gas_price_gwei, block_number: a.block_number, agree: a.agree }]; },
+  balance: () => { const r = recordedRow("balance"); const a = r.receipt; return [r, `${r.params.address} · ${r.params.chain}`, `${a.balance} ${a.token_symbol}`, `<p>${esc(clip(a.answer, 170))}</p>`, { balance: a.balance, block_number: a.block_number, agree: a.agree }]; },
+  supply: () => { const r = recordedRow("supply"); const a = r.receipt; return [r, r.params.token, `${a.total_supply_exact} ${a.symbol}`, `<p>${esc(clip(a.answer, 170))}</p>`, { total_supply: a.total_supply, contract: a.contract, agree: a.agree }]; },
+  hashprice: () => { const r = recordedRow("hashprice"); const a = r.receipt; return [r, `Block ${r.params.block_height}`, `${a.hashprice_sats_per_ph_day} sats per PH/s per day`, `<p>${esc(clip(a.answer, 170))}</p>`, { hashprice_sats_per_ph_day: a.hashprice_sats_per_ph_day, reward_sats: a.reward_sats, agree: a.agree }]; },
+  weather: () => { const r = recordedRow("weather"); const a = r.receipt; return [r, `${r.params.location} · ${r.params.date}`, `${a.temp_max_c} °C`, `<p>${esc(clip(a.answer, 170))}</p>`, { temp_max_c: a.temp_max_c, station_id: a.station_id, station_distance_km: a.station_distance_km }]; },
+  sla: () => { const r = recordedRow("sla"); const a = r.receipt; return [r, `${r.params.service} · ${r.params.period}`, `${a.uptime_pct}% uptime`, `<p>${esc(clip(a.answer, 170))}</p>`, { uptime_pct: a.uptime_pct, sla_target_pct: a.sla_target_pct, compliant: a.compliant }]; },
+  sensor: () => { const r = recordedRow("sensor"); const a = r.receipt; return [r, `${r.params.sensor} · ${r.params.metric}`, `${a.value} ${a.unit}`, `<p>${esc(clip(a.answer, 170))}</p>`, { value: a.value, unit: a.unit, observed_at: a.observed_at }]; },
   classify: () => { const r = recordedRow("classify"); const a = r.receipt.result; return [r, r.params.text, a.category, `${meter(Math.round(a.confidence * 20), 20)}<p>Confidence ${a.confidence}: a fixed level for how far two readings agreed, not a measured probability.</p>`, { category: a.category, confidence: a.confidence }]; },
 };
 /** One miner in the home page's browser: what it does, part of a recorded answer, its sources and its limits. */

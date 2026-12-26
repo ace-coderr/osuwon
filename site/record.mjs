@@ -14,7 +14,6 @@ const fixed = {
   citation: { path: "/citation", param: "query", values: ["10.1016/S0140-6736(97)11096-0", "Attention Is All You Need", "graph neural networks for drug discovery"] },
   mailguard: { path: "/mailguard", param: "domain", values: ["google.com", "example.com", "gov.uk", "no-such-domain-qx7z3k.com"] },
 };
-// Filings is left out until SEC has a contact address for it.
 Object.assign(fixed, {
   storm: { path: "/storm", param: "location", values: ["Houston", "Oslo", "Lagos", "Argentina"] },
   forecast: { path: "/forecast", param: "location", values: ["Accra", "Bergen", "Tokyo", "India"] },
@@ -56,6 +55,18 @@ async function ask(job) {
 }
 
 jobs.push(...[{ country: "Nigeria" }, { country: "United Kingdom", year: "2016" }, { country: "Kenya", year: "2030" }].map((p) => ({ miner: "unemployment", path: "/unemployment", params: { indicator: "unemployment rate", ...p }, method: "GET" })));
+// Filings and the second batch. None is recorded for tx: its answers name a sender's wallet, which is not ours to print.
+const listed = {
+  filings: ["/filings", [{ entity: "Apple", period: "last 12 months" }, { entity: "Boeing", period: "last 12 months" }]],
+  gas: ["/gas", [{ chain: "base" }, { chain: "ethereum" }, { chain: "polygon" }, { chain: "solana" }]],
+  balance: ["/balance", [{ address: "0x00000000219ab540356cBB839Cbe05303d7705Fa", chain: "ethereum" }, { address: "0x000000000000000000000000000000000000dEaD", chain: "base", token: "USDC" }, { address: "ens.eth", chain: "ethereum" }]],
+  supply: ["/supply", [{ token: "USDC on Base" }, { token: "DAI" }, { token: "USDT on Ethereum" }, { token: "NOTATOKEN" }]],
+  hashprice: ["/hashprice", [{ block_height: "880000" }, { block_height: "840000" }, { block_height: "99999999" }]],
+  weather: ["/weather", [{ location: "New York", date: "2025-07-01" }, { location: "Sydney", date: "2025-07-01" }, { location: "London", date: "2027-06-01" }]],
+  sla: ["/sla", [{ service: "GitHub Actions", period: "last 30 days" }, { service: "Cloud Storage", period: "last 90 days" }, { service: "Slack", period: "last 90 days" }, { service: "AWS S3", period: "last 30 days" }]],
+  sensor: ["/sensor", [{ sensor: "KJFK", metric: "temperature" }, { sensor: "44013", metric: "wave height" }, { sensor: "01646500", metric: "discharge" }]],
+};
+for (const [miner, [path, list]] of Object.entries(listed)) jobs.push(...list.map((params) => ({ miner, path, params, method: "GET" })));
 const byMiner = Object.groupBy(only.length ? jobs.filter((j) => only.includes(j.miner)) : jobs, (j) => j.miner);
 const out = only.length ? JSON.parse(readFileSync(new URL("site/data/recorded.json", root), "utf8")) : {};
 await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
@@ -67,6 +78,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m] ?? []])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

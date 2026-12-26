@@ -1,0 +1,16 @@
+[
+ {"id": "fj01", "q": {"entity": "Intel", "period": "last 60 days"}, "expect": {"cik": 50863, "period": {"days": 60}}},
+ {"id": "fj02", "q": {"entity": "ORCL", "period": "2026"}, "expect": {"cik": 1341439, "period": {"year": 2026}}},
+ {"id": "fj03", "q": {"entity": "Disney", "period": "last 6 months"}, "expect": {"cik": 1744489, "period": {"months": 6}}},
+ {"id": "fj04", "q": {"entity": "McDonald's", "period": "2025"}, "expect": {"cik": 63908, "period": {"year": 2025}}},
+ {"id": "fj05", "q": {"entity": "Home Depot", "period": "last month"}, "expect": {"cik": 354950, "period": {"from": "2026-11-01", "to": "2026-11-30"}}},
+ {"id": "fj06", "q": {"entity": "Costco", "period": "since October 2026"}, "expect": {"cik": 909832, "period": {"from": "2026-10-01"}}},
+ {"id": "fj07", "q": {"entity": "What has Salesforce filed with the SEC?", "period": "last 90 days"}, "expect": {"cik": 1108524, "period": {"days": 90}}},
+ {"id": "fj08", "q": {"entity": "Uber", "period": "Q2 2026"}, "expect": {"cik": 1543151, "period": {"from": "2026-04-01", "to": "2026-06-30"}}},
+ {"id": "fj09", "q": {"entity": "Nike", "period": "2026-12-01 to 2026-12-24"}, "expect": {"cik": 320187, "period": {"from": "2026-12-01", "to": "2026-12-24"}}},
+ {"id": "fj10", "q": {"entity": "Goldman Sachs", "period": "2026-12-01 to 2026-12-24"}, "expect": {"cik": 886982, "period": {"from": "2026-12-01", "to": "2026-12-24"}}},
+ {"id": "fj11", "q": {"entity": "Toyota", "period": "last 12 months"}, "expect": {"cik": 1094517, "period": {"months": 12}}},
+ {"id": "fj12", "q": {"entity": "OpenAI", "period": "last 12 months"}, "expect": {"found": false}},
+ {"id": "fj13", "q": {"entity": "Adobe Inc.", "period": "past 7 days"}, "expect": {"cik": 796343, "period": {"days": 7}}},
+ {"id": "fj14", "q": {"entity": "Adobe", "period": "2012"}, "expect": {"cik": 796343, "period": {"year": 2012}}}
+]

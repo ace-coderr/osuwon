@@ -1,7 +1,8 @@
 // Scores one of the five miners of 26 December against its twenty cases: node run.mjs <name> <base url> [out.json] [set]
 // The cases and these checks were committed before the code they score was written. Truth is read from the public source itself,
 // with its own reading of it, and for United States forecasts from the US National Weather Service.
-// The filings check needs a contact address for SEC in the environment variable SEC_CONTACT; none is stored here.
+// The filings check needs either a contact address for SEC in SEC_CONTACT (none is stored here), or SEC_COUNTS, a file of
+// counts read from EDGAR's own company search and keyed "cik|from|to".
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [name, base, out, set = name] = process.argv.slice(2);
@@ -117,11 +118,6 @@ const checks = {
     if (e.found === false) return void (b.filing_count === null || wrong.push(`a count (${b.filing_count}) for no registrant`));
     eq(wrong, "cik", b.cik, e.cik);
     if (e.no_data) return void (b.filing_count === null || wrong.push(`a count (${b.filing_count}) for a period EDGAR does not cover`));
-    const contact = process.env.SEC_CONTACT;
-    if (!contact) return void wrong.push("not checked: SEC_CONTACT is not set");
-    const headers = { "user-agent": `research-client/1.0 ${contact}` };
-    await sleep(300);
-    const sub = (await getJson(`https://data.sec.gov/submissions/CIK${String(e.cik).padStart(10, "0")}.json`, headers)).body;
     const day = (t) => new Date(t).toISOString().slice(0, 10), now = new Date(), p = e.period;
     let from, to = day(now);
     if (p.days) from = day(now - p.days * 86400_000);
@@ -130,9 +126,20 @@ const checks = {
     if (p.last_quarter) { const q0 = Math.floor(now.getUTCMonth() / 3) * 3; from = day(Date.UTC(now.getUTCFullYear(), q0 - 3, 1)); to = day(Date.UTC(now.getUTCFullYear(), q0, 0)); }
     if (p.from) from = p.from;
     if (p.to) to = p.to;
-    const dates = [...sub.filings.recent.filingDate];
-    for (const f of sub.filings.files) if (f.filingTo >= from && f.filingFrom <= to) { await sleep(300); dates.push(...(await getJson(`https://data.sec.gov/submissions/${f.name}`, headers)).body.filingDate); }
-    const count = dates.filter((d) => d >= from && d <= to).length;
+    let count;
+    if (process.env.SEC_COUNTS) {
+      count = JSON.parse(readFileSync(process.env.SEC_COUNTS, "utf8")).counts[`${e.cik}|${from}|${to}`];
+      if (typeof count !== "number") return void wrong.push(`not checked: no EDGAR count for ${e.cik} from ${from} to ${to}`);
+    } else {
+      const contact = process.env.SEC_CONTACT;
+      if (!contact) return void wrong.push("not checked: neither SEC_COUNTS nor SEC_CONTACT is set");
+      const headers = { "user-agent": `research-client/1.0 ${contact}` };
+      await sleep(300);
+      const sub = (await getJson(`https://data.sec.gov/submissions/CIK${String(e.cik).padStart(10, "0")}.json`, headers)).body;
+      const dates = [...sub.filings.recent.filingDate];
+      for (const f of sub.filings.files) if (f.filingTo >= from && f.filingFrom <= to) { await sleep(300); dates.push(...(await getJson(`https://data.sec.gov/submissions/${f.name}`, headers)).body.filingDate); }
+      count = dates.filter((d) => d >= from && d <= to).length;
+    }
     eq(wrong, "filing_count", b.filing_count, count);
     eq(wrong, "filings listed", b.filings?.length, Math.min(count, 40));
     eq(wrong, "urls listed", b.urls?.length, Math.min(count, 40));

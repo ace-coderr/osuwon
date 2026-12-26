@@ -1,0 +1,13 @@
+[
+{"id": "sf01", "ask": {"sensor": "NOAA station KJFK (New York)", "metric": "temperature"}, "expect": {"net": "nws", "station": "KJFK", "kind": "temperature", "available": true}},
+{"id": "sf02", "ask": {"sensor": "buoy 44013 off Boston", "metric": "water temperature"}, "expect": {"net": "ndbc", "station": "44013", "kind": "water_temperature", "available": true}},
+{"id": "sf03", "ask": {"sensor": "USGS gauge 01646500 on the Potomac", "metric": "discharge"}, "expect": {"net": "usgs", "station": "01646500", "kind": "discharge", "available": true}},
+{"id": "sf04", "ask": {"sensor": "weather station at KSEA", "metric": "relative humidity"}, "expect": {"net": "nws", "station": "KSEA", "kind": "humidity", "available": true}},
+{"id": "sf05", "ask": {"sensor": "09380000", "metric": "river level"}, "expect": {"net": "usgs", "station": "09380000", "kind": "gage_height", "available": true}},
+{"id": "sf06", "ask": {"sensor": "KORD", "metric": "barometric_pressure"}, "expect": {"net": "nws", "station": "KORD", "kind": "pressure", "available": true}},
+{"id": "sf07", "ask": {"sensor": "46026", "metric": "significant wave height"}, "expect": {"net": "ndbc", "station": "46026", "kind": "wave_height", "available": true}},
+{"id": "sf08", "ask": {"sensor": "KDEN", "metric": "windspeed"}, "expect": {"net": "nws", "station": "KDEN", "kind": "wind_speed", "available": true}},
+{"id": "sf09", "ask": {"sensor": "KMIA", "metric": "wave height"}, "expect": {"net": null, "station": null, "kind": null, "available": false}},
+{"id": "sf10", "ask": {"sensor": "my home sensor", "metric": "temperature"}, "expect": {"net": null, "station": null, "kind": null, "available": false}},
+{"id": "sf11", "ask": {"sensor": "12345678", "metric": "discharge"}, "expect": {"net": null, "station": null, "kind": null, "available": false}}
+]

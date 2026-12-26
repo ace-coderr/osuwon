@@ -1,0 +1,12 @@
+[
+{"id": "sm01", "ask": {"service": "GitHub", "period": "2026-11-01 to 2026-11-30"}, "expect": {"provider": "github", "name": null, "target": 99.9}},
+{"id": "sm02", "ask": {"service": "GitHub Copilot", "period": "the past 14 days"}, "expect": {"provider": "github", "name": "Copilot", "target": 99.9}},
+{"id": "sm03", "ask": {"service": "Slack", "period": "since 2026-10-01"}, "expect": {"provider": "slack", "name": null, "target": null}},
+{"id": "sm04", "ask": {"service": "BigQuery", "period": "last thirty days"}, "expect": {"provider": "google", "name": "Google BigQuery", "target": 99.99}},
+{"id": "sm05", "ask": {"service": "Google Cloud Run", "period": "November"}, "expect": {"provider": "google", "name": "Cloud Run", "target": 99.95}},
+{"id": "sm06", "ask": {"service": "GitHub Webhooks", "period": "current month"}, "expect": {"provider": "github", "name": "Webhooks", "target": 99.9}},
+{"id": "sm07", "ask": {"service": "GitHub", "period": "last calendar month"}, "expect": {"provider": "github", "name": null, "target": 99.9}},
+{"id": "sm08", "ask": {"service": "GitHub's API", "period": "over the past 45 days"}, "expect": {"provider": "github", "name": "API Requests", "target": 99.9}},
+{"id": "sm09", "ask": {"service": "Gmail", "period": "last 30 days"}, "expect": {"provider": null, "name": null, "target": null}},
+{"id": "sm10", "ask": {"service": "Slack", "period": "2026-01-01 to 2026-01-31"}, "expect": {"provider": "slack", "name": null, "target": null}}
+]

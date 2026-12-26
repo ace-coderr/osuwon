@@ -97,9 +97,20 @@ const km = (a, b, c, d) => {
 /** The window a period names, worked out here and not taken from the miner. Null for one that cannot be measured. */
 function windowOf(period, now = Date.now()) {
   const day = 86_400_000, utc = (y, m) => Date.UTC(y, m, 1), today = new Date(now), y = today.getUTCFullYear();
-  const last = /^last (\d+) days$/.exec(period)?.[1];
-  if (last) return [now - last * day, now];
+  const last = /^(?:(?:over )?the past |last )(\d+|thirty) days$/.exec(period)?.[1];
+  if (last) return [now - (last === "thirty" ? 30 : +last) * day, now];
+  const range = /^(\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)$/.exec(period);
+  if (range) return [Date.parse(range[1]), Math.min(now, Date.parse(range[2]) + day)];
+  const since = /^since (\d{4}-\d\d-\d\d)$/.exec(period);
+  if (since) return [Date.parse(since[1]), now];
+  if (period === "current month") return [utc(y, today.getUTCMonth()), now];
+  if (period === "last calendar month") return [utc(y, today.getUTCMonth() - 1), utc(y, today.getUTCMonth())];
   const months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  // A month named without a year is the latest one that has begun.
+  if (months.includes(period.toLowerCase())) {
+    const m = months.indexOf(period.toLowerCase()), year = m <= today.getUTCMonth() ? y : y - 1;
+    return [utc(year, m), Math.min(now, utc(year, m + 1))];
+  }
   const named = /^(\w+) (\d{4})$/.exec(period);
   if (named && months.includes(named[1].toLowerCase())) return [utc(+named[2], months.indexOf(named[1].toLowerCase())), Math.min(now, utc(+named[2], months.indexOf(named[1].toLowerCase()) + 1))];
   const quarter = /^Q([1-4]) (\d{4})$/.exec(period);
@@ -145,7 +156,8 @@ async function readingAt(e, when) {
     return v == null ? null : e.kind === "pressure" ? v / 100 : v;
   }
   if (e.net === "ndbc") {
-    const lines = String((await request(`https://www.ndbc.noaa.gov/data/realtime2/${e.station}.txt`)).body).split("\n");
+    // NDBC's file is cached for ten minutes on the way; a copy that old can lack the row the miner read, so a fresh one is asked for.
+    const lines = String((await request(`https://www.ndbc.noaa.gov/data/realtime2/${e.station}.txt?t=${Date.now()}`)).body).split("\n");
     const at = lines[0].replace("#", "").trim().split(/\s+/).indexOf(NDBC_COLUMN[e.kind]);
     const row = lines.slice(2).map((l) => l.trim().split(/\s+/)).find((c) => Date.UTC(+c[0], c[1] - 1, +c[2], +c[3], +c[4]) === when);
     return row && row[at] !== "MM" ? Number(row[at]) : null;
@@ -189,7 +201,9 @@ Object.assign(checks, {
   async tx(e, q, b, wrong) {
     eq(wrong, "status", b.status, e.status);
     if (e.status !== "confirmed" && e.status !== "reverted") return void (b.block_number === null || wrong.push(`a block (${b.block_number}) for a transaction with none`));
-    const [seen, receipt] = [await rpc(e.chain_id, "eth_getTransactionByHash", [q.tx_hash]), await rpc(e.chain_id, "eth_getTransactionReceipt", [q.tx_hash])];
+    // Where the hash is put in other words, the case says which one is meant.
+    const hash = e.hash ?? q.tx_hash;
+    const [seen, receipt] = [await rpc(e.chain_id, "eth_getTransactionByHash", [hash]), await rpc(e.chain_id, "eth_getTransactionReceipt", [hash])];
     eq(wrong, "block_number", b.block_number, Number(BigInt(receipt.blockNumber)));
     if (e.block) eq(wrong, "block_number", b.block_number, e.block);
     eq(wrong, "from", b.from?.toLowerCase(), seen.from.toLowerCase());

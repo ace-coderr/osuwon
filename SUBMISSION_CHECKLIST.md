@@ -62,7 +62,7 @@ Consumption points, once per entrant:
 | Point | State |
 |---|---|
 | Own first use (1) | Have: [MCP_EVIDENCE.md](MCP_EVIDENCE.md) sections 6, 8, 9, 11, 13 and 16 |
-| Up to three independent consuming groups (3) | **Missing**: nobody else has used them |
+| Up to three independent consuming groups (3) | **Partly**: three other participants each paid for one call to Footing #7039 ([section 15](MCP_EVIDENCE.md)). One of them, Truvian, is our partner, as each team pays for the other's miners, so whether it counts as independent is for the judges |
 | Three distinct inputs (1) | Have: nine |
 | Use on two UTC dates (1) | Have for url, threat, extract and classify: 22 and 23 December (section 9) |
 | Verified ranked routing (2) | **Missing**: every call named the miner |

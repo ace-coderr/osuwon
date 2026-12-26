@@ -1,0 +1,117 @@
+{
+ "name": "supply",
+ "set": "supply-2",
+ "at": "2026-12-26T15:17:42Z",
+ "passed": 12,
+ "of": 12,
+ "results": [
+  {
+   "id": "sv01",
+   "ask": {
+    "token": "USDC on Arbitrum Nova"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1271
+  },
+  {
+   "id": "sv02",
+   "ask": {
+    "token": "USDT on Ethereum Classic"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 368
+  },
+  {
+   "id": "sv03",
+   "ask": {
+    "token": "USDC on Polygon zkEVM"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 373
+  },
+  {
+   "id": "sv04",
+   "ask": {
+    "token": "USDC on Unichain"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 231
+  },
+  {
+   "id": "sv05",
+   "ask": {
+    "token": "What is the total supply of Chainlink?"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 14082
+  },
+  {
+   "id": "sv06",
+   "ask": {
+    "token": "USDC.e on Arbitrum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8577
+  },
+  {
+   "id": "sv07",
+   "ask": {
+    "token": "DAI on the Optimism network"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1375
+  },
+  {
+   "id": "sv08",
+   "ask": {
+    "token": "USDT on arb"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4556
+  },
+  {
+   "id": "sv09",
+   "ask": {
+    "token": "USDC on chain 8453"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7747
+  },
+  {
+   "id": "sv10",
+   "ask": {
+    "token": "shiba inu total supply"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7820
+  },
+  {
+   "id": "sv11",
+   "ask": {
+    "token": "stETH total supply"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 213
+  },
+  {
+   "id": "sv12",
+   "ask": {
+    "token": "USDC on Gnosis"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 225
+  }
+ ]
+}

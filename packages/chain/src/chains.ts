@@ -25,8 +25,17 @@ export const CHAINS: readonly Chain[] = [
   chain("ethereum", 1, "Ethereum", "ETH", "ethereum-rpc", "eth", /\b(ethereum|eth|mainnet|erc-?20)\b/),
 ];
 
-/** Testnets and other chains are named so that they are not read as their mainnet. */
-const NOT_READ = /\b(sepolia|goerli|holesky|hoodi|testnet|amoy|fuji|solana|bitcoin|btc|tron|near|aptos|sui|cardano|polkadot|cosmos|ton|zksync|linea|scroll|blast|mantle|fantom|sonic|gnosis|celo)\b/;
+/**
+ * Testnets and other chains are named so that they are not read as their mainnet. Several share a word with a chain that is
+ * read: Arbitrum Nova, Polygon zkEVM and Ethereum Classic are not Arbitrum One, Polygon or Ethereum.
+ */
+const NOT_READ = /\b(sepolia|goerli|holesky|hoodi|testnet|amoy|fuji|nova|zkevm|classic|solana|bitcoin|btc|tron|near|aptos|sui|cardano|polkadot|cosmos|ton|zksync|linea|scroll|blast|mantle|fantom|sonic|gnosis|celo|opbnb|unichain|world ?chain|zora|starknet|moonbeam|moonriver|kaia|klaytn|berachain|ink|soneium|hedera|stellar|algorand|xrpl?|ripple|noble|hyperevm|hyperliquid|monad|plasma|katana|manta|metis|cronos|harmony|boba|taiko|ronin|sei|injective|osmosis|kava|flare)\b/;
+
+/** Short names that mean a chain only when they are the whole of the name: ARB and OP are also tokens. */
+const SHORT: Record<string, string> = { arb: "arbitrum", op: "optimism" };
+
+const byId = (id: number) => CHAINS.find((c) => c.id === id) ?? null;
+const byKey = (key: string) => CHAINS.find((c) => c.key === key)!;
 
 export const COVERED = "Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain";
 
@@ -34,7 +43,10 @@ export const COVERED = "Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB S
 export function findChain(text: string): Chain | null {
   const t = text.toLowerCase().replace(/\s+/g, " ").trim();
   if (NOT_READ.test(t)) return null;
-  if (/^\d+$/.test(t)) return CHAINS.find((c) => c.id === Number(t)) ?? null;
+  // A chain number, plain, in hexadecimal or as eip155:N.
+  const numbered = /^(?:eip155:)?(\d+)$/.exec(t)?.[1] ?? /^0x[0-9a-f]{1,8}$/.exec(t)?.[0];
+  if (numbered !== undefined) return byId(Number(numbered));
+  if (SHORT[t]) return byKey(SHORT[t]);
   return CHAINS.find((c) => c.words.test(t)) ?? null;
 }
 
@@ -43,6 +55,15 @@ export function chainOfToken(text: string): { chain: Chain; assumed: boolean } |
   // "Wrapped Bitcoin" is a token on Ethereum, not the Bitcoin chain.
   const t = text.toLowerCase().replace(/wrapped bitcoin/g, "wbtc").replace(/\s+/g, " ");
   if (NOT_READ.test(t)) return null;
-  const chain = CHAINS.find((c) => c.words.test(t));
-  return chain ? { chain, assumed: false } : { chain: CHAINS.find((c) => c.key === "ethereum")!, assumed: true };
+  const numbered = /\b(?:chain(?:[ _-]?id)?\s*[:#=]?\s*|eip155:)(\d+)\b/.exec(t)?.[1];
+  if (numbered !== undefined) {
+    const found = byId(Number(numbered));
+    return found && { chain: found, assumed: false };
+  }
+  const short = /\bon (arb|op)\b/.exec(t)?.[1];
+  const chain = short ? byKey(SHORT[short]!) : CHAINS.find((c) => c.words.test(t));
+  if (chain) return { chain, assumed: false };
+  // "on Somewhere" names a chain we do not know: Ethereum's figure would be the wrong one.
+  if (/\bon (?:the )?(?!chain\b|record\b)[a-z]/.test(t)) return null;
+  return { chain: byKey("ethereum"), assumed: true };
 }

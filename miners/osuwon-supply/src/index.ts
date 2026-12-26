@@ -4,7 +4,7 @@ import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
 import { checksum, decodeText, formatUnits } from "../../../packages/chain/src/abi.ts";
 import { chainOfToken, COVERED } from "../../../packages/chain/src/chains.ts";
-import { both, commonBlock, compare, sources } from "../../../packages/chain/src/rpc.ts";
+import { both, commonBlock, compare, read, sources } from "../../../packages/chain/src/rpc.ts";
 import { listed, listedByAddress, symbolIn, TOKENS } from "../../../packages/chain/src/tokens.ts";
 
 export interface Env extends CoreEnv {
@@ -36,7 +36,7 @@ export const miner = createMiner<Env>({
     const asked = requireText(params, "token", 300);
     const where = chainOfToken(asked);
     const inputs = { token: asked };
-    const method = "Reads totalSupply(), decimals(), symbol() and name() from the token's contract at one block, from two independent public providers. No language model.";
+    const method = "Reads totalSupply() from the token's contract at one block from two independent public providers and compares them; decimals, symbol and name are read from one of them. No language model.";
     const nothing = (why: string) => ({
       inputs, method, sources: [], limits: LIMITS,
       result: { answer: `No total supply is given: ${why}.`, total_supply: null, chain: where?.chain.name ?? null, chain_id: where?.chain.id ?? null, contract: null, symbol: null, agree: null },
@@ -62,21 +62,22 @@ export const miner = createMiner<Env>({
     const block = await commonBlock(chain, env.FETCHER);
     if (block === null) throw upstreamError(`neither provider answered for ${chain.name} just now`);
     const at = "0x" + block.toString(16);
-    const call = (data: string) => both<string>(chain, "eth_call", [{ to: contract, data }, at], env.FETCHER);
-    const [supply, decimals, symbol, name, ...slots] = await Promise.all([
-      call("0x18160ddd"), call("0x313ce567"), call("0x95d89b41"), call("0x06fdde03"),
-      ...PROXY_SLOTS.map((slot) => both<string>(chain, "eth_getStorageAt", [contract, slot, at], env.FETCHER)),
+    // The supply is read from both providers and compared. The rest describes the contract: one provider, the other if it fails.
+    const either = async (method: string, params: unknown[]) => (await read<string>(chain, 0, method, params, env.FETCHER)).value ?? (await read<string>(chain, 1, method, params, env.FETCHER)).value;
+    const call = (data: string) => either("eth_call", [{ to: contract, data }, at]);
+    const [supply, places, symbol, name, ...slots] = await Promise.all([
+      both<string>(chain, "eth_call", [{ to: contract, data: "0x18160ddd" }, at], env.FETCHER),
+      call("0x313ce567"), call("0x95d89b41"), call("0x06fdde03"),
+      ...PROXY_SLOTS.map((slot) => either("eth_getStorageAt", [contract, slot, at])),
     ]);
-    const first = (r: { value: string | null }[]) => r[0]!.value ?? r[1]!.value;
-    const places = first(decimals!), total = first(supply!);
+    const total = supply[0]!.value ?? supply[1]!.value;
     if (places === null || total === null) throw upstreamError(`neither provider answered about ${contract} on ${chain.name}`);
     if (places === "0x" || total === "0x" || BigInt(places) > 36n) return nothing(`${contract} is not a token contract on ${chain.name}`);
     const show = (v: string) => formatUnits(BigInt(v), Number(BigInt(places)));
-    const seen = compare<string>(supply!.map((r) => (r.value === "0x" ? { ...r, value: null } : r)), (a, b) => BigInt(a) === BigInt(b), show);
+    const seen = compare<string>(supply.map((r) => (r.value === "0x" ? { ...r, value: null } : r)), (a, b) => BigInt(a) === BigInt(b), show);
     const exact = show(seen.value ?? total), asOf = new Date().toISOString().slice(0, 19) + "Z";
-    const text = (r: { value: string | null }[]) => (first(r) ? decodeText(first(r)!) : null);
-    const ticker = text(symbol!) ?? "tokens", title = text(name!);
-    const behind = slots.map((r) => first(r!)).find((v) => v && !/^0x0*$/.test(v));
+    const ticker = (symbol && decodeText(symbol)) || "tokens", title = name ? decodeText(name) : null;
+    const behind = slots.find((v) => v && !/^0x0*$/.test(v));
     const implementation = behind ? checksum("0x" + behind.slice(-40)) : null;
     return {
       inputs, method, sources: sources(chain, asOf), limits: LIMITS,

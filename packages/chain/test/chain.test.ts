@@ -13,6 +13,13 @@ test("chains are found by name or number, and testnets and other chains are not 
   assert.equal(chainOfToken("USDC on solana"), null);
 });
 
+test("a chain that shares a word with one that is read is not taken for it", () => {
+  for (const text of ["Arbitrum Nova", "Ethereum Classic", "Polygon zkEVM", "opBNB", "Unichain", "eip155:100"]) assert.equal(findChain(text), null, text);
+  for (const [text, key] of [["arb", "arbitrum"], ["OP", "optimism"], ["eip155:8453", "base"], ["0xa4b1", "arbitrum"]] as const) assert.equal(findChain(text)?.key, key, text);
+  for (const text of ["USDC on Arbitrum Nova", "USDC on Unichain", "USDC on Somewhere", "USDC on chain 100"]) assert.equal(chainOfToken(text), null, text);
+  for (const [text, key] of [["USDC on chain 8453", "base"], ["USDT on arb", "arbitrum"], ["the OP token on Optimism", "optimism"], ["DAI supply on-chain", "ethereum"], ["how much DAI is on chain", "ethereum"]] as const) assert.equal(chainOfToken(text)?.chain.key, key, text);
+});
+
 test("a symbol is read only for listed tokens, and no symbol is listed twice on a chain", () => {
   assert.deepEqual(["total supply of the OP token on Optimism", "Tether on BSC", "usdc.e on arbitrum", "USDC.", "NOTATOKEN"].map(symbolIn), ["OP", "USDT", "USDC.e", "USDC", null]);
   const keys = TOKENS.map((t) => `${t.chain} ${t.symbol}`);

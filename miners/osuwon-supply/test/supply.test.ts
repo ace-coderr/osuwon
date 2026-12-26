@@ -25,6 +25,13 @@ test("a symbol with no listed contract on that chain gets no figure", async () =
   }
 });
 
+test("only the supply is asked of both providers", async () => {
+  const p = providers(node(5_000_000n));
+  await ask(worker, "/supply", { token: "USDC on Optimism" }, p.fetcher);
+  assert.equal(p.seen.filter((s) => s.startsWith("optimism-rpc.publicnode")).length, 7);
+  assert.equal(p.seen.filter((s) => s.startsWith("op.api.pocket")).length, 2);
+});
+
 test("an address that is not a token gets no figure", async () => {
   const empty = { eth_blockNumber: "0x64", eth_getStorageAt: uint(0n), eth_call: "0x" };
   const r = await ask(worker, "/supply", { token: "0x000000000000000000000000000000000000dEaD on ethereum" }, providers(empty).fetcher);

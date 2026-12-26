@@ -1,0 +1,189 @@
+{
+ "name": "supply",
+ "set": "supply",
+ "at": "2026-12-26T15:03:52Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "su01",
+   "ask": {
+    "token": "USDC"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 14344
+  },
+  {
+   "id": "su02",
+   "ask": {
+    "token": "USDC on Ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7853
+  },
+  {
+   "id": "su03",
+   "ask": {
+    "token": "USDC on Base"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 15433
+  },
+  {
+   "id": "su04",
+   "ask": {
+    "token": "USDC on Arbitrum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8360
+  },
+  {
+   "id": "su05",
+   "ask": {
+    "token": "usdc on optimism"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5967
+  },
+  {
+   "id": "su06",
+   "ask": {
+    "token": "USDC on Polygon"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2719
+  },
+  {
+   "id": "su07",
+   "ask": {
+    "token": "USDC on Avalanche"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2579
+  },
+  {
+   "id": "su08",
+   "ask": {
+    "token": "USDT on Ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7561
+  },
+  {
+   "id": "su09",
+   "ask": {
+    "token": "Tether on BSC"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 16424
+  },
+  {
+   "id": "su10",
+   "ask": {
+    "token": "DAI"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4772
+  },
+  {
+   "id": "su11",
+   "ask": {
+    "token": "WETH on Base"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7396
+  },
+  {
+   "id": "su12",
+   "ask": {
+    "token": "WBTC"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4321
+  },
+  {
+   "id": "su13",
+   "ask": {
+    "token": "LINK on ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7421
+  },
+  {
+   "id": "su14",
+   "ask": {
+    "token": "UNI"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 8532
+  },
+  {
+   "id": "su15",
+   "ask": {
+    "token": "ARB on Arbitrum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 11347
+  },
+  {
+   "id": "su16",
+   "ask": {
+    "token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 on ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 24079
+  },
+  {
+   "id": "su17",
+   "ask": {
+    "token": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7287
+  },
+  {
+   "id": "su18",
+   "ask": {
+    "token": "total supply of the OP token on Optimism"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1665
+  },
+  {
+   "id": "su19",
+   "ask": {
+    "token": "NOTATOKEN on ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 249
+  },
+  {
+   "id": "su20",
+   "ask": {
+    "token": "USDC on solana"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 233
+  }
+ ]
+}

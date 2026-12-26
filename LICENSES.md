@@ -145,4 +145,6 @@ Used by osuwon-gas, -balance, -supply, -tx (chain data), -hashprice, -weather, -
 | GitHub Status API ([page](https://www.githubstatus.com/api)) and [GitHub Online Services SLA](https://github.com/customer-terms/github-online-services-sla) | sla | a documented public API. The page's robots.txt disallows `/api/` to crawlers; we ask only when someone asks us | said to be GitHub's own record |
 | Slack Status API ([reference](https://docs.slack.dev/reference/slack-status-api/)) | sla | documented, unauthenticated; its API terms bar collection unrelated to a user's question | asked only for a question; no target given, as Slack's agreement states no figure |
 
+| `@noble/hashes` ([repository](https://github.com/paulmillr/noble-hashes)) | balance, supply (shipped in the Workers) | MIT | Keccak-256 for address checksums and ENS names |
+
 Looked at and not used: **VIES** (its disclaimer forbids retransmission and any use beyond a trader checking its own customers), **HMRC VAT API** (needs a registered application), the **Base** and **Optimism** foundations' endpoints and **Avalanche**'s site (their terms say personal, non-commercial use), **dRPC** (an account is required), **ChainSafe**'s public beacon node (no terms found for it), **Cloudflare**'s status page (its website terms reserve use), **ECA&D** values in GHCN-Daily.

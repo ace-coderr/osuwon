@@ -1,0 +1,99 @@
+{
+ "name": "hashprice",
+ "set": "hashprice-2",
+ "at": "2026-12-26T15:10:15Z",
+ "passed": 10,
+ "of": 10,
+ "results": [
+  {
+   "id": "hq01",
+   "ask": {
+    "block_height": "height 880000"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5899
+  },
+  {
+   "id": "hq02",
+   "ask": {
+    "block_height": "#840000"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1273
+  },
+  {
+   "id": "hq03",
+   "ask": {
+    "block_height": "what was the hashprice at 700000?"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1336
+  },
+  {
+   "id": "hq04",
+   "ask": {
+    "block_height": "block number 600000"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3444
+  },
+  {
+   "id": "hq05",
+   "ask": {
+    "block_height": "880000th block"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1317
+  },
+  {
+   "id": "hq06",
+   "ask": {
+    "block_height": "hashprice in 2024"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 230
+  },
+  {
+   "id": "hq07",
+   "ask": {
+    "block_height": "genesis block"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1251
+  },
+  {
+   "id": "hq08",
+   "ask": {
+    "block_height": "630,000"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1324
+  },
+  {
+   "id": "hq09",
+   "ask": {
+    "block_height": "block 420000 on Bitcoin"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1404
+  },
+  {
+   "id": "hq10",
+   "ask": {
+    "block_height": "-5"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 325
+  }
+ ]
+}

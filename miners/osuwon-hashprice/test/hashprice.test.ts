@@ -24,6 +24,11 @@ let caller = 0;
 const ask = async (block_height: string, reward = 320_000_000) =>
   ((await (await worker.fetch(new Request(`https://m.test/hashprice?block_height=${block_height}`, { headers: { "cf-connecting-ip": `10.3.0.${++caller}` } }), { FETCHER: source(reward) } as any)).json()) as any);
 
+test("a height is found however it is put, and a year is not one", () => {
+  for (const [text, height] of [["height 880000", 880_000], ["#840000", 840_000], ["what was the hashprice at 700000?", 700_000], ["block number 600000", 600_000], ["880000th block", 880_000], ["genesis block", 0], ["880000.0", 880_000]] as const) assert.equal(heightFrom(text), height, text);
+  for (const text of ["hashprice in 2024", "-5", "1e6", "between 800000 and 900000"]) assert.equal(heightFrom(text), null, text);
+});
+
 test("both sources are read and compared", async () => {
   const same = await ask("840001");
   assert.deepEqual([same.agree, same.reward_sats, same.subsidy_sats, same.fees_sats], [true, 320_000_000, 312_500_000, 7_500_000]);

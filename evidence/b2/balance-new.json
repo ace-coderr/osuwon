@@ -1,0 +1,136 @@
+{
+ "name": "balance",
+ "set": "balance-2",
+ "at": "2026-12-26T15:08:45Z",
+ "passed": 12,
+ "of": 12,
+ "results": [
+  {
+   "id": "bc01",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "arbitrum nova"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1217
+  },
+  {
+   "id": "bc02",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "Ethereum Classic"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 283
+  },
+  {
+   "id": "bc03",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "arb",
+    "token": "usdc"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4932
+  },
+  {
+   "id": "bc04",
+   "ask": {
+    "address": "0x0000000000000000000000000000000000000000",
+    "chain": "eip155:8453"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1288
+  },
+  {
+   "id": "bc05",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dead",
+    "chain": "polygon",
+    "token": "MATIC"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1326
+  },
+  {
+   "id": "bc06",
+   "ask": {
+    "address": "0x4200000000000000000000000000000000000006",
+    "chain": "base",
+    "token": "weth"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 10868
+  },
+  {
+   "id": "bc07",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "bsc",
+    "token": "0x55d398326f99059fF775485246999027B3197955"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1405
+  },
+  {
+   "id": "bc08",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "avalanche",
+    "token": "AVAX"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1191
+  },
+  {
+   "id": "bc09",
+   "ask": {
+    "address": "ENS.ETH",
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2402
+  },
+  {
+   "id": "bc10",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum",
+    "token": "usd coin"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7346
+  },
+  {
+   "id": "bc11",
+   "ask": {
+    "address": "0x123",
+    "chain": "ethereum"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 209
+  },
+  {
+   "id": "bc12",
+   "ask": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "ethereum",
+    "token": "0x000000000000000000000000000000000000dEaD"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 325
+  }
+ ]
+}

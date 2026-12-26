@@ -1,0 +1,12 @@
+[
+ {"id": "fk01", "q": {"entity": "Ford", "period": "last 90 days"}, "expect": {"cik": 37996, "period": {"days": 90}}},
+ {"id": "fk02", "q": {"entity": "Cisco", "period": "2025"}, "expect": {"cik": 858877, "period": {"year": 2025}}},
+ {"id": "fk03", "q": {"entity": "Delta", "period": "last 6 months"}, "expect": {"cik": 27904, "period": {"months": 6}}},
+ {"id": "fk04", "q": {"entity": "Dell", "period": "Q3 2026"}, "expect": {"cik": 1571996, "period": {"from": "2026-07-01", "to": "2026-09-30"}}},
+ {"id": "fk05", "q": {"entity": "Zoom", "period": "last 12 months"}, "expect": {"cik": 1585521, "period": {"months": 12}}},
+ {"id": "fk06", "q": {"entity": "Sony", "period": "last 6 months"}, "expect": {"cik": 313838, "period": {"months": 6}}},
+ {"id": "fk07", "q": {"entity": "XOM", "period": "Q3 2026"}, "expect": {"cik": 2115436, "period": {"from": "2026-07-01", "to": "2026-09-30"}}},
+ {"id": "fk08", "q": {"entity": "Exxon Mobil", "period": "2025"}, "expect": {"cik": 2115436, "period": {"year": 2025}}},
+ {"id": "fk09", "q": {"entity": "Snap", "period": "last 30 days"}, "expect": {"cik": 1564408, "period": {"days": 30}}},
+ {"id": "fk10", "q": {"entity": "Moderna", "period": "last 30 days"}, "expect": {"cik": 1682852, "period": {"days": 30}}}
+]

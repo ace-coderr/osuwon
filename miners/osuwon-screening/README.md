@@ -75,7 +75,7 @@ Details: [LICENSES.md](../../LICENSES.md). Our own code is [MIT](../../LICENSE).
 - The UN Security Council list is not read: its site allows personal, non-commercial use only. UN designations that the UK applies appear on the UK list.
 - The EU list is not read.
 - A name match is not proof of identity, and no match is not clearance.
-- Lists are refreshed twice a day; each entry carries its list's date.
+- Lists are refreshed once a day; each entry carries its list's date.
 
 ## Tests and records
 

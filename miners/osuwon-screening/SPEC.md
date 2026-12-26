@@ -20,7 +20,7 @@ Names are compared as words, with accents, case, punctuation and apostrophes rem
   more words than the other; one word alone, as a surname. Possible entries are listed, never counted as a match.
 
 ## Lists
-OFAC SDN and Consolidated (non-SDN), each with its alias file, and the UK Sanctions List. Refreshed twice a day by
+OFAC SDN and Consolidated (non-SDN), each with its alias file, and the UK Sanctions List. Refreshed once a day by
 `tools/screening/build.mjs`, which writes only when a list has changed. The UN list is not read: its terms allow personal,
 non-commercial use only. Only names, aliases, the entry number, type, programme and the UK designation date are kept: no birth
 dates, addresses or identity numbers.

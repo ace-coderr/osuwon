@@ -1,0 +1,10 @@
+[
+ {"id": "ug01", "q": {"indicator": "unemployment rate", "country": "Netherlands"}, "expect": {"iso3": "NLD", "year": "latest"}},
+ {"id": "ug02", "q": {"indicator": "unemployment rate", "country": "Peru", "year": 2003}, "expect": {"iso3": "PER", "year": 2003}},
+ {"id": "ug03", "q": {"indicator": "unemployment rate", "country": "Vietnam"}, "expect": {"iso3": "VNM", "year": "latest"}},
+ {"id": "ug04", "q": {"indicator": "unemployment rate", "country": "What is the jobless rate in Morocco?"}, "expect": {"iso3": "MAR", "year": "latest"}},
+ {"id": "ug05", "q": {"indicator": "unemployment rate", "country": "Sweden", "year": 2009}, "expect": {"iso3": "SWE", "year": 2009}},
+ {"id": "ug06", "q": {"indicator": "unemployment rate", "country": "PH"}, "expect": {"iso3": "PHL", "year": "latest"}},
+ {"id": "ug07", "q": {"indicator": "unemployment rate", "country": "Eurozone"}, "expect": {"iso3": "EMU", "year": "latest"}},
+ {"id": "ug08", "q": {"indicator": "unemployment rate", "country": "Narnia"}, "expect": {"found": false}}
+]

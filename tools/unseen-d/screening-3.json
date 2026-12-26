@@ -1,0 +1,10 @@
+[
+ {"id": "sf01", "q": {"name": "Deripaska"}, "expect": {"matched": false, "possible": true}},
+ {"id": "sf02", "q": {"name": "Maduro"}, "expect": {"matched": false, "possible": true}},
+ {"id": "sf03", "q": {"name": "Banana Republic Inc"}, "expect": {"matched": false, "none": true}},
+ {"id": "sf04", "q": {"name": "Oriental Apple Company"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sf05", "q": {"name": "Viktor Vekselberg"}, "expect": {"matched": true, "list": "OFAC SDN"}},
+ {"id": "sf06", "q": {"name": "Hezbollah"}, "expect": {"matched": true}},
+ {"id": "sf07", "q": {"name": "Peter Parker"}, "expect": {"matched": false}},
+ {"id": "sf08", "q": {"name": "Sergei Lavrov"}, "expect": {"matched": true, "list": "UK Sanctions List"}}
+]

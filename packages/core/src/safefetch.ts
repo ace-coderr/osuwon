@@ -24,6 +24,8 @@ export interface SafeResponse {
   url: string;
   contentType: string;
   date: string;
+  /** The `Expires` header, for a source that says how long to keep its answer. */
+  expires: string;
   truncated: boolean;
 }
 
@@ -68,6 +70,7 @@ export async function safeFetch(raw: string, options: SafeFetchOptions): Promise
         url: url.toString(),
         contentType: response.headers.get("content-type") ?? "",
         date: response.headers.get("date") ?? "",
+        expires: response.headers.get("expires") ?? "",
       };
     }
     throw upstreamError(`${url.hostname} redirected too many times`);

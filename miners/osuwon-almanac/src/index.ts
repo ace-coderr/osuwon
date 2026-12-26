@@ -1,8 +1,9 @@
 import { invalidInput, unavailable, upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
-import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
+import { safeFetch, type Fetcher, type SafeResponse } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
+import { keepSeconds, keepUntil } from "../../../packages/geo/src/met.ts";
 import { fahrenheit, nearest, otherwiseNamed, parseCoordinates, pickPlaces, wholeRegion, type Place } from "./logic.ts";
 
 export interface Env extends CoreEnv {
@@ -12,17 +13,15 @@ export interface Env extends CoreEnv {
 const AGENT = "osuwon-almanac/1.0 github.com/ace-coderr/osuwon";
 const GEOCODER = "https://photon.komoot.io/api/";
 const MET = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
-/** MET Norway asks that an identical request is not repeated before it expires; its forecasts stand for about this long. */
-const KEEP_MS = 30 * 60_000;
-
 /** Answers kept in this instance, so a repeated question asks nobody. */
-const forecasts = new Map<string, { at: number; body: any }>();
+const forecasts = new Map<string, { until: number; body: any }>();
 const places = new Map<string, Found>();
 
-async function json(url: string, host: string, maxBytes: number, cacheTtl: number, env: Env): Promise<any> {
+async function json(url: string, host: string, maxBytes: number, cacheTtl: number, env: Env, seen?: (res: SafeResponse) => void): Promise<any> {
   const res = await safeFetch(url, { allow: [host], timeoutMs: 6_000, maxBytes, cacheTtl, headers: { "user-agent": AGENT, accept: "application/json" }, fetcher: env.FETCHER });
   if (res.status === 429 || res.status === 403) throw unavailable(`${host} is refusing requests just now; try again later`);
   if (res.status !== 200 && res.status !== 203) throw upstreamError(`${host} answered ${res.status}`);
+  seen?.(res);
   try {
     return JSON.parse(res.text);
   } catch {
@@ -36,7 +35,13 @@ interface Found {
 }
 
 async function search(asked: string, lang: "en" | "default", env: Env): Promise<any[]> {
-  const body = await json(`${GEOCODER}?q=${encodeURIComponent(asked)}&limit=15&lang=${lang}`, "photon.komoot.io", 200_000, 86_400, env);
+  const get = (q: string) => json(`${GEOCODER}?q=${encodeURIComponent(q)}&limit=15&lang=${lang}`, "photon.komoot.io", 200_000, 86_400, env);
+  // The free search now and then fails for one spelling and not another (seen for q=Seattle, while q=seattle answered), so a
+  // second try changes the case, which the search itself ignores. A refusal is not asked again.
+  const body = await get(asked).catch((error) => {
+    if ((error as { code?: string }).code === "unavailable") throw error;
+    return get(asked === asked.toLowerCase() ? asked.toUpperCase() : asked.toLowerCase());
+  });
   if (!Array.isArray(body?.features)) throw upstreamError("the place search sent an answer in an unknown shape");
   return body.features;
 }
@@ -67,11 +72,12 @@ async function find(asked: string, env: Env): Promise<Found> {
 async function forecast(lat: number, lon: number, env: Env): Promise<any> {
   const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
   const kept = forecasts.get(key);
-  if (kept && Date.now() - kept.at < KEEP_MS) return kept.body;
-  const body = await json(`${MET}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`, "api.met.no", 300_000, KEEP_MS / 1000, env);
+  if (kept && Date.now() < kept.until) return kept.body;
+  let expires = "";
+  const body = await json(`${MET}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`, "api.met.no", 300_000, keepSeconds(lat, lon), env, (res) => (expires = res.expires));
   if (!Array.isArray(body?.properties?.timeseries)) throw upstreamError("MET Norway sent an answer in an unknown shape");
   if (forecasts.size > 200) forecasts.clear();
-  forecasts.set(key, { at: Date.now(), body });
+  forecasts.set(key, { until: keepUntil(lat, lon, expires), body });
   return body;
 }
 

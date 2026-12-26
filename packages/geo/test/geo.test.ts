@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { placeFromText, windowHours } from "../src/ask.ts";
-import { inWindow, keepSeconds, rainIn } from "../src/met.ts";
+import { inWindow, keepSeconds, keepUntil, rainIn } from "../src/met.ts";
 import { countryMeant, findPlace } from "../src/place.ts";
 
 test("the place is read out of a whole question, and everyday names are known", () => {
@@ -62,4 +62,11 @@ test("a place search that fails for one address is asked again at another", asyn
   });
   assert.equal(found.places[0]?.name, "Retryville");
   assert.equal(new Set(asked).size, 2);
+});
+
+test("a MET Norway answer is kept 30 minutes in the Nordic region, 3 hours elsewhere, or until it expires if that is later", () => {
+  const now = Date.parse("2026-12-26T12:00:00Z");
+  assert.equal(keepUntil(59.9, 10.7, "", now) - now, 30 * 60_000);
+  assert.equal(keepUntil(6.45, 3.39, "Sat, 26 Dec 2026 12:20:00 GMT", now) - now, 3 * 3_600_000);
+  assert.equal(keepUntil(6.45, 3.39, "Sat, 26 Dec 2026 16:00:00 GMT", now) - now, 4 * 3_600_000);
 });

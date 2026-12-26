@@ -58,3 +58,16 @@ test("a weather service that is down or refusing is an error, not a temperature"
     assert.equal(body.result, undefined);
   }
 });
+
+test("a place search that fails for one spelling is asked in another case, and a refusal is not asked again", async () => {
+  for (const [status, calls, code] of [[521, 2, 200], [429, 1, 503]] as const) {
+    const asked: string[] = [], town = `Retryton ${status}`;
+    const env = { FETCHER: async (url: string) => {
+      if (url.includes("met.no")) return new Response(JSON.stringify(met));
+      asked.push(url);
+      return url.includes("q=Retryton") ? new Response("down", { status }) : new Response(JSON.stringify({ features: [place(town, "city", "town", 1, 51)] }));
+    } };
+    const res = await worker.fetch(new Request(`https://m.test/almanac?location=${encodeURIComponent(town)}`, { headers: { "cf-connecting-ip": `10.0.9.${status % 200}` } }), env);
+    assert.deepEqual([res.status, asked.length], [code, calls]);
+  }
+});

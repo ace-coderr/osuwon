@@ -17,6 +17,9 @@ const kept = new Map<string, { until: number; forecast: Forecast }>();
 /** MET Norway asks that an identical request is not repeated within 30 minutes in the Nordic region, or 3 hours elsewhere. */
 export const keepSeconds = (latitude: number, longitude: number) => (latitude >= 54 && latitude <= 81 && longitude >= -30 && longitude <= 35 ? 1800 : 10_800);
 
+/** Until when an answer is kept: that long, or to the time in its `Expires` header if that is later, as its terms also ask. */
+export const keepUntil = (latitude: number, longitude: number, expires: string, now = Date.now()) => Math.max(now + keepSeconds(latitude, longitude) * 1000, Date.parse(expires) || 0);
+
 export async function metForecast(latitude: number, longitude: number, agent: string, fetcher?: Fetcher): Promise<Forecast> {
   const url = `${MET}?lat=${latitude.toFixed(4)}&lon=${longitude.toFixed(4)}`;
   const hit = kept.get(url);
@@ -35,7 +38,7 @@ export async function metForecast(latitude: number, longitude: number, agent: st
   if (!Array.isArray(series) || !series.length) throw upstreamError("MET Norway sent an answer in an unknown shape");
   const forecast = { series, updatedAt: body.properties.meta?.updated_at ?? null, url };
   if (kept.size > 200) kept.clear();
-  kept.set(url, { until: Date.now() + seconds * 1000, forecast });
+  kept.set(url, { until: keepUntil(latitude, longitude, res.expires), forecast });
   return forecast;
 }
 

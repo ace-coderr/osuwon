@@ -8,7 +8,8 @@ Scored response field: `temperature_c`. No language model, no key.
   and other places of the name are listed in `other_places`. A city listed under another name (München, Köln) is found by asking again in local names.
 - A country or state with no city of that name is not answered with a village that happens to share it.
 - The temperature is MET Norway's forecast value for the hour nearest now, with that hour in `time` and `value_kind: "forecast model"`.
-- Forecasts are kept 30 minutes and place searches a day, so a repeated question asks nobody.
+- Forecasts are kept as long as MET Norway asks (30 minutes in the Nordic region, 3 hours elsewhere, or to the `Expires`
+  time if later) and place searches a day, so a repeated question asks nobody. A search that fails is tried once in another case.
 
 ## Sources and terms (read 2026-12-24)
 | Source | What the terms say | Conditions met |

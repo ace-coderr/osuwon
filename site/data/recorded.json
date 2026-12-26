@@ -9055,5 +9055,139 @@
     "sha256": "88c495763ab966b62b3448b78b43f352916b3e290a728c73fa14d057c49da074"
    }
   }
+ ],
+ "knowledge": [
+  {
+   "path": "/knowledge",
+   "params": {
+    "question": "How do I register a miner on Telegraph?"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "“Registration is permissionless: anyone can register a miner. Once registered, Telegraph nodes automatically detect your YAML, validate it, and add you to the routing pool.” (Telegraph documentation, Registering as a Miner) https://anjoman.ai/docs/miners/miner-registration",
+    "knowledge_topic": "telegraph",
+    "sources": [
+     "https://anjoman.ai/docs/miners/miner-registration"
+    ],
+    "brief": "Registration is permissionless: anyone can register a miner.",
+    "found": true,
+    "page": "Registering as a Miner",
+    "section": null,
+    "miner": "osuwon-knowledge",
+    "version": "1.0.0",
+    "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+    "inputs": {
+     "question": "How do I register a miner on Telegraph?"
+    },
+    "method": "Picks up to three documentation pages by their titles and headings, reads them from the documentation's public source, and quotes the passage sharing most with the question's words, with a link to its section. When too little of the question is found, it says the documentation does not say. No language model.",
+    "limits": [
+     "Answers only from Telegraph's public documentation: nothing from its site's live pages, social media or the chain.",
+     "The passage is found by the words it shares with the question, not by understanding it: read the linked page before relying on it.",
+     "One short quotation and a link; no summary or rewording.",
+     "English only."
+    ],
+    "generated_at": "2026-12-26T21:03:50.340Z",
+    "sha256": "b871a8a9459236dae1a46a7f183049f7f4da7becfacc7dbb9796ad81bc4bd1ff"
+   }
+  },
+  {
+   "path": "/knowledge",
+   "params": {
+    "question": "How many graded questions must a miner pass at validation?"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "“At least 60% of the graded questions must pass, rounded up: 3 of 5. An unanswered question counts as a graded fail.” (Telegraph documentation, Miner Validation and Disqualification › Part 1: Validation at registration › The pass bar) https://anjoman.ai/docs/miners/miner-validation#the-pass-bar",
+    "knowledge_topic": "telegraph",
+    "sources": [
+     "https://anjoman.ai/docs/miners/miner-validation#the-pass-bar"
+    ],
+    "brief": "At least 60% of the graded questions must pass, rounded up: 3 of 5.",
+    "found": true,
+    "page": "Miner Validation and Disqualification",
+    "section": "Part 1: Validation at registration › The pass bar",
+    "miner": "osuwon-knowledge",
+    "version": "1.0.0",
+    "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+    "inputs": {
+     "question": "How many graded questions must a miner pass at validation?"
+    },
+    "method": "Picks up to three documentation pages by their titles and headings, reads them from the documentation's public source, and quotes the passage sharing most with the question's words, with a link to its section. When too little of the question is found, it says the documentation does not say. No language model.",
+    "limits": [
+     "Answers only from Telegraph's public documentation: nothing from its site's live pages, social media or the chain.",
+     "The passage is found by the words it shares with the question, not by understanding it: read the linked page before relying on it.",
+     "One short quotation and a link; no summary or rewording.",
+     "English only."
+    ],
+    "generated_at": "2026-12-26T21:03:50.574Z",
+    "sha256": "0f6b4580c600e2573982f7a144f75fbf77390e476350a7ae31a94d4d521b7f4a"
+   }
+  },
+  {
+   "path": "/knowledge",
+   "params": {
+    "question": "What is x402?"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "“x402 is an HTTP-native payment protocol. Your client makes a request, gets a payment challenge back if it hasn't paid, completes the payment, and retries.” (Telegraph documentation, Pay per Request (x402)) https://anjoman.ai/docs/using/x402-inference",
+    "knowledge_topic": "telegraph",
+    "sources": [
+     "https://anjoman.ai/docs/using/x402-inference"
+    ],
+    "brief": "x402 is an HTTP-native payment protocol.",
+    "found": true,
+    "page": "Pay per Request (x402)",
+    "section": null,
+    "miner": "osuwon-knowledge",
+    "version": "1.0.0",
+    "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+    "inputs": {
+     "question": "What is x402?"
+    },
+    "method": "Picks up to three documentation pages by their titles and headings, reads them from the documentation's public source, and quotes the passage sharing most with the question's words, with a link to its section. When too little of the question is found, it says the documentation does not say. No language model.",
+    "limits": [
+     "Answers only from Telegraph's public documentation: nothing from its site's live pages, social media or the chain.",
+     "The passage is found by the words it shares with the question, not by understanding it: read the linked page before relying on it.",
+     "One short quotation and a link; no summary or rewording.",
+     "English only."
+    ],
+    "generated_at": "2026-12-26T21:03:50.870Z",
+    "sha256": "2530e1ef55a84c7b2c4c3ed2173962fba2087feff5ec3f7f6cb975eee8f35e66"
+   }
+  },
+  {
+   "path": "/knowledge",
+   "params": {
+    "question": "How many employees does Telegraph have?"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Telegraph's documentation does not say, as far as this lookup can find. Its contents page is https://anjoman.ai/docs/introduction",
+    "knowledge_topic": "telegraph",
+    "sources": [],
+    "brief": "Telegraph's documentation does not say.",
+    "found": false,
+    "miner": "osuwon-knowledge",
+    "version": "1.0.0",
+    "intent": "TELEGRAPH_KNOWLEDGE_GENERAL",
+    "inputs": {
+     "question": "How many employees does Telegraph have?"
+    },
+    "method": "Picks up to three documentation pages by their titles and headings, reads them from the documentation's public source, and quotes the passage sharing most with the question's words, with a link to its section. When too little of the question is found, it says the documentation does not say. No language model.",
+    "limits": [
+     "Answers only from Telegraph's public documentation: nothing from its site's live pages, social media or the chain.",
+     "The passage is found by the words it shares with the question, not by understanding it: read the linked page before relying on it.",
+     "One short quotation and a link; no summary or rewording.",
+     "English only."
+    ],
+    "generated_at": "2026-12-26T21:03:51.769Z",
+    "sha256": "1644f6766819a089d1202bbd175320b00de1e77d1c7ea4d55215477c433825df"
+   }
+  }
  ]
 }

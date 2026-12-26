@@ -294,6 +294,15 @@ export const MINERS = [
     differs: "Any pair of about 150 currencies, the weekly-published ones included, with the rate's date and, where two banks quote it, both figures.",
     evidence: ["evidence/b3.md", "How it was tested, with the first score"],
   },
+  {
+    key: "knowledge", name: "Knowledge", flat: true, intent: "TELEGRAPH_KNOWLEDGE_GENERAL", ai: false, path: "/knowledge", param: "question",
+    does: "Answers questions about Telegraph by quoting its documentation, with a link.",
+    sources: [["Telegraph's documentation, from its public source", "No licence stated: quoted briefly, with a link"]],
+    limits: ["Matches words, not meaning: read the linked page.", "Only what the documentation holds.", "English only."],
+    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Asked", "Topic", "Answer"], row: (r) => [r.params.question, String(r.receipt.knowledge_topic), r.receipt.answer] },
+    differs: "No language model, so it cannot state what the documentation does not: it quotes, links, or says the documentation does not say.",
+    evidence: ["evidence/b3.md", "How it was tested, with the first scores"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP in December 2026 (receipts on the Evidence page). */

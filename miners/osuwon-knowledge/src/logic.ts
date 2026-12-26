@@ -26,10 +26,11 @@ const HINTS: Record<string, string> = {
   "protocol/tokenomics": "token machina usdc split share fee price delegate staking",
   "protocol/how-it-works": "how works intents validation pipeline epoch daemon leaderboard",
   "using/intents": "intents prefixes kind catalog",
+  "using/erc8183-jobs": "erc 8183 job contract create",
   "using/intent-schema": "intents schema list ranking",
 };
 
-const STOP = new Set("a an the and or if of on in at to for with from by is are was were be been being am do does did done i we you he she it they me us them my your our their its this that these those there here what which who whom whose how when where why can could should would will shall may might must much many some any no not get gets got getting need needs have has had happen happens work works use used using about per tell explain please telegraph anjoman protocol network date long time day today current currently new one two also so than then into onto up out more most often mean means called find apply applies anyone become".split(" "));
+const STOP = new Set("a an the and or if of on in at to for with from by is are was were be been being am do does did done i we you he she it they me us them my your our their its this that these those there here what which who whom whose how when where why can could should would will shall may might must much many some any no not get gets got getting need needs have has had happen happens work works use used using about per tell explain please telegraph anjoman protocol network date long time day today current currently new one two also so than then into onto up out more most often mean means called find apply applies anyone become make".split(" "));
 
 export function stem(word: string): string {
   const w = word.toLowerCase();
@@ -45,6 +46,7 @@ export function stem(word: string): string {
   if (/^(grad)/.test(w)) return "grade";
   if (/^(scor)/.test(w)) return "scor";
   if (/^stak/.test(w)) return "stake";
+  if (/^requalif/.test(w)) return "requalify";
   if (/^withdraw/.test(w)) return "withdraw";
   if (w.length > 4 && w.endsWith("ies")) return `${w.slice(0, -3)}y`;
   if (w.endsWith("sses")) return w.slice(0, -2);
@@ -64,6 +66,7 @@ export interface Question {
   terms: string[];
   /** A date is required of the passage; a number or a span of time is preferred. */
   wants: "number" | "span" | "date" | "place" | null;
+  how?: boolean;
   /** "What is X" asks for what X is. */
   defines: string | null;
 }
@@ -74,13 +77,16 @@ export function read(question: string): Question {
   const wants = /\bwhen\b|\bwhat date\b|\bwhich date\b|\bwhat day\b|\bdeadline\b/.test(q) ? "date" : /\bhow (often|long)\b/.test(q) ? "span" : /\bhow (much|many)\b|\bwhat (share|percentage|percent|fee|price|amount)\b/.test(q) ? "number" : /\bwhere\b/.test(q) ? "place" : null;
   const named = /^\s*what(?:'s| is| are)\s+(?:an? |the )?([a-z0-9 -]{3,40}?)(?: on telegraph| in telegraph)?\s*\??\s*$/.exec(q)?.[1] ?? /^\s*what (?:does|do) (?:an? |the )?([a-z -]{3,30}?) do(?: on telegraph| in telegraph)?\s*\??\s*$/.exec(q)?.[1] ?? null;
   // "What is the treasury address" asks for a fact about a thing, not for what the thing is.
-  const defines = named && !/ (of|for|on|in) |\b(address|price|cost|limit|period|amount|share|percentage|number|duration|deadline)$/.test(named) ? named : null;
-  return { terms: defines ? terms.filter((t) => t !== "do") : terms, wants, defines };
+  // Four words or more are a question about something, not the name of a thing.
+  const defines = named && named.split(" ").length <= 3 && !/ (of|for|on|in) |\b(address|price|cost|limit|period|amount|share|percentage|number|duration|deadline)$/.test(named) ? named : null;
+  return { terms: defines ? terms.filter((t) => t !== "do") : terms, wants, defines, how: /\bhow (do|can|would|should) (i|we|you)\b|\bhow to\b/.test(q) };
 }
 
 export const SELF = /\b(who|what) are you\b|\bwhat (can|do) you do\b|\bhow (can|do) i use you\b|\babout yourself\b|\bwhat is your name\b|\bwhat's your name\b|\bwhat are you (able|capable)\b/i;
 const OURS = /\b(telegraph|anjoman|machina|miners?|intents?|validators?|evaluators?|adapters?|wasm|yaml|epochs?|bounty|bounties|hackathon|season (ii|2|two)|x402|escrow|leaderboard|daemon|signals?|alexandria|truthwire|trustfilter|scholarguard|reviewradar|testnet|mainnet|usdc|requalify\w*|disqualif\w*|delegat\w*|erc-?8183|slug|api keys?|faucet|protocol|unbonding|stak(e|ed|ing)|diamond|scoring|evaluation (data|pool|material)|upload(ed)?|treasury address|chain id)\b/i;
 export const aboutTelegraph = (q: string) => SELF.test(q) || OURS.test(q);
+/** A question whose every word, two or more, is in one page's headings is about that page though it names nothing. */
+export const inHeadings = (q: Question) => q.terms.length >= 2 && PAGES.some(([, title, headings]) => { const has = new Set(words(`${title} ${headings}`)); return q.terms.every((t) => has.has(t)); });
 
 /** The pages most likely to hold an answer, best first. */
 export function route(q: Question, howMany = 3): string[] {
@@ -177,7 +183,8 @@ export function best(q: Question, all: Block[], order: string[] = []): Found | n
       if (holds(block, term)) { score += w; covered += w; }
       if (near(block, term)) { score += 0.5 * w; if (!holds(block, term)) covered += w; }
     }
-    if (!score) continue;
+    // A passage that holds too little of the question is not an answer, however it scores.
+    if (!score || covered / total < 0.62) continue;
     const held = q.terms.some((t) => holds(block, t));
     if (order[0] === block.page) score += 0.5 * total;
     if (q.defines) {
@@ -202,10 +209,17 @@ export function best(q: Question, all: Block[], order: string[] = []): Found | n
       score += total + (q.terms.some((t) => start.has(t)) ? total : 0) + (block.text.includes(" | ") ? 0.3 * total : 0);
     }
     // The opening of a section headed by what was asked is where it is explained.
-    if (block.lead) for (const term of q.terms) if (words(block.section.split(" › ").at(-1) ?? "").includes(term)) score += 0.7 * weight.get(term)!;
+    const last = words(block.section.split(" › ").at(-1) ?? "");
+    if (block.lead) for (const term of q.terms) if (last.includes(term)) score += 0.7 * weight.get(term)!;
+    // A page about the thing asked how to do opens by saying how.
+    if (q.how && order[0] === block.page && block.lead && !block.section) score += 1.2 * total;
+    // "How do I X" is answered where a section headed X begins, if that section is more particular than its page.
+    if (q.how && block.lead && q.terms.some((t) => last.includes(t) && !words(block.title).includes(t) && weight.get(t)! >= 0.8 * Math.max(...weight.values()))) score += total;
     if (q.wants === "span" && /\b(duration|interval|period)\b/i.test(block.text)) score += total;
     // Long passages hold more words by chance; a page's opening ones say what it is about.
     score /= 1 + Math.max(0, block.text.length - 320) / 900;
+    // A scrap of a list says little on its own.
+    if (block.text.length < 60 && !block.text.includes(" | ")) score *= 0.6;
     score += index === 0 && q.defines ? 0.5 * total : 0;
     if (!found || score > found.score) found = { block, covered: covered / total, score };
   }

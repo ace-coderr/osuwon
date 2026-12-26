@@ -2,7 +2,7 @@ import { upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { aboutTelegraph, best, blocks, brief, PAGES, quote, read, route, SELF, type Block } from "./logic.ts";
+import { aboutTelegraph, best, blocks, brief, inHeadings, PAGES, quote, read, route, SELF, type Block } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -57,7 +57,7 @@ export const miner = createMiner<Env>({
       inputs, method: METHOD, sources: [], limits: LIMITS,
       result: { answer, knowledge_topic: topic, sources, brief: short, found: false },
     });
-    if (!aboutTelegraph(question)) {
+    if (!aboutTelegraph(question) && !inHeadings(q)) {
       return none("This does not look like a question about Telegraph, and only Telegraph's documentation is read here, so no answer is given. Name Telegraph or the part of it you mean.", "Not a question about Telegraph; only Telegraph's documentation is read here.", "general");
     }
 
@@ -75,7 +75,7 @@ export const miner = createMiner<Env>({
     if (!all.length) throw upstreamError("the documentation could not be read just now; ask again");
     // A question about the assistant has no words to search by: the page's opening says what Telegraph is.
     const found = self ? (all[0] ? { block: all[0], covered: 1 } : null) : best(q, all, paths);
-    if (!found || found.covered < 0.62) return silent(paths);
+    if (!found) return silent(paths);
 
     const { block } = found;
     const quoted = quote(block.text, self ? { terms: [], wants: null, defines: null } : q);

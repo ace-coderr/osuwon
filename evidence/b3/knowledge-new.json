@@ -1,0 +1,72 @@
+{
+ "miner": "knowledge",
+ "cases": "knowledge-2.json",
+ "at": "2026-12-26T20:59:37.127Z",
+ "passed": 9,
+ "of": 12,
+ "results": [
+  {
+   "id": "kx01",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks requalifyMiner|updateMiner"
+  },
+  {
+   "id": "kx02",
+   "status": 200,
+   "pass": false,
+   "why": "topic general"
+  },
+  {
+   "id": "kx03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx05",
+   "status": 200,
+   "pass": false,
+   "why": "topic general"
+  },
+  {
+   "id": "kx06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kx12",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

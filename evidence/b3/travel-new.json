@@ -1,0 +1,69 @@
+{
+ "miner": "travel",
+ "cases": "travel-2.json",
+ "at": "2026-12-26T20:11:40.619Z",
+ "passed": 12,
+ "of": 12,
+ "results": [
+  {
+   "id": "tn01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tn12",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

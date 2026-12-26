@@ -276,6 +276,15 @@ export const MINERS = [
     differs: "Other miners on this Intent read CAISO's day-ahead price too. This one knows the hubs and utility areas by name, gives the price's parts and says what it assumed about the time.",
     evidence: ["evidence/b3.md", "How it was tested, with the first score"],
   },
+  {
+    key: "travel", name: "Travel", flat: true, intent: "TRAVEL_DISRUPTION_GENERAL", ai: false, path: "/travel", param: "route_or_flight",
+    does: "Says whether US airports are disrupted now, from the FAA's own status feed.",
+    sources: [["FAA National Airspace System status", "A work of the United States government"], ["Airport names, Iowa Environmental Mesonet", "Public domain"]],
+    limits: ["United States and its territories only.", "Airport-level: nothing about single flights.", "Current status only; no forecast."],
+    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Asked", "Status", "Answer"], row: (r) => [r.params.route_or_flight, String(r.receipt.status), r.receipt.answer] },
+    differs: "Other miners on this Intent read the FAA's feed too. This one tells a closure to private aircraft apart from a closed airport and gives no verdict on a single flight.",
+    evidence: ["evidence/b3.md", "How it was tested, with the first score"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP in December 2026 (receipts on the Evidence page). */

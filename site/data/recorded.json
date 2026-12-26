@@ -8673,5 +8673,198 @@
     "sha256": "9fe9f7531ecc03d1cbf1e3f3e1bf4c9aa6021fe2209a8bdad1744ee8529daa5d"
    }
   }
+ ],
+ "travel": [
+  {
+   "path": "/travel",
+   "params": {
+    "route_or_flight": "SFO"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Yes, disrupted. San Francisco Intl (SFO): a ground delay program averaging 1 h 29 min, at most 6 h 56 min (other). FAA status as of 20:10 UTC on 2026-12-26.",
+    "route_or_flight": "SFO",
+    "disrupted": true,
+    "status": "ground delay program",
+    "delay_minutes": 89,
+    "reason": "SFO: other",
+    "flight": null,
+    "airports": [
+     {
+      "code": "SFO",
+      "name": "San Francisco Intl",
+      "disrupted": true,
+      "status": "ground delay program",
+      "ground_delay": {
+       "reason": "other",
+       "average_minutes": 89,
+       "max_minutes": 416
+      }
+     }
+    ],
+    "checked_at": "2026-12-26T20:10:25Z",
+    "covers": "airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program",
+    "miner": "osuwon-travel",
+    "version": "1.0.0",
+    "intent": "TRAVEL_DISRUPTION_GENERAL",
+    "inputs": {
+     "route_or_flight": "SFO"
+    },
+    "sources": [
+     {
+      "name": "FAA National Airspace System status",
+      "url": "https://nasstatus.faa.gov/api/airport-status-information",
+      "date": "2026-12-26T20:10:25Z",
+      "licence": "a work of the United States government"
+     }
+    ],
+    "method": "Reads the FAA's airport status feed and reports the ground stops, ground delay programs, arrival and departure delays and closures it lists for the airports named. A closure to one class of aircraft only is shown as a restriction, not a disruption. No language model.",
+    "limits": [
+     "Covers airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program. No other country.",
+     "Airport-level only: the FAA publishes no status, delay or cancellation for single flights or routes, and none is given.",
+     "Current status only: no forecast and no history.",
+     "No delay listed means the FAA reports no ground stop, delay program, general delay or closure: a flight can still be late for the airline's own reasons.",
+     "Gate changes, security queues, rail and road are not covered."
+    ],
+    "generated_at": "2026-12-26T20:12:08.630Z",
+    "sha256": "ebf5e5264e8d0f99cd168349628f8710b322f43a64d3af8c68348289bca0f3d7"
+   }
+  },
+  {
+   "path": "/travel",
+   "params": {
+    "route_or_flight": "New York"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No disruption reported. New York/Jf Kennedy (JFK): no ground stop, delay or closure reported. New York/Laguardia (LGA): no ground stop, delay or closure reported. Newark Intl (EWR): no ground stop, delay or closure reported. This is airport-level: it does not say that every flight is on time. FAA status as of 20:10 UTC on 2026-12-26.",
+    "route_or_flight": "New York",
+    "disrupted": false,
+    "status": "no FAA delay reported",
+    "delay_minutes": null,
+    "reason": null,
+    "flight": null,
+    "airports": [
+     {
+      "code": "JFK",
+      "name": "New York/Jf Kennedy",
+      "disrupted": false,
+      "status": "no FAA delay reported"
+     },
+     {
+      "code": "LGA",
+      "name": "New York/Laguardia",
+      "disrupted": false,
+      "status": "no FAA delay reported"
+     },
+     {
+      "code": "EWR",
+      "name": "Newark Intl",
+      "disrupted": false,
+      "status": "no FAA delay reported"
+     }
+    ],
+    "checked_at": "2026-12-26T20:10:25Z",
+    "covers": "airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program",
+    "miner": "osuwon-travel",
+    "version": "1.0.0",
+    "intent": "TRAVEL_DISRUPTION_GENERAL",
+    "inputs": {
+     "route_or_flight": "New York"
+    },
+    "sources": [
+     {
+      "name": "FAA National Airspace System status",
+      "url": "https://nasstatus.faa.gov/api/airport-status-information",
+      "date": "2026-12-26T20:10:25Z",
+      "licence": "a work of the United States government"
+     }
+    ],
+    "method": "Reads the FAA's airport status feed and reports the ground stops, ground delay programs, arrival and departure delays and closures it lists for the airports named. A closure to one class of aircraft only is shown as a restriction, not a disruption. No language model.",
+    "limits": [
+     "Covers airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program. No other country.",
+     "Airport-level only: the FAA publishes no status, delay or cancellation for single flights or routes, and none is given.",
+     "Current status only: no forecast and no history.",
+     "No delay listed means the FAA reports no ground stop, delay program, general delay or closure: a flight can still be late for the airline's own reasons.",
+     "Gate changes, security queues, rail and road are not covered."
+    ],
+    "generated_at": "2026-12-26T20:12:08.886Z",
+    "sha256": "c3fd21b6b4d899647c8578390569c89619b2f9ea96b116752d8db2ed1e7bb464"
+   }
+  },
+  {
+   "path": "/travel",
+   "params": {
+    "route_or_flight": "DL404"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "The status of flight DL404 is not known: the FAA publishes nothing about single flights. Ask the airline, or name the airport.",
+    "route_or_flight": "DL404",
+    "disrupted": null,
+    "status": "flight status not published by the FAA",
+    "delay_minutes": null,
+    "reason": null,
+    "airports": [],
+    "checked_at": null,
+    "covers": "airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program",
+    "miner": "osuwon-travel",
+    "version": "1.0.0",
+    "intent": "TRAVEL_DISRUPTION_GENERAL",
+    "inputs": {
+     "route_or_flight": "DL404"
+    },
+    "sources": [],
+    "method": "Reads the FAA's airport status feed and reports the ground stops, ground delay programs, arrival and departure delays and closures it lists for the airports named. A closure to one class of aircraft only is shown as a restriction, not a disruption. No language model.",
+    "limits": [
+     "Covers airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program. No other country.",
+     "Airport-level only: the FAA publishes no status, delay or cancellation for single flights or routes, and none is given.",
+     "Current status only: no forecast and no history.",
+     "No delay listed means the FAA reports no ground stop, delay program, general delay or closure: a flight can still be late for the airline's own reasons.",
+     "Gate changes, security queues, rail and road are not covered."
+    ],
+    "generated_at": "2026-12-26T20:12:09.164Z",
+    "sha256": "1846361360f28d5fa10a13abe5c284f2281e279449c611b73196de3a6cd4b760"
+   }
+  },
+  {
+   "path": "/travel",
+   "params": {
+    "route_or_flight": "Heathrow"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No US airport is named in \"Heathrow\". This reads the FAA, which covers airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program. Give an airport code such as ATL, or a US city.",
+    "route_or_flight": "Heathrow",
+    "disrupted": null,
+    "status": "not covered",
+    "delay_minutes": null,
+    "reason": null,
+    "airports": [],
+    "checked_at": null,
+    "covers": "airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program",
+    "miner": "osuwon-travel",
+    "version": "1.0.0",
+    "intent": "TRAVEL_DISRUPTION_GENERAL",
+    "inputs": {
+     "route_or_flight": "Heathrow"
+    },
+    "sources": [],
+    "method": "Reads the FAA's airport status feed and reports the ground stops, ground delay programs, arrival and departure delays and closures it lists for the airports named. A closure to one class of aircraft only is shown as a restriction, not a disruption. No language model.",
+    "limits": [
+     "Covers airports of the United States and its territories in the FAA's National Airspace System, and any foreign airport the FAA lists in a program. No other country.",
+     "Airport-level only: the FAA publishes no status, delay or cancellation for single flights or routes, and none is given.",
+     "Current status only: no forecast and no history.",
+     "No delay listed means the FAA reports no ground stop, delay program, general delay or closure: a flight can still be late for the airline's own reasons.",
+     "Gate changes, security queues, rail and road are not covered."
+    ],
+    "generated_at": "2026-12-26T20:12:09.374Z",
+    "sha256": "d28668af4d778149b9aa99df6a05ec53ecf05881ed3057c9541cb076b28c13b2"
+   }
+  }
  ]
 }

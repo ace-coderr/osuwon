@@ -1,0 +1,30 @@
+# Twice a day: download the OFAC and UK sanctions lists, index them and, only when a list has changed, write them to the KV
+# namespace the osuwon-screening Worker reads. Uses the same two repository secrets as refresh-feeds.
+name: refresh-sanctions
+
+on:
+  schedule:
+    - cron: "23 5,17 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-sanctions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Download, index and write the lists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node tools/screening/build.mjs

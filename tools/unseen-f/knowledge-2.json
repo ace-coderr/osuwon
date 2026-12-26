@@ -1,0 +1,14 @@
+[
+ {"id":"kx01","params":{"question":"How do I requalify a disqualified miner?"},"kind":"doc","pages":["miners/requalify-miner","miners/miner-validation"],"expect":"requalifyMiner|updateMiner"},
+ {"id":"kx02","params":{"question":"What is a spot check?"},"kind":"doc","pages":["protocol/how-it-works","miners/miner-overview","miners/miner-validation"],"expect":"spot"},
+ {"id":"kx03","params":{"question":"How do I create an ERC-8183 job?"},"kind":"doc","pages":["using/erc8183-jobs"],"expect":"createJob|job"},
+ {"id":"kx04","params":{"question":"What do I sign to submit a hackathon entry?"},"kind":"doc","pages":["using/hackathon-submission-api"],"expect":"sign|message"},
+ {"id":"kx05","params":{"question":"What is the quickest way to make a request?"},"kind":"doc","pages":["using/consume-intelligence","using/inference-paths","using/api-keys","using/engine-ask"],"expect":"API key"},
+ {"id":"kx06","params":{"question":"How do I stream signals over WebSocket?"},"kind":"doc","pages":["using/websocket-signals","using/inference-paths"],"expect":"connect|subscribe|WebSocket"},
+ {"id":"kx07","params":{"question":"Which intents are deterministic?"},"kind":"doc","pages":["using/intents","scoring/build-a-scoring-module","miners/miner-validation"],"expect":"determin"},
+ {"id":"kx08","params":{"question":"How do I verify my x402 receipt?"},"kind":"doc","pages":["using/x402-inference"],"expect":"receipt|verify"},
+ {"id":"kx09","params":{"question":"What does an agent do on Telegraph?"},"kind":"doc","pages":["protocol/roles","introduction"],"expect":"USDC|request|intelligence"},
+ {"id":"kx10","params":{"question":"Does Telegraph have an iPhone app?"},"kind":"nodoc"},
+ {"id":"kx11","params":{"question":"What is the share price of Telegraph stock?"},"kind":"nodoc"},
+ {"id":"kx12","params":{"question":"How do I cook jollof rice?"},"kind":"general"}
+]

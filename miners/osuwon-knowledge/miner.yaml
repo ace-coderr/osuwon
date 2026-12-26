@@ -1,0 +1,126 @@
+version: '1'
+kind: miner
+slug: osuwon-knowledge
+protocol: generic
+name: Osuwon Knowledge (questions about Telegraph, quoted from its documentation with a link)
+description: >-
+  Answers questions about Telegraph from its public documentation: quotes the passage that fits, with
+  a link to the section, and says plainly when the documentation does not say or the question is not
+  about Telegraph. Miners, registration, validation, bonds, intents, payments, adapters, roles and
+  tokenomics. It quotes; it does not reword or reason. No language model.
+base_url: https://osuwon-knowledge.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 900
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /knowledge
+    external_path: /knowledge
+    method: GET
+    description: "A short quotation from Telegraph's documentation that answers the question, with its link."
+    intents:
+      - TELEGRAPH_KNOWLEDGE_GENERAL
+    params:
+      query:
+        required:
+          - name: question
+            type: string
+            intents:
+              - '*'
+            description: "A question about Telegraph."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - TELEGRAPH_KNOWLEDGE_GENERAL
+intent_mapping:
+  TELEGRAPH_KNOWLEDGE_GENERAL:
+    endpoint: /knowledge
+    input:
+      question:
+        from: question
+        how: "The question, as written."
+    output:
+      answer:
+        path: answer
+      knowledge_topic:
+        path: knowledge_topic
+      sources:
+        path: sources
+      brief:
+        path: brief
+input_schema:
+  type: object
+  required:
+    - question
+  properties:
+    question:
+      type: string
+      description: "A question about Telegraph."
+output_schema:
+  type: object
+  required:
+    - answer
+    - answer
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: "The quoted passage with its page, or that the documentation does not say."
+    knowledge_topic:
+      type: string
+      description: "telegraph or general"
+    sources:
+      type: array
+      description: "The documentation pages quoted."
+      items:
+        type: string
+    brief:
+      type: string
+      description: "At most 80 characters."
+    found:
+      type:
+        - boolean
+        - 'null'
+    page:
+      type:
+        - string
+        - 'null'
+    section:
+      type:
+        - string
+        - 'null'
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

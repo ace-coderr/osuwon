@@ -1,0 +1,112 @@
+{
+ "miner": "knowledge",
+ "cases": "knowledge.json",
+ "at": "2026-12-26T20:40:55.257Z",
+ "passed": 17,
+ "of": 20,
+ "results": [
+  {
+   "id": "kn01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn08",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks faucet|mint"
+  },
+  {
+   "id": "kn09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn11",
+   "status": 200,
+   "pass": false,
+   "why": "cited https://anjoman.ai/docs/miners/miner-validation"
+  },
+  {
+   "id": "kn12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn14",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks autonomous|schedule|cycle"
+  },
+  {
+   "id": "kn15",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn16",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn17",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn18",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kn20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

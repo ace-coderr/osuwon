@@ -1,0 +1,57 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.ts";
+import { aboutTelegraph, blocks, brief, read, route } from "../src/logic.ts";
+
+// Written for the test: not the documentation's words.
+const PAGE = `---
+description: test
+---
+
+# Registering as a Miner
+
+## Step 2: Compute the YAML hash
+The registry wants a **SHA-256** hash of the [YAML](x.md) file. Nodes compare it.
+
+| Item | Amount |
+|---|---|
+| Bond for the first intent | $1 in test USDC |
+
+\`\`\`
+curl https://example.test
+\`\`\`
+`;
+
+let caller = 0;
+async function ask(question: string, text = PAGE) {
+  const res = await worker.fetch(new Request(`https://m.test/knowledge?${new URLSearchParams({ question })}`, { headers: { "cf-connecting-ip": `10.6.0.${++caller}` } }), { FETCHER: async () => new Response(text) } as never);
+  return { status: res.status, body: (await res.json()) as any };
+}
+
+test("a passage is quoted as it stands, with its section's link, and code is left out", async () => {
+  assert.equal(blocks("miners/miner-registration", PAGE).length, 2);
+  const { body } = await ask("Which hash does the registry need for a miner YAML?");
+  assert.match(body.answer, /“The registry wants a SHA-256 hash of the YAML file\./);
+  assert.match(body.answer, /docs\/miners\/[a-z-]+#step-2-compute-the-yaml-hash/);
+  assert.equal(body.knowledge_topic, "telegraph");
+  assert.ok(body.brief.length <= 80 && body.sources.length === 1);
+});
+
+test("what the pages do not hold is said plainly, and other subjects are general", async () => {
+  for (const q of ["How many employees does Telegraph have?", "When will Telegraph launch on mainnet?"]) {
+    const r = await ask(q);
+    assert.match(r.body.answer, /does not say/, q);
+    assert.deepEqual([r.status, r.body.found], [200, false]);
+  }
+  const general = await ask("What is the capital of France?");
+  assert.equal(general.body.knowledge_topic, "general");
+  assert.ok(general.body.brief.length <= 80);
+  assert.match((await ask("Who are you?")).body.answer, /not Telegraph itself/);
+});
+
+test("questions are routed by titles and headings", () => {
+  assert.equal(route(read("How do I register a miner?"))[0], "miners/miner-registration");
+  assert.ok(route(read("How do I connect an AI agent with MCP?")).includes("using/mcp-server"));
+  assert.ok(aboutTelegraph("what can you do") && !aboutTelegraph("How do I bake bread?"));
+  assert.ok(brief("x ".repeat(100)).length <= 80);
+});

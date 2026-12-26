@@ -1,0 +1,143 @@
+version: '1'
+kind: miner
+slug: osuwon-travel
+protocol: generic
+name: Osuwon Travel (FAA delays, ground stops and closures at US airports)
+description: >-
+  Says whether US airports are disrupted now, from the FAA's own status feed: ground stops, ground
+  delay programs, arrival and departure delays and closures, with the FAA's stated cause, minutes and
+  update time. Takes an airport code, a US city or a route such as JFK-LAX. The United States and its
+  territories only. The FAA publishes nothing about single flights, so a flight number gets its
+  airports' state and no verdict of its own. No estimate, no language model.
+base_url: https://osuwon-travel.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 60
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /travel
+    external_path: /travel
+    method: GET
+    description: "Current FAA disruption at the airports named."
+    intents:
+      - TRAVEL_DISRUPTION_GENERAL
+    params:
+      query:
+        required:
+          - name: route_or_flight
+            type: string
+            intents:
+              - '*'
+            description: "A US airport code or city, a route such as JFK-LAX, or a flight with an airport."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - TRAVEL_DISRUPTION_GENERAL
+intent_mapping:
+  TRAVEL_DISRUPTION_GENERAL:
+    endpoint: /travel
+    input:
+      route_or_flight:
+        from: route_or_flight
+        how: "The flight, route or airport asked about, as written."
+    output:
+      route_or_flight:
+        path: route_or_flight
+      disrupted:
+        path: disrupted
+      status:
+        path: status
+      delay_minutes:
+        path: delay_minutes
+      reason:
+        path: reason
+input_schema:
+  type: object
+  required:
+    - route_or_flight
+  properties:
+    route_or_flight:
+      type: string
+      description: "A US airport code or city, a route such as JFK-LAX, or a flight with an airport."
+output_schema:
+  type: object
+  required:
+    - answer
+    - disrupted
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: One sentence that answers the question.
+    disrupted:
+      type:
+        - boolean
+        - 'null'
+      description: "True when the FAA reports a ground stop, delay program, delay or closure at an airport named; null when it cannot be known."
+    route_or_flight:
+      type: string
+    status:
+      type: string
+    delay_minutes:
+      type:
+        - number
+        - 'null'
+      description: "The largest of the average ground delay and the shortest general delay stated; null when none is."
+    reason:
+      type:
+        - string
+        - 'null'
+      description: "The cause the FAA states."
+    flight:
+      type:
+        - string
+        - 'null'
+    airports:
+      type: array
+      items:
+        type: object
+    checked_at:
+      type:
+        - string
+        - 'null'
+    covers:
+      type: string
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

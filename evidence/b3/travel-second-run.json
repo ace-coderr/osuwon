@@ -1,0 +1,109 @@
+{
+ "miner": "travel",
+ "cases": "travel.json",
+ "at": "2026-12-26T20:09:12.588Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "tr01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr14",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr15",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr16",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr17",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr18",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "tr20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

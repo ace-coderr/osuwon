@@ -1,0 +1,14 @@
+[
+ {"id":"tn01","params":{"route_or_flight":"sfo delays"},"kind":"airports","airports":["SFO"]},
+ {"id":"tn02","params":{"route_or_flight":"any delays at ord today"},"kind":"airports","airports":["ORD"]},
+ {"id":"tn03","params":{"route_or_flight":"Myrtle Beach"},"kind":"airports","airports":["MYR"]},
+ {"id":"tn04","params":{"route_or_flight":"Phoenix Sky Harbor"},"kind":"airports","airports":["PHX"]},
+ {"id":"tn05","params":{"route_or_flight":"Long Beach airport"},"kind":"airports","airports":["LGB"]},
+ {"id":"tn06","params":{"route_or_flight":"Oklahoma City"},"kind":"airports","airports":["OKC"]},
+ {"id":"tn07","params":{"route_or_flight":"Are flights on time at Reagan National this morning?"},"kind":"airports","airports":["DCA"]},
+ {"id":"tn08","params":{"route_or_flight":"Delta flight 404 from ATL"},"kind":"flight","airports":["ATL"]},
+ {"id":"tn09","params":{"route_or_flight":"UA 1234"},"kind":"flight","airports":[]},
+ {"id":"tn10","params":{"route_or_flight":"Lagos to Atlanta"},"kind":"airports","airports":["ATL"]},
+ {"id":"tn11","params":{"route_or_flight":"Toronto Pearson"},"kind":"none","airports":[]},
+ {"id":"tn12","params":{"route_or_flight":"Is Heathrow closed?"},"kind":"none","airports":[]}
+]

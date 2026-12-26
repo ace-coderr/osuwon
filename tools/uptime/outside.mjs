@@ -15,6 +15,7 @@ export const CHECKS = {
   sla: get("/sla", { service: "GitHub", period: "last 30 days" }),
   reserve: get("/reserve", { asset: "WBTC" }),
   gridprice: get("/gridprice", { node_or_zone: "NP15" }),
+  travel: get("/travel", { route_or_flight: "ATL" }),
   tx: get("/tx", { tx_hash: "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060", chain: "ethereum" }),
   weather: get("/weather", { location: "New York", date: "2025-07-01" }),
   balance: get("/balance", { address: "0x00000000219ab540356cBB839Cbe05303d7705Fa", chain: "ethereum" }),

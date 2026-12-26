@@ -13,11 +13,11 @@ Gives CAISO's day-ahead locational marginal price for a node or hub and an hour,
 curl -s "https://osuwon-gridprice.ace-won.workers.dev/gridprice?node_or_zone=NP15&interval_start=2026-12-20T18:00:00Z"
 ```
 
-The answer it gave on 26 December 2026, trimmed:
+The answer it gives, trimmed (figures read on 26 December 2026):
 
 ```json
 {
-  "answer": "The CAISO day-ahead price at TH_NP15_GEN-APND (NP15 trading hub, Northern California) for the hour starting 2026-12-20 10:00 Pacific (18:00 UTC) was $41.55 per MWh: energy $27.11, congestion $13.89, losses $0.54. Source: California ISO.",
+  "answer": "The CAISO day-ahead price at TH_NP15_GEN-APND (NP15 trading hub, Northern California) for the hour starting 2026-12-20 18:00 UTC (2026-12-20 10:00 Pacific) was $41.55 per MWh: energy $27.11, congestion $13.89, losses $0.54. Source: California ISO.",
   "lmp_usd_per_mwh": 41.54536,
   "node_or_zone": "TH_NP15_GEN-APND",
   "area": "NP15 trading hub, Northern California",
@@ -46,7 +46,7 @@ Answers `HTTP 200` with `lmp_usd_per_mwh: null` and why: another operator, no no
 
 ## What it adds to the Intent
 
-Other miners on this Intent read CAISO's day-ahead price too. This one knows the hubs and utility areas by name, reads times in the forms people write them and says what it assumed, gives the price's parts, and names no price for California as a whole. We did not call the others.
+Other miners on this Intent read CAISO's day-ahead price too. This one knows the hubs and utility areas by name, reads times in the forms people write them and says what it assumed, gives the price's parts, and says which hub it used when only California was named. We did not call the others.
 
 ## Sources and licences
 

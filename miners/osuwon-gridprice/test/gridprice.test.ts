@@ -44,27 +44,54 @@ test("a hub or load area id without its ending is completed", () => {
   assert.deepEqual(["TH_NP15", "th_sp15_gen", "DLAP_PGAE"].map((t) => (nodeIn(t) as { node: string }).node), ["TH_NP15_GEN-APND", "TH_SP15_GEN-APND", "DLAP_PGAE-APND"]);
 });
 
-test("times are read as written, Pacific when no offset is given", () => {
-  const at = (text: string) => { const w = when(text, Date.parse("2026-12-26T20:30:00Z")); return w && [new Date(w.start).toISOString().slice(0, 16), w.hours]; };
+test("a time with no offset is UTC; Pacific only when the question says so", () => {
+  const at = (text: string, question = "") => { const w = when(text, Date.parse("2026-12-26T20:30:00Z"), question); return w && [new Date(w.start).toISOString().slice(0, 16), w.hours]; };
   assert.deepEqual(at("2026-12-20T18:00:00Z"), ["2026-12-20T18:00", 1]);
   assert.deepEqual(at("2026-12-20T00:00:00-08:00"), ["2026-12-20T08:00", 1]);
-  assert.deepEqual(at("2026-07-15 14:00"), ["2026-07-15T21:00", 1]);
-  assert.deepEqual(at("July 4, 2026 6pm"), ["2026-07-05T01:00", 1]);
-  assert.deepEqual(at("2026-12-10"), ["2026-12-10T08:00", 24]);
-  assert.deepEqual(at("2026-11-01"), ["2026-11-01T07:00", 25]);
-  assert.deepEqual(at("tomorrow 5pm"), ["2026-12-28T01:00", 1]);
-  assert.deepEqual(at("HE18 2026-12-20"), ["2026-12-21T01:00", 1]);
+  assert.deepEqual(at("2026-12-20T18:00:00"), ["2026-12-20T18:00", 1]);
+  assert.deepEqual(at("2026-07-15 14:00"), ["2026-07-15T14:00", 1]);
+  assert.deepEqual(at("2026-07-15 14:00 Pacific"), ["2026-07-15T21:00", 1]);
+  assert.deepEqual(at("2026-12-20 14:00 PT"), ["2026-12-20T22:00", 1]);
+  assert.deepEqual(at("2026-07-15 14:00 PST"), ["2026-07-15T22:00", 1]);
+  assert.deepEqual(at("2026-07-15 14:00 PDT"), ["2026-07-15T21:00", 1]);
+  assert.deepEqual(at("2026-12-20T14:00:00", "NP15, Pacific time"), ["2026-12-20T22:00", 1]);
+  assert.deepEqual(at("2026-12-20T14:00:00", "Pacific Gas and Electric"), ["2026-12-20T14:00", 1]);
+  assert.deepEqual(at("July 4, 2026 6pm"), ["2026-07-04T18:00", 1]);
+  assert.deepEqual(at("2026-12-10"), ["2026-12-10T00:00", 24]);
+  assert.deepEqual(at("2026-12-10 PT"), ["2026-12-10T08:00", 24]);
+  assert.deepEqual(at("2026-11-01"), ["2026-11-01T00:00", 24]);
+  assert.deepEqual(at("2026-11-01 Pacific"), ["2026-11-01T07:00", 25]);
+  assert.deepEqual(at("2026-03-08 Pacific"), ["2026-03-08T08:00", 23]);
+  assert.deepEqual(at("tomorrow 5pm"), ["2026-12-27T17:00", 1]);
+  assert.deepEqual(at("HE18 2026-12-20"), ["2026-12-20T17:00", 1]);
+  assert.deepEqual(at("HE18 2026-12-20 PT"), ["2026-12-21T01:00", 1]);
   assert.deepEqual(at(""), ["2026-12-26T20:00", 1]);
-  assert.deepEqual(at("12/20/2026 18:00"), ["2026-12-21T02:00", 1]);
-  assert.deepEqual(at("Dec 20 6pm"), ["2026-12-21T02:00", 1]);
-  assert.deepEqual(at("Dec 30 6pm"), ["2025-12-31T02:00", 1]);
-  assert.deepEqual(at("2026/12/20 18:00"), ["2026-12-21T02:00", 1]);
-  assert.deepEqual(at("2026-12-20 hour 18"), ["2026-12-21T01:00", 1]);
+  assert.deepEqual(at("12/20/2026 18:00"), ["2026-12-20T18:00", 1]);
+  assert.deepEqual(at("Dec 20 6pm"), ["2026-12-20T18:00", 1]);
+  assert.deepEqual(at("Dec 30 6pm"), ["2025-12-30T18:00", 1]);
+  assert.deepEqual(at("2026-12-20 hour 18"), ["2026-12-20T17:00", 1]);
   assert.equal(at("2026-02-30"), null);
   assert.equal(at("soon"), null);
   assert.deepEqual(at("20261220T1800Z"), ["2026-12-20T18:00", 1]);
   assert.deepEqual(at("20261220T10:00-0800"), ["2026-12-20T18:00", 1]);
   assert.equal(new Date(fromPacific(2026, 3, 8, 12)).toISOString().slice(11, 16), "19:00");
+});
+
+test("CAISO or California alone gets one named hub's figure, and the answer says which", async () => {
+  const three = [HEAD, ...["NP15", "SP15", "ZP26"].map((h, i) => row("2026-12-20T18:00:00-00:00", `TH_${h}_GEN-APND`, "LMP", 30 + i))].join("\n");
+  for (const node_or_zone of ["CAISO", "California"]) {
+    const { body } = await ask({ node_or_zone, interval_start: "2026-12-20T18:00:00" }, serves(zip("x.csv", three)));
+    assert.deepEqual([body.lmp_usd_per_mwh, body.node_or_zone, body.interval_start], [31, "TH_SP15_GEN-APND", "2026-12-20T18:00:00Z"]);
+    assert.match(body.answer, /SP15.*\$31\.00 per MWh/);
+    assert.match(body.answer, /NP15 \$30\.00 and ZP26 \$32\.00/);
+    assert.match(body.answer, /no time zone was written, so the time was read as UTC/);
+    assert.equal(body.hubs.length, 3);
+  }
+});
+
+test("a time written only in the question is read", async () => {
+  const { body } = await ask({ node_or_zone: "NP15 on 2026-12-20 at 18:00" }, serves(zip("x.csv", csv("TH_NP15_GEN-APND"))));
+  assert.deepEqual([body.interval_start, body.lmp_usd_per_mwh], ["2026-12-20T18:00:00Z", 38.7636]);
 });
 
 test("no data, a future day and another operator get no price; a busy CAISO is asked again", async () => {

@@ -30,6 +30,7 @@ export function nodeIn(text: string): Node {
   const away = ELSEWHERE.exec(text)?.[0];
   if (away) return { elsewhere: away };
   for (const [words, node] of ALIASES) if (words.test(t)) return { node };
+  if (/\bus-ca\b/.test(t)) return { all: true };
   if (/\blos angeles\b|\bladwp\b/.test(t)) return { none: "Los Angeles itself is served by LADWP, which balances its own area; ask for SCE or SP15" };
   // Any other CAISO node id, as CAISO writes them: capitals, digits and underscores.
   const other = /\b[A-Z0-9]{2,}(?:_[A-Z0-9]+)+(?:-APND)?\b/.exec(text)?.[0];
@@ -68,26 +69,43 @@ export interface When {
   assumed: string;
 }
 
-/** The hour, or the whole day, a text means. Without an offset a time is Pacific, the market's own. Null when it is not a time. */
-export function when(text: string, now = Date.now()): When | null {
+/** How a question asks for Pacific time: by name, or by one of its two offsets. Null when it does not. */
+export function pacificSaid(text: string): "local" | "pst" | "pdt" | null {
+  // PG&E's full name is no time zone.
+  const t = text.toLowerCase().replace(/pacific (gas|dc)/g, "");
+  if (/\bpst\b/.test(t)) return "pst";
+  if (/\bpdt\b/.test(t)) return "pdt";
+  return /\bpacific\b|\bpt\b|america\/los_angeles/.test(t) ? "local" : null;
+}
+
+/**
+ * The hour, or the whole day, a text means. A time with no offset is UTC, as a datetime is read, unless the text or the
+ * rest of the question says Pacific, PT, PST or PDT. Null when it is not a time.
+ */
+export function when(text: string, now = Date.now(), question = ""): When | null {
   const t = text.trim().toLowerCase();
   const hourOf = (at: number, assumed = ""): When => ({ start: Math.floor(at / HOUR) * HOUR, hours: 1, assumed });
+  const said = pacificSaid(t) ?? pacificSaid(question);
+  /** The instant at which the clocks meant read this. */
+  const at = (y: number, m: number, d: number, h: number) => (said === "local" ? fromPacific(y, m, d, h) : Date.UTC(y, m - 1, d, h + (said === "pst" ? 8 : said === "pdt" ? 7 : 0)));
   const dayOf = (y: number, m: number, d: number, assumed = ""): When => {
-    const start = fromPacific(y, m, d), next = new Date(Date.UTC(y, m - 1, d + 1));
-    return { start, hours: Math.round((fromPacific(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate()) - start) / HOUR), assumed };
+    const next = new Date(Date.UTC(y, m - 1, d + 1));
+    const start = at(y, m, d, 0);
+    return { start, hours: Math.round((at(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), 0) - start) / HOUR), assumed };
   };
+  const today = () => (said ? pacific(now) : { y: new Date(now).getUTCFullYear(), m: new Date(now).getUTCMonth() + 1, d: new Date(now).getUTCDate() });
   if (!t || t === "now" || t === "current") return hourOf(now, "no time was given, so this is the current hour");
   if (/^1\d{9}$/.test(t)) return hourOf(Number(t) * 1000);
   // The compact form CAISO itself writes: 20261225T1800Z, 20261225T18:00-0000.
   const compact = /^(\d{4})(\d{2})(\d{2})t(\d{2}):?(\d{2})(?::?\d{2})? ?(z|[+-]\d{2}:?\d{2})?$/.exec(t);
-  if (compact) return when(`${compact[1]}-${compact[2]}-${compact[3]}T${compact[4]}:${compact[5]}${compact[6] ?? ""}`, now);
+  if (compact) return when(`${compact[1]}-${compact[2]}-${compact[3]}T${compact[4]}:${compact[5]}${compact[6] ?? ""}`, now, question);
 
   const zoned = /(\d{4}-\d{2}-\d{2})[t ](\d{2}(?::\d{2}(?::\d{2}(?:\.\d+)?)?)?) ?(z|utc|gmt|[+-]\d{2}:?\d{2})/.exec(t);
   if (zoned) {
     const [, date, time, zone] = zoned;
     const full = time!.length === 2 ? `${time}:00` : time!;
-    const at = Date.parse(`${date}T${full}${/^[+-]/.test(zone!) ? zone!.replace(/^([+-]\d{2})(\d{2})$/, "$1:$2") : "Z"}`);
-    return Number.isNaN(at) ? null : hourOf(at);
+    const instant = Date.parse(`${date}T${full}${/^[+-]/.test(zone!) ? zone!.replace(/^([+-]\d{2})(\d{2})$/, "$1:$2") : "Z"}`);
+    return Number.isNaN(instant) ? null : hourOf(instant);
   }
 
   // The hour, if one is written: "17:00", "6pm", "hour ending 18".
@@ -102,7 +120,7 @@ export function when(text: string, now = Date.now()): When | null {
   } else if (/\bnoon\b/.test(t)) hour = 12;
   else if (/\bmidnight\b/.test(t)) hour = 0;
   if (hour !== null && (hour < 0 || hour > 23)) return null;
-  const zoneSaid = /\b(utc|gmt)\b/.test(t);
+  const utcSaid = /\b(utc|gmt)\b/.test(t);
 
   let date: [number, number, number] | null = null;
   let noted = "";
@@ -117,22 +135,23 @@ export function when(text: string, now = Date.now()): When | null {
   else if (slashed) date = [+slashed[3]!, +slashed[1]!, +slashed[2]!];
   else if (yearless) {
     // The latest such day that can have a price.
-    const year = pacific(now).y, month = MONTHS.indexOf(yearless[1]!) + 1, day = +yearless[2]!;
+    const year = today().y, month = MONTHS.indexOf(yearless[1]!) + 1, day = +yearless[2]!;
     date = [Date.UTC(year, month - 1, day) > now + 2 * 86_400_000 ? year - 1 : year, month, day];
     noted = `no year was written, so this is ${date[0]}`;
   } else {
     const shift = /\byesterday\b/.test(t) ? -1 : /\btomorrow\b/.test(t) ? 1 : /\btoday\b|\btonight\b/.test(t) ? 0 : null;
     if (shift !== null) {
-      const p = pacific(now), day = new Date(Date.UTC(p.y, p.m - 1, p.d + shift));
+      const p = today(), day = new Date(Date.UTC(p.y, p.m - 1, p.d + shift));
       date = [day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate()];
     } else if (/\b(right now|now|current(ly)?|latest)\b/.test(t)) return hourOf(now, "this is the current hour");
   }
   if (!date || !real(...date)) return null;
   if (slashed && !iso) noted = "the date was read month first";
-  const said = (more: string) => [noted, more].filter(Boolean).join("; ");
-  if (hour === null) return dayOf(...date, said("no hour was given, so this is the day's average"));
-  if (zoneSaid) return hourOf(Date.UTC(date[0], date[1] - 1, date[2], hour), said(""));
-  return hourOf(fromPacific(...date, hour), said(`the time was read as Pacific, the market's own${ending ? ", and the hour as hour ending" : ""}`));
+  const told = (...more: string[]) => [noted, ...more].filter(Boolean).join("; ");
+  if (hour === null) return dayOf(...date, told(`no hour was given, so this is the average over that ${said ? "Pacific" : "UTC"} day`));
+  const hourEnding = ending ? "the hour was read as hour ending" : "";
+  if (utcSaid) return hourOf(Date.UTC(date[0], date[1] - 1, date[2], hour), told(hourEnding));
+  return hourOf(at(...date, hour), told(said ? "" : "no time zone was written, so the time was read as UTC", hourEnding));
 }
 
 export interface Price {

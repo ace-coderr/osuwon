@@ -2,12 +2,13 @@ version: '1'
 kind: miner
 slug: osuwon-weather
 protocol: generic
-name: Osuwon Weather Record (the recorded high on a past day, station named)
+name: Osuwon Weather Record (the recorded high on a past day, station and source named)
 description: >-
-  Gives the high temperature actually recorded on a past date near a place, from NOAA's GHCN-Daily
-  station records, naming the station and its distance from the place. Also the low and precipitation
-  of the same station. Recorded values only: a day not over or not yet reported gets no figure, and no
-  station further than 80 km is used. No forecast and no language model.
+  Gives the high temperature actually recorded on a past date near a place anywhere in the world,
+  naming the station, its distance and the source: NOAA's GHCN-Daily station records, or, where those
+  have no usable value nearby, airport weather reports archived by the Iowa Environmental Mesonet.
+  Also the low of the same station. Recorded values only: a day not over gets no figure, a day too
+  thinly reported gets none, and no station further than 80 km is used. No forecast and no language model.
 base_url: https://osuwon-weather.ace-won.workers.dev
 docs:
   repository: https://github.com/ace-coderr/osuwon
@@ -141,6 +142,11 @@ output_schema:
       type:
         - string
         - 'null'
+    station_source:
+      type:
+        - string
+        - 'null'
+      description: "Which record the figure comes from."
     place:
       type: object
     miner:

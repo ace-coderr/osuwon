@@ -1,0 +1,121 @@
+{
+ "name": "weather",
+ "set": "weather-3",
+ "at": "2026-12-26T18:53:51Z",
+ "passed": 8,
+ "of": 10,
+ "results": [
+  {
+   "id": "wz01",
+   "ask": {
+    "location": "New York",
+    "date": "2026-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1727
+  },
+  {
+   "id": "wz02",
+   "ask": {
+    "location": "Chicago",
+    "date": "2025-01-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1118
+  },
+  {
+   "id": "wz03",
+   "ask": {
+    "location": "Miami",
+    "date": "2026-08-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1175
+  },
+  {
+   "id": "wz04",
+   "ask": {
+    "location": "Boston",
+    "date": "2025-03-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1210
+  },
+  {
+   "id": "wz05",
+   "ask": {
+    "location": "Atlanta",
+    "date": "2026-05-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1259
+  },
+  {
+   "id": "wz06",
+   "ask": {
+    "location": "Denver",
+    "date": "2025-12-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1082
+  },
+  {
+   "id": "wz07",
+   "ask": {
+    "location": "Phoenix, AZ",
+    "date": "2025-07-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1407
+  },
+  {
+   "id": "wz08",
+   "ask": {
+    "location": "Seattle",
+    "date": "2026-10-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1325
+  },
+  {
+   "id": "wz09",
+   "ask": {
+    "location": "New York",
+    "date": "2026-12-21"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c: 13.9, the source gives NaN",
+    "station JRB (Manhattan - Wall Street), where an airport station is expected",
+    "the station is NaN km from the place",
+    "station_distance_km 1.3, measured here NaN"
+   ],
+   "status": 200,
+   "ms": 1692
+  },
+  {
+   "id": "wz10",
+   "ask": {
+    "location": "Chicago",
+    "date": "2026-12-21"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c: 7.2, the source gives NaN",
+    "station MDW (CHICAGO), where an airport station is expected",
+    "the station is NaN km from the place",
+    "station_distance_km 14.5, measured here NaN"
+   ],
+   "status": 200,
+   "ms": 1661
+  }
+ ]
+}

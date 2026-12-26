@@ -1,0 +1,224 @@
+{
+ "name": "weather",
+ "set": "weather",
+ "at": "2026-12-26T18:52:40Z",
+ "passed": 17,
+ "of": 20,
+ "results": [
+  {
+   "id": "wx01",
+   "ask": {
+    "location": "New York",
+    "date": "2025-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1987
+  },
+  {
+   "id": "wx02",
+   "ask": {
+    "location": "New York",
+    "date": "2026-01-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1225
+  },
+  {
+   "id": "wx03",
+   "ask": {
+    "location": "Chicago",
+    "date": "2025-01-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1050
+  },
+  {
+   "id": "wx04",
+   "ask": {
+    "location": "Miami",
+    "date": "2026-08-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1037
+  },
+  {
+   "id": "wx05",
+   "ask": {
+    "location": "Seattle",
+    "date": "2026-06-30"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1395
+  },
+  {
+   "id": "wx06",
+   "ask": {
+    "location": "Denver",
+    "date": "2025-12-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1239
+  },
+  {
+   "id": "wx07",
+   "ask": {
+    "location": "Phoenix",
+    "date": "2025-07-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1008
+  },
+  {
+   "id": "wx08",
+   "ask": {
+    "location": "Los Angeles",
+    "date": "2026-03-05"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1037
+  },
+  {
+   "id": "wx09",
+   "ask": {
+    "location": "Anchorage",
+    "date": "2026-02-02"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1063
+  },
+  {
+   "id": "wx10",
+   "ask": {
+    "location": "Honolulu",
+    "date": "2025-05-05"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1125
+  },
+  {
+   "id": "wx11",
+   "ask": {
+    "location": "Sydney",
+    "date": "2025-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2431
+  },
+  {
+   "id": "wx12",
+   "ask": {
+    "location": "Toronto",
+    "date": "2025-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1048
+  },
+  {
+   "id": "wx13",
+   "ask": {
+    "location": "Tokyo",
+    "date": "2025-07-01"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c: 30, the source gives NaN",
+    "the station is NaN km from the place",
+    "station_distance_km 9.4, measured here NaN"
+   ],
+   "status": 200,
+   "ms": 1456
+  },
+  {
+   "id": "wx14",
+   "ask": {
+    "location": "London",
+    "date": "2025-07-01"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c: 34, the source gives NaN",
+    "the station is NaN km from the place",
+    "station_distance_km 12.7, measured here NaN"
+   ],
+   "status": 200,
+   "ms": 1416
+  },
+  {
+   "id": "wx15",
+   "ask": {
+    "location": "Berlin",
+    "date": "2025-08-01"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c: 21, the source gives NaN",
+    "the station is NaN km from the place",
+    "station_distance_km 17.7, measured here NaN"
+   ],
+   "status": 200,
+   "ms": 6679
+  },
+  {
+   "id": "wx16",
+   "ask": {
+    "location": "Houston",
+    "date": "2026-09-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1056
+  },
+  {
+   "id": "wx17",
+   "ask": {
+    "location": "New York, NY",
+    "date": "July 4, 2026"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1180
+  },
+  {
+   "id": "wx18",
+   "ask": {
+    "location": "London",
+    "date": "2027-06-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 180
+  },
+  {
+   "id": "wx19",
+   "ask": {
+    "location": "Zzzznotaplace123",
+    "date": "2025-07-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 300
+  },
+  {
+   "id": "wx20",
+   "ask": {
+    "location": "Chicago",
+    "date": "2026-12-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 195
+  }
+ ]
+}

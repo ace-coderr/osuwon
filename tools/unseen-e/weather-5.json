@@ -1,0 +1,14 @@
+[
+{"id": "wd01", "ask": {"location": "max temp Manila on 2026-10-10", "date": "2026-10-10"}, "expect": {"date": "2026-10-10", "lat": 14.6, "lon": 120.98, "recorded": true, "worldwide": true, "ghcn": "RPI0000RPLL"}},
+{"id": "wd02", "ask": {"location": "How hot was it in Warsaw on 2026-06-15?", "date": "2026-06-15"}, "expect": {"date": "2026-06-15", "lat": 52.23, "lon": 21.01, "recorded": true, "worldwide": true}},
+{"id": "wd03", "ask": {"location": "Paris high 14 August 2026", "date": "2026-08-14"}, "expect": {"date": "2026-08-14", "lat": 48.86, "lon": 2.35, "recorded": true, "worldwide": true}},
+{"id": "wd04", "ask": {"location": "Kano weather 2026-05-25", "date": "2026-05-25"}, "expect": {"date": "2026-05-25", "lat": 12.0, "lon": 8.52, "recorded": true, "worldwide": true, "ghcn": "NII0000DNKN"}},
+{"id": "wd05", "ask": {"location": "temperature in Auckland on 2026-11-11", "date": "2026-11-11"}, "expect": {"date": "2026-11-11", "lat": -36.85, "lon": 174.76, "recorded": true, "worldwide": true, "ghcn": "NZI0000NZAA"}},
+{"id": "wd06", "ask": {"location": "Mexico City", "date": "2026-09-09"}, "expect": {"date": "2026-09-09", "lat": 19.43, "lon": -99.13, "recorded": true, "worldwide": true, "ghcn": "MXI0000MMMX"}},
+{"id": "wd07", "ask": {"location": "Johannesburg", "date": "2026-12-01"}, "expect": {"date": "2026-12-01", "lat": -26.2, "lon": 28.05, "recorded": true, "worldwide": true, "ghcn": "SFI0000FAOR"}},
+{"id": "wd08", "ask": {"location": "verify the high in Rome on 2026-07-20 was 36C", "date": "2026-07-20"}, "expect": {"date": "2026-07-20", "lat": 41.89, "lon": 12.48, "recorded": true, "worldwide": true, "ghcn": "ITMU0016239"}},
+{"id": "wd09", "ask": {"location": "Singapore", "date": "2024-12-26"}, "expect": {"date": "2024-12-26", "lat": 1.29, "lon": 103.85, "recorded": true, "worldwide": true, "ghcn": "SNI0000WSSS"}},
+{"id": "wd10", "ask": {"location": "what was the weather like in Toronto on 2026-01-15?", "date": "2026-01-15"}, "expect": {"date": "2026-01-15", "lat": 43.65, "lon": -79.38, "recorded": true, "worldwide": true}},
+{"id": "wd11", "ask": {"location": "what was recorded on 2026-07-01?", "date": "2026-07-01"}, "expect": {"date": "2026-07-01", "lat": 0, "lon": 0, "recorded": false, "worldwide": true}},
+{"id": "wd12", "ask": {"location": "Zzyzxqqville", "date": "2026-07-01"}, "expect": {"date": "2026-07-01", "lat": 0, "lon": 0, "recorded": false, "worldwide": true}}
+]

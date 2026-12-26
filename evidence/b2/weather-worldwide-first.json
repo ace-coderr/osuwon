@@ -1,0 +1,221 @@
+{
+ "name": "weather",
+ "set": "weather-4",
+ "at": "2026-12-26T18:45:34Z",
+ "passed": 16,
+ "of": 20,
+ "results": [
+  {
+   "id": "wc01",
+   "ask": {
+    "location": "London",
+    "date": "2026-07-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 12076
+  },
+  {
+   "id": "wc02",
+   "ask": {
+    "location": "Lagos",
+    "date": "2026-11-01"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1944
+  },
+  {
+   "id": "wc03",
+   "ask": {
+    "location": "What was the high in Nairobi on 2026-07-15?",
+    "date": "2026-07-15"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 7226
+  },
+  {
+   "id": "wc04",
+   "ask": {
+    "location": "Delhi",
+    "date": "2026-12-19"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3678
+  },
+  {
+   "id": "wc05",
+   "ask": {
+    "location": "Cairo",
+    "date": "2026-06-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1069
+  },
+  {
+   "id": "wc06",
+   "ask": {
+    "location": "Accra",
+    "date": "2026-11-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 776
+  },
+  {
+   "id": "wc07",
+   "ask": {
+    "location": "Istanbul",
+    "date": "2026-07-01"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c 32, NOAA's hourly reports at TUI0000LTFM reach 28"
+   ],
+   "status": 200,
+   "ms": 2571
+  },
+  {
+   "id": "wc08",
+   "ask": {
+    "location": "Sao Paulo",
+    "date": "2026-12-19"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1791
+  },
+  {
+   "id": "wc09",
+   "ask": {
+    "location": "Buenos Aires",
+    "date": "2026-11-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 1876
+  },
+  {
+   "id": "wc10",
+   "ask": {
+    "location": "Berlin",
+    "date": "2026-05-20"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 5052
+  },
+  {
+   "id": "wc11",
+   "ask": {
+    "location": "Stockholm",
+    "date": "2026-08-10"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 3397
+  },
+  {
+   "id": "wc12",
+   "ask": {
+    "location": "maximum temperature Addis Ababa, 4 September 2026",
+    "date": "2026-09-04"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c null from station null"
+   ],
+   "status": 200,
+   "ms": 432
+  },
+  {
+   "id": "wc13",
+   "ask": {
+    "location": "Mumbai, India",
+    "date": "2026-10-02"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 6644
+  },
+  {
+   "id": "wc14",
+   "ask": {
+    "location": "Bogota",
+    "date": "2024-12-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4580
+  },
+  {
+   "id": "wc15",
+   "ask": {
+    "location": "Casablanca, Morocco",
+    "date": "2024-12-26"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c 22, NOAA's hourly reports at MOI0000GMMN reach 25"
+   ],
+   "status": 200,
+   "ms": 4258
+  },
+  {
+   "id": "wc16",
+   "ask": {
+    "location": "New York",
+    "date": "2024-12-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 4899
+  },
+  {
+   "id": "wc17",
+   "ask": {
+    "location": "Seattle",
+    "date": "2026-12-23"
+   },
+   "pass": false,
+   "wrong": [
+    "temp_max_c 7.8, NOAA's hourly reports at USW00024233 reach 4.4"
+   ],
+   "status": 200,
+   "ms": 24244
+  },
+  {
+   "id": "wc18",
+   "ask": {
+    "location": "Jakarta",
+    "date": "2026-06-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2445
+  },
+  {
+   "id": "wc19",
+   "ask": {
+    "location": "London",
+    "date": "2027-01-05"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 189
+  },
+  {
+   "id": "wc20",
+   "ask": {
+    "location": "Tokyo",
+    "date": "2024-12-26"
+   },
+   "pass": true,
+   "status": 200,
+   "ms": 2273
+  }
+ ]
+}

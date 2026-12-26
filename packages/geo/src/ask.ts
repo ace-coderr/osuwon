@@ -6,6 +6,8 @@ const EVERYDAY: Record<string, string> = {
   dc: "Washington, District of Columbia", "washington dc": "Washington, District of Columbia", vegas: "Las Vegas", philly: "Philadelphia", nola: "New Orleans",
   joburg: "Johannesburg", jozi: "Johannesburg", bombay: "Mumbai", calcutta: "Kolkata", madras: "Chennai", peking: "Beijing", saigon: "Ho Chi Minh City",
 };
+/** "nyc" is New York and "joburg" Johannesburg; any other name is left as it is. */
+export const everydayName = (name: string): string => EVERYDAY[name.toLowerCase().replace(/\./g, "")] ?? name;
 const WHEN = /\b(?:(?:over|in|for|during|within) )?(?:the )?(?:next|coming) (?:\d+ |few )?(?:hours?|days?|weeks?)\b|\b(?:this|next) (?:week(?:end)?|evening|morning|afternoon)\b|\b(?:right now|today|tonight|tomorrow(?: (?:morning|afternoon|evening|night))?|later|now|(?:on )?(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|\b\d+[- ](?:hour|day)s?\b/gi;
 const ASKING = /\?|^(?:what|how|will|is|are|do|does|can|should|any|tell|give|show|storm|weather|forecast|hurricane|high|low|temperature|rain)\b/i;
 const FILLER = /\b(?:what|whats|what's|how|is|are|will|there|be|a|an|the|any|of|and|to|it|do|i|need|storm|storms|weather|forecast|risk|alerts?|hurricane|warning|high|low|highs|lows|temperature|rain|chance|expected|umbrella|please|tell|me|give|show|snow)\b/gi;
@@ -20,7 +22,7 @@ export function placeFromText(text: string): string {
     t = after ? after[1]! : t.replace(FILLER, " ").replace(/\s+/g, " ").trim();
   }
   t = t.replace(/^(?:the )?(?:city|town) of /i, "").replace(/^the /i, "").replace(/^[,\s]+|[,\s]+$/g, "");
-  return EVERYDAY[t.toLowerCase().replace(/\./g, "")] ?? t;
+  return everydayName(t);
 }
 
 export const MAX_HOURS = 240;

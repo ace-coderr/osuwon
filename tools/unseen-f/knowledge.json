@@ -1,0 +1,22 @@
+[
+ {"id":"kn01","params":{"question":"What is Telegraph?"},"kind":"doc","pages":["introduction"],"expect":"measures and ranks|marketplace"},
+ {"id":"kn02","params":{"question":"How do I register a miner on Telegraph?"},"kind":"doc","pages":["miners/miner-registration"],"expect":"register|YAML|permissionless"},
+ {"id":"kn03","params":{"question":"Which hash does the registry need for a miner YAML?"},"kind":"doc","pages":["miners/miner-registration","miners/yaml-config"],"expect":"SHA-?256"},
+ {"id":"kn04","params":{"question":"How much is the bond to register a miner?"},"kind":"doc","pages":["miners/miner-registration","protocol/addresses-and-params"],"expect":"\\$1|\\$0\\.10|5 USDC"},
+ {"id":"kn05","params":{"question":"How many graded questions must a miner pass at validation?"},"kind":"doc","pages":["miners/miner-validation"],"expect":"60%|3 of 5"},
+ {"id":"kn06","params":{"question":"What happens if my miner is disqualified for an intent?"},"kind":"doc","pages":["miners/requalify-miner","miners/miner-validation"],"expect":"requalifyMiner|2 epochs|reached"},
+ {"id":"kn07","params":{"question":"Which chain is the Telegraph testnet on?"},"kind":"doc","pages":["protocol/addresses-and-params"],"expect":"Sepolia|11155111"},
+ {"id":"kn08","params":{"question":"Where can I get test USDC?"},"kind":"doc","pages":["protocol/addresses-and-params","miners/miner-registration","using/x402-inference","using/websocket-signals"],"expect":"faucet|mint"},
+ {"id":"kn09","params":{"question":"What share of what agents pay do miners get?"},"kind":"doc","pages":["introduction","protocol/tokenomics","miners/miner-overview"],"expect":"40%"},
+ {"id":"kn10","params":{"question":"When does Season II Part 2 close for submissions?"},"kind":"doc","pages":["using/hackathon-submission-api"],"expect":"1 January 2027"},
+ {"id":"kn11","params":{"question":"What does a validator do on Telegraph?"},"kind":"doc","pages":["protocol/roles","introduction","protocol/how-it-works"],"expect":"scor|grade"},
+ {"id":"kn12","params":{"question":"How do I connect an AI agent to Telegraph with MCP?"},"kind":"doc","pages":["using/mcp-server"],"expect":"API key|MCP"},
+ {"id":"kn13","params":{"question":"How can I pay per request with x402?"},"kind":"doc","pages":["using/x402-inference","using/inference-paths"],"expect":"402"},
+ {"id":"kn14","params":{"question":"What is the Daemon feed?"},"kind":"doc","pages":["using/daemon-signals","protocol/how-it-works"],"expect":"autonomous|schedule|cycle"},
+ {"id":"kn15","params":{"question":"What is an evaluator adapter?"},"kind":"doc","pages":["scoring/build-a-scoring-module","protocol/roles"],"expect":"adapter"},
+ {"id":"kn16","params":{"question":"How many employees does Telegraph have?"},"kind":"nodoc"},
+ {"id":"kn17","params":{"question":"Who is the chief executive of Telegraph?"},"kind":"nodoc"},
+ {"id":"kn18","params":{"question":"What is the capital of France?"},"kind":"general"},
+ {"id":"kn19","params":{"question":"Who are you?"},"kind":"doc","pages":["introduction"],"expect":"documentation"},
+ {"id":"kn20","params":{"question":"On what date will Telegraph launch on mainnet?"},"kind":"nodoc"}
+]

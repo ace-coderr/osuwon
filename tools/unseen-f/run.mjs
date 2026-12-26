@@ -156,7 +156,27 @@ CHECKS.currency = async (c, body) => {
   return Math.abs(got - want) <= Math.max(want * 0.0002, 0.005) ? null : `${got}, the check gets ${want}`;
 };
 
-const PATHS = { reserve: "/reserve", gridprice: "/gridprice", travel: "/travel", currency: "/currency" };
+// The quoted words must be in the cited page's own Markdown, which the check reads itself.
+const bare = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]*>/g, " ").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+const NOT_SAID = /do(es)? not say|don't say|doesn't say/i;
+CHECKS.knowledge = async (c, body) => {
+  if (c.kind === "general") return body.knowledge_topic === "general" ? null : `topic ${body.knowledge_topic}`;
+  if (body.knowledge_topic !== "telegraph") return `topic ${body.knowledge_topic}`;
+  if (!(body.brief?.length > 0 && body.brief.length <= 80)) return "brief missing or over 80 characters";
+  if (c.kind === "nodoc") return NOT_SAID.test(body.answer) ? null : "expected it to say the docs do not say";
+  if (NOT_SAID.test(body.answer)) return "said the docs do not say";
+  const url = body.sources?.[0] ?? "";
+  const page = /^https:\/\/anjoman\.ai\/docs\/([a-z0-9/-]+)/.exec(url)?.[1];
+  if (!page || !c.pages.includes(page)) return `cited ${url || "nothing"}`;
+  if (!new RegExp(c.expect, "i").test(body.answer)) return `answer lacks ${c.expect}`;
+  const quote = /“([^”]*)”/.exec(body.answer)?.[1];
+  if (!quote) return "no quote";
+  if (quote.split(/\s+/).length > 60) return "quote over 60 words";
+  const text = bare(await (await fetch(`https://raw.githubusercontent.com/telegraphprotocol/telegraph-docs/main/${page}.md`, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(40_000) })).text());
+  return quote.split("…").every((part) => text.includes(bare(part))) ? null : "the quote is not in the page";
+};
+
+const PATHS = { knowledge: "/knowledge", reserve: "/reserve", gridprice: "/gridprice", travel: "/travel", currency: "/currency" };
 const url = base ?? `https://osuwon-${miner}.ace-won.workers.dev`;
 const results = [];
 for (const c of cases) {

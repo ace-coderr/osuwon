@@ -1,0 +1,22 @@
+[
+ {"id":"rs01","params":{"asset":"WBTC"},"feed":"0xa81FE04086865e63E12dD3776978E49DEEa2ea4e","unit":"BTC"},
+ {"id":"rs02","params":{"asset":"wrapped bitcoin"},"feed":"0xa81FE04086865e63E12dD3776978E49DEEa2ea4e","unit":"BTC"},
+ {"id":"rs03","params":{"asset":"0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"},"feed":"0xa81FE04086865e63E12dD3776978E49DEEa2ea4e","unit":"BTC"},
+ {"id":"rs04","params":{"asset":"cbBTC"},"feed":"0xcBe87Dc0Cf9d807848a3E703B01A90B28eCFb2a7","unit":"BTC"},
+ {"id":"rs05","params":{"asset":"Coinbase Wrapped BTC"},"feed":"0xcBe87Dc0Cf9d807848a3E703B01A90B28eCFb2a7","unit":"BTC"},
+ {"id":"rs06","params":{"asset":"stETH"},"feed":"0xAd410E655C0fE4741F573152592eeb766e686CE7","unit":"ETH"},
+ {"id":"rs07","params":{"asset":"Lido staked ether"},"feed":"0xAd410E655C0fE4741F573152592eeb766e686CE7","unit":"ETH"},
+ {"id":"rs08","params":{"asset":"TUSD"},"feed":"0xBE456fd14720C3aCCc30A2013Bffd782c9Cb75D5","unit":"USD"},
+ {"id":"rs09","params":{"asset":"Do the attested reserves behind TrueUSD cover its circulating supply?"},"feed":"0xBE456fd14720C3aCCc30A2013Bffd782c9Cb75D5","unit":"USD"},
+ {"id":"rs10","params":{"asset":"eETH"},"feed":"0xC8cd82067eA907EA4af81b625d2bB653E21b5156","unit":"ETH"},
+ {"id":"rs11","params":{"asset":"ether.fi"},"feed":"0xC8cd82067eA907EA4af81b625d2bB653E21b5156","unit":"ETH"},
+ {"id":"rs12","params":{"asset":"Lombard LBTC"},"feed":"0x70c158c7731Da2C14BC84aEBa39A4FF703DDc7d2","unit":"BTC"},
+ {"id":"rs13","params":{"asset":"FBTC"},"feed":"0x75A0d3264a949C2C920d7F25Df174af1FaF73399","unit":"BTC"},
+ {"id":"rs14","params":{"asset":"SolvBTC"},"feed":"0xda9258AFc797Cd64d1b6FC651051224cdAB1B25E","unit":"BTC"},
+ {"id":"rs15","params":{"asset":"xSolvBTC"},"feed":"0x461790bDAF5aeD3df6a88cB97Dec42DD0EFA73c0","unit":"BTC"},
+ {"id":"rs16","params":{"asset":"uniBTC"},"feed":"0xc590D9fb8eE78a0909dFF341ccf717000b7b7fF2","unit":"BTC"},
+ {"id":"rs17","params":{"asset":"Kinesis gold"},"feed":"0xaB5Dd7DD7669072a1Ef27c0ba241120A27A1aeC3","unit":"KAU"},
+ {"id":"rs18","params":{"asset":"KAG"},"feed":"0x3F0543aA057BcAeA152Fe9462Cb3ffaB305a6F8D","unit":"KAG"},
+ {"id":"rs19","params":{"asset":"USDC"},"feed":null},
+ {"id":"rs20","params":{"asset":"Tether USDT"},"feed":null}
+]

@@ -122,7 +122,7 @@ export const MINERS = [
     key: "citation", name: "Citation", id: 7118, intent: "ACADEMIC_SEARCH_GENERAL", ai: false, path: "/citation", param: "query",
     does: "Finds papers on a topic or by title, or looks up a DOI or arXiv id, with titles and DOIs exactly as the sources give them, and marks retractions.",
     sources: [["Crossref REST API, with Retraction Watch notices", "Bibliographic facts, free to reuse"], ["arXiv API", "Metadata CC0 1.0. Thank you to arXiv for use of its open access interoperability."], ["DataCite REST API", "CC0 1.0"], ["doi.org resolver", "Public DOI resolution"]],
-    limits: ["A new topic search can take 5 to 10 seconds; a lookup about one.", "Relevance is judged by the words of the title; no paper is read.", "Only works with a DOI in Crossref, or on arXiv. “Not marked retracted” is not “sound”."],
+    limits: ["A new topic search can take 4 to 13 seconds; a lookup about one.", "Relevance is judged by the words of the title; no paper is read.", "Only works with a DOI in Crossref, or on arXiv. “Not marked retracted” is not “sound”."],
     checks: { title: "Three questions, and the answers", note: "Our own choice of questions.", head: ["Asked", "Answer"], row: (r) => [r.params.query, r.receipt.result.answer] },
     differs: "We have not called the other miners on this Intent, so we make no comparison. Nothing in an answer is generated, and a retraction is stated in it.",
     evidence: ["evidence/new-miners-24dec.md", "Cases committed first, first scores and fixes"],
@@ -310,14 +310,26 @@ export const MCP_CALLS = [
  * direct call are different things and are never counted together. The record is in MCP_EVIDENCE.md, sections 15 and 17.
  */
 export const USED_BY = [
-  { name: "AdversarialEval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0x344d628a427cd54d993cfdcde4767844490f678fb93f493f2b21a0c060be8e3b",
+  { name: "AdversarialEval", record: "ritacryptotips-adversarialeval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0x344d628a427cd54d993cfdcde4767844490f678fb93f493f2b21a0c060be8e3b",
     how: "RitaCryptoTips, who builds it, paid for one call from their own account on 24 December, asking about the Yotpo incident. $0.01 in test USDC." },
-  { name: "Truvian", url: "https://github.com/mrnetwork0001/Truvian", by: "MrNetwork", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xab4df53305f67110af55b5482be5f15f4ca68880c2e3aff46f3f52bd877abe3d",
+  { name: "Truvian", record: "mrnetwork-truvian", url: "https://github.com/mrnetwork0001/Truvian", by: "MrNetwork", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xab4df53305f67110af55b5482be5f15f4ca68880c2e3aff46f3f52bd877abe3d",
     how: "MrNetwork, who builds it, paid for one call on 24 December, asking about Woolworths Group to two steps. $0.01 in test USDC. Truvian is our partner: the two projects use and pay for each other’s miners, as Truvian announced on 26 December. Our first call to theirs was on 23 December." },
-  { name: "Knock-on", url: "https://34-153-169-35.sslip.io/", by: "Go Hard Sensei", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xf81aa69ac2eb6c159c32996b07460895b4f847a9d95f1497efb6649da6f6a1a8",
+  { name: "Knock-on", record: "go-hard-sensei-knock-on", url: "https://34-153-169-35.sslip.io/", by: "Go Hard Sensei", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xf81aa69ac2eb6c159c32996b07460895b4f847a9d95f1497efb6649da6f6a1a8",
     how: "Go Hard Sensei, who builds it, paid for one call on 25 December, asking who sells to Woolworths Group and who relies on it, one step each way. Knock-on shows the saved answer with this receipt. $0.01 in test USDC." },
-  { name: "Telegraph Cascade", url: "https://telegraph-cascade.vercel.app", by: "Asuran", kind: "Free, direct: not through Telegraph, no receipt", section: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid",
-    how: "Asks Footing for supplier and customer links on every Woolworths run, at the miner’s public address. We have contributed a change to it, which was merged." },
+  { name: "Telegraph Cascade", record: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid", off: "27 December", url: "https://telegraph-cascade.vercel.app", by: "Asuran", kind: "Free, direct: not through Telegraph, no receipt", section: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid",
+    how: "It read Footing for supplier and customer links on its Woolworths runs, at the miner’s public address; we logged those calls on 24 and 25 December. We contributed a change to it, which was merged. On 27 December its site answered “deployment disabled” and its source code was no longer public." },
+];
+
+/**
+ * The publishers our miners read, for the strip on the home page. Only those behind a live miner are shown, so the list follows
+ * the node. Each name is in LICENSES.md, which has its terms. Chain data providers and community lists are left to that file.
+ */
+export const READS = [
+  ["NVD", ["cve"]], ["CISA", ["cve", "threat", "url"]], ["FIRST", ["cve"]], ["CIRCL", ["threat"]], ["Tor Project", ["threat", "url"]],
+  ["GLEIF", ["registry", "footing"]], ["European Central Bank", ["krona", "currency"]], ["Sveriges Riksbank", ["krona"]], ["Narodowy Bank Polski", ["currency"]],
+  ["MET Norway", ["almanac", "storm", "forecast"]], ["US National Weather Service", ["storm", "sensor"]], ["NOAA", ["weather"]], ["USGS", ["sensor"]],
+  ["FAA", ["travel"]], ["CAISO", ["gridprice"]], ["OFAC", ["screening"]], ["UK Sanctions List", ["screening"]], ["SEC EDGAR", ["filings"]], ["World Bank", ["unemployment"]],
+  ["Crossref", ["citation"]], ["DataCite", ["citation"]], ["arXiv", ["citation"]], ["Telegraph documentation", ["knowledge"]],
 ];
 
 /** What the node decided about each registration, oldest first. Sources: evidence/registrations.md, diagnosis-6718-6665.md, cve-6665-attempt3.md, yaml-schema-rule.md. */

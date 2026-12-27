@@ -1,10 +1,12 @@
 # osuwon
 
-Thirteen miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
+Thirty miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
 
 **Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
 
 **Supplier map: https://ace-coderr.github.io/osuwon/map/** — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link.
+
+**On X: https://x.com/osuwon_xyz**
 
 On 26 December 2026 all thirteen were live. Mailguard, rejected on 24 December and resubmitted on 25 December, was accepted without a graded question: the node said it could not validate it on its side within 24 hours. CVE was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)). Footing was made routable without a graded question, and the network has scored it since.
 
@@ -26,7 +28,7 @@ On 26 December 2026 all thirteen were live. Mailguard, rejected on 24 December a
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 
-A registration number is not the same as being live: the status page says which the node has accepted. Read from the node on 27 December 2026 at 06:43 UTC, 21 of the 30 miners were live: the thirteen above, storm (7277, passed 3 of 5), hashprice (7279, 4 of 4), balance (7281, 3 of 3), supply (7282, 4 of 5), weather (7299, 3 of 5), travel (7301, 3 of 5), currency (7302, 2 of 2) and knowledge (7303, 4 of 5). Gridprice (7300) was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)). The other eight are registered and waiting for the node's validation.
+A registration number is not the same as being live: the status page says which the node has accepted. Read from the node on 27 December 2026 at 07:31 UTC, 21 of the 30 miners were live: the thirteen above, storm (7277, passed 3 of 5), hashprice (7279, 4 of 4), balance (7281, 3 of 3), supply (7282, 4 of 5), weather (7299, 3 of 5), travel (7301, 3 of 5), currency (7302, 2 of 2) and knowledge (7303, 4 of 5). Gridprice (7300) was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)). The other eight are registered and waiting for the node's validation.
 
 Five more miners are built, deployed and registered ([how they were tested](evidence/b1.md)): [storm](miners/osuwon-storm/), [forecast](miners/osuwon-forecast/), [screening](miners/osuwon-screening/), [unemployment](miners/osuwon-unemployment/) and [filings](miners/osuwon-filings/).
 

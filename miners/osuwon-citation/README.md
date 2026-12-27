@@ -50,7 +50,7 @@ Details: [LICENSES.md](../../LICENSES.md). Our own code is [MIT](../../LICENSE).
 
 ## Limits
 
-- A new topic search can take 5 to 10 seconds; a lookup about one.
+- A new topic search can take 4 to 13 seconds; a lookup about one.
 - Relevance is judged by the words of the title; no paper is read.
 - Only works with a DOI in Crossref, or on arXiv. “Not marked retracted” is not “sound”.
 

@@ -103,6 +103,27 @@ main,footer{position:relative}
 .hold{font:700 .85rem Archivo,sans-serif;background:none;border:2px solid currentColor;color:inherit;min-height:36px;padding:0 .8rem;cursor:pointer;flex:none}
 .strip .hold:focus-visible{outline-color:var(--black)}
 
+/* home: four rows at a glance. The source names slide only with a script and no wish for reduced motion; otherwise they wrap. */
+.glance{padding-top:clamp(2rem,4vw,3.5rem)}
+/* .card-dark makes every div in a list two columns, so these name the card too */
+.glance .card-dark dl>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.4rem 1.25rem;padding:.85rem 0;border-top:1px solid var(--edge);font-size:1rem}.glance .card-dark dl>div:first-child{border-top:0;padding-top:0}
+.glance .card-dark .rail{display:block}
+.glance dt{display:flex;gap:.6rem;align-items:baseline;font-weight:800;font-stretch:115%;color:var(--acid)}.glance dt::before{content:"";width:.6rem;height:.6rem;background:var(--acid);flex:none}
+.glance dd{min-width:0}.glance .set{flex-wrap:wrap;gap:.35rem 1.25rem;padding:0}
+.glance li{display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem}.glance li::before{content:"";width:.35rem;height:.35rem;background:var(--edge);flex:none}
+.glance li a{display:inline-flex;align-items:center;min-height:28px;font-weight:700}.glance li .sub{display:inline}
+.glance dd .note{margin-top:.4rem}.glance dl+.note{padding-top:.85rem;border-top:1px solid var(--edge)}
+.glance .rail .track{display:flex;width:auto;animation:none}.glance .rail .set{flex:1 1 auto;min-width:0}.glance .rail .set[aria-hidden],.glance .reads .hold{display:none}
+@media (prefers-reduced-motion:no-preference){
+.js .glance .rail .track{width:max-content;animation:slide 60s linear infinite paused}
+.js .glance .run .track{animation-play-state:running}
+.js .glance .rail:hover .track,.js .glance.held .rail .track{animation-play-state:paused}
+.js .glance .rail:focus-within .track{animation:none}.js .glance .rail:focus-within{overflow-x:auto}
+.js .glance .rail .set{flex:none;flex-wrap:nowrap;white-space:nowrap;padding-right:1.25rem}.js .glance .rail .set[aria-hidden]{display:flex}
+.js .glance .reads dd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .75rem;align-items:center}.js .glance .reads .hold{display:block}.js .glance .reads .note{grid-column:1/-1}
+}
+@media (max-width:40rem){.glance .card-dark dl>div{grid-template-columns:minmax(0,1fr)}}
+
 /* a recorded answer on a dark card */
 .asked{font-family:var(--mono);font-size:.76rem;line-height:1.7;overflow-wrap:anywhere;padding-left:.75rem;border-left:3px solid var(--acid)}
 .verdict{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.2rem);line-height:1.1;font-weight:800;font-stretch:118%;color:var(--acid)}

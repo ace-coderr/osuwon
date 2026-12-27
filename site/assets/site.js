@@ -191,6 +191,11 @@
   const watch = (els, fn, margin) => { const io = new IntersectionObserver((list) => list.forEach((e) => fn(e, io)), { rootMargin: margin || "0px" }); els.forEach((e) => io.observe(e)); };
   watch($(".rail"), (e) => e.target.classList.toggle("run", e.isIntersecting));
   watch($(".browse,.card"), (e, io) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+  // A finger on the source names stops them, as a pointer or the keyboard does. The button starts them again.
+  for (const rail of $(".glance .rail")) rail.addEventListener("pointerdown", (e) => {
+    const box = rail.closest(".glance"), b = box.querySelector("[data-hold]");
+    if (e.pointerType === "touch" && !box.classList.contains("held")) b.click();
+  });
   for (const b of $("[data-hold]")) b.addEventListener("click", () => {
     const held = b.closest("section,.strip").classList.toggle("held");
     b.setAttribute("aria-pressed", String(held));

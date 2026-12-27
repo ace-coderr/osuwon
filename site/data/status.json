@@ -9,13 +9,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 17,
     "score": 1,
     "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6716": {
@@ -27,13 +27,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
-    "rank": 6,
-    "score": 0,
-    "epoch": 286,
-    "leader": 0,
-    "read_at": "2026-12-27T06:43:33Z"
+    "rank": 5,
+    "score": 0.6981,
+    "epoch": 287,
+    "leader": 0.8595,
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6717": {
@@ -45,13 +45,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 7,
     "score": 0.1383,
     "epoch": 287,
     "leader": 0.9971,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6718": {
@@ -63,13 +63,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 5,
     "score": 0,
     "epoch": 284,
     "leader": 0,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6719": {
@@ -81,13 +81,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 20,
     "score": 0,
     "epoch": 264,
     "leader": 0.597,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6720": {
@@ -99,13 +99,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 5,
     "score": 0.5947,
     "epoch": 286,
     "leader": 0.5999,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6896": {
@@ -117,13 +117,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 11,
     "score": 1,
     "epoch": 286,
     "leader": 1,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "6897": {
@@ -135,13 +135,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 29,
     "score": 0.91,
     "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7039": {
@@ -153,13 +153,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
-    "rank": 18,
-    "score": 0.9999,
-    "epoch": 286,
+    "rank": 32,
+    "score": 0,
+    "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7088": {
@@ -171,13 +171,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 2,
     "score": 1,
     "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7089": {
@@ -189,13 +189,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 28,
     "score": 0.8125,
     "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7090": {
@@ -207,13 +207,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 11,
     "score": 0.5,
     "epoch": 287,
     "leader": 0.9117,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7118": {
@@ -225,13 +225,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 5,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 1,
     "score": 0.9955,
     "epoch": 287,
     "leader": 0.9955,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7274": {
@@ -243,7 +243,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7275": {
@@ -255,7 +255,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7276": {
@@ -267,7 +267,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7277": {
@@ -279,13 +279,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 7,
     "score": 0,
     "epoch": 287,
     "leader": 0.5,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7278": {
@@ -297,7 +297,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7279": {
@@ -309,13 +309,13 @@
    "state": "approved",
    "asked": 4,
    "passed": 4,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 30,
     "score": 0,
     "epoch": 287,
     "leader": 0,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7280": {
@@ -327,7 +327,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7281": {
@@ -339,13 +339,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 13,
     "score": 0,
     "epoch": 287,
     "leader": 0.9565,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7282": {
@@ -357,13 +357,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
-    "rank": 19,
+    "rank": 18,
     "score": 0,
-    "epoch": 286,
-    "leader": 0.5755,
-    "read_at": "2026-12-27T06:43:33Z"
+    "epoch": 287,
+    "leader": 0.9899,
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7290": {
@@ -375,7 +375,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7291": {
@@ -387,7 +387,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7292": {
@@ -399,7 +399,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7299": {
@@ -411,13 +411,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 27,
     "score": 0,
     "epoch": 286,
     "leader": 0.5,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7300": {
@@ -429,7 +429,7 @@
    "state": "rejected",
    "asked": 4,
    "passed": 1,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": null
   },
   "7301": {
@@ -441,13 +441,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 1,
     "score": 0.0023,
     "epoch": 287,
     "leader": 0.0023,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7302": {
@@ -459,13 +459,13 @@
    "state": "approved",
    "asked": 2,
    "passed": 2,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 23,
     "score": 0.34,
     "epoch": 287,
     "leader": 0.99,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   },
   "7303": {
@@ -477,18 +477,18 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-27T06:43:33Z",
+   "read_at": "2026-12-27T07:31:13Z",
    "ranking": {
     "rank": 6,
     "score": 0.0022,
     "epoch": 286,
     "leader": 0.9619,
-    "read_at": "2026-12-27T06:43:33Z"
+    "read_at": "2026-12-27T07:31:13Z"
    }
   }
  },
  "pool": {
-  "read_at": "2026-12-27T06:43:33Z",
+  "read_at": "2026-12-27T07:31:13Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",
@@ -619,95 +619,95 @@
   ]
  },
  "uptime": {
-  "read_at": "2026-12-26T23:53:35.280Z",
+  "read_at": "2026-12-27T07:31:30.884Z",
   "since": "2026-12-22T15:30:04.000Z",
-  "last": "2026-12-26T23:30:04.000Z",
-  "readings": 209,
-  "readings_due": 209,
+  "last": "2026-12-27T07:30:04.000Z",
+  "readings": 225,
+  "readings_due": 225,
   "every_minutes": 30,
   "miners": [
    {
     "miner": "osuwon-cert",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
     "median_ms": 215,
-    "p95_ms": 427
+    "p95_ms": 414
    },
    {
     "miner": "osuwon-classify",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
-    "median_ms": 166,
+    "median_ms": 168,
     "p95_ms": 313
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
-    "median_ms": 173,
+    "median_ms": 175,
     "p95_ms": 311
    },
    {
     "miner": "osuwon-extract",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
     "median_ms": 162,
-    "p95_ms": 299
+    "p95_ms": 300
    },
    {
     "miner": "osuwon-footing",
-    "checks": 191,
+    "checks": 207,
     "failed": 0,
-    "median_ms": 157,
+    "median_ms": 158,
     "p95_ms": 295
    },
    {
     "miner": "osuwon-krona",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
     "median_ms": 239,
     "p95_ms": 509
    },
    {
     "miner": "osuwon-threat",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
-    "median_ms": 246,
-    "p95_ms": 527
+    "median_ms": 245,
+    "p95_ms": 514
    },
    {
     "miner": "osuwon-url",
-    "checks": 209,
+    "checks": 225,
     "failed": 0,
     "median_ms": 246,
-    "p95_ms": 515
+    "p95_ms": 513
    }
   ]
  },
  "outside": {
   "since": "2026-12-26T05:48:21.646Z",
-  "last": "2026-12-27T05:57:18.944Z",
-  "readings": 36,
+  "last": "2026-12-27T07:28:48.010Z",
+  "readings": 38,
   "miners": [
    {
     "miner": "osuwon-almanac",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 785,
+    "median_ms": 831,
     "p95_ms": 1683,
     "last_http": 200
    },
    {
     "miner": "osuwon-balance",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 1238,
+    "median_ms": 1274,
     "p95_ms": 6825,
     "last_http": 200
    },
    {
     "miner": "osuwon-cert",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 157,
     "p95_ms": 261,
@@ -715,7 +715,7 @@
    },
    {
     "miner": "osuwon-citation",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 4441,
     "p95_ms": 11079,
@@ -723,31 +723,31 @@
    },
    {
     "miner": "osuwon-classify",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 3165,
+    "median_ms": 3181,
     "p95_ms": 4134,
     "last_http": 200
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 1426,
+    "median_ms": 1434,
     "p95_ms": 1759,
     "last_http": 200
    },
    {
     "miner": "osuwon-currency",
-    "checks": 8,
+    "checks": 10,
     "failed": 0,
-    "median_ms": 2155,
+    "median_ms": 1463,
     "p95_ms": 8775,
     "last_http": 200
    },
    {
     "miner": "osuwon-cve",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 211,
     "p95_ms": 653,
@@ -755,7 +755,7 @@
    },
    {
     "miner": "osuwon-extract",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 99,
     "p95_ms": 134,
@@ -763,7 +763,7 @@
    },
    {
     "miner": "osuwon-filings",
-    "checks": 36,
+    "checks": 38,
     "failed": 8,
     "median_ms": 185,
     "p95_ms": 318,
@@ -771,7 +771,7 @@
    },
    {
     "miner": "osuwon-footing",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 99,
     "p95_ms": 137,
@@ -779,7 +779,7 @@
    },
    {
     "miner": "osuwon-forecast",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 137,
     "p95_ms": 662,
@@ -787,47 +787,47 @@
    },
    {
     "miner": "osuwon-gas",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 6210,
-    "p95_ms": 6253,
+    "median_ms": 6213,
+    "p95_ms": 6311,
     "last_http": 200
    },
    {
     "miner": "osuwon-gridprice",
-    "checks": 8,
+    "checks": 10,
     "failed": 0,
-    "median_ms": 958,
+    "median_ms": 913,
     "p95_ms": 1090,
     "last_http": 200
    },
    {
     "miner": "osuwon-hashprice",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 170,
+    "median_ms": 165,
     "p95_ms": 2123,
     "last_http": 200
    },
    {
     "miner": "osuwon-knowledge",
-    "checks": 8,
+    "checks": 10,
     "failed": 0,
-    "median_ms": 259,
+    "median_ms": 280,
     "p95_ms": 430,
     "last_http": 200
    },
    {
     "miner": "osuwon-krona",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 851,
+    "median_ms": 892,
     "p95_ms": 1495,
     "last_http": 200
    },
    {
     "miner": "osuwon-mailguard",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
     "median_ms": 105,
     "p95_ms": 213,
@@ -835,10 +835,10 @@
    },
    {
     "miner": "osuwon-registry",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 790,
-    "p95_ms": 1027,
+    "median_ms": 792,
+    "p95_ms": 1078,
     "last_http": 200
    },
    {
@@ -851,55 +851,55 @@
    },
    {
     "miner": "osuwon-screening",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 360,
+    "median_ms": 359,
     "p95_ms": 457,
     "last_http": 200
    },
    {
     "miner": "osuwon-sensor",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 368,
+    "median_ms": 360,
     "p95_ms": 4766,
     "last_http": 200
    },
    {
     "miner": "osuwon-sla",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 186,
+    "median_ms": 178,
     "p95_ms": 314,
     "last_http": 200
    },
    {
     "miner": "osuwon-storm",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 687,
+    "median_ms": 694,
     "p95_ms": 1096,
     "last_http": 200
    },
    {
     "miner": "osuwon-supply",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 6683,
+    "median_ms": 6250,
     "p95_ms": 12923,
     "last_http": 200
    },
    {
     "miner": "osuwon-threat",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 364,
+    "median_ms": 369,
     "p95_ms": 472,
     "last_http": 200
    },
    {
     "miner": "osuwon-travel",
-    "checks": 8,
+    "checks": 10,
     "failed": 0,
     "median_ms": 201,
     "p95_ms": 275,
@@ -907,33 +907,33 @@
    },
    {
     "miner": "osuwon-tx",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 812,
+    "median_ms": 855,
     "p95_ms": 6245,
     "last_http": 200
    },
    {
     "miner": "osuwon-unemployment",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 136,
+    "median_ms": 134,
     "p95_ms": 291,
     "last_http": 200
    },
    {
     "miner": "osuwon-url",
-    "checks": 36,
+    "checks": 38,
     "failed": 0,
-    "median_ms": 365,
-    "p95_ms": 474,
+    "median_ms": 369,
+    "p95_ms": 485,
     "last_http": 200
    },
    {
     "miner": "osuwon-weather",
-    "checks": 15,
+    "checks": 17,
     "failed": 0,
-    "median_ms": 438,
+    "median_ms": 383,
     "p95_ms": 3961,
     "last_http": 200
    }

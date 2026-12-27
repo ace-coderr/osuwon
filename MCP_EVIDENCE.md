@@ -698,6 +698,10 @@ Asuran's **Telegraph Cascade** (<https://telegraph-cascade.vercel.app>, source <
 osuwon-footing at its own public address, `https://osuwon-footing.ace-won.workers.dev/footing`, on every Woolworths run, to read
 supplier and customer links. Asuran gave us permission to cite it on these terms.
 
+**Checked again on 27 December, 07:27 UTC:** <https://telegraph-cascade.vercel.app> answered HTTP 402 with `DEPLOYMENT_DISABLED`, and
+GitHub answered "not found" for the repository and its owner's account, so the source, pull request and commit links below did not
+open. What follows is what we read on 25 December; it does not show that Cascade calls Footing now.
+
 **What we could check** (25 December):
 
 - Cascade's code names that address for miner 7039, in `api/_lib/capabilities.js`.

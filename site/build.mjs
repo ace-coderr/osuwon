@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { DECISIONS, MCP_CALLS, MINERS, NODE, UPTIME, POOL_INTENTS, REPO, SUBMITTER, USED_BY } from "./content.mjs";
+import { DECISIONS, MCP_CALLS, MINERS, NODE, UPTIME, POOL_INTENTS, READS, REPO, SUBMITTER, USED_BY } from "./content.mjs";
 import { cells, esc, inline, markdown, table } from "./md.mjs";
 import { COLOR, dissolve, hashCells, layers, markRects, seeded } from "./pixels.mjs";
 import { rewindPage } from "./rewind.mjs";
@@ -120,7 +120,7 @@ ${body}
 </main>
 <footer><div class="wrap foot">
 <div><p class="footname">${mark()}<span>Osuwon</span></p><p>Runs on the Telegraph test network with test tokens; not legal, security or financial advice.</p></div>
-<nav aria-label="Footer">${NAV.map(([p, t]) => `<a href="${BASE}${p}">${t}</a>`).join("")}<a href="${REPO}">Source code on GitHub</a></nav>
+<nav aria-label="Footer">${NAV.map(([p, t]) => `<a href="${BASE}${p}">${t}</a>`).join("")}<a href="${REPO}">Source code on GitHub</a><a href="https://x.com/osuwon_xyz">Osuwon on X</a></nav>
 </div></footer>
 </body>
 </html>
@@ -318,6 +318,16 @@ const panel = `<div class="frame step panel"><div class="card-dark step">
 
 const usedBy = () => `<p>Other builders who have used Footing, and how. Being listed is not an endorsement in either direction.</p><ul class="usedby">${USED_BY.map((u) => `<li><h3>${link(u.url, u.name)} <span>by ${esc(u.by)}</span></h3><p class="kind">${u.kind}</p><p>${u.how} ${link(`${blob("MCP_EVIDENCE.md")}#${u.section}`, "The record")}${u.receipt ? `, ${link(`${NODE}/engine/v1/signal/${u.receipt}`, "the call on the node")}` : ""}</p></li>`).join("")}</ul>`;
 
+/** Four rows on the home page: names only, no marks of anyone's. Every one is checked in site/glance.test.mjs or in the records it links to. */
+const reading = READS.filter(([, keys]) => MINERS.some((m) => keys.includes(m.key) && m.node?.status === "active")).map(([name]) => name);
+const names = (items, hidden) => `<ul class="set"${hidden ? ' aria-hidden="true"' : ""}>${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+const glance = () => `<section class="wrap glance" aria-labelledby="glance-h"><h2 class="hide" id="glance-h">Osuwon at a glance</h2><div class="frame step"><div class="card-dark dark step"><dl>
+<div><dt>Works with</dt><dd>${names(["Telegraph", "MCP, through Telegraph’s server", "plain web requests"])}</dd></div>
+<div><dt>Used by</dt><dd>${names(USED_BY.map((u) => `${link(`${blob("MCP_EVIDENCE.md")}#${u.record}`, u.name)}${u.off ? ` <span class="sub">off when checked on ${u.off}</span>` : ""}`))}<p class="note">Each name opens our record of how it used Footing.</p></dd></div>
+<div class="reads"><dt>Reads from</dt><dd><div class="rail" tabindex="0" role="group" aria-label="The sources our live miners read"><div class="track">${names(reading)}${names(reading, true)}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button><p class="note">${link(`${BASE}sources/`, "Every source and its terms")}. This product uses the NVD API but is not endorsed or certified by the NVD.</p></dd></div>
+<div><dt>Price and access</dt><dd><p><strong>No account needed. No API key.</strong> $0.01 test USDC per ask through Telegraph, paid from your own wallet, or ask a miner at its own address. Telegraph’s usual MCP set-up uses an Anjoman account and key instead.</p></dd></div>
+</dl><p class="note">Names only. Naming a source or an app here does not mean it endorses Osuwon.</p></div></div></section>`;
+
 const COMMAND = "npx -y @telegraphprotocol/telegraph-protocol-mcp@latest setup --client claude-code";
 const pre = (t) => `<div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>${esc(t)}</code></pre></div>`;
 
@@ -330,6 +340,7 @@ page("", {
 <p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. ${Word(ALL)} small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
 <p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}map/">Open the supplier map</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
 <div class="strip"><h2 class="hide">The ${word(ALL)} kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
+${glance()}
 ${browser()}
 <section class="wall" aria-labelledby="wall-h"><div class="wrap wallhead"><div><h2 id="wall-h">Receipts from paid calls</h2><p>${Word(own.length)} paid calls we made to ${word(ownMiners)} of our miners ${WHEN}, in test USDC, shown on a loop.</p></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
 ${tabbed("Receipts or questions", [["Receipts", rail(receiptCard, own, "a")], ["Asked and answered", rail(talkCard, own, "b")]])}<p class="wrap">${link(`${BASE}evidence/#receipts`, `Read all ${word(own.length)} in full on the Evidence page`)}</p></section>${zone("black")}

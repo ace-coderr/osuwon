@@ -1,0 +1,14 @@
+[
+ {"id": "ki01", "asks": "how", "params": {"question": "How do disqualified miners rejoin?"}, "kind": "doc", "pages": ["miners/miner-validation", "miners/requalify-miner", "miners/miner-overview"], "expect": "requalifyMiner|updateMiner|retr"},
+ {"id": "ki02", "asks": "when", "params": {"question": "At what point does a miner get disqualified for an intent?"}, "kind": "doc", "pages": ["miners/miner-validation", "miners/requalify-miner", "miners/miner-overview"], "expect": "2 epochs|in a row"},
+ {"id": "ki03", "asks": "how-much", "params": {"question": "What share of each payment goes to evaluators?"}, "kind": "doc", "pages": ["miners/miner-overview", "protocol/tokenomics", "protocol/how-it-works", "protocol/roles"], "expect": "40%"},
+ {"id": "ki04", "asks": "how", "params": {"question": "How do I register my miner on Telegraph?"}, "kind": "doc", "pages": ["miners/miner-registration"], "expect": "registerMiner|whole flow|registration interface"},
+ {"id": "ki05", "asks": "when", "params": {"question": "When will my new miner be validated?"}, "kind": "doc", "pages": ["miners/miner-validation", "miners/miner-registration"], "expect": "10 to 15|question|pending"},
+ {"id": "ki06", "asks": "how", "params": {"question": "How often is a Telegraph epoch?"}, "kind": "doc", "pages": ["miners/miner-validation", "protocol/addresses-and-params", "protocol/how-it-works", "miners/requalify-miner"], "expect": "3 hours"},
+ {"id": "ki07", "asks": "how", "params": {"question": "How do I connect Claude Code to Telegraph?"}, "kind": "doc", "pages": ["using/mcp-server", "using/anjoman-skill"], "expect": "claude|setup|MCP|one command"},
+ {"id": "ki08", "asks": "how", "params": {"question": "How do I fund an escrow?"}, "kind": "doc", "pages": ["using/escrow-inference", "protocol/roles"], "expect": "depositUSDC|deposit"},
+ {"id": "ki09", "asks": "when", "params": {"question": "When can I withdraw my miner bond after deregistering?"}, "kind": "doc", "pages": ["miners/miner-registration"], "expect": "unlock|2 days|wait"},
+ {"id": "ki10", "asks": "how-much", "params": {"question": "How much MACHINA does a validator need to stake?"}, "kind": "doc", "pages": ["protocol/roles", "protocol/tokenomics", "protocol/addresses-and-params"], "expect": "top.?64|MACHINA"},
+ {"id": "ki11", "asks": "where", "params": {"question": "Where do I find my miner id?"}, "kind": "doc", "pages": ["miners/miner-ids", "miners/miner-registration"], "expect": "MinerRegistered|registrationId"},
+ {"id": "ki12", "asks": "where", "params": {"question": "Where can I find the list of intents?"}, "kind": "doc", "pages": ["using/intents", "using/intent-schema", "using/x402-inference"], "expect": "catalog|/engine/v1/intents|chain|schema|intents"}
+]

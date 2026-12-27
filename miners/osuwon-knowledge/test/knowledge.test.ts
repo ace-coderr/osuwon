@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
-import { aboutTelegraph, blocks, brief, mainTerm, read, route } from "../src/logic.ts";
+import { aboutTelegraph, askOf, blocks, brief, mainTerm, read, route, topicFor } from "../src/logic.ts";
 
 // Written for the test: not the documentation's words.
 const PAGE = `---
@@ -72,4 +72,28 @@ test("a main term is answered from where the documentation says what it is, howe
   assert.equal(mainTerm(read("What is an evaluator adapter?").defines), null);
   assert.equal(mainTerm(read("What is the miner bond?").defines), null);
   assert.equal((await answer("What is a volcano?")).knowledge_topic, "general");
+});
+
+// Written for the test: not the documentation's words.
+const VALIDATION = `# Checking a miner
+
+| | At the start | Later |
+|---|---|---|
+| Where to see it | \`GET /a/{id}\` | \`GET /b?m=<slug>\` |
+
+## Part 2
+A long paragraph opens here about something else entirely. Not returning a valid response twice in this test disqualifies nobody at all.
+
+To get back in sooner, mend the thing first. Then call the lift.
+`;
+
+test("a common how, when or where question is answered from the passage that answers it", async () => {
+  const back = await ask("How does a disqualified miner get back in?", VALIDATION);
+  assert.match(back.body.answer, /“To get back in sooner, mend the thing first\./);
+  const where = await ask("Where can I see my miner's validation result?", VALIDATION);
+  assert.match(where.body.answer, /gives this for validation and then for disqualification: “Where to see it \| GET \/a\/\{id\} \| GET \/b\?m=<slug>”/);
+  assert.equal(askOf("How long is an epoch?"), "long");
+  assert.equal(topicFor("How do I bake bread?"), null);
+  // The passage is gone from this page, so the usual search runs instead.
+  assert.doesNotMatch((await ask("How does a miner register?")).body.answer, /does the whole flow/);
 });

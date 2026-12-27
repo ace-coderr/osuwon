@@ -119,10 +119,83 @@ export function mainTerm(defines: string | null): string | null {
   return Object.hasOwn(TERMS, name) ? name : null;
 }
 
-/** A passage's opening: its first two sentences, at most 45 words. */
-export function opening(text: string): string {
-  const all = text.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/).slice(0, 2).join(" ").split(" ");
-  return all.length <= 45 ? all.join(" ") : `${all.slice(0, 45).join(" ")}…`;
+/** A passage's opening: its first sentences, at most so many words. */
+export function opening(text: string, sentences = 2, max = 45): string {
+  const all = text.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/).slice(0, sentences).join(" ").split(" ");
+  return all.length <= max ? all.join(" ") : `${all.slice(0, max).join(" ")}…`;
+}
+
+export type Ask = "how" | "when" | "where" | "amount" | "long";
+
+/** What kind of thing a question that is not a definition asks for. */
+export function askOf(question: string): Ask | null {
+  const q = question.toLowerCase();
+  if (/\bhow (long|often)\b/.test(q)) return "long";
+  if (/\bhow (much|many)\b|\bwhat (share|percentage|percent|fee|price|amount)\b|\bwhat does it cost\b/.test(q)) return "amount";
+  if (/^\s*(and )?when\b|\bat what point\b/.test(q)) return "when";
+  if (/^\s*(and )?where\b/.test(q)) return "where";
+  return /^\s*(and )?how\b|\bhow (do|does|can|is|are|would|should|to)\b/.test(q) ? "how" : null;
+}
+
+export interface Topic {
+  asks: Ask[];
+  /** Every one of these is in the question. */
+  all: RegExp[];
+  page: string;
+  /** Words the passage must hold: if it has gone from the page, the usual search runs. */
+  holds: RegExp;
+  /** How many of its sentences are quoted, and how many of the passages that follow it in its section. */
+  sentences?: number;
+  take?: number;
+  lead?: string;
+}
+
+/**
+ * The common how, when, where and how-much questions, each with the passage of the documentation that answers it.
+ * The words shared with a question often pick a passage beside the point, so these are looked up first. Only where
+ * the passage is and a few words it must hold are kept here. The first that fits a question is used.
+ */
+export const TOPICS: Topic[] = [
+  { asks: ["how"], all: [/disqualif|requalif/, /\bback\b|requalif|return|recover|again|lift|undo|rejoin|reinstat/], page: "miners/miner-validation", holds: /^To get back in sooner/ },
+  { asks: ["where"], all: [/disqualif/], page: "miners/miner-validation", holds: /^Check your status with/ },
+  { asks: ["when", "how"], all: [/disqualif/], page: "miners/miner-validation", holds: /^Not returning a valid response/ },
+  { asks: ["where"], all: [/validation|validated|verdict|passed/, /miner|registration|validation/], page: "miners/miner-validation", holds: /^Where to see it/, lead: "The documentation's table gives this for validation and then for disqualification: " },
+  { asks: ["how", "when"], all: [/validat(ed|ion)\b/, /miner|registration/], page: "miners/miner-validation", holds: /^A new registration\. Once the node/, sentences: 3 },
+  { asks: ["how"], all: [/\b(update|change|edit)/, /miner|yaml|floor price/], page: "miners/miner-registration", holds: /^Use updateMiner to change/ },
+  { asks: ["when"], all: [/regist/, /\bopens?\b/], page: "miners/miner-registration", holds: /registration opens when/ },
+  { asks: ["amount"], all: [/regist|\bbond\b/, /miner|\bbond\b/], page: "miners/miner-registration", holds: /\$1 for the first intent, \$0\.10/ },
+  { asks: ["how"], all: [/\bregister|registration\b|become a miner/, /miner/], page: "miners/miner-registration", holds: /does the whole flow for you/, take: 3 },
+  { asks: ["how"], all: [/\brank|leaderboard/], page: "protocol/how-it-works", holds: /^Miners are selected using/ },
+  { asks: ["amount", "when"], all: [/payment|split|\bshare\b|percent|\bpaid\b|payout/, /miner|validator|evaluator|payment/], page: "miners/miner-overview", holds: /payment is split on chain/ },
+  { asks: ["how", "where"], all: [/\bclaim|withdraw/, /earn|payment|usdc|reward|payout/], page: "miners/miner-overview", holds: /^Your USDC is not pushed to you/ },
+  { asks: ["how"], all: [/\bearn|get(s)? paid|make(s)? money/, /miner/], page: "miners/miner-overview", holds: /^Miners earn exclusively from demand/, take: 3 },
+  { asks: ["how"], all: [/\bpay(s|ing)?\b/, /x402/], page: "using/x402-inference", holds: /^x402 is an HTTP-native payment protocol/ },
+  { asks: ["how"], all: [/\bpay(s|ing)?\b/, /request|\bask\b|agent|\bcall\b|x402|inference/], page: "protocol/roles", holds: /^Pay the signal price in USDC/ },
+  { asks: ["amount"], all: [/request|\bask\b|\bcall\b|x402/, /cost|price|charge|pay/], page: "using/x402-inference", holds: /amount field is in 6-decimal/, sentences: 2 },
+  { asks: ["long"], all: [/\bepochs?\b/], page: "protocol/addresses-and-params", holds: /^Epoch duration/ },
+  { asks: ["when"], all: [/submi|hackathon|season|deadline/, /close|\bend|deadline|open|start|submi/], page: "using/hackathon-submission-api", holds: /takes submissions from/ },
+  { asks: ["where", "how"], all: [/usdc|faucet/, /\bget\b|faucet|claim|mint|obtain|\bfind\b/], page: "protocol/addresses-and-params", holds: /^Test USDC\./, sentences: 3 },
+];
+
+export function topicFor(question: string): Topic | null {
+  const asked = askOf(question), q = question.toLowerCase();
+  return (asked && TOPICS.find((t) => t.asks.includes(asked) && t.all.every((r) => r.test(q)))) || null;
+}
+
+/** The passage a topic names, and the words of it to quote. Passages set apart on the page are parted by "…". */
+export function passage(topic: Topic, all: Block[]): { block: Block; quoted: string } | null {
+  const at = all.findIndex((b) => topic.holds.test(b.text));
+  if (at < 0) return null;
+  const block = all[at]!;
+  // Quoted from the sentence that holds the words, so that a long paragraph's answer is not cut off.
+  const from = block.text.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/);
+  const parts = [opening(from.slice(Math.max(0, from.findIndex((s) => topic.holds.test(s)))).join(" "), topic.sentences ?? 2, 55)];
+  for (let i = at + 1; i <= at + (topic.take ?? 0) && all[i]?.section === block.section; i++) {
+    const next = opening(all[i]!.text);
+    if (`${parts.join(" ")} ${next}`.split(" ").length > 55) break;
+    parts.push(next);
+  }
+  return { block, quoted: parts.join(" … ") };
 }
 
 export const SELF = /\b(who|what) are you\b|\bwhat (can|do) you do\b|\bhow (can|do) i use you\b|\babout yourself\b|\bwhat is your name\b|\bwhat's your name\b|\bwhat are you (able|capable)\b/i;
@@ -166,7 +239,9 @@ export interface Block {
 
 const marked = /[[*`<_]/;
 const plain = (s: string) => (marked.test(s) ? unmarked(s) : s.replace(/\s+/g, " ").trim());
-const unmarked = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>\s][^>]*>/g, "").replace(/\*\*|__|`/g, "").replace(/(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*])/g, "").replace(/\s+/g, " ").trim();
+// Tags are taken out, but not "<slug>" and the like inside code, which is part of what the page says.
+const untagged = (s: string) => s.split(/(`[^`]*`)/).map((part, i) => (i % 2 ? part : part.replace(/<[^>\s][^>]*>/g, ""))).join("");
+const unmarked = (s: string) => untagged(s.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")).replace(/\*\*|__|`/g, "").replace(/(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*])/g, "").replace(/\s+/g, " ").trim();
 export const anchorOf = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9 -]/g, "").trim().replace(/ /g, "-");
 
 /** A page's Markdown as passages: paragraphs, list items and table rows, each knowing its heading. Code is left out. */

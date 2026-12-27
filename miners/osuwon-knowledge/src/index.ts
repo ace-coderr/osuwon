@@ -2,7 +2,7 @@ import { upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { aboutTelegraph, best, blocks, brief, inHeadings, mainTerm, opening, PAGES, quote, read, route, SELF, TERMS, type Block } from "./logic.ts";
+import { aboutTelegraph, best, blocks, brief, inHeadings, mainTerm, opening, PAGES, passage, quote, read, route, SELF, TERMS, topicFor, type Block } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -83,6 +83,13 @@ export const miner = createMiner<Env>({
     }
     if (!aboutTelegraph(question) && !inHeadings(q)) {
       return none("This does not look like a question about Telegraph, and only Telegraph's documentation is read here, so no answer is given. Name Telegraph or the part of it you mean.", "Not a question about Telegraph; only Telegraph's documentation is read here.", "general");
+    }
+
+    // A common how, when, where or how-much question is answered from the passage that answers it.
+    const topic = topicFor(question);
+    if (topic) {
+      const hit = passage(topic, await page(topic.page, env));
+      if (hit) return found_at(hit.block, hit.quoted, topic.lead ?? "");
     }
 
     // "What is Telegraph?" asks the same as "who are you", but of the network itself.

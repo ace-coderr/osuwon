@@ -85,11 +85,44 @@ export function read(question: string): Question {
   const q = question.toLowerCase();
   const terms = [...new Set((q.match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 1 && !STOP.has(w)).map(stem).filter((w) => !STOP.has(w)))];
   const wants = /\bwhen\b|\bwhat date\b|\bwhich date\b|\bwhat day\b|\bdeadline\b/.test(q) ? "date" : /\bhow (often|long)\b/.test(q) ? "span" : /\bhow (much|many)\b|\bwhat (share|percentage|percent|fee|price|amount)\b/.test(q) ? "number" : /\bwhere\b/.test(q) ? "place" : null;
-  const named = /^\s*what(?:'s| is| are)\s+(?:an? |the )?([a-z0-9 -]{3,40}?)(?: on telegraph| in telegraph)?\s*\??\s*$/.exec(q)?.[1] ?? /^\s*what (?:does|do) (?:an? |the )?([a-z -]{3,30}?) do(?: on telegraph| in telegraph)?\s*\??\s*$/.exec(q)?.[1] ?? null;
+  // "Define X", "what does X mean" and "explain what an X is" ask what X is, as "what is X" does. "Telegraph X" is X.
+  const named = (
+    /^\s*(?:what(?:'s| is| are)(?: meant by)?|define)\s+(?:an? |the )?([a-z0-9 '-]{3,40}?)(?: on telegraph| in telegraph)?\s*[?.]?\s*$/.exec(q)?.[1] ??
+    /^\s*explain what (?:an? |the )?([a-z0-9 '-]{3,40}?) (?:is|are)(?: on telegraph| in telegraph)?\s*[?.]?\s*$/.exec(q)?.[1] ??
+    /^\s*what (?:does|do) (?:an? |the )?([a-z0-9 '-]{3,30}?) (?:do|mean)(?: on telegraph| in telegraph)?\s*\??\s*$/.exec(q)?.[1]
+  )?.replace(/^(?:telegraph|anjoman)(?:'s)? /, "") ?? null;
   // "What is the treasury address" asks for a fact about a thing, not for what the thing is.
   // Four words or more are a question about something, not the name of a thing.
   const defines = named && named.split(" ").length <= 3 && !/ (of|for|on|in) |\b(address|price|cost|limit|period|amount|share|percentage|number|duration|deadline)$/.test(named) ? named : null;
   return { terms: defines ? terms.filter((t) => t !== "do") : terms, wants, defines, how: /\bhow (do|can|would|should) (i|we|you)\b|\bhow to\b/.test(q) };
+}
+
+/**
+ * The network's main terms, and the passage of the documentation that says what each is. Only where it is and a few
+ * words it must hold are kept here: the passage is read from the page when asked, and if it has gone, the usual search runs.
+ */
+export const TERMS: Record<string, { page: string; holds: RegExp; lead?: string }> = {
+  miner: { page: "miners/miner-overview", holds: /^Miners are / },
+  validator: { page: "protocol/roles", holds: /^Validators are / },
+  intent: { page: "protocol/how-it-works", holds: /\bdescribed by an Intent\b/ },
+  // The documentation gives an epoch's length and what happens in one, not a definition.
+  epoch: { page: "miners/miner-validation", holds: /^Every epoch \(/, lead: "The documentation gives an epoch's length rather than a definition: " },
+  evaluator: { page: "protocol/roles", holds: /^Evaluators / },
+  escrow: { page: "using/escrow-inference", holds: /^Escrow is / },
+  receipt: { page: "using/x402-inference", holds: /\bTelegraph receipt says\b/ },
+  mcp: { page: "using/mcp-server", holds: /\bModel Context Protocol\b/ },
+};
+
+/** The main term a definition question asks about, if it is one. */
+export function mainTerm(defines: string | null): string | null {
+  const name = defines?.replace(/ server$/, "").replace(/s$/, "") ?? "";
+  return Object.hasOwn(TERMS, name) ? name : null;
+}
+
+/** A passage's opening: its first two sentences, at most 45 words. */
+export function opening(text: string): string {
+  const all = text.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/).slice(0, 2).join(" ").split(" ");
+  return all.length <= 45 ? all.join(" ") : `${all.slice(0, 45).join(" ")}…`;
 }
 
 export const SELF = /\b(who|what) are you\b|\bwhat (can|do) you do\b|\bhow (can|do) i use you\b|\babout yourself\b|\bwhat is your name\b|\bwhat's your name\b|\bwhat are you (able|capable)\b/i;

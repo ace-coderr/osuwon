@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.ts";
-import { aboutTelegraph, blocks, brief, read, route } from "../src/logic.ts";
+import { aboutTelegraph, blocks, brief, mainTerm, read, route } from "../src/logic.ts";
 
 // Written for the test: not the documentation's words.
 const PAGE = `---
@@ -54,4 +54,22 @@ test("questions are routed by titles and headings", () => {
   assert.ok(route(read("How do I connect an AI agent with MCP?")).includes("using/mcp-server"));
   assert.ok(aboutTelegraph("what can you do") && !aboutTelegraph("How do I bake bread?"));
   assert.ok(brief("x ".repeat(100)).length <= 80);
+});
+
+test("a main term is answered from where the documentation says what it is, however it is asked", async () => {
+  // Written for the test: not the documentation's words.
+  const pages: Record<string, string> = {
+    "miners/miner-overview": "# What Miners Do\n\nMiners are the ones who supply the answers. They are paid for use.\n",
+    "using/escrow-inference": "# Pay from Escrow\n\nEscrow is money put down ahead of use. You deposit it once.\n",
+  };
+  const answer = async (q: string) => {
+    const res = await worker.fetch(new Request(`https://m.test/knowledge?${new URLSearchParams({ question: q })}`, { headers: { "cf-connecting-ip": `10.6.1.${++caller}` } }), { FETCHER: async (url: string) => new Response(pages[url.split("/main/")[1]!.replace(/\.md$/, "")] ?? "# Other\n\nNothing of note is written on this page.\n") } as never);
+    return (await res.json()) as any;
+  };
+  for (const q of ["What is a Telegraph miner?", "What is a miner?", "Define a miner in Telegraph.", "Explain what a miner is.", "What are miners?"]) assert.match((await answer(q)).answer, /^“Miners are the ones who supply the answers\. They are paid for use\.”/, q);
+  for (const q of ["What does escrow mean on Telegraph?", "What is Telegraph escrow?", "What's escrow?"]) assert.match((await answer(q)).answer, /^“Escrow is money put down ahead of use\. You deposit it once\.”/, q);
+  assert.equal(mainTerm(read("What is the Telegraph MCP server?").defines), "mcp");
+  assert.equal(mainTerm(read("What is an evaluator adapter?").defines), null);
+  assert.equal(mainTerm(read("What is the miner bond?").defines), null);
+  assert.equal((await answer("What is a volcano?")).knowledge_topic, "general");
 });

@@ -2,7 +2,7 @@ import { upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { aboutTelegraph, best, blocks, brief, inHeadings, PAGES, quote, read, route, SELF, type Block } from "./logic.ts";
+import { aboutTelegraph, best, blocks, brief, inHeadings, mainTerm, opening, PAGES, quote, read, route, SELF, TERMS, type Block } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -57,6 +57,30 @@ export const miner = createMiner<Env>({
       inputs, method: METHOD, sources: [], limits: LIMITS,
       result: { answer, knowledge_topic: topic, sources, brief: short, found: false },
     });
+    const found_at = (block: Block, quoted: string, lead: string) => {
+      const url = `${DOCS}${block.page}${block.anchor ? `#${block.anchor}` : ""}`;
+      const where = `${block.title}${block.section ? ` › ${block.section}` : ""}`;
+      return {
+        inputs, method: METHOD, limits: LIMITS,
+        sources: [{ name: `Telegraph documentation: ${where}`, url, date: new Date().toISOString().slice(0, 19) + "Z", licence: "no licence stated: quoted briefly, with a link" }],
+        result: {
+          answer: `${lead}“${quoted}” (Telegraph documentation, ${where}) ${url}`,
+          knowledge_topic: "telegraph" as const,
+          sources: [url],
+          brief: brief(quoted),
+          found: true,
+          page: block.title,
+          section: block.section || null,
+        },
+      };
+    };
+    // "What is a miner?" asks for one of the network's own words, and is answered from where the documentation defines it.
+    const term = mainTerm(q.defines);
+    if (term) {
+      const { page: at, holds, lead = "" } = TERMS[term]!;
+      const block = (await page(at, env)).find((b) => holds.test(b.text));
+      if (block) return found_at(block, opening(block.text), lead);
+    }
     if (!aboutTelegraph(question) && !inHeadings(q)) {
       return none("This does not look like a question about Telegraph, and only Telegraph's documentation is read here, so no answer is given. Name Telegraph or the part of it you mean.", "Not a question about Telegraph; only Telegraph's documentation is read here.", "general");
     }
@@ -79,22 +103,8 @@ export const miner = createMiner<Env>({
 
     const { block } = found;
     const quoted = quote(block.text, self ? { terms: [], wants: null, defines: null } : q);
-    const url = `${DOCS}${block.page}${block.anchor ? `#${block.anchor}` : ""}`;
-    const where = `${block.title}${block.section ? ` › ${block.section}` : ""}`;
     const lead = self && !itself ? "This is a lookup of Telegraph's documentation, not Telegraph itself. Of Telegraph, the documentation says: " : "";
-    return {
-      inputs, method: METHOD, limits: LIMITS,
-      sources: [{ name: `Telegraph documentation: ${where}`, url, date: new Date().toISOString().slice(0, 19) + "Z", licence: "no licence stated: quoted briefly, with a link" }],
-      result: {
-        answer: `${lead}“${quoted}” (Telegraph documentation, ${where}) ${url}`,
-        knowledge_topic: "telegraph" as const,
-        sources: [url],
-        brief: brief(quoted),
-        found: true,
-        page: block.title,
-        section: block.section || null,
-      },
-    };
+    return found_at(block, quoted, lead);
   },
 });
 

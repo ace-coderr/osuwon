@@ -39,7 +39,7 @@ Kept in KV as indexed tables: IPsum and Tor as sorted address tables (5 bytes an
 plus a metadata record with each list's fetch time, size and SHA-256. **The Worker only reads them.** A GitHub Actions workflow
 (`.github/workflows/refresh-feeds.yml`, hourly, `tools/feeds/refresh.mjs`) downloads the three public lists, builds the indexed forms with
 the same code and writes them to KV through the Cloudflare API; a list whose download fails or comes back too small keeps its old copy.
-`/health` shows each list's age; an answer from a list more than 72 hours old says so in `limits`. If a list is missing the answer is a labelled 503, never a guess.
+`/health` shows each list's age; an answer from a list more than 72 hours old says so in `limits`. A question's lookups have 4.5 seconds together. If the source that decides it is missing, fails or does not answer in time, the answer is `malicious: null` with verdict `not_checked`, names what was not checked, and says it is not a finding that the indicator is safe. It is never a guess.
 
 ## Limits
 - IPsum is a *consensus* of public blocklists. A new threat is not on it yet, and a benign address that once hosted abuse can be.

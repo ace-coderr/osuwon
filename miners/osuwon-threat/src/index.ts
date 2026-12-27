@@ -13,6 +13,25 @@ export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
   /** The indexed lists. A GitHub Actions job writes them (tools/feeds/refresh.mjs); this Worker only reads them. */
   LISTS?: KvStore;
+  /** A shorter time limit, for tests. */
+  LIMIT_MS?: number;
+}
+
+/** Longest all of one question's lookups may take together. Past it the question is still answered, saying what was not checked. */
+const LOOKUP_LIMIT_MS = 4_500;
+
+/** A lookup's result, or why there is none. A refused input is still refused. */
+async function look<T>(work: Promise<T>, until: number): Promise<{ value: T; why?: undefined } | { value?: undefined; why: string }> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, give) => (timer = setTimeout(give, Math.max(1, until - Date.now()), new Error("did not answer in time"))));
+  try {
+    return { value: await Promise.race([work, late]) };
+  } catch (error) {
+    if (error instanceof MinerError && error.status < 500) throw error;
+    return { why: (error as Error).message.slice(0, 120) };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 interface Evidence {
@@ -56,7 +75,8 @@ export const miner = createMiner<Env>({
   },
   async answer(params, env) {
     const indicator = parseIndicator(requireText(params, "indicator", 2000));
-    const meta = await loadMeta(env.LISTS);
+    const until = Date.now() + (env.LIMIT_MS ?? LOOKUP_LIMIT_MS);
+    const meta = (await look(loadMeta(env.LISTS), until)).value ?? {};
     const evidence: Evidence[] = [];
     const sources: Source[] = [];
     const limits = ["Absence from these feeds is not proof that an indicator is safe.", "Covered: IPv4 addresses, domains and URLs (by host), file hashes, CVE identifiers. Not covered: IPv6 and named actors."];
@@ -65,8 +85,15 @@ export const miner = createMiner<Env>({
       if (age !== null && age > STALE_HOURS) limits.push(`The ${FEEDS[id].name} copy is ${Math.round(age)} hours old; its refresh has not succeeded since.`);
     };
 
-    let malicious = false;
+    /** null: the source that decides it could not be read, so there is no finding either way. */
+    let malicious: boolean | null = false;
     let reason: string;
+    const unchecked = (source: string, why: string) => {
+      malicious = null;
+      evidence.push({ source, checked: false, listed: null, detail: why });
+      limits.push(`Not checked: ${source} (${why}).`);
+      reason = `${indicator.value} was not checked: ${source} ${why.startsWith("has ") || why.startsWith("did ") ? why : `could not be read (${why})`}. This is not a finding that it is safe; ask again shortly.`;
+    };
 
     switch (indicator.kind) {
       case "ipv4": {
@@ -75,8 +102,12 @@ export const miner = createMiner<Env>({
           reason = `${indicator.value} is in a private or reserved range, so no public threat feed lists it.`;
           break;
         }
-        const [ipsum, tor] = await Promise.all([loadIpTable(env.LISTS, "ipsum"), loadIpTable(env.LISTS, "tor")]);
-        if (!ipsum) throw unavailable("the IPsum list has not been loaded yet; try again shortly");
+        const [listed, relays] = await Promise.all([look(loadIpTable(env.LISTS, "ipsum"), until), look(loadIpTable(env.LISTS, "tor"), until)]);
+        const ipsum = listed.value, tor = relays.value;
+        if (!ipsum) {
+          unchecked(FEEDS.ipsum.name, listed.why ?? "has not been loaded yet");
+          break;
+        }
         const count = ipsum.get(indicator.ip!);
         malicious = count >= 2;
         evidence.push({
@@ -94,7 +125,8 @@ export const miner = createMiner<Env>({
           sources.push(feedSource("tor", meta));
           stale("tor");
         } else {
-          evidence.push({ source: FEEDS.tor.name, checked: false, listed: null, detail: "the Tor exit list is not loaded" });
+          evidence.push({ source: FEEDS.tor.name, checked: false, listed: null, detail: relays.why ?? "the Tor exit list is not loaded" });
+          limits.push(`Not checked: ${FEEDS.tor.name}.`);
         }
         reason = malicious
           ? `${indicator.value} is reported by at least ${count >= 3 ? 3 : 2} independent blocklists aggregated by IPsum${isTor ? " and is a current Tor exit relay" : ""}.`
@@ -102,7 +134,12 @@ export const miner = createMiner<Env>({
         break;
       }
       case "domain": {
-        const dns = await checkDomain(indicator.value, env.FETCHER);
+        const asked = await look(checkDomain(indicator.value, env.FETCHER), until);
+        const dns = asked.value;
+        if (!dns) {
+          unchecked(CLOUDFLARE.name, asked.why!);
+          break;
+        }
         malicious = dns.blocked;
         evidence.push({ source: CLOUDFLARE.name, checked: true, listed: dns.blocked, detail: dns.detail });
         sources.push(CLOUDFLARE);
@@ -115,7 +152,12 @@ export const miner = createMiner<Env>({
         break;
       }
       case "hash": {
-        const res = await circl(indicator, env.FETCHER);
+        const asked = await look(circl(indicator, env.FETCHER), until);
+        const res = asked.value;
+        if (!res) {
+          unchecked(CIRCL.name, asked.why!);
+          break;
+        }
         malicious = res.known !== null;
         evidence.push({ source: CIRCL.name, checked: true, listed: malicious, detail: res.detail });
         sources.push(CIRCL);
@@ -128,8 +170,12 @@ export const miner = createMiner<Env>({
         break;
       }
       case "cve": {
-        const kev = await loadKev(env.LISTS);
-        if (!kev) throw unavailable("the CISA KEV list has not been loaded yet; try again shortly");
+        const read = await look(loadKev(env.LISTS), until);
+        const kev = read.value;
+        if (!kev) {
+          unchecked(FEEDS.kev.name, read.why ?? "has not been loaded yet");
+          break;
+        }
         const entry = kev.get(indicator.value);
         malicious = Boolean(entry);
         evidence.push({
@@ -154,10 +200,10 @@ export const miner = createMiner<Env>({
       method: "Looks the indicator up in public feeds that fit its type: IPsum and the Tor exit list for addresses, Cloudflare's malware-blocking resolver for domains, CIRCL hashlookup for file hashes, CISA KEV for CVEs. No language model; each verdict is a lookup.",
       result: {
         malicious,
-        verdict: malicious ? "malicious" : "not_listed",
+        verdict: malicious === null ? "not_checked" : malicious ? "malicious" : "not_listed",
         indicator: indicator.value,
         indicator_type: indicator.kind,
-        reason: indicator.note ? `${reason} ${indicator.note}` : reason,
+        reason: indicator.note ? `${reason!} ${indicator.note}` : reason!,
         evidence,
       },
       limits,

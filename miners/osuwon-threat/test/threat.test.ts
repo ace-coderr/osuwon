@@ -152,15 +152,29 @@ test("hostile input never produces a 5xx other than a labelled upstream failure"
   }
 });
 
-test("an upstream or list failure is a labelled retryable 503, not a wrong answer", async () => {
-  const dns = await ask("wikipedia.org", { dnsDown: true });
-  assert.equal(dns.status, 503);
-  assert.deepEqual([dns.body.error.code, dns.body.error.retryable], ["unavailable", true]);
-  assert.equal((await ask(EICAR, { circlDown: true })).status, 503);
+test("an upstream or list failure is answered as not checked, never as safe", async () => {
   const empty = (await import("../../../packages/feeds/test/helpers.ts")).memoryKv();
-  assert.equal((await ask("185.220.101.4", {}, empty)).status, 503);
-  assert.equal((await ask("CVE-2021-44228", {}, empty)).status, 503);
-  assert.equal((await ask("185.220.101.4", {}, null)).status, 503);
+  for (const [indicator, options, kv] of [["wikipedia.org", { dnsDown: true }, undefined], [EICAR, { circlDown: true }, undefined], ["185.220.101.4", {}, empty], ["CVE-2021-44228", {}, empty], ["185.220.101.4", {}, null]] as const) {
+    const { status, body } = await ask(indicator, options, kv);
+    assert.equal(status, 200, indicator);
+    assert.deepEqual([body.result.malicious, body.result.verdict], [null, "not_checked"], indicator);
+    assert.match(body.result.reason, /was not checked: .* This is not a finding that it is safe/);
+    assert.ok(body.result.evidence.some((e: any) => e.checked === false) && body.limits.some((l: string) => l.startsWith("Not checked: ")));
+    assert.equal(await verifyEnvelope(body), true);
+  }
+});
+
+test("a lookup that hangs is given up on, and the question is still answered", async () => {
+  lists ??= await loadedLists();
+  const never = () => new Promise<never>(() => {});
+  for (const [indicator, env] of [["wikipedia.org", { FETCHER: never, LISTS: lists }], [EICAR, { FETCHER: never, LISTS: lists }], ["185.220.101.4", { LISTS: { get: never, put: never } }]] as const) {
+    const started = Date.now();
+    const res = await miner.fetch(new Request(`https://m.test/threat?indicator=${indicator}`), { ...env, LIMIT_MS: 60 } as never);
+    const body = (await res.json()) as any;
+    assert.deepEqual([res.status, body.result.malicious], [200, null], indicator);
+    assert.match(body.result.reason, /did not answer in time|has not been loaded/);
+    assert.ok(Date.now() - started < 2000);
+  }
 });
 
 test("a stale list is used and the answer says so", async () => {

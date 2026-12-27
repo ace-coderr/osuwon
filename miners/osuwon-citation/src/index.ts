@@ -4,7 +4,7 @@ import { requireText } from "../../../packages/core/src/input.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
 import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { arxivDoi, findArxiv, findDoi, fromArxiv, fromCrossref, fromDataCite, isArxivDoi, plainTitle, rank, readRequest, titleKey, write, type Paper } from "./logic.ts";
+import { arxivDoi, findArxiv, findDoi, fromArxiv, fromCrossref, fromDataCite, isArxivDoi, plainTitle, rank, readRequest, recentSince, titleKey, write, type Paper } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -165,12 +165,16 @@ export const miner = createMiner<Env>({
     } else {
       const words = plainTitle(asked.text);
       const early = settle(preprints(words.split(" ").slice(0, 25).join(" "), env));
-      const crossref = settle(
-        json(`${CROSSREF}?query.title=${encodeURIComponent(asked.text)}&rows=20&select=${CR_FIELDS}&filter=type:journal-article,type:proceedings-article,type:posted-content,type:book-chapter,type:book${fromYear ? `,from-pub-date:${fromYear}` : ""}`, env, 12_000),
-      );
+      const titled = (from: number | null) =>
+        settle(json(`${CROSSREF}?query.title=${encodeURIComponent(asked.text)}&rows=20&select=${CR_FIELDS}&filter=type:journal-article,type:proceedings-article,type:posted-content,type:book-chapter,type:book${from ? `,from-pub-date:${from}` : ""}`, env, 12_000));
+      const crossref = titled(fromYear);
+      // Crossref's own order is by the words alone, so recent work is asked for as well, beside the usual search.
+      const since = fromYear ? null : recentSince(query, year);
+      const lately = since ? titled(since) : null;
       const a = await early;
       const exact = a.ok && words.split(" ").length >= SPECIFIC_WORDS && a.value.papers.some((p) => titleKey(p.title) === words);
       const c = exact ? await Promise.race([crossref, sleep(Math.max(0, PATIENCE - (Date.now() - started)))]) : await crossref;
+      const r = lately && c !== null ? await lately : null;
 
       const lists: Paper[][] = [];
       if (c === null) {
@@ -179,6 +183,10 @@ export const miner = createMiner<Env>({
         used.add("Crossref");
         lists.push((c.value?.message?.items ?? []).map(fromCrossref).filter(Boolean));
       } else missing.push("Crossref");
+      if (r?.ok) {
+        used.add("Crossref");
+        lists.push((r.value?.message?.items ?? []).map(fromCrossref).filter(Boolean));
+      }
       if (a.ok) {
         used.add(a.value.source);
         lists.push(a.value.papers);
@@ -194,7 +202,8 @@ export const miner = createMiner<Env>({
         if (got.length) used.add("Crossref"), lists.push(got);
       }
 
-      const ranked = rank(asked.text, lists, fromYear, query);
+      const ranked = rank(asked.text, lists, fromYear, query, since);
+      if (since && ranked.some((p) => p.year !== null && p.year >= since)) notes.push(`Recent work was asked for, so papers from ${since} on are listed first.`);
       papers = ranked.slice(0, limit);
       // The sources' own totals count any shared word, millions for a plain title, so only what passed the test is counted.
       total = ranked.length;

@@ -86,6 +86,11 @@ function unwrap(text: string): string {
 }
 
 /** The words to search for, and the first year asked for, if any. */
+/** How far back "recent" or "latest" reaches. */
+export const RECENT_YEARS = 3;
+/** The earliest year counted as recent when a question asks for recent or latest work; null when it does not. */
+export const recentSince = (query: string, thisYear: number): number | null => (/\b(recent|recently|latest|newest)\b/i.test(query) ? thisYear - RECENT_YEARS : null);
+
 export function readRequest(query: string, thisYear: number): { text: string; from_year: number | null } {
   let from: number | null = null;
   let text = query;
@@ -244,7 +249,7 @@ const stem = (w: string) => w.slice(0, 6);
  * Keeps results whose title shares enough of the words asked, ordered by the sources' ranks. A title asked for exactly
  * comes first, as each work's earliest record followed by its later copies, labelled. Any other title is listed once.
  */
-export function rank(text: string, lists: Paper[][], fromYear: number | null, whole = text): Paper[] {
+export function rank(text: string, lists: Paper[][], fromYear: number | null, whole = text, recentFrom: number | null = null): Paper[] {
   const asked = [...new Set(words(text).map(stem))];
   // A title equal to the request as it was typed counts too, should question wording have been taken off a real title.
   const want = new Set([plainTitle(text), plainTitle(whole)]);
@@ -271,11 +276,13 @@ export function rank(text: string, lists: Paper[][], fromYear: number | null, wh
     const held = titles.get(k) ?? { papers: [], score: 0 };
     titles.set(k, { papers: [...held.papers, paper], score: Math.max(held.score, score) });
   }
+  // Where recent work was asked for, it is listed before older work; a title asked word for word still comes first.
+  const recent = (p: Paper) => recentFrom !== null && p.year !== null && p.year >= recentFrom;
   return [...titles.entries()]
-    .sort(([k1, a], [k2, b]) => Number(want.has(k2)) - Number(want.has(k1)) || b.score - a.score)
+    .sort(([k1, a], [k2, b]) => Number(want.has(k2)) - Number(want.has(k1)) || Number(b.papers.some(recent)) - Number(a.papers.some(recent)) || b.score - a.score)
     .flatMap(([k, { papers }]) => {
       // For a title not asked for word for word, the most cited record stands for it.
-      if (!want.has(k)) return [[...papers].sort((a, b) => (b.cited_by ?? 0) - (a.cited_by ?? 0))[0]!];
+      if (!want.has(k)) return [[...papers].sort((a, b) => Number(recent(b)) - Number(recent(a)) || (b.cited_by ?? 0) - (a.cited_by ?? 0))[0]!];
       return works(papers).flatMap(([first, ...copies]) => [first!, ...copies.slice(0, 2).map((c) => labelled(c, first!))]);
     });
 }

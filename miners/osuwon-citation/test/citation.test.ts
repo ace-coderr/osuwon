@@ -138,3 +138,22 @@ test("an empty result with a source silent is not worded as though no paper exis
   assert.match(body.result.answer, /Crossref did not answer in time, so this is not a finding/);
   assert.doesNotMatch(body.result.answer, /No paper matching/);
 });
+
+test("recent or latest in a question lists recent papers first, and nothing else changes", async () => {
+  const year = new Date().getUTCFullYear();
+  const old = cr("10.1/old", "Graph neural networks and molecules", { issued: { "date-parts": [[year - 11]] }, "is-referenced-by-count": 900 });
+  const fresh = cr("10.1/new", "Graph neural networks applied to molecules", { issued: { "date-parts": [[year - 1]] } });
+  const asked: string[] = [];
+  const reply = (url: string) => {
+    if (url.includes("api.crossref.org")) asked.push(url);
+    return url.includes("api.crossref.org") ? json({ message: { items: url.includes("from-pub-date") ? [fresh] : [old] } }) : url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({ data: [] });
+  };
+  const recent = await ask("recent research on graph neural networks for molecules", reply);
+  assert.deepEqual(recent.body.result.dois, ["10.1/new", "10.1/old"]);
+  assert.match(recent.body.result.answer, /listed first/);
+  assert.equal(asked.filter((u) => u.includes(`from-pub-date:${year - 3}`)).length, 1);
+  asked.length = 0;
+  const plain = await ask("papers on graph neural networks for molecules", reply);
+  assert.deepEqual([plain.body.result.dois, asked.length], [["10.1/old"], 1]);
+  assert.doesNotMatch(plain.body.result.answer, /listed first/);
+});

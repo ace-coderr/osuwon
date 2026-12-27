@@ -172,3 +172,18 @@ test("a title without the subject comes after those with it, and an addendum is 
   assert.equal(body.result.dois.at(-1), "10.1/water");
   assert.equal((await ask("latest research on microplastics in drinking water", reply)).body.result.searched.text, "microplastics in drinking water");
 });
+
+test("the contact address goes to Crossref alone, in the user agent, and into no answer or address", async () => {
+  const seen: { url: string; agent: string }[] = [];
+  const FETCHER = async (url: string, init?: { headers?: Record<string, string> }) => {
+    seen.push({ url, agent: init?.headers?.["user-agent"] ?? "" });
+    return url.includes("api.crossref.org") ? json({ message: { items: [cr("10.1/x", "Peat carbon")] } }) : url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({ data: [] });
+  };
+  const env = { FETCHER, CROSSREF_CONTACT: "someone@example.org" };
+  const res = await worker.fetch(new Request("https://m.test/citation?query=peat+carbon", { headers: { "cf-connecting-ip": "10.0.3.1" } }), env);
+  const text = await res.text();
+  assert.equal(text.includes("someone"), false);
+  assert.equal(seen.some((r) => r.url.includes("someone")), false);
+  for (const r of seen) assert.equal(r.agent.includes("mailto:someone@example.org"), r.url.includes("api.crossref.org"), r.url);
+  assert.ok(seen.some((r) => r.url.includes("api.crossref.org")) && seen.some((r) => !r.url.includes("api.crossref.org")));
+});

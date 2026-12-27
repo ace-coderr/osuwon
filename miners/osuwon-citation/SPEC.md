@@ -5,6 +5,7 @@
 
 ## Method
 - A DOI is looked up where it is registered: Crossref, or DataCite. An arXiv id or arXiv DOI is asked of arXiv, or of DataCite when arXiv cannot be asked.
+- Crossref is told a contact address, which it asks of callers in its faster pool. It is the Worker secret `CROSSREF_CONTACT`, set by the owner and not in this repository; it is sent to Crossref alone, in the user agent. Without it the miner works as before. A copy you run yourself can set its own: `npx wrangler secret put CROSSREF_CONTACT`.
 - Otherwise Crossref (by title) and arXiv (by title phrase) are asked in parallel. Results are kept only if their title shares the words asked.
   "since 2023" or "in the last two years" sets the first year. Results are merged by DOI.
 - **A title asked word for word:** each work (by first author) starts with its earliest record. A later record is labelled `published version` (a journal

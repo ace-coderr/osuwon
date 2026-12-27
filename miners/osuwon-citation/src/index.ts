@@ -8,9 +8,12 @@ import { arxivDoi, findArxiv, findDoi, fromArxiv, fromCrossref, fromDataCite, is
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
+  /** A contact address for Crossref's faster pool, kept as a Worker secret and sent to Crossref alone. */
+  CROSSREF_CONTACT?: string;
 }
 
 const AGENT = "osuwon-citation/1.0 (+https://github.com/ace-coderr/osuwon)";
+const HOSTS = ["api.crossref.org", "api.datacite.org", "export.arxiv.org", "doi.org"];
 const CROSSREF = "https://api.crossref.org/works";
 const DATACITE = "https://api.datacite.org/dois";
 const ARXIV = "https://export.arxiv.org/api/query";
@@ -36,7 +39,11 @@ async function get(url: string, env: Env, timeoutMs: number, cacheTtl = 3600): P
   const held = cached(url, env);
   if (held) return held.text;
   const host = new URL(url).hostname;
-  const res = await safeFetch(url, { allow: ["api.crossref.org", "api.datacite.org", "export.arxiv.org", "doi.org"], timeoutMs, maxBytes: 900_000, cacheTtl, headers: { "user-agent": AGENT }, fetcher: env.FETCHER });
+  // Crossref asks for a contact address in the user agent. It is never put in an address, and a request that carries
+  // it may not be sent on to any other host.
+  const contact = host === "api.crossref.org" ? env.CROSSREF_CONTACT?.trim() : undefined;
+  const agent = contact ? `${AGENT.slice(0, -1)}; mailto:${contact})` : AGENT;
+  const res = await safeFetch(url, { allow: contact ? ["api.crossref.org"] : HOSTS, timeoutMs, maxBytes: 900_000, cacheTtl, headers: { "user-agent": agent }, fetcher: env.FETCHER });
   if (res.status === 429) throw unavailable(`${host} is limiting requests just now`);
   if (res.status !== 200 && res.status !== 404) throw upstreamError(`${host} answered ${res.status}`);
   const text = res.status === 404 ? null : res.text;
@@ -133,7 +140,7 @@ export const miner = createMiner<Env>({
   perMinute: 20,
   deadlineMs: 20_000,
   browser: true,
-  health: () => ({ upstreams: ["api.crossref.org", "export.arxiv.org", "api.datacite.org", "doi.org"] }),
+  health: (env) => ({ upstreams: ["api.crossref.org", "export.arxiv.org", "api.datacite.org", "doi.org"], crossref_contact_set: Boolean(env.CROSSREF_CONTACT?.trim()) }),
   async answer(params, env) {
     const started = Date.now();
     const query = requireText(params, "query", 400);

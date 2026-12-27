@@ -2,7 +2,7 @@
 
 30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the records behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
 
-**30 are registered and 24 of them are live** (read from the node on 27 December 2026, 18:35 UTC).
+**30 are registered and 25 of them are live** (read from the node on 27 December 2026, 18:42 UTC).
 
 - **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
 - **Try a miner in the browser:** https://ace-coderr.github.io/osuwon/try/
@@ -49,7 +49,7 @@ States as the node gave them on 27 December 2026. The status page reads them aga
 | [storm](miners/osuwon-storm/SPEC.md) | STORM_ALERT_GENERAL | 7277 | live, passed 3 of 5 |
 | [forecast](miners/osuwon-forecast/SPEC.md) | WEATHER_FORECAST_GENERAL | 7278 | waiting for the node |
 | [screening](miners/osuwon-screening/SPEC.md) | SANCTIONS_SCREENING_MATCH_GENERAL | 7274 | waiting for the node |
-| [unemployment](miners/osuwon-unemployment/SPEC.md) | MACRO_ECONOMIC_INDICATOR_GENERAL | 7275 | waiting for the node |
+| [unemployment](miners/osuwon-unemployment/SPEC.md) | MACRO_ECONOMIC_INDICATOR_GENERAL | 7275 | live, no graded question |
 | [filings](miners/osuwon-filings/SPEC.md) | REGULATORY_FILING_MONITOR_GENERAL | 7276 | live, no graded question |
 | [gas](miners/osuwon-gas/SPEC.md) | GAS_PRICE_GENERAL | 7280 | waiting for the node |
 | [balance](miners/osuwon-balance/SPEC.md) | WALLET_BALANCE_CHECK_GENERAL | 7281 | live, passed 3 of 3 |
@@ -69,7 +69,7 @@ A registration number is not the same as being live. "No graded question" means 
 - **CVE** was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)).
 - **Mailguard** was rejected on 24 December (2 of 3 questions answered, no graded answer passed) and resubmitted on 25 December. It was then accepted with no graded question, because the node could not validate it within 24 hours ([record](evidence/mailguard-rejection.md)).
 - **Sensor** was accepted with no graded question on 27 December: the node says it could not be validated on its side within 24 hours ("last cause: ours").
-- **SLA** ("last cause: grade_error") and **Filings** ("last cause: adapter") were accepted the same way later that day, with no graded question.
+- **SLA** ("last cause: grade_error"), **Filings** and **Unemployment** ("last cause: adapter") were accepted the same way later that day, with no graded question.
 - **Grid Price** was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)); the node has had it queued again since 27 December.
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.

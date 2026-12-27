@@ -369,4 +369,5 @@ export const DECISIONS = [
   ["2026-12-26 22:56", "Grid Price", "Rejected", "4 of 4 questions answered; 1 of 4 graded answers scored high enough; 3 needed"],
   ["2026-12-26 22:59", "Weather", "Accepted", "3 of 5 graded questions passed; 3 needed"],
   ["2026-12-27 17:46", "Sensor", "Accepted", "No graded question: the node could not validate it within 24 hours (last cause: ours) and made it routable"],
+  ["2026-12-27 18:20", "SLA", "Accepted", "No graded question: the node could not validate it within 24 hours (last cause: grade_error) and made it routable"],
 ];

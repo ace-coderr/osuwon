@@ -56,3 +56,11 @@ Read from `GET https://devnode.telegraphprotocol.com/api/miners/7290/validation`
 | 7290 | osuwon-sensor | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: ours) | 2026-12-27T17:46:48Z |
 
 "Our side" and "ours" are the node's words, about itself. No test answer was scored.
+
+## 27 December 2026, later: SLA accepted without a graded question
+
+Read from `GET https://devnode.telegraphprotocol.com/api/miners/7292/validation`.
+
+| Miner id | Slug | Node status | Validation | Reason | Decided (UTC) |
+|---|---|---|---|---|---|
+| 7292 | osuwon-sla | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: grade_error) | 2026-12-27T18:20:51Z |

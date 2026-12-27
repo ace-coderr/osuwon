@@ -16,3 +16,10 @@ updateMiner()."
 Two forms of input that returned no price now do: a hub or load area id without its ending (`TH_NP15`, `DLAP_PGAE`) and a
 compact time (`20261220T1800Z`). Neither is shown to have been asked. `miner.yaml` is unchanged and nothing has been
 resubmitted.
+
+## Changed on 27 December
+- A time written with no offset is now read as UTC, and the answer says so; Pacific only when the question says Pacific,
+  PT, PST or PDT. **The published `miner.yaml` still says "Pacific when no offset is written"**, in two places.
+- A question naming only CAISO or California now gets the SP15 hub's figure, named as such.
+- 30 node and hour pairs, daylight saving changes among them, gave the same figure, hour and count of hours as CAISO's
+  OASIS asked directly.

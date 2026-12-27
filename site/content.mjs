@@ -341,5 +341,13 @@ export const DECISIONS = [
   ["2026-12-24 19:33", "Mailguard", "Rejected", "2 of 3 questions answered; 0 of 3 graded answers scored high enough; 2 needed"],
   ["2026-12-24 19:51", "Citation", "Accepted", "5 of 5 graded questions passed; 3 needed"],
   ["2026-12-25 17:12", "CVE", "Accepted", "1 of 1 graded question passed. This was the file with the flat answer"],
+  ["2026-12-26 16:55", "Supply", "Accepted", "4 of 5 graded questions passed; 3 needed"],
+  ["2026-12-26 17:00", "Storm", "Accepted", "3 of 5 graded questions passed; 3 needed"],
+  ["2026-12-26 17:06", "Balance", "Accepted", "3 of 3 graded questions passed; 2 needed"],
+  ["2026-12-26 20:01", "Hashprice", "Accepted", "4 of 4 graded questions passed; 3 needed"],
+  ["2026-12-26 22:14", "Currency", "Accepted", "2 of 2 graded questions passed; 2 needed"],
+  ["2026-12-26 22:53", "Knowledge", "Accepted", "4 of 5 graded questions passed; 3 needed"],
+  ["2026-12-26 22:55", "Travel", "Accepted", "3 of 5 graded questions passed; 3 needed"],
   ["2026-12-26 22:56", "Grid Price", "Rejected", "4 of 4 questions answered; 1 of 4 graded answers scored high enough; 3 needed"],
+  ["2026-12-26 22:59", "Weather", "Accepted", "3 of 5 graded questions passed; 3 needed"],
 ];

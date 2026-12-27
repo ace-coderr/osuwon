@@ -20,7 +20,14 @@ const LIMITS = [
 ];
 
 async function account(chain: Chain, at: number, hash: string, fetcher?: Fetcher): Promise<{ provider: string; value: Seen | null }> {
-  const [tx, receipt] = await Promise.all([read<any>(chain, at, "eth_getTransactionByHash", [hash], fetcher), read<any>(chain, at, "eth_getTransactionReceipt", [hash], fetcher)]);
+  // Some of a provider's machines keep no old history and say at once that there is no such thing; asked again, another answers.
+  const ask = async (method: string) => {
+    const first = await read<any>(chain, at, method, [hash], fetcher);
+    if (first.value !== null || first.error !== undefined) return first;
+    const second = await read<any>(chain, at, method, [hash], fetcher);
+    return second.error === undefined ? second : first;
+  };
+  const [tx, receipt] = await Promise.all([ask("eth_getTransactionByHash"), ask("eth_getTransactionReceipt")]);
   const failed = tx.error !== undefined || (tx.value && receipt.error !== undefined);
   return { provider: PROVIDERS[at]!.name, value: failed ? null : seen(tx.value, receipt.value) };
 }

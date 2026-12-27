@@ -28,7 +28,8 @@ async function once(chain: Chain, at: number, method: string, params: unknown[],
   const res = await safeFetch(url, {
     allow: [new URL(url).hostname],
     timeoutMs,
-    maxBytes: 200_000,
+    // A receipt carries every log the transaction made: several hundred kilobytes for a busy one.
+    maxBytes: method === "eth_getTransactionReceipt" ? 2_000_000 : 200_000,
     headers: { "content-type": "application/json", "user-agent": AGENT },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
     fetcher,

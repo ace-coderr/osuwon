@@ -28,6 +28,24 @@ test("a receipt only one provider holds is used, and it is said", async () => {
   assert.match(r.answer, /providers differ: PublicNode says found, without its receipt/);
 });
 
+test("a provider that says once it has no such transaction is asked again", async () => {
+  const forgets = () => {
+    let asked = 0;
+    return (value: unknown) => () => (asked++ < 2 ? null : value);
+  };
+  const late = forgets();
+  const p = providers(node(late(tx("0x10")), late({ status: "0x1" })), node(tx("0x10"), { status: "0x1" }));
+  const r = (await ask(worker, "/tx", { tx_hash: hash(8), chain: "ethereum" }, p.fetcher)).body;
+  assert.deepEqual([r.status, r.agree], ["confirmed", true]);
+});
+
+test("a receipt with many logs is still read", async () => {
+  const busy = { status: "0x1", logs: Array.from({ length: 600 }, () => ({ data: "0x" + "0".repeat(512) })) };
+  assert.ok(JSON.stringify(busy).length > 300_000);
+  const r = (await ask(worker, "/tx", { tx_hash: hash(9), chain: "polygon" }, providers(node(tx("0x10"), busy)).fetcher)).body;
+  assert.deepEqual([r.status, r.agree], ["confirmed", true]);
+});
+
 test("pending, unknown, and a request that cannot be read", async () => {
   const waiting = (await ask(worker, "/tx", { tx_hash: hash(4), chain: "arbitrum" }, providers(node(tx(null), null)).fetcher)).body;
   assert.deepEqual([waiting.status, waiting.block_number], ["pending", null]);

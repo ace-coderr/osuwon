@@ -9,13 +9,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 16,
+    "rank": 17,
     "score": 1,
-    "epoch": 285,
+    "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6716": {
@@ -27,13 +27,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
     "rank": 6,
     "score": 0,
-    "epoch": 283,
+    "epoch": 286,
     "leader": 0,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6717": {
@@ -45,13 +45,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 3,
-    "score": 0.99,
-    "epoch": 284,
-    "leader": 0.99,
-    "read_at": "2026-12-27T00:13:59Z"
+    "rank": 7,
+    "score": 0.1383,
+    "epoch": 287,
+    "leader": 0.9971,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6718": {
@@ -63,13 +63,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
     "rank": 5,
     "score": 0,
     "epoch": 284,
     "leader": 0,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6719": {
@@ -81,13 +81,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
     "rank": 20,
     "score": 0,
     "epoch": 264,
     "leader": 0.597,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6720": {
@@ -99,13 +99,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 7,
-    "score": 0.59225,
-    "epoch": 284,
+    "rank": 5,
+    "score": 0.5947,
+    "epoch": 286,
     "leader": 0.5999,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6896": {
@@ -117,13 +117,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
     "rank": 11,
     "score": 1,
-    "epoch": 285,
+    "epoch": 286,
     "leader": 1,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "6897": {
@@ -135,13 +135,13 @@
    "state": "approved",
    "asked": 1,
    "passed": 1,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 15,
-    "score": 0.97,
-    "epoch": 284,
-    "leader": 0.97,
-    "read_at": "2026-12-27T00:13:59Z"
+    "rank": 29,
+    "score": 0.91,
+    "epoch": 287,
+    "leader": 1,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7039": {
@@ -153,13 +153,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 1,
-    "score": 1,
-    "epoch": 283,
+    "rank": 18,
+    "score": 0.9999,
+    "epoch": 286,
     "leader": 1,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7088": {
@@ -171,13 +171,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 16,
-    "score": 0,
-    "epoch": 284,
+    "rank": 2,
+    "score": 1,
+    "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7089": {
@@ -189,13 +189,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 21,
+    "rank": 28,
     "score": 0.8125,
-    "epoch": 285,
+    "epoch": 287,
     "leader": 1,
-    "read_at": "2026-12-27T00:13:59Z"
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7090": {
@@ -207,13 +207,13 @@
    "state": "inconclusive",
    "asked": 0,
    "passed": 0,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 3,
-    "score": 0.9098,
-    "epoch": 284,
-    "leader": 0.9098,
-    "read_at": "2026-12-27T00:13:59Z"
+    "rank": 11,
+    "score": 0.5,
+    "epoch": 287,
+    "leader": 0.9117,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7118": {
@@ -225,13 +225,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 5,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 14,
-    "score": 0,
-    "epoch": 284,
-    "leader": 0.8287,
-    "read_at": "2026-12-27T00:13:59Z"
+    "rank": 1,
+    "score": 0.9955,
+    "epoch": 287,
+    "leader": 0.9955,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7274": {
@@ -243,7 +243,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7275": {
@@ -255,7 +255,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7276": {
@@ -267,7 +267,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7277": {
@@ -279,13 +279,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
     "rank": 7,
     "score": 0,
-    "epoch": 284,
-    "leader": 0,
-    "read_at": "2026-12-27T00:13:59Z"
+    "epoch": 287,
+    "leader": 0.5,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7278": {
@@ -297,7 +297,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7279": {
@@ -309,13 +309,13 @@
    "state": "approved",
    "asked": 4,
    "passed": 4,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 26,
+    "rank": 30,
     "score": 0,
-    "epoch": 284,
-    "leader": 0.9998,
-    "read_at": "2026-12-27T00:13:59Z"
+    "epoch": 287,
+    "leader": 0,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7280": {
@@ -327,7 +327,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7281": {
@@ -339,13 +339,13 @@
    "state": "approved",
    "asked": 3,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 14,
-    "score": 0.5,
-    "epoch": 285,
-    "leader": 0.8455,
-    "read_at": "2026-12-27T00:13:59Z"
+    "rank": 13,
+    "score": 0,
+    "epoch": 287,
+    "leader": 0.9565,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7282": {
@@ -357,13 +357,13 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": {
-    "rank": 13,
+    "rank": 19,
     "score": 0,
-    "epoch": 284,
-    "leader": 0.9893,
-    "read_at": "2026-12-27T00:13:59Z"
+    "epoch": 286,
+    "leader": 0.5755,
+    "read_at": "2026-12-27T06:43:33Z"
    }
   },
   "7290": {
@@ -375,7 +375,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7291": {
@@ -387,7 +387,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7292": {
@@ -399,7 +399,7 @@
    "state": "queued",
    "asked": null,
    "passed": null,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7299": {
@@ -411,8 +411,14 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
-   "ranking": null
+   "read_at": "2026-12-27T06:43:33Z",
+   "ranking": {
+    "rank": 27,
+    "score": 0,
+    "epoch": 286,
+    "leader": 0.5,
+    "read_at": "2026-12-27T06:43:33Z"
+   }
   },
   "7300": {
    "slug": "osuwon-gridprice",
@@ -423,7 +429,7 @@
    "state": "rejected",
    "asked": 4,
    "passed": 1,
-   "read_at": "2026-12-27T00:13:59Z",
+   "read_at": "2026-12-27T06:43:33Z",
    "ranking": null
   },
   "7301": {
@@ -435,8 +441,14 @@
    "state": "approved",
    "asked": 5,
    "passed": 3,
-   "read_at": "2026-12-27T00:13:59Z",
-   "ranking": null
+   "read_at": "2026-12-27T06:43:33Z",
+   "ranking": {
+    "rank": 1,
+    "score": 0.0023,
+    "epoch": 287,
+    "leader": 0.0023,
+    "read_at": "2026-12-27T06:43:33Z"
+   }
   },
   "7302": {
    "slug": "osuwon-currency",
@@ -447,8 +459,14 @@
    "state": "approved",
    "asked": 2,
    "passed": 2,
-   "read_at": "2026-12-27T00:13:59Z",
-   "ranking": null
+   "read_at": "2026-12-27T06:43:33Z",
+   "ranking": {
+    "rank": 23,
+    "score": 0.34,
+    "epoch": 287,
+    "leader": 0.99,
+    "read_at": "2026-12-27T06:43:33Z"
+   }
   },
   "7303": {
    "slug": "osuwon-knowledge",
@@ -459,12 +477,18 @@
    "state": "approved",
    "asked": 5,
    "passed": 4,
-   "read_at": "2026-12-27T00:13:59Z",
-   "ranking": null
+   "read_at": "2026-12-27T06:43:33Z",
+   "ranking": {
+    "rank": 6,
+    "score": 0.0022,
+    "epoch": 286,
+    "leader": 0.9619,
+    "read_at": "2026-12-27T06:43:33Z"
+   }
   }
  },
  "pool": {
-  "read_at": "2026-12-27T00:13:59Z",
+  "read_at": "2026-12-27T06:43:33Z",
   "intents": [
    {
     "intent": "CVE_LOOKUP_CVSS",
@@ -662,156 +686,188 @@
  },
  "outside": {
   "since": "2026-12-26T05:48:21.646Z",
-  "last": "2026-12-26T23:47:36.979Z",
-  "readings": 26,
+  "last": "2026-12-27T05:57:18.944Z",
+  "readings": 36,
   "miners": [
    {
     "miner": "osuwon-almanac",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 887,
-    "p95_ms": 1652,
+    "median_ms": 785,
+    "p95_ms": 1683,
     "last_http": 200
    },
    {
     "miner": "osuwon-balance",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
     "median_ms": 1238,
-    "p95_ms": 3749,
+    "p95_ms": 6825,
     "last_http": 200
    },
    {
     "miner": "osuwon-cert",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 149,
-    "p95_ms": 244,
+    "median_ms": 157,
+    "p95_ms": 261,
     "last_http": 200
    },
    {
     "miner": "osuwon-citation",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 2086,
+    "median_ms": 4441,
     "p95_ms": 11079,
     "last_http": 200
    },
    {
     "miner": "osuwon-classify",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 3342,
+    "median_ms": 3165,
     "p95_ms": 4134,
     "last_http": 200
    },
    {
     "miner": "osuwon-covenant",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 1369,
+    "median_ms": 1426,
     "p95_ms": 1759,
     "last_http": 200
    },
    {
-    "miner": "osuwon-cve",
-    "checks": 26,
+    "miner": "osuwon-currency",
+    "checks": 8,
     "failed": 0,
-    "median_ms": 203,
-    "p95_ms": 594,
+    "median_ms": 2155,
+    "p95_ms": 8775,
+    "last_http": 200
+   },
+   {
+    "miner": "osuwon-cve",
+    "checks": 36,
+    "failed": 0,
+    "median_ms": 211,
+    "p95_ms": 653,
     "last_http": 200
    },
    {
     "miner": "osuwon-extract",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 96,
-    "p95_ms": 126,
+    "median_ms": 99,
+    "p95_ms": 134,
     "last_http": 200
    },
    {
     "miner": "osuwon-filings",
-    "checks": 26,
+    "checks": 36,
     "failed": 8,
-    "median_ms": 178,
+    "median_ms": 185,
     "p95_ms": 318,
     "last_http": 200
    },
    {
     "miner": "osuwon-footing",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 94,
-    "p95_ms": 124,
+    "median_ms": 99,
+    "p95_ms": 137,
     "last_http": 200
    },
    {
     "miner": "osuwon-forecast",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 121,
-    "p95_ms": 188,
+    "median_ms": 137,
+    "p95_ms": 662,
     "last_http": 200
    },
    {
     "miner": "osuwon-gas",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 3225,
-    "p95_ms": 6234,
+    "median_ms": 6210,
+    "p95_ms": 6253,
+    "last_http": 200
+   },
+   {
+    "miner": "osuwon-gridprice",
+    "checks": 8,
+    "failed": 0,
+    "median_ms": 958,
+    "p95_ms": 1090,
     "last_http": 200
    },
    {
     "miner": "osuwon-hashprice",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 201,
+    "median_ms": 170,
     "p95_ms": 2123,
     "last_http": 200
    },
    {
-    "miner": "osuwon-krona",
-    "checks": 26,
+    "miner": "osuwon-knowledge",
+    "checks": 8,
     "failed": 0,
-    "median_ms": 695,
-    "p95_ms": 1413,
+    "median_ms": 259,
+    "p95_ms": 430,
+    "last_http": 200
+   },
+   {
+    "miner": "osuwon-krona",
+    "checks": 36,
+    "failed": 0,
+    "median_ms": 851,
+    "p95_ms": 1495,
     "last_http": 200
    },
    {
     "miner": "osuwon-mailguard",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 100,
-    "p95_ms": 154,
+    "median_ms": 105,
+    "p95_ms": 213,
     "last_http": 200
    },
    {
     "miner": "osuwon-registry",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 771,
-    "p95_ms": 1014,
+    "median_ms": 790,
+    "p95_ms": 1027,
     "last_http": 200
    },
    {
+    "miner": "osuwon-reserve",
+    "checks": 7,
+    "failed": 7,
+    "median_ms": null,
+    "p95_ms": null,
+    "last_http": 404
+   },
+   {
     "miner": "osuwon-screening",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
     "median_ms": 360,
-    "p95_ms": 404,
+    "p95_ms": 457,
     "last_http": 200
    },
    {
     "miner": "osuwon-sensor",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 489,
+    "median_ms": 368,
     "p95_ms": 4766,
     "last_http": 200
    },
    {
     "miner": "osuwon-sla",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
     "median_ms": 186,
     "p95_ms": 314,
@@ -819,55 +875,63 @@
    },
    {
     "miner": "osuwon-storm",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
     "median_ms": 687,
-    "p95_ms": 1039,
+    "p95_ms": 1096,
     "last_http": 200
    },
    {
     "miner": "osuwon-supply",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 7456,
+    "median_ms": 6683,
     "p95_ms": 12923,
     "last_http": 200
    },
    {
     "miner": "osuwon-threat",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 362,
-    "p95_ms": 419,
+    "median_ms": 364,
+    "p95_ms": 472,
+    "last_http": 200
+   },
+   {
+    "miner": "osuwon-travel",
+    "checks": 8,
+    "failed": 0,
+    "median_ms": 201,
+    "p95_ms": 275,
     "last_http": 200
    },
    {
     "miner": "osuwon-tx",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
-    "median_ms": 1629,
+    "median_ms": 812,
     "p95_ms": 6245,
     "last_http": 200
    },
    {
     "miner": "osuwon-unemployment",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 133,
-    "p95_ms": 258,
+    "median_ms": 136,
+    "p95_ms": 291,
     "last_http": 200
    },
    {
     "miner": "osuwon-url",
-    "checks": 26,
+    "checks": 36,
     "failed": 0,
-    "median_ms": 361,
-    "p95_ms": 458,
+    "median_ms": 365,
+    "p95_ms": 474,
     "last_http": 200
    },
    {
     "miner": "osuwon-weather",
-    "checks": 5,
+    "checks": 15,
     "failed": 0,
     "median_ms": 438,
     "p95_ms": 3961,

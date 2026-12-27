@@ -46,3 +46,13 @@ Read from `GET https://devnode.telegraphprotocol.com/api/miners/7090/validation`
 | 7090 | osuwon-mailguard | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-26T09:23:49Z |
 
 "Our side" is the node's: no question was graded, so this acceptance says nothing about the miner's answers.
+
+## 27 December 2026: Sensor accepted without a graded question
+
+Read from `GET https://devnode.telegraphprotocol.com/api/miners/7290/validation`.
+
+| Miner id | Slug | Node status | Validation | Reason | Decided (UTC) |
+|---|---|---|---|---|---|
+| 7290 | osuwon-sensor | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: ours) | 2026-12-27T17:46:48Z |
+
+"Our side" and "ours" are the node's words, about itself. No test answer was scored.

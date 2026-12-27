@@ -309,15 +309,20 @@ export const MCP_CALLS = [
  * Other builders who have paid to use Footing through Telegraph, and exactly how. Each agreed to be named. The record is in
  * MCP_EVIDENCE.md, section 15. Past free, direct use by an app that is now offline is kept there too, in section 17, and not here.
  */
+/** Said wherever the site counts paid calls: never the total without the split by user. From evidence/paid-usage.md. */
+export const PAID_NOTE = "The node’s blocks show 391 paid calls to Footing from 7 outside wallets up to 27 December 17:52 UTC: AdversarialEval 374, Faultline 9, Truvian 3, Knock-on 1, Countersign 1, and two wallets we cannot name 2 and 1. So 95% came from one user. Truvian is our partner, and all five named users are fellow builders in Telegraph Cascade, which we restored on 27 December and whose calls we pay for. All in test USDC, $0.01 a call.";
+
 export const USED_BY = [
   { name: "AdversarialEval", record: "ritacryptotips-adversarialeval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0x344d628a427cd54d993cfdcde4767844490f678fb93f493f2b21a0c060be8e3b",
-    how: "RitaCryptoTips, who builds it, paid for one call from their own account on 24 December, asking about the Yotpo incident. $0.01 in test USDC." },
+    how: "RitaCryptoTips, who builds it. Its wallet paid for 374 calls from 24 to 27 December, 48 different requests: most of all paid calls to Footing. The call linked here asks about the Yotpo incident." },
   { name: "Truvian", record: "mrnetwork-truvian", url: "https://github.com/mrnetwork0001/Truvian", by: "MrNetwork", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xab4df53305f67110af55b5482be5f15f4ca68880c2e3aff46f3f52bd877abe3d",
-    how: "MrNetwork, who builds it, paid for one call on 24 December, asking about Woolworths Group to two steps. $0.01 in test USDC. Truvian is our partner: the two projects use and pay for each other’s miners, as Truvian announced on 26 December. Our first call to theirs was on 23 December." },
+    how: "MrNetwork, who builds it. Its wallet paid for 3 calls to Footing on 24 December; the one linked here asks about Woolworths Group to two steps. Truvian is our partner: the two projects use and pay for each other’s miners, as Truvian announced on 26 December. Our first call to theirs was on 23 December." },
   { name: "Knock-on", record: "go-hard-sensei-knock-on", url: "https://34-153-169-35.sslip.io/", by: "Go Hard Sensei", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xf81aa69ac2eb6c159c32996b07460895b4f847a9d95f1497efb6649da6f6a1a8",
-    how: "Go Hard Sensei, who builds it, paid for one call on 25 December, asking who sells to Woolworths Group and who relies on it, one step each way. Knock-on shows the saved answer with this receipt. $0.01 in test USDC." },
+    how: "Go Hard Sensei, who builds it, paid for one call on 25 December, asking who sells to Woolworths Group and who relies on it, one step each way. Knock-on shows the saved answer with this receipt." },
   { name: "Faultline", record: "kelly-faultline", url: "https://github.com/kellycryptos/Faultline", by: "Kelly", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xca0f1ec1a604bb645cbb1077dbad021638bc6ccd4ec5f19c29809b4e7ff0d71e",
-    how: "Kelly, who builds it, paid for one call on 27 December, asking about three Australian domains. $0.01 in test USDC. Kelly is a fellow builder on Telegraph Cascade." },
+    how: "Kelly, who builds it. Its wallet paid for 9 calls from 25 to 27 December; the one linked here asks about three Australian domains. Kelly is a fellow builder on Telegraph Cascade." },
+  { name: "Countersign", record: "anthony-countersign", url: "https://countersign.ink/cascade.html", by: "Anthony", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xa2643762bab20d0cb46f7d4d29a2c54f11d2ef92866ad3092ff764451266d484",
+    how: "Anthony, who builds it, paid for one call on 27 December, asking about Woolworths Group to two steps. Anthony is a fellow builder on Telegraph Cascade." },
 ];
 
 /**
@@ -353,6 +358,7 @@ export const DECISIONS = [
   ["2026-12-24 19:33", "Mailguard", "Rejected", "2 of 3 questions answered; 0 of 3 graded answers scored high enough; 2 needed"],
   ["2026-12-24 19:51", "Citation", "Accepted", "5 of 5 graded questions passed; 3 needed"],
   ["2026-12-25 17:12", "CVE", "Accepted", "1 of 1 graded question passed. This was the file with the flat answer"],
+  ["2026-12-26 09:23", "Mailguard", "Accepted", "No graded question: the node could not validate it within 24 hours and made it routable. This was a resubmission"],
   ["2026-12-26 16:55", "Supply", "Accepted", "4 of 5 graded questions passed; 3 needed"],
   ["2026-12-26 17:00", "Storm", "Accepted", "3 of 5 graded questions passed; 3 needed"],
   ["2026-12-26 17:06", "Balance", "Accepted", "3 of 3 graded questions passed; 2 needed"],
@@ -362,4 +368,5 @@ export const DECISIONS = [
   ["2026-12-26 22:55", "Travel", "Accepted", "3 of 5 graded questions passed; 3 needed"],
   ["2026-12-26 22:56", "Grid Price", "Rejected", "4 of 4 questions answered; 1 of 4 graded answers scored high enough; 3 needed"],
   ["2026-12-26 22:59", "Weather", "Accepted", "3 of 5 graded questions passed; 3 needed"],
+  ["2026-12-27 17:46", "Sensor", "Accepted", "No graded question: the node could not validate it within 24 hours (last cause: ours) and made it routable"],
 ];

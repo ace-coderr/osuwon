@@ -16,3 +16,4 @@ tools/node-check/final6-results/
 
 # built by the Pages workflow
 site/dist/
+__pycache__/

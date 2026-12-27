@@ -613,18 +613,25 @@ sent to the live miner directly (no paid call), now reads both duties `met`, ver
 
 ## 15. Paid calls to #7039 by others (not our calls)
 
-The calls we paid for are our own use. The four in this section are not: four other participants each paid for one call
-to osuwon-footing (7039) through Telegraph. All four gave us permission to cite theirs.
+The calls we paid for are our own use. The ones in this section are not. Five other participants each gave us one paid
+call of theirs to osuwon-footing (7039) through Telegraph, and permission to cite it. **The node's blocks show that
+some of them paid for many more**, and that most of Footing's paid calls come from one of them: up to epoch 290, 391 paid
+calls from 7 outside wallets, of which AdversarialEval 374, Faultline 9, Truvian 3, Knock-on 1, Countersign 1 and two
+wallets we cannot name 2 and 1. The count, per miner and payer, is in [evidence/paid-usage.md](evidence/paid-usage.md).
 
-We looked up the first three on the node on 26 December (section 19) and the fourth on 27 December. Each record shows the miner, the request, the answer, the
-time, success, the cost and the wallet that called. **The four calling wallets differ from one another, and none is either
-of ours** (the one that paid for our calls, and the one that owns our miners). The record does not say whose a wallet is:
+**All five are fellow builders.** We restored Telegraph Cascade on 27 December as a community continuation and pay for its
+calls. Its list of [who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what) has a miner in it from AdversarialEval, Truvian,
+Countersign and Knock-on's author, and names Kelly for suggesting one. So this is not use by people with no tie to us.
+
+We looked up the first three on the node on 26 December (section 19) and the other two on 27 December. Each record shows the miner, the request, the answer, the
+time, success, the cost and the wallet that called. **The five calling wallets differ from one another, and none is one
+of ours** (the two that pay for calls of ours, and the one that owns our miners). The record does not say whose a wallet is:
 that rests on each person handing us the hash of their own call.
 
 **Why two of the records carry a different hash.** Our own calls each came back with two hashes, a receipt_hash and a
 signal_hash (the tables above show both). The lookup takes either and returns the same record, and the record names the call
 by its signal_hash only. RitaCryptoTips and MrNetwork gave us their receipt_hash, so the record shows another value and does
-not contain the one asked for. Go Hard Sensei gave us the signal_hash itself.
+not contain the one asked for. Go Hard Sensei and Anthony gave us the signal_hash itself.
 
 ### RitaCryptoTips (AdversarialEval)
 
@@ -705,7 +712,27 @@ Cited with Kelly's permission: Kelly agreed to be named, publicly in the Telegra
 
 Our log has `GET /footing`, status 200, from the node's address at 09:27:37.261 UTC.
 
-Four calls by four people. They show that others paid to use the miner, not that anyone relies on it.
+### Anthony (Countersign)
+
+Their project: <https://countersign.ink/cascade.html>. Its page names `osuwon-footing` among the miners it draws on (read
+27 December). Anthony is a fellow builder on Telegraph Cascade.
+
+Cited with his permission, given in the Telegraph Discord thread on 27 December 2026 at 18:37 Lagos time (17:37 UTC).
+
+| What | As the node's record shows it |
+|---|---|
+| Hash we were given | [`0xa2643762bab20d0cb46f7d4d29a2c54f11d2ef92866ad3092ff764451266d484`](https://devnode.telegraphprotocol.com/engine/v1/signal/0xa2643762bab20d0cb46f7d4d29a2c54f11d2ef92866ad3092ff764451266d484) (signal_hash) |
+| signal_hash in the record | the same value |
+| Miner | `osuwon-footing` (7039), named by the caller |
+| Request | `GET /footing`, organisation `Woolworths Group`, depth 2 |
+| Time | 2026-12-27 06:37:27 UTC |
+| Result | success; the node marks the record verified (keccak256 over the request and answer) |
+| Cost | $0.01 (testnet) |
+| Calling wallet | a third party's (not printed here) |
+
+Our log has `GET /footing`, status 200, from the node's address at 06:37:27.369 UTC.
+
+The calls show that others paid to use the miner, not that anyone relies on it.
 
 ## 16. Almanac once it was live, and another team's price miner (2026-12-24, epoch 267)
 
@@ -726,8 +753,12 @@ Two calls about 17:49 UTC, $0.02 in all, both with `telegraph_ask_miner` calling
 
 This was **not** Telegraph use and **not** paid use: no receipt exists, and none of it is counted as either.
 
-**It is offline.** Checked on 27 December at 07:27 and 07:47 UTC: the app answered HTTP 402 with `DEPLOYMENT_DISABLED`, and GitHub
-answered "not found" for its repository and its owner's account. Nothing here says it calls Footing now.
+**Since then:** later on 27 December we restored it from our own account as a community continuation
+(<https://github.com/ace-coderr/telegraph-cascade>, Apache-2.0; the design and original code are zkasuran's). Its calls are our
+own use now, never counted as anyone else's.
+
+**The original is offline.** Checked on 27 December at 07:27 and 07:47 UTC: the app answered HTTP 402 with `DEPLOYMENT_DISABLED`, and GitHub
+answered "not found" for its repository and its owner's account.
 
 Asuran's **Telegraph Cascade** (`https://telegraph-cascade.vercel.app`, no longer opens; source
 `https://github.com/zkasuran/telegraph-cascade`, no longer opens) called osuwon-footing at its own public address,

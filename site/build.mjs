@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { DECISIONS, MCP_CALLS, MINERS, NODE, UPTIME, POOL_INTENTS, READS, REPO, SUBMITTER, USED_BY } from "./content.mjs";
+import { DECISIONS, MCP_CALLS, MINERS, NODE, UPTIME, POOL_INTENTS, READS, PAID_NOTE, REPO, SUBMITTER, USED_BY } from "./content.mjs";
 import { cells, esc, inline, markdown, table } from "./md.mjs";
 import { COLOR, dissolve, hashCells, layers, markRects, seeded } from "./pixels.mjs";
 import { rewindPage } from "./rewind.mjs";
@@ -316,7 +316,7 @@ const panel = `<div class="frame step panel"><div class="card-dark step">
 <div class="controls"><button type="button" data-prev aria-label="Previous miners">‹</button><div class="dots">${PAGES.map((p, i) => `<button type="button" data-dot aria-label="Miners ${p.from} to ${p.to}" aria-current="${i === 0}"><i aria-hidden="true"></i></button>`).join("")}</div><button type="button" data-next aria-label="Next miners">›</button></div></div>
 <p class="note" data-read>Read from the node on ${stamp(MINERS.find((m) => m.id).node.read_at)}.</p></div></div>`;
 
-const usedBy = () => `<p>Other builders who have used Footing, and how. Being listed is not an endorsement in either direction.</p><ul class="usedby">${USED_BY.map((u) => `<li><h3>${link(u.url, u.name)} <span>by ${esc(u.by)}</span></h3><p class="kind">${u.kind}</p><p>${u.how} ${link(`${blob("MCP_EVIDENCE.md")}#${u.section}`, "The record")}${u.receipt ? `, ${link(`${NODE}/engine/v1/signal/${u.receipt}`, "the call on the node")}` : ""}</p></li>`).join("")}</ul>`;
+const usedBy = () => `<p>Other builders who have used Footing, and how. Being listed is not an endorsement in either direction.</p><p>${PAID_NOTE} ${link(`${blob("evidence/paid-usage.md")}`, "The count, and how to repeat it")}.</p><ul class="usedby">${USED_BY.map((u) => `<li><h3>${link(u.url, u.name)} <span>by ${esc(u.by)}</span></h3><p class="kind">${u.kind}</p><p>${u.how} ${link(`${blob("MCP_EVIDENCE.md")}#${u.section}`, "The record")}${u.receipt ? `, ${link(`${NODE}/engine/v1/signal/${u.receipt}`, "the call on the node")}` : ""}</p></li>`).join("")}</ul>`;
 
 /** Four rows on the home page: names only, no marks of anyone's. Every one is checked in site/glance.test.mjs or in the records it links to. */
 const reading = READS.filter(([, keys]) => MINERS.some((m) => keys.includes(m.key) && m.node?.status === "active")).map(([name]) => name);

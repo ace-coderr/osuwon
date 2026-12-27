@@ -1,6 +1,6 @@
 # osuwon
 
-30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
+30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the records behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
 
 **30 are registered and 21 of them are live** (read from the node on 27 December 2026).
 
@@ -80,17 +80,12 @@ Uptime: one real question to every miner from outside Cloudflare, about every 45
 
 Our own code is under the [MIT licence](LICENSE). The data the miners read, the models and the libraries keep their own terms, recorded in [LICENSES.md](LICENSES.md). The fonts in `site/assets/fonts` are under the SIL Open Font Licence, kept beside them.
 
-## Research
+## Records
 
-- [GO_NO_GO.md](GO_NO_GO.md): what to do, ranked by chance of an award per day of work
 - [RULES.md](RULES.md): prizes, judging, MCP evidence and submission fields
-- [MINER_GAPS.md](MINER_GAPS.md): weak Intents, with proof and feasibility
-- [ADAPTERS.md](ADAPTERS.md): CODE_PATCH_VERIFY and SECURITY_REVIEW adapters
-- [POOL.md](POOL.md): evaluation-pool rules and current contributor counts
 - [evidence/pool.md](evidence/pool.md): what we added to the pool, and a disclosure; the questions and answers are no longer in this repository
 - [Uptime](https://ace-coderr.github.io/osuwon/evidence/#uptime): a `/health` reading of each registered miner every 30 minutes by a Cloudflare cron ([tools/uptime](tools/uptime/worker.ts)); logging began on 22 December
 - [INTENT_PROPOSALS.md](INTENT_PROPOSALS.md): how new Intents work, with two drafts
-- [SECURITY.md](SECURITY.md): notes on the contracts challenge (not this repo's security policy)
 - [MCP_EVIDENCE.md](MCP_EVIDENCE.md): every MCP call, with receipts for the paid ones; a linked receipt opens the node’s own record of the call
 - [CHAIN.md](CHAIN.md): contract address, bonds, live endpoints, free-tier limits
 - [LICENSES.md](LICENSES.md): data and library licences for a paid service

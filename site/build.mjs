@@ -133,7 +133,7 @@ ${body}
 const pagehead = (h1, lead, extra = "") => `<div class="band dark pagehead"><div class="wrap"><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></div>${zone("paper")}`;
 const head = (h1, lead) => pagehead(h1, lead);
 const section = (title, inner, id = "") => `<section class="wrap"${id ? ` id="${id}"` : ""}><h2>${title}</h2>${inner}</section>`;
-const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l]) => `<li>${esc(s)}<span class="sub">${esc(l)}</span></li>`).join("")}</ul>`;
+const sourceList = (m) => `<ul class="plain">${m.sources.map(([s, l, licence]) => `<li>${esc(s)}<span class="sub">${esc(l)}${licence ? ` · ${link(licence, "licence")}` : ""}</span></li>`).join("")}</ul>`;
 /** Parts shown one at a time under their names. Without JavaScript they are all shown, each with its name as a heading. */
 const tabbed = (label, panes, cls = "") => `<div class="tabbed${cls}" data-tabs="${label}">${panes.map(([name, inner]) => `<section data-pane="${name}"><h4 class="panehead">${name}</h4>${inner}</section>`).join("")}</div>`;
 

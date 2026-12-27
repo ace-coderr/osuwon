@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { placeFromText, windowHours } from "../src/ask.ts";
-import { inWindow, keepSeconds, keepUntil, rainIn } from "../src/met.ts";
+import { cut4, inWindow, keepSeconds, keepUntil, metGet, rainIn } from "../src/met.ts";
 import { countryMeant, findPlace } from "../src/place.ts";
 
 test("the place is read out of a whole question, and everyday names are known", () => {
@@ -44,6 +44,31 @@ test("a window takes the part of each step that falls inside it", () => {
 test("the Nordic region is asked again sooner than the rest of the world", () => {
   assert.equal(keepSeconds(59.91, 10.75), 1800);
   assert.equal(keepSeconds(6.45, 3.39), 10_800);
+});
+
+test("coordinates are cut to 4 decimals, not rounded", () => {
+  assert.deepEqual([cut4(59.913868), cut4(-0.18704999), cut4(1.0001), cut4(10), cut4(-0.00001)], ["59.9138", "-0.1870", "1.0001", "10.0000", "0.0000"]);
+});
+
+test("a MET Norway copy is used until it is due, then asked for with If-Modified-Since, and a 304 keeps it", async (t) => {
+  const start = Date.parse("2026-12-27T10:00:00Z");
+  t.mock.timers.enable({ apis: ["Date"], now: start });
+  const sent: (string | undefined)[] = [];
+  const body = { properties: { timeseries: [{ time: "2026-12-27T10:00:00Z", data: {} }] } };
+  const fetcher = async (_url: string, init: any) => {
+    sent.push(init.headers["if-modified-since"]);
+    return sent.length === 1
+      ? Response.json(body, { headers: { "last-modified": "Sun, 27 Dec 2026 09:30:00 GMT", expires: "Sun, 27 Dec 2026 10:20:00 GMT" } })
+      : new Response(null, { status: 304, headers: { expires: "Sun, 27 Dec 2026 13:40:00 GMT" } });
+  };
+  const get = () => metGet("compact", 12.34567, 8.7, "test", fetcher);
+  assert.equal((await get()).url.endsWith("compact?lat=12.3456&lon=8.7000"), true);
+  t.mock.timers.setTime(start + 2 * 3_600_000);
+  await get();
+  assert.equal(sent.length, 1);
+  t.mock.timers.setTime(start + 3.1 * 3_600_000);
+  assert.deepEqual((await get()).body, body);
+  assert.deepEqual(sent, [undefined, "Sun, 27 Dec 2026 09:30:00 GMT"]);
 });
 
 test("a country's name means the country, unless a city inside it shares the name", () => {

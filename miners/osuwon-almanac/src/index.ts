@@ -1,9 +1,9 @@
 import { invalidInput, unavailable, upstreamError } from "../../../packages/core/src/errors.ts";
 import { requireText } from "../../../packages/core/src/input.ts";
 import type { Source } from "../../../packages/core/src/receipt.ts";
-import { safeFetch, type Fetcher, type SafeResponse } from "../../../packages/core/src/safefetch.ts";
+import { safeFetch, type Fetcher } from "../../../packages/core/src/safefetch.ts";
 import { createMiner, type CoreEnv } from "../../../packages/core/src/worker.ts";
-import { keepSeconds, keepUntil } from "../../../packages/geo/src/met.ts";
+import { MET_LICENCE, metGet } from "../../../packages/geo/src/met.ts";
 import { fahrenheit, nearest, otherwiseNamed, parseCoordinates, pickPlaces, wholeRegion, type Place } from "./logic.ts";
 
 export interface Env extends CoreEnv {
@@ -12,16 +12,13 @@ export interface Env extends CoreEnv {
 
 const AGENT = "osuwon-almanac/1.0 github.com/ace-coderr/osuwon";
 const GEOCODER = "https://photon.komoot.io/api/";
-const MET = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 /** Answers kept in this instance, so a repeated question asks nobody. */
-const forecasts = new Map<string, { until: number; body: any }>();
 const places = new Map<string, Found>();
 
-async function json(url: string, host: string, maxBytes: number, cacheTtl: number, env: Env, seen?: (res: SafeResponse) => void): Promise<any> {
+async function json(url: string, host: string, maxBytes: number, cacheTtl: number, env: Env): Promise<any> {
   const res = await safeFetch(url, { allow: [host], timeoutMs: 6_000, maxBytes, cacheTtl, headers: { "user-agent": AGENT, accept: "application/json" }, fetcher: env.FETCHER });
   if (res.status === 429 || res.status === 403) throw unavailable(`${host} is refusing requests just now; try again later`);
   if (res.status !== 200 && res.status !== 203) throw upstreamError(`${host} answered ${res.status}`);
-  seen?.(res);
   try {
     return JSON.parse(res.text);
   } catch {
@@ -69,18 +66,6 @@ async function find(asked: string, env: Env): Promise<Found> {
   return found;
 }
 
-async function forecast(lat: number, lon: number, env: Env): Promise<any> {
-  const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-  const kept = forecasts.get(key);
-  if (kept && Date.now() < kept.until) return kept.body;
-  let expires = "";
-  const body = await json(`${MET}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`, "api.met.no", 300_000, keepSeconds(lat, lon), env, (res) => (expires = res.expires));
-  if (!Array.isArray(body?.properties?.timeseries)) throw upstreamError("MET Norway sent an answer in an unknown shape");
-  if (forecasts.size > 200) forecasts.clear();
-  forecasts.set(key, { until: keepUntil(lat, lon, expires), body });
-  return body;
-}
-
 const describe = (p: Place) => [p.name, p.region, p.country].filter((x, i, all) => x && all.indexOf(x) === i).join(", ");
 
 export const miner = createMiner<Env>({
@@ -113,7 +98,7 @@ export const miner = createMiner<Env>({
         limits,
       };
     }
-    const body = await forecast(place.latitude, place.longitude, env);
+    const { url, body } = await metGet("compact", place.latitude, place.longitude, AGENT, env.FETCHER);
     const step = nearest(body.properties.timeseries, Date.now());
     if (!step) throw upstreamError("MET Norway has no temperature for this place just now");
     const c = step.temperature;
@@ -121,7 +106,7 @@ export const miner = createMiner<Env>({
     return {
       inputs: { location: asked },
       sources: [
-        { name: "MET Norway, Locationforecast 2.0", url: `${MET}?lat=${place.latitude.toFixed(4)}&lon=${place.longitude.toFixed(4)}`, date: body.properties.meta?.updated_at, licence: "CC BY 4.0 (also NLOD 2.0); data from The Norwegian Meteorological Institute" },
+        { name: "MET Norway, Locationforecast 2.0", url, date: body.properties.meta?.updated_at, licence: MET_LICENCE },
         ...attribution,
       ],
       method: "Looks the place name up, then reads the air temperature of the hour nearest now from MET Norway's forecast for its coordinates. No language model.",

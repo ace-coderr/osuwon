@@ -3,7 +3,7 @@
 **Intent:** `CONTRACT_OBLIGATION_AUDIT_GENERAL`
 
 ## Weakness it fixes
-Incumbent leader score 0.054 (MINER_GAPS.md row 1). In MCP_EVIDENCE.md the same contract question could not be
+In MCP_EVIDENCE.md the same contract question could not be
 routed (W17, W18: HTTP 503), and on retry R3 `contract-fedreg-agencies` answered with a list of US federal
 agencies.
 

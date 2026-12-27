@@ -304,7 +304,7 @@ Cost $0 for every row. Free calls return no receipt_hash or signal_hash.
 - `GET /engine/v1/intents/{name}`: full schemas, lifecycle and evaluator for the ten Intents above, plus the unknown-name test.
 - `GET /api/wasm`: champion per family (1,789 registrations).
 - `GET /api/miners`: 2,390 entries, used for the name check.
-- `GET /api/evalpool/status?intent_id={family}`: contributor counts used in GO_NO_GO.md.
+- `GET /api/evalpool/status?intent_id={family}`: contributor counts, used in planning.
 - `GET /leaderboard/miners?intent=…`: at 13:44 UTC, just after the epoch rolled to 235, rankings came back empty for QUESTION_ANSWERING, MACRO_ECONOMIC_INDICATOR and CODE_REVIEW.
 
 ## 6. Ranking sweep (all 136 Intents)
@@ -475,8 +475,19 @@ What the six calls show:
 ## 7. Phase 4 research (2026-12-22, epoch 249)
 
 Free calls: `telegraph_find_intents`, `telegraph_intent` for all 136 Intents, `telegraph_ranking`, `telegraph_docs`, `telegraph_account`.
-Eight paid asks, seven billed ($0.07), receipts in [evidence/phase4.md](evidence/phase4.md). The connector had timed out, so the same MCP server
+Eight paid asks, seven billed ($0.07), listed below. The connector had timed out, so the same MCP server
 (2.4.3, stdio) was driven from a script.
+
+| # | Miner asked | Input | receipt_hash |
+|---|---|---|---|
+| P1 | 0-netwire-ssl | expired.badssl.com | `0x8c54bd5f4e863fac7615a39e4e05371e531a09235cfd0b36616655bd340678c2` |
+| P2 | bc-s2p2-ssl-crtsh | self-signed.badssl.com | none (not billed) |
+| P3 | 0-verifywire-fx-now | USD/SEK | `0x615e2643ee26620272f80a6056ce3a9af832843c3c72e910a4d314389078ae29` |
+| P4 | webin-fx-consensus | USD/CAD | `0x74cb07126ca580ab90588292e371b1c7321346b196475024e2d4694b4318cd08` |
+| P5 | aegis-pulse-miner | London °C | `0xfb92b71cf304c637f1c755804a40118eab58e69f146f1d41b2498d72e6e7eb53` |
+| P6 | 0-wxmix-metno | Karachi °C | `0x4dc53328401a48927a62fe909232112bf190979ea9f43d3f0e4cbaaec6f9f20b` |
+| P7 | 0-sslmix-handshake | self-signed.badssl.com | `0xaa61b8c99b6e3363e2d76506919f6c5a8998997329cfd5587f43983b2ba8b057` |
+| P8 | aegis-pulse-miner | Tokyo °C | `0xd091c4972d567b280f69e8d8eecc8ccecb5d970a0ba824c64e22f44846e473f3` |
 
 ## 8. osuwon-classify, asked through the MCP (2026-12-22, epoch 249)
 
@@ -602,11 +613,11 @@ sent to the live miner directly (no paid call), now reads both duties `met`, ver
 
 ## 15. Paid calls to #7039 by others (not our calls)
 
-The calls we paid for are our own use. The three in this section are not: three other participants each paid for one call
-to osuwon-footing (7039) through Telegraph and gave us permission to cite it.
+The calls we paid for are our own use. The four in this section are not: four other participants each paid for one call
+to osuwon-footing (7039) through Telegraph. The first three gave us permission to cite theirs.
 
-On 26 December we looked up all three on the node (section 19). Each record shows the miner, the request, the answer, the
-time, success, the cost and the wallet that called. **The three calling wallets differ from one another, and none is either
+We looked up the first three on the node on 26 December (section 19) and the fourth on 27 December. Each record shows the miner, the request, the answer, the
+time, success, the cost and the wallet that called. **The four calling wallets differ from one another, and none is either
 of ours** (the one that paid for our calls, and the one that owns our miners). The record does not say whose a wallet is:
 that rests on each person handing us the hash of their own call.
 
@@ -673,7 +684,25 @@ Cited with his permission.
 Our log has `GET /footing`, status 200, from the node's address at 10:47:45 UTC. On 26 December Knock-on's page showed
 Footing's saved answer, the suppliers it names and Endeavour Group, with this hash as its receipt.
 
-Three calls by three people. They show that others paid to use the miner, not that anyone relies on it.
+### Kelly (Faultline)
+
+Their project: <https://github.com/kellycryptos/Faultline>. Its README names osuwon-footing among the miners it calls (read
+27 December). Kelly is a fellow builder on Telegraph Cascade.
+
+| What | As the node's record shows it |
+|---|---|
+| Hash we were given | [`0xca0f1ec1a604bb645cbb1077dbad021638bc6ccd4ec5f19c29809b4e7ff0d71e`](https://devnode.telegraphprotocol.com/engine/v1/signal/0xca0f1ec1a604bb645cbb1077dbad021638bc6ccd4ec5f19c29809b4e7ff0d71e) (receipt_hash) |
+| signal_hash in the record | `0x0c66f650634342baa0faba86300ee3c24d535ab973ee3fe56782b168fad23518` |
+| Miner | `osuwon-footing` (7039), named by the caller |
+| Request | `GET /footing`, domains `woolworths.com.au, kmart.com.au, auspost.com.au` |
+| Time | 2026-12-27 09:27:37 UTC |
+| Result | success; the node marks the record verified (keccak256 over the request and answer) |
+| Cost | $0.01 (testnet) |
+| Calling wallet | a third party's (not printed here) |
+
+Our log has `GET /footing`, status 200, from the node's address at 09:27:37.261 UTC.
+
+Four calls by four people. They show that others paid to use the miner, not that anyone relies on it.
 
 ## 16. Almanac once it was live, and another team's price miner (2026-12-24, epoch 267)
 

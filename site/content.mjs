@@ -112,7 +112,7 @@ export const MINERS = [
   {
     key: "almanac", name: "Almanac", id: 7089, intent: "WEATHER_CHECK_TEMPERATURE", ai: false, path: "/almanac", param: "location",
     does: "Gives the air temperature now for a city or a pair of coordinates, with the hour it is for.",
-    sources: [["MET Norway, Locationforecast 2.0", "CC BY 4.0; data from The Norwegian Meteorological Institute"], ["Photon place search", "OpenStreetMap data, ODbL 1.0, © OpenStreetMap contributors"]],
+    sources: [["MET Norway, Locationforecast 2.0", "CC BY 4.0; data from MET Norway, The Norwegian Meteorological Institute", "https://creativecommons.org/licenses/by/4.0/"], ["Photon place search", "OpenStreetMap data, ODbL 1.0, © OpenStreetMap contributors"]],
     limits: ["A forecast model’s value, not a weather station reading.", "Where several places share a name, the best known is used and the others are listed.", "A country or state is not answered: name a city."],
     checks: { title: "Four places, and the answers", note: "The node publishes three cities for this Intent: London, Karachi and Tokyo.", head: ["Asked", "Temperature", "Why"], row: (r) => [r.params.location, r.receipt.result.temperature_c == null ? "none" : `${r.receipt.result.temperature_c} °C`, r.receipt.result.reason] },
     differs: "We have not called the other miners on this Intent, so we make no comparison. It says that the figure is modelled, and which place of a shared name it took.",
@@ -144,7 +144,7 @@ export const MINERS = [
   {
     key: "storm", name: "Storm", flat: true, intent: "STORM_ALERT_GENERAL", ai: false, path: "/storm", param: "location",
     does: "Scores storm risk from 0 to 1 for a place over the next hours, and says which part of the forecast or which official alert set it.",
-    sources: [["MET Norway Locationforecast", "CC BY 4.0; data from The Norwegian Meteorological Institute"], ["US National Weather Service alerts", "US government open data"], ["Photon place search over OpenStreetMap", "ODbL 1.0, © OpenStreetMap contributors"]],
+    sources: [["MET Norway Locationforecast", "CC BY 4.0; data from MET Norway, The Norwegian Meteorological Institute", "https://creativecommons.org/licenses/by/4.0/"], ["US National Weather Service alerts", "US government open data"], ["Photon place search over OpenStreetMap", "ODbL 1.0, © OpenStreetMap contributors"]],
     limits: ["Our own scoring rule over public forecasts, not an official warning.", "Gusts and thunder probability are given in the Nordic region only.", "Official alerts are read inside the United States only."],
     checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Asked", "Risk", "Answer"], row: (r) => [r.params.location, r.receipt.risk_score == null ? "none" : `${r.receipt.risk_score} ${r.receipt.risk_level}`, r.receipt.answer] },
     differs: "Several miners on this Intent score storms, some from MET Norway with US warnings. This one publishes its whole scoring rule, shows each part of the score and leaves the gust empty where its source has none. It is alternative supply.",
@@ -153,7 +153,7 @@ export const MINERS = [
   {
     key: "forecast", name: "Forecast", flat: true, intent: "WEATHER_FORECAST_GENERAL", ai: false, path: "/forecast", param: "location",
     does: "Gives the high and low temperature, rain and sky for a place over the next hours.",
-    sources: [["MET Norway Locationforecast", "CC BY 4.0; data from The Norwegian Meteorological Institute"], ["Photon place search over OpenStreetMap", "ODbL 1.0, © OpenStreetMap contributors"]],
+    sources: [["MET Norway Locationforecast", "CC BY 4.0; data from MET Norway, The Norwegian Meteorological Institute", "https://creativecommons.org/licenses/by/4.0/"], ["Photon place search over OpenStreetMap", "ODbL 1.0, © OpenStreetMap contributors"]],
     limits: ["A forecast model's values, not station readings.", "The chance of precipitation is given in the Nordic region only.", "A country is not answered: name a town or city."],
     checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Asked", "High and low, °C", "Answer"], row: (r) => [r.params.location, r.receipt.temp_max_c == null ? "none" : `${r.receipt.temp_max_c} and ${r.receipt.temp_min_c}`, r.receipt.answer] },
     differs: "Most miners on this Intent read Open-Meteo; a few, like this one, read MET Norway. This one says when MET Norway has no chance of rain for a place instead of computing one. Our Almanac gives the temperature now; this gives the range and rain ahead. It is alternative supply.",

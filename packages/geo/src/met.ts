@@ -1,9 +1,9 @@
-// MET Norway's forecast for a point, and the part of it that falls in a window.
+// MET Norway's forecast for a point, asked as its terms ask (https://api.met.no/doc/TermsOfService), and the part that falls in a window.
 import { unavailable, upstreamError } from "../../core/src/errors.ts";
 import { safeFetch, type Fetcher } from "../../core/src/safefetch.ts";
 
-const MET = "https://api.met.no/weatherapi/locationforecast/2.0/complete";
-export const MET_LICENCE = "CC BY 4.0 (also NLOD 2.0); data from MET Norway, The Norwegian Meteorological Institute";
+const MET = "https://api.met.no/weatherapi/locationforecast/2.0";
+export const MET_LICENCE = "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (also NLOD 2.0, https://data.norge.no/nlod/en/2.0/); data from MET Norway, The Norwegian Meteorological Institute; figures worked out from it are ours";
 const HOUR = 3_600_000;
 
 export interface Forecast {
@@ -12,7 +12,7 @@ export interface Forecast {
   url: string;
 }
 
-const kept = new Map<string, { until: number; forecast: Forecast }>();
+const kept = new Map<string, { until: number; body: any; lastModified: string }>();
 
 /** MET Norway asks that an identical request is not repeated within 30 minutes in the Nordic region, or 3 hours elsewhere. */
 export const keepSeconds = (latitude: number, longitude: number) => (latitude >= 54 && latitude <= 81 && longitude >= -30 && longitude <= 35 ? 1800 : 10_800);
@@ -20,26 +20,42 @@ export const keepSeconds = (latitude: number, longitude: number) => (latitude >=
 /** Until when an answer is kept: that long, or to the time in its `Expires` header if that is later, as its terms also ask. */
 export const keepUntil = (latitude: number, longitude: number, expires: string, now = Date.now()) => Math.max(now + keepSeconds(latitude, longitude) * 1000, Date.parse(expires) || 0);
 
-export async function metForecast(latitude: number, longitude: number, agent: string, fetcher?: Fetcher): Promise<Forecast> {
-  const url = `${MET}?lat=${latitude.toFixed(4)}&lon=${longitude.toFixed(4)}`;
+/** A coordinate cut, not rounded, to the 4 decimals MET Norway accepts. */
+export const cut4 = (x: number) => (Math.trunc(Math.round(x * 1e8) / 1e4) / 1e4).toFixed(4);
+
+/**
+ * One MET Norway product for a point. The copy held is used until its `Expires` time or the product's interval, whichever is
+ * later; then it is asked for with `If-Modified-Since`, and a 304 means the copy is still the forecast.
+ */
+export async function metGet(product: "compact" | "complete", latitude: number, longitude: number, agent: string, fetcher?: Fetcher): Promise<{ url: string; body: any }> {
+  const url = `${MET}/${product}?lat=${cut4(latitude)}&lon=${cut4(longitude)}`;
   const hit = kept.get(url);
-  if (hit && Date.now() < hit.until) return hit.forecast;
-  const seconds = keepSeconds(latitude, longitude);
-  const res = await safeFetch(url, { allow: ["api.met.no"], timeoutMs: 6_000, maxBytes: 300_000, cacheTtl: seconds, headers: { "user-agent": agent, accept: "application/json" }, fetcher });
+  if (hit && Date.now() < hit.until) return { url, body: hit.body };
+  const headers: Record<string, string> = { "user-agent": agent, accept: "application/json" };
+  if (hit?.lastModified) headers["if-modified-since"] = hit.lastModified;
+  const res = await safeFetch(url, { allow: ["api.met.no"], timeoutMs: 6_000, maxBytes: 300_000, cacheTtl: keepSeconds(latitude, longitude), headers, fetcher });
+  if (res.status === 304 && hit) {
+    hit.until = keepUntil(latitude, longitude, res.expires);
+    return { url, body: hit.body };
+  }
   if (res.status === 429 || res.status === 403) throw unavailable("api.met.no is refusing requests just now; try again later");
   if (res.status !== 200 && res.status !== 203) throw upstreamError(`api.met.no answered ${res.status}`);
+  if (res.status === 203) console.warn(`api.met.no answered 203: the ${product} product is being retired`);
   let body: any;
   try {
     body = JSON.parse(res.text);
   } catch {
     throw upstreamError("MET Norway sent an answer that is not JSON");
   }
-  const series = body?.properties?.timeseries;
-  if (!Array.isArray(series) || !series.length) throw upstreamError("MET Norway sent an answer in an unknown shape");
-  const forecast = { series, updatedAt: body.properties.meta?.updated_at ?? null, url };
+  if (!Array.isArray(body?.properties?.timeseries) || !body.properties.timeseries.length) throw upstreamError("MET Norway sent an answer in an unknown shape");
   if (kept.size > 200) kept.clear();
-  kept.set(url, { until: keepUntil(latitude, longitude, res.expires), forecast });
-  return forecast;
+  kept.set(url, { until: keepUntil(latitude, longitude, res.expires), body, lastModified: res.lastModified });
+  return { url, body };
+}
+
+export async function metForecast(latitude: number, longitude: number, agent: string, fetcher?: Fetcher): Promise<Forecast> {
+  const { url, body } = await metGet("complete", latitude, longitude, agent, fetcher);
+  return { series: body.properties.timeseries, updatedAt: body.properties.meta?.updated_at ?? null, url };
 }
 
 export interface Step {

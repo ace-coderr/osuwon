@@ -28,6 +28,8 @@ export interface SafeResponse {
   date: string;
   /** The `Expires` header, for a source that says how long to keep its answer. */
   expires: string;
+  /** The `Last-Modified` header, to send back as `If-Modified-Since` when asking again. */
+  lastModified: string;
   truncated: boolean;
 }
 
@@ -74,6 +76,7 @@ export async function safeFetch(raw: string, options: SafeFetchOptions): Promise
         contentType: response.headers.get("content-type") ?? "",
         date: response.headers.get("date") ?? "",
         expires: response.headers.get("expires") ?? "",
+        lastModified: response.headers.get("last-modified") ?? "",
       };
     }
     throw upstreamError(`${url.hostname} redirected too many times`);

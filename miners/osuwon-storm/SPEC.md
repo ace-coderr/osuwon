@@ -34,7 +34,8 @@ Each part is between 0 and 1, found by straight lines between the points given.
 otherwise `SEVERE`. It is our rule over public forecasts, not an official warning.
 
 ## Sources
-MET Norway Locationforecast 2.0 `complete`; US National Weather Service active alerts; Photon place search over OpenStreetMap.
+MET Norway Locationforecast 2.0 `complete`, asked as its [terms](https://api.met.no/doc/TermsOfService) ask (kept until due, then
+`If-Modified-Since`; coordinates cut to 4 decimals); US National Weather Service active alerts; Photon place search over OpenStreetMap.
 Terms in [LICENSES.md](../../LICENSES.md).
 
 ## Limits

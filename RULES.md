@@ -97,4 +97,4 @@ Business & Commerce lists "tariff/duty and landed-cost research" as intelligence
 
 ## Security challenge
 
-See [SECURITY.md](SECURITY.md).
+Its scope and reporting path are in [telegraph-contracts](https://github.com/telegraphprotocol/telegraph-contracts) (`AUDIT_GUIDE.md`, `SECURITY.md`).

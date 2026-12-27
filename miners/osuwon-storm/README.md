@@ -43,7 +43,7 @@ Several miners here score storms, some from MET Norway with US warnings. This on
 
 ## Sources and licences
 
-- MET Norway, Locationforecast 2.0: CC BY 4.0; data from The Norwegian Meteorological Institute
+- MET Norway, Locationforecast 2.0: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), also [NLOD 2.0](https://data.norge.no/nlod/en/2.0/); data from MET Norway, The Norwegian Meteorological Institute
 - US National Weather Service active alerts: US government open data
 - Photon place search: OpenStreetMap data, ODbL 1.0, © OpenStreetMap contributors
 

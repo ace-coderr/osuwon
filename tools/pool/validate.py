@@ -1,6 +1,6 @@
 """Checks every pool/<INTENT>/upload.jsonl against the documented row rules before anything is sent.
 
-Rules (POOL.md, Anjoman 'Contribute Evaluation Data'): one JSON object per line; prompt 16..16000 chars; truth, chosen and
+Rules (Anjoman 'Contribute Evaluation Data'): one JSON object per line; prompt 16..16000 chars; truth, chosen and
 rejected 8..32000 chars; chosen != rejected; truth != rejected; label_kind preference_pair; no NUL or control characters;
 row under 64 KiB; no repeated normalised prompt; the chosen answer states a number where the Intent's answer is a number.
 """

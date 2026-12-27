@@ -18,7 +18,8 @@ Intent `WEATHER_FORECAST_GENERAL`: the high, low and rain for a place over the n
 - `precipitation_probability_pct` is the highest chance MET Norway gives in the window, or `null` where it gives none (outside the
   Nordic region).
 - `condition` is rain, snow or sleet when at least 1 mm is forecast, otherwise the commonest sky.
-- Forecasts are kept 30 minutes for Nordic places and 3 hours elsewhere, as MET Norway asks.
+- Forecasts are kept 30 minutes for Nordic places and 3 hours elsewhere, or to their `Expires` time if later, then asked for
+  with `If-Modified-Since`, as MET Norway asks. Coordinates are cut to 4 decimals.
 
 ## Sources
 MET Norway; Photon place search over OpenStreetMap. Terms in [LICENSES.md](../../LICENSES.md).

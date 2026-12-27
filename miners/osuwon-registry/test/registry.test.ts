@@ -94,5 +94,18 @@ test("a record literally named by a bare name is not chosen over one that adds a
   const ag = record("G".repeat(18) + "07", "Siemens Aktiengesellschaft", { jurisdiction: "DE" });
   const { body } = await ask("?company=Siemens", (url) => holding(...(url.includes("Siemens%20Inc%2C") ? [ag] : [bare]))());
   assert.deepEqual([body.result.found, body.result.ambiguous, body.result.candidates.map((c: any) => c.legal_name)], [false, true, ["Siemens Aktiengesellschaft", "Siemens"]]);
-  assert.match(body.result.reason, /also others with a legal form/);
+  assert.match(body.result.reason, /GLEIF also has 1 record named exactly "Siemens"/);
+});
+
+test("a bare name is answered with the likely companies by name, not with not found alone", async () => {
+  const plc = record("H".repeat(18) + "08", "SHELL PLC", { jurisdiction: "GB" });
+  const { body } = await ask("?company=Shell", (url) => holding(...(url.includes("Shell%20Inc%2C") ? [plc] : []))());
+  assert.match(body.result.reason, /^Likely company for "Shell": SHELL PLC, GB, LEI H{18}08\. /);
+  assert.match(body.result.reason, /not taken as confirmed/);
+  assert.equal(body.result.found, false);
+  // Similar names with no legal form added are offered by name too, with an English name beside another script.
+  const toyota = record("I".repeat(18) + "09", "Toyota Trust", { jurisdiction: "US-DE" });
+  const similar = await ask("?company=Toyota", (url) => holding(...(url.includes("Toyota%20Inc%2C") ? [] : [toyota]))());
+  assert.match(similar.body.result.reason, /^Likely company for "Toyota": Toyota Trust, US-DE/);
+  assert.match(similar.body.result.reason, /none is assumed to be the company meant/);
 });

@@ -10,7 +10,7 @@ export interface Env extends CoreEnv {
 
 const AGENT = "osuwon-sensor/1.0 github.com/ace-coderr/osuwon";
 /** Older than this, a reading is not what the sensor says now. */
-export const CURRENT_HOURS = 48;
+const CURRENT_HOURS = 48;
 const SOURCES: Record<Net, { name: string; page: (id: string) => string; licence: string }> = {
   nws: { name: "US National Weather Service observations", page: (id) => `https://api.weather.gov/stations/${id}/observations/latest`, licence: "public domain" },
   ndbc: { name: "NOAA National Data Buoy Center", page: (id) => `https://www.ndbc.noaa.gov/station_page.php?station=${id}`, licence: "public domain" },

@@ -13,7 +13,7 @@ export interface Env extends CoreEnv {
 const AGENT = "osuwon-weather/1.0 github.com/ace-coderr/osuwon";
 const NCEI = "https://www.ncei.noaa.gov/access/services";
 /** A station further than this is not the weather of the place asked. */
-export const WITHIN_KM = 80;
+const WITHIN_KM = 80;
 const LIMITS = [
   `The high recorded at one station, named with its distance, no further than ${WITHIN_KM} km. It can differ from the high at the exact spot asked.`,
   "A recorded value, not a forecast: a day that is not over has no figure.",

@@ -12,7 +12,7 @@ export interface Env extends CoreEnv {
 const AGENT = "osuwon-hashprice/1.0 github.com/ace-coderr/osuwon";
 const MEMPOOL = "https://mempool.space/api";
 const BLOCKSTREAM = "https://blockstream.info/api";
-export const FORMULA = `hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × ${BLOCKS_PER_DAY} ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15)`;
+const FORMULA = `hashprice (sats per PH/s per day) = (subsidy + fees of that block, in sats) × ${BLOCKS_PER_DAY} ÷ (difficulty × 2^32 ÷ 600 ÷ 10^15)`;
 const LIMITS = [
   `Formula: ${FORMULA}.`,
   "It is the expected earning at that block's difficulty, not what any miner was paid. Pool fees, electricity and hardware are not counted.",

@@ -10,7 +10,7 @@ export interface Env extends CoreEnv {
 }
 
 /** Gas suggestions move from block to block; further apart than this and the two providers are said to disagree. */
-export const AGREE_WITHIN = 0.25;
+const AGREE_WITHIN = 0.25;
 const KEEP_MS = 10_000;
 
 interface Price {

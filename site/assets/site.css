@@ -111,7 +111,7 @@ main,footer{position:relative}
 .glance dt{display:flex;gap:.6rem;align-items:baseline;font-weight:800;font-stretch:115%;color:var(--acid)}.glance dt::before{content:"";width:.6rem;height:.6rem;background:var(--acid);flex:none}
 .glance dd{min-width:0}.glance .set{flex-wrap:wrap;gap:.35rem 1.25rem;padding:0}
 .glance li{display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem}.glance li::before{content:"";width:.35rem;height:.35rem;background:var(--edge);flex:none}
-.glance li a{display:inline-flex;align-items:center;min-height:28px;font-weight:700}.glance li .sub{display:inline}
+.glance li a{display:inline-flex;align-items:center;min-height:28px;font-weight:700}
 .glance dd .note{margin-top:.4rem}.glance dl+.note{padding-top:.85rem;border-top:1px solid var(--edge)}
 .glance .rail .track{display:flex;width:auto;animation:none}.glance .rail .set{flex:1 1 auto;min-width:0}.glance .rail .set[aria-hidden],.glance .reads .hold{display:none}
 @media (prefers-reduced-motion:no-preference){

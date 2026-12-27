@@ -1,5 +1,5 @@
 // A short list of well-known tokens, so that a symbol means one contract and not any contract that uses the same letters.
-// Each address was read back from its chain on 26 December 2026 and reports the symbol beside it.
+// Each address was read back from its chain on 26 December 2026 (PEPE and stETH on 27 December) and reports the symbol beside it.
 export interface Token {
   chain: string;
   symbol: string;
@@ -46,6 +46,8 @@ export const TOKENS: readonly Token[] = [
   t("ethereum", "PYUSD", "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8", "the PayPal USD contract"),
   t("ethereum", "SHIB", "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE", "the Shiba Inu token contract"),
   t("ethereum", "AAVE", "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9", "the Aave token contract"),
+  t("ethereum", "PEPE", "0x6982508145454Ce325dDbE47a25d4ec3d2311933", "the Pepe token contract"),
+  t("ethereum", "stETH", "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84", "Lido's staked ether contract"),
   t("arbitrum", "ARB", "0x912CE59144191C1204E64559FE8253a0e49E6548", "the Arbitrum token contract"),
   t("optimism", "OP", "0x4200000000000000000000000000000000000042", "the Optimism token contract"),
   t("arbitrum", "USDC.e", "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8", BRIDGED),

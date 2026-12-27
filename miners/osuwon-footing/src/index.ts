@@ -11,7 +11,7 @@ import { OPERATES_CREDIT, OPERATES_SOURCE } from "./operates.ts";
 import { AAAA_DOMAINS, askProvider, EXPOSURE, parseDomains, readDomains, sharedProviders, sharedTargets, summarise, toMap } from "./logic.ts";
 import { DURATIONS, outageMap, simulate, type Duration } from "./outage.ts";
 import { LIST_VERSION } from "./providers.ts";
-import { RANGE_KEY, readRanges, type Ranges } from "./ranges.ts";
+import { parseIpv6, RANGE_KEY, readRanges, type Ranges } from "./ranges.ts";
 import { CASES, findCase, findIncident, linkCase, RELEASE_NOTE, rewind, SAVED, WIDGET_NOTE } from "./rewind.ts";
 
 export interface Env extends CoreEnv {
@@ -54,6 +54,12 @@ const LIST_SOURCE: Source = {
 };
 
 const RECORD_TYPES = Object.keys(TYPES) as RecordType[];
+/** A key or a set of address hints is long, and cut short it would be wrong. */
+const LONG: Partial<Record<RecordType, number>> = { DNSKEY: 2000, HTTPS: 2000, SVCB: 2000 };
+
+/** 2001:db8::1 is asked as its 32 hex digits, last first, under ip6.arpa. */
+const reverse6 = (words: number[]) => `${words.map((w) => w.toString(16).padStart(8, "0")).join("").split("").reverse().join(".")}.ip6.arpa`;
+
 const CACHE_NOTE = "A TTL here is the time left in the resolver's cache, which may answer from it: the published TTL is that or higher.";
 
 /** A record value often ends in its own full stop. */
@@ -65,12 +71,15 @@ async function recordAnswer(params: Record<string, string>, env: Env) {
   if (!RECORD_TYPES.includes(type)) throw invalidInput(`record_type must be one of ${RECORD_TYPES.join(", ")}`);
   let name = host(requireText(params, "name", 300).replace(/^[a-z]+:\/\//i, "").split("/")[0]);
   if (type === "PTR" && parseIpv4(name) !== null) name = `${name.split(".").reverse().join(".")}.in-addr.arpa`;
+  const v6 = type === "PTR" ? parseIpv6(name.replace(/^\[|\]$/g, "")) : null;
+  if (v6) name = reverse6(v6);
   if (!isDnsName(name)) throw invalidInput("name must be a domain name such as example.org");
   // One lookup is the whole answer, so a failed one is tried once more.
   let found = await lookup(name, type, env.FETCHER);
   if (found.state === "failed") found = await lookup(name, type, env.FETCHER);
   if (found.state === "failed") throw unavailable("the DNS resolver did not answer this lookup; try again shortly");
-  const records = found.records.slice(0, 20).map((r) => r.slice(0, 600));
+  const records = found.records.slice(0, 20).map((r) => r.slice(0, LONG[type] ?? 600));
+  const listed = records.slice(0, 3).join(", ");
   const has = records.length > 0;
   return {
     inputs: { name, record_type: type },
@@ -86,7 +95,7 @@ async function recordAnswer(params: Record<string, string>, env: Env) {
       resolver: RESOLVER,
       read_at: found.read_at,
       reason: has
-        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${sentence(records.slice(0, 3).join(", ").slice(0, 300))}`
+        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${sentence(listed.length > 300 ? `${listed.slice(0, 299)}…` : listed)}`
         : found.state === "no such name" ? `No. ${name} does not exist in DNS, so it has no ${type} record.` : `No. ${name} exists but has no ${type} record.`,
     },
     limits: [CACHE_NOTE, "Records are shown as published; they are not checked for correctness.", EXPOSURE],

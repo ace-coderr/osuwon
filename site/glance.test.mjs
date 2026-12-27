@@ -19,4 +19,6 @@ test("every app in the strip has its own part of the record", () => {
   const anchors = read("../MCP_EVIDENCE.md").replace(/\r/g, "").split("\n").filter((l) => /^##+ /.test(l))
     .map((l) => l.replace(/^##+ /, "").toLowerCase().replace(/[^\p{L}\p{N} -]/gu, "").replace(/ /g, "-"));
   for (const u of USED_BY) assert.ok(anchors.includes(u.record), `${u.name}: no heading ${u.record}`);
+  // Cascade has been offline since 27 December: its past use stays in the record and is not claimed on the site.
+  assert.ok(!USED_BY.some((u) => /cascade/i.test(u.name)));
 });

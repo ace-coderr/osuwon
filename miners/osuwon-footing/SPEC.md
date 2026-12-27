@@ -11,6 +11,9 @@ One endpoint, `/footing`, on the Intent `DNS_RECORD_LOOKUP_GENERAL` (the closest
 | Disclosed supplier and customer links | `organisation`, `depth` | see "Disclosed links" below |
 | Who could have been listed before an incident? | `incident`, `as_of` | see "Rewind" below |
 
+Record types: A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV and PTR, which the registered file lists and the network's question
+carries, and also NAPTR, DS, SSHFP, DNSKEY, TLSA, SVCB and HTTPS for direct callers. A PTR question takes an IPv4 or IPv6 address.
+
 ## What is read
 NS, MX and TXT of each domain, and the CNAME chain and addresses of the domain itself and of `www.` plus the domain, each apart: they can sit with different providers. A and AAAA are read for up to 4 domains, A only for 5 or 6 (the 50-call limit of a request; a name is never guessed). Every record and map link carries the `hostname` it was read for. No other name is tried. SPF includes that name no known
 provider, or that only forward other senders' records, are followed a few steps. Everything is asked of Cloudflare's 1.1.1.1 resolver over HTTPS. Nothing is scanned, probed or fetched from the domains themselves.

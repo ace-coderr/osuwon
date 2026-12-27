@@ -166,6 +166,28 @@ test("the record question says whether the record exists", async () => {
   assert.match(gone.body.result.reason, /does not exist/);
 });
 
+test("the record question answers the signing and service record types too, and a reverse IPv6 name", async () => {
+  const key = `257 3 13 ${"A".repeat(900)}`;
+  const zone: Zone = {
+    "DS signed.org": ["2371 13 2 32996839a6d808afe3eb4a795a0e6a7a39a76fc52ff228b22b76f6d63826f2b9"],
+    "DNSKEY signed.org": [key],
+    "HTTPS signed.org": ["1 . alpn=h3,h2"],
+    "PTR 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa": ["host.signed.org."],
+  };
+  // its own caller address, so the other tests keep their share of the rate limit
+  const ask = (path: string) => call(path, zone, { headers: { "cf-connecting-ip": "203.0.118.1" } });
+  const ds = await ask("/footing?name=signed.org&record_type=ds");
+  assert.equal(ds.body.result.has_record, true);
+  const dnskey = await ask("/footing?name=signed.org&record_type=DNSKEY");
+  assert.equal(dnskey.body.result.records[0], key);
+  assert.match(dnskey.body.result.reason, /…\.$/);
+  const https = await ask("/footing?name=signed.org&record_type=HTTPS");
+  assert.deepEqual(https.body.result.records, ["1 . alpn=h3,h2"]);
+  assert.equal((await ask("/footing?name=signed.org&record_type=SSHFP")).body.result.has_record, false);
+  const ptr = await ask("/footing?name=2001:db8::1&record_type=PTR");
+  assert.deepEqual(ptr.body.result.records, ["host.signed.org."]);
+});
+
 const OUT: Zone = {
   "NS solo.org": ["ada.ns.cloudflare.com."],
   "MX solo.org": ["0 solo-org.mail.protection.outlook.com."],

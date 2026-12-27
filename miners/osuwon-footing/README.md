@@ -47,7 +47,7 @@ curl -s "https://osuwon-footing.ace-won.workers.dev/footing?incident=bazaarvoice
 curl -s "https://osuwon-footing.ace-won.workers.dev/footing?name=example.com&record_type=SPF"
 ```
 
-`HTTP 400` `{"error": {"code": "invalid_input", "message": "record_type must be one of A, NS, CNAME, SOA, PTR, MX, TXT, AAAA, SRV, CAA", "retryable": false}}`
+`HTTP 400` `{"error": {"code": "invalid_input", "message": "record_type must be one of A, NS, CNAME, SOA, PTR, MX, TXT, AAAA, SRV, CAA, NAPTR, DS, SSHFP, DNSKEY, TLSA, SVCB, HTTPS", "retryable": false}}`
 
 ## What it adds to the Intent
 

@@ -306,8 +306,8 @@ export const MCP_CALLS = [
 ];
 
 /**
- * Other builders who have used Footing, and exactly how. Each agreed to be named. A paid call through Telegraph and a free
- * direct call are different things and are never counted together. The record is in MCP_EVIDENCE.md, sections 15 and 17.
+ * Other builders who have paid to use Footing through Telegraph, and exactly how. Each agreed to be named. The record is in
+ * MCP_EVIDENCE.md, section 15. Past free, direct use by an app that is now offline is kept there too, in section 17, and not here.
  */
 export const USED_BY = [
   { name: "AdversarialEval", record: "ritacryptotips-adversarialeval", url: "https://adversarialeval.vercel.app/", by: "RitaCryptoTips", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0x344d628a427cd54d993cfdcde4767844490f678fb93f493f2b21a0c060be8e3b",
@@ -316,8 +316,6 @@ export const USED_BY = [
     how: "MrNetwork, who builds it, paid for one call on 24 December, asking about Woolworths Group to two steps. $0.01 in test USDC. Truvian is our partner: the two projects use and pay for each other’s miners, as Truvian announced on 26 December. Our first call to theirs was on 23 December." },
   { name: "Knock-on", record: "go-hard-sensei-knock-on", url: "https://34-153-169-35.sslip.io/", by: "Go Hard Sensei", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xf81aa69ac2eb6c159c32996b07460895b4f847a9d95f1497efb6649da6f6a1a8",
     how: "Go Hard Sensei, who builds it, paid for one call on 25 December, asking who sells to Woolworths Group and who relies on it, one step each way. Knock-on shows the saved answer with this receipt. $0.01 in test USDC." },
-  { name: "Telegraph Cascade", record: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid", off: "27 December", url: "https://telegraph-cascade.vercel.app", by: "Asuran", kind: "Free, direct: not through Telegraph, no receipt", section: "17-direct-use-by-telegraph-cascade-not-through-telegraph-not-paid",
-    how: "It read Footing for supplier and customer links on its Woolworths runs, at the miner’s public address; we logged those calls on 24 and 25 December. We contributed a change to it, which was merged. On 27 December its site answered “deployment disabled” and its source code was no longer public." },
 ];
 
 /**

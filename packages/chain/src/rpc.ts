@@ -17,11 +17,17 @@ export interface Reading<T> {
 
 const AGENT = "osuwon-chain/1.0 github.com/ace-coderr/osuwon";
 
-async function once(chain: Chain, at: number, method: string, params: unknown[], fetcher?: Fetcher): Promise<unknown> {
+/**
+ * The first try is short: in a log of 89 calls from our Worker on 27 December 2026 each was answered within 150 ms, while
+ * PublicNode at other times left a request unanswered. After a second of silence it is better asked again.
+ */
+export const TRIES_MS = [1_000, 5_000];
+
+async function once(chain: Chain, at: number, method: string, params: unknown[], timeoutMs: number, fetcher?: Fetcher): Promise<unknown> {
   const url = PROVIDERS[at]!.url(chain);
   const res = await safeFetch(url, {
     allow: [new URL(url).hostname],
-    timeoutMs: 5_000,
+    timeoutMs,
     maxBytes: 200_000,
     headers: { "content-type": "application/json", "user-agent": AGENT },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
@@ -37,12 +43,12 @@ async function once(chain: Chain, at: number, method: string, params: unknown[],
   return body.result;
 }
 
-/** One provider's answer. A first failure is tried once more, as a public endpoint hands requests to many machines. */
+/** One provider's answer. A first failure or silence is tried once more, as a public endpoint hands requests to many machines. */
 export async function read<T>(chain: Chain, at: number, method: string, params: unknown[], fetcher?: Fetcher): Promise<Reading<T>> {
   const provider = PROVIDERS[at]!.name;
   for (let attempt = 1; ; attempt++) {
     try {
-      return { provider, value: (await once(chain, at, method, params, fetcher)) as T };
+      return { provider, value: (await once(chain, at, method, params, TRIES_MS[attempt - 1]!, fetcher)) as T };
     } catch (error) {
       if (attempt === 2) return { provider, value: null, error: (error as Error).message };
     }

@@ -3,7 +3,11 @@ import type { Fetcher } from "../../../packages/core/src/safefetch.ts";
 /** Cloudflare's public resolver, asked over HTTPS in its JSON form. It is the only host this miner contacts. */
 export const RESOLVER = "cloudflare-dns.com";
 
-export const TYPES = { A: 1, NS: 2, CNAME: 5, SOA: 6, PTR: 12, MX: 15, TXT: 16, AAAA: 28, SRV: 33, CAA: 257 } as const;
+/**
+ * The record types a record question takes. The registered file lists the first ten, which is all the network's question
+ * carries; the last seven are answered for direct callers.
+ */
+export const TYPES = { A: 1, NS: 2, CNAME: 5, SOA: 6, PTR: 12, MX: 15, TXT: 16, AAAA: 28, SRV: 33, CAA: 257, NAPTR: 35, DS: 43, SSHFP: 44, DNSKEY: 48, TLSA: 52, SVCB: 64, HTTPS: 65 } as const;
 export type RecordType = keyof typeof TYPES;
 
 export interface Lookup {

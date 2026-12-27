@@ -7,6 +7,12 @@ import { chainOfToken, COVERED } from "../../../packages/chain/src/chains.ts";
 import { both, commonBlock, compare, read, sources } from "../../../packages/chain/src/rpc.ts";
 import { listed, listedByAddress, symbolIn, TOKENS } from "../../../packages/chain/src/tokens.ts";
 
+/** Once one provider has answered, or the first one asked has not, the other has this long. */
+const GRACE_MS = 1_500;
+
+/** A chain's own coin asked about by itself: there is no contract whose supply could be read. */
+const NATIVE = /^\s*(?:the\s+)?(eth|ether|bnb|pol|matic|avax)(?:\s*$|\s+(?:coin|native|on|total|supply)\b|\s*\()/i;
+
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
 }
@@ -54,19 +60,36 @@ export const miner = createMiner<Env>({
       const entry = symbol ? listed(chain.key, symbol) : null;
       if (!entry) {
         const elsewhere = symbol ? TOKENS.filter((t) => t.symbol === symbol).map((t) => t.chain) : [];
+        const coin = symbol ? undefined : NATIVE.exec(asked)?.[1];
+        if (coin) return nothing(`${coin.toUpperCase()} is the chain's own coin, not a token contract, so there is no totalSupply() to read it from`);
         return nothing(elsewhere.length ? `${symbol} is on our list for ${elsewhere.join(", ")} but not for ${chain.name}; give the contract address` : `no token on our list is named in "${asked}"; give the contract address and the chain`);
       }
       ({ address: contract, what } = entry);
     }
 
-    const block = await commonBlock(chain, env.FETCHER);
+    const block = await commonBlock(chain, env.FETCHER, GRACE_MS);
     if (block === null) throw upstreamError(`neither provider answered for ${chain.name} just now`);
     const at = "0x" + block.toString(16);
     // The supply is read from both providers and compared. The rest describes the contract: one provider, the other if it fails.
-    const either = async (method: string, params: unknown[]) => (await read<string>(chain, 0, method, params, env.FETCHER)).value ?? (await read<string>(chain, 1, method, params, env.FETCHER)).value;
+    const either = (method: string, params: unknown[]) => new Promise<string | null>((done) => {
+      let left = 2, asked = false;
+      const take = (value: string | null) => {
+        if (value === null && --left > 0) return other();
+        clearTimeout(timer);
+        done(value);
+      };
+      const other = () => {
+        if (asked) return;
+        asked = true;
+        clearTimeout(timer);
+        void read<string>(chain, 1, method, params, env.FETCHER).then((r) => take(r.value));
+      };
+      const timer = setTimeout(other, GRACE_MS);
+      void read<string>(chain, 0, method, params, env.FETCHER).then((r) => take(r.value));
+    });
     const call = (data: string) => either("eth_call", [{ to: contract, data }, at]);
     const [supply, places, symbol, name, ...slots] = await Promise.all([
-      both<string>(chain, "eth_call", [{ to: contract, data: "0x18160ddd" }, at], env.FETCHER),
+      both<string>(chain, "eth_call", [{ to: contract, data: "0x18160ddd" }, at], env.FETCHER, GRACE_MS),
       call("0x313ce567"), call("0x95d89b41"), call("0x06fdde03"),
       ...PROXY_SLOTS.map((slot) => either("eth_getStorageAt", [contract, slot, at])),
     ]);

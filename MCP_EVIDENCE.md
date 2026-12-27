@@ -690,30 +690,30 @@ Two calls about 17:49 UTC, $0.02 in all, both with `telegraph_ask_miner` calling
   show what caused it.
 - A1 is our own miner. The figure is a model's forecast for the hour and was not checked against a station reading.
 
-## 17. Direct use by Telegraph Cascade (not through Telegraph, not paid)
+## 17. Past direct use by Telegraph Cascade, 24 to 27 December (not through Telegraph, not paid)
 
-This is **not** Telegraph use and **not** paid use: no receipt exists, and none of it is counted as either.
+This was **not** Telegraph use and **not** paid use: no receipt exists, and none of it is counted as either.
 
-Asuran's **Telegraph Cascade** (<https://telegraph-cascade.vercel.app>, source <https://github.com/zkasuran/telegraph-cascade>) calls
-osuwon-footing at its own public address, `https://osuwon-footing.ace-won.workers.dev/footing`, on every Woolworths run, to read
-supplier and customer links. Asuran gave us permission to cite it on these terms.
+**It is offline.** Checked on 27 December at 07:27 and 07:47 UTC: the app answered HTTP 402 with `DEPLOYMENT_DISABLED`, and GitHub
+answered "not found" for its repository and its owner's account. Nothing here says it calls Footing now.
 
-**Checked again on 27 December, 07:27 UTC:** <https://telegraph-cascade.vercel.app> answered HTTP 402 with `DEPLOYMENT_DISABLED`, and
-GitHub answered "not found" for the repository and its owner's account, so the source, pull request and commit links below did not
-open. What follows is what we read on 25 December; it does not show that Cascade calls Footing now.
+Asuran's **Telegraph Cascade** (`https://telegraph-cascade.vercel.app`, no longer opens; source
+`https://github.com/zkasuran/telegraph-cascade`, no longer opens) called osuwon-footing at its own public address,
+`https://osuwon-footing.ace-won.workers.dev/footing`, on its Woolworths runs, to read supplier and customer links. Asuran gave us
+permission to cite it on these terms.
 
-**What we could check** (25 December):
+**What we could check:**
 
-- Cascade's code names that address for miner 7039, in `api/_lib/capabilities.js`.
-- Our miner's call log has 484 `GET /footing` calls that identify themselves as `TelegraphCascade/3`, from 24 December 10:21 to
-  25 December 05:01 UTC. A client name can be set by anyone, and the log keeps no query string.
+- On 25 December Cascade's code named that address for miner 7039, in `api/_lib/capabilities.js`.
+- Our miner's call log has 648 `GET /footing` calls that identified themselves as `TelegraphCascade/3`, from 24 December 10:21 to
+  27 December 00:21 UTC (read 27 December 07:47 UTC). A client name can be set by anyone, and the log keeps no query string.
 
-**What passed the other way:**
+**What passed the other way** (read while the repository was open):
 
-- Our [pull request #3](https://github.com/zkasuran/telegraph-cascade/pull/3), adding the Bazaarvoice incident to Cascade, was merged
-  on 24 December.
-- We reported that a longer supplier chain used up Cascade's call limit; Asuran's fix,
-  [commit 692b944](https://github.com/zkasuran/telegraph-cascade/commit/692b944e50970f072efa781e52b781f563c4a314), credits the report.
+- Our pull request adding the Bazaarvoice incident to Cascade was merged on 24 December
+  (`https://github.com/zkasuran/telegraph-cascade/pull/3`, no longer opens).
+- We reported that a longer supplier chain used up Cascade's call limit; Asuran's fix credits the report
+  (`https://github.com/zkasuran/telegraph-cascade/commit/692b944e50970f072efa781e52b781f563c4a314`, no longer opens).
 
 ## 18. Registry, Citation and another team's reaction figures (2026-12-25, epochs 271 and 272)
 

@@ -53,6 +53,19 @@ test("without a contact nothing is asked of SEC", async () => {
   assert.deepEqual([status, body.error.code], [503, "unavailable"]);
 });
 
+test("a refusal by SEC is said as one, and never as no filing", async () => {
+  const refusals = [new Response("Your Request Originates from an Undeclared Automated Tool", { status: 403 }), new Response("", { status: 429 }), new Response("<!DOCTYPE html><title>SEC.gov</title>", { status: 200 })];
+  for (const refusal of refusals) {
+    const res = await worker.fetch(new Request("https://m.test/filings?entity=Zorvan&period=2026", { headers: { "cf-connecting-ip": `10.0.7.${++caller}` } }), {
+      SEC_CONTACT: "contact-for-tests",
+      FETCHER: async () => refusal.clone(),
+    });
+    const body = (await res.json()) as any;
+    assert.deepEqual([res.status, body.error.code, body.answer, body.filing_count], [503, "unavailable", undefined, undefined]);
+    assert.match(body.error.message, /^SEC refused the request \(/);
+  }
+});
+
 test("the count, the titles and links, newest first, and the hash", async () => {
   const { body } = await ask("entity=Zorvan&period=2026", "contact-for-tests");
   assert.deepEqual([body.filing_count, body.cik, body.filings.length, body.urls[0]], [3, 11, 3, "https://www.sec.gov/Archives/edgar/data/11/000000001126000000/d0.htm"]);

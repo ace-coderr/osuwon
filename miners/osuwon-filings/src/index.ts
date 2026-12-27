@@ -23,7 +23,11 @@ async function sec(url: string, env: Env, maxBytes: number, cacheTtl: number, en
   // The form SEC's access page gives: a name, then the contact address. Nothing else goes in it.
   const headers = { "user-agent": `Osuwon Filings ${env.SEC_CONTACT!.trim()}`, accept: "application/json" };
   const res = await safeFetch(url, { allow: ["www.sec.gov", "data.sec.gov"], timeoutMs: 9_000, maxBytes, cacheTtl, headers, enough, fetcher: env.FETCHER });
-  if (res.status === 429 || res.status === 403) throw unavailable(`SEC is refusing requests just now (${res.status} from ${new URL(url).hostname}); try again later`);
+  // A refusal is said as one, never read as an empty record. SEC also refuses with a web page in place of the file.
+  // No retry here: SEC lets a limited client back only after 10 minutes under its limit, and the node already asks three times.
+  if (res.status === 429 || res.status === 403 || (res.status === 200 && res.text.trimStart().startsWith("<"))) {
+    throw unavailable(`SEC refused the request (${res.status} from ${new URL(url).hostname}). No filings were read, so this says nothing about whether any were filed; try again later`);
+  }
   if (res.status !== 200) throw upstreamError(`SEC answered ${res.status}`);
   return res.text;
 }

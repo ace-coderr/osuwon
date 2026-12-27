@@ -852,8 +852,25 @@ Seven paid calls about 19:00 UTC, $0.07 in all from our own wallet, so **own use
 `telegraph_ask_miner` calling the miner's own endpoint; client Claude Code 2.1.358 with the Telegraph MCP server 2.4.3 as its
 connector. Each receipt was looked up on the node: the same miner and signal_hash, status success, $0.01.
 
-An eighth call, to osuwon-filings (7276), failed: the miner answered 503 because `data.sec.gov` refused its request with a 403. A
-call that ends in an error is not billed, so it has no receipt. It was not tried again; a free direct call minutes later answered.
+Two more calls, to osuwon-filings (7276), at 19:00 and 19:30 UTC (`GET /filings`, `entity` `Microsoft`, `period` `last 6 months`),
+failed: `data.sec.gov` refused the miner's request with a 403 and the miner answered 503. The node sent each three times, a second
+apart. A call that ends in an error is not billed, so there is no receipt. Free direct calls minutes before and after answered,
+some possibly from the miner's cache, so they do not show that SEC was answering where the node's calls were run.
+
+`/filings` requests answered 503, from our call log since 26 December (read 27 December, 19:30 UTC; it keeps the status only):
+
+| When (UTC) | Answered 503 | Why |
+|---|---|---|
+| 26 December, 05:27 to 12:01 | 56, of them 20 from the node | the request was not yet in the form SEC accepts: no contact address set, or the header as first written ([evidence/b1.md](evidence/b1.md)) |
+| 26 December 12:02 to 27 December 18:58 | 0 of 216 requests | |
+| 27 December, 19:00:45 to 19:00:47 | 3, one call from the node | SEC answered 403 |
+| 27 December, 19:30:22 to 19:30:24 | 3, one call from the node | SEC answered 403 |
+
+Why SEC refused on 27 December is not known: the miner does not keep SEC's reason. SEC limits by network address and the miner
+goes out from addresses shared with other Cloudflare users, which may be the cause; that is not proven. No retry was added:
+SEC's [published policy](https://www.sec.gov/about/privacy-information) lets a limited client resume once its rate has been
+under the limit for 10 minutes, and the node already tries three times. Since 27 December the error says `SEC refused the request`
+and that no filings were read, so it cannot be taken for a company with no filing.
 
 The inputs are our own, tried free against each miner's public address first and compared with the source read separately (OFAC's
 list, the World Bank, MET Norway, NOAA, GitHub's incident feed, and a third chain provider). So they show that a miner answers

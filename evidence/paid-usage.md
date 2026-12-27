@@ -74,6 +74,10 @@ USDC** on Sepolia, $0.01 a call. No real money changed hands.
 Our second wallet, `0x29d3ccf7926e49b5ba97a7ddfbaf1d8954884287`, pays for Telegraph Cascade's calls with our Anjoman key. It
 is counted as ours from its first call on 27 December. No block up to 290 shows a paid call from it.
 
+**After this count:** about 19:00 UTC on 27 December we paid for seven more calls of our own, from our paying wallet, one to
+each of seven miners ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 22). They are in epoch 291 and in none of the figures
+above, and they are our own use.
+
 Our owner wallet, which holds the thirty registrations, paid for no call in these blocks.
 
 ## How to repeat the count

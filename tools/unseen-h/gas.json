@@ -1,0 +1,97 @@
+{
+ "intent": "GAS_PRICE_GENERAL",
+ "note": "Written for this repository before the first run. Each case holds the parameters a node would send and what a right answer is.",
+ "cases": [
+  {
+   "id": "ga01",
+   "params": {
+    "chain": "ethereum"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga02",
+   "params": {
+    "chain": "8453"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga03",
+   "params": {
+    "chain": "Arbitrum One"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga04",
+   "params": {
+    "chain": "OP Mainnet"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga05",
+   "params": {
+    "chain": "polygon"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga06",
+   "params": {
+    "chain": "BNB Smart Chain"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga07",
+   "params": {
+    "chain": "avalanche"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga08",
+   "params": {
+    "chain": "1"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga09",
+   "params": {
+    "chain": "Base"
+   },
+   "expect": {
+    "check": "within 30% of eth_gasPrice read from the chain around the call"
+   }
+  },
+  {
+   "id": "ga10",
+   "params": {
+    "chain": "solana"
+   },
+   "expect": {
+    "gas_price_gwei": null,
+    "check": "says the chain is not read"
+   }
+  }
+ ]
+}

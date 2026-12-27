@@ -1,0 +1,142 @@
+{
+ "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+ "note": "Written for this repository before the first run. Each case holds the parameters a node would send and what a right answer is.",
+ "cases": [
+  {
+   "id": "tx01",
+   "params": {
+    "tx_hash": "0xd9785f6ac3544ba7fcb7ddf06ef19fc2648de6f31f75386f0b2f2827f203960a",
+    "chain": "ethereum"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0xb01caea8c6c47bbf4f4b4c5080ca642043359c2e",
+    "to": "0xefb4435eb46dd07a2e11f8b167399d43c7c47912",
+    "block_number": 26720404,
+    "value_wei": "2177609621780092"
+   }
+  },
+  {
+   "id": "tx02",
+   "params": {
+    "tx_hash": "0x401fdce1c47d47a9b7de380483c4600e0379aecb55579acf8ad132ea674c8c68",
+    "chain": "ethereum"
+   },
+   "expect": {
+    "status": "reverted",
+    "from": "0xba618977fe27a4d86663867d258491e953644da1",
+    "to": "0xba618977fe27a4d86663867d258491e953644da1",
+    "block_number": 26719954,
+    "value_wei": "0"
+   }
+  },
+  {
+   "id": "tx03",
+   "params": {
+    "tx_hash": "0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060",
+    "chain": "ethereum"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0xa1e4380a3b1f749673e270229993ee55f35663b4",
+    "to": "0x5df9b87991262f6ba471f09758cde1c0fc1de734",
+    "block_number": 46147,
+    "value_wei": "31337"
+   }
+  },
+  {
+   "id": "tx04",
+   "params": {
+    "tx_hash": "0x710d0544f64605d80c36d5dbf90f631c70760922e9d75ccb450f3d2a05b34ca8",
+    "chain": "8453"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0xbe467ac4bac8d23ff7defa6ccba53a2ab65b9cfb",
+    "to": "0x54c68ba673d5521f8cfc17b73e523e86190e230a",
+    "block_number": 75847298,
+    "value_wei": "146995643333125912"
+   }
+  },
+  {
+   "id": "tx05",
+   "params": {
+    "tx_hash": "0x55f8261a3c66d81356a810030ddae83283b64c432cb8bec092a8bc7d77024bd9",
+    "chain": "arbitrum"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0x35915e1eae7b7244374d25730b001ff78f0c055e",
+    "to": "0x492a4bece06964cd97ad4ce0acbb883cd3a755a3",
+    "block_number": 537095634,
+    "value_wei": "61800000000000"
+   }
+  },
+  {
+   "id": "tx06",
+   "params": {
+    "tx_hash": "0x837755aaf78c41f5a32084ab3d1e5dabac765e49a395510a457733df649fb5b5",
+    "chain": "optimism"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+    "to": "0x4200000000000000000000000000000000000015",
+    "block_number": 161380449,
+    "value_wei": "0"
+   }
+  },
+  {
+   "id": "tx07",
+   "params": {
+    "tx_hash": "0x9a4d316689135ad3e77a8be9bce8bb381f96fd6ee01f8728575feca542c5b11d",
+    "chain": "polygon"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0xe3fdd003cf03d9aa86a55471894e50c390104b35",
+    "to": "0x92939c71d6d181648831215dcbf65208c47a867b",
+    "block_number": 99769473,
+    "value_wei": "1000000000000000000"
+   }
+  },
+  {
+   "id": "tx08",
+   "params": {
+    "tx_hash": "0xa133a648f5e73f4eb7ebb430e29cabc097f5c4f273d1649c42e076836a8da611",
+    "chain": "bsc"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0x63ba18204ff09e7f119af4bf725d3b650f3e850c",
+    "to": "0x4848489f0b2bedd788c696e2d79b6b69d7484848",
+    "block_number": 141759803,
+    "value_wei": "80000000000000"
+   }
+  },
+  {
+   "id": "tx09",
+   "params": {
+    "tx_hash": "0x1537fc921afddf7266c9db517fb697cedfca651433c19df882da4ca9dda9d6d2",
+    "chain": "avalanche"
+   },
+   "expect": {
+    "status": "confirmed",
+    "from": "0x202017c700401ba6a6a9e96e200b1df1772ecebc",
+    "to": "0x9020475aa99c045f6cd9eb7ec048519ea022d4b3",
+    "block_number": 104199434,
+    "value_wei": "23435932362387216168"
+   }
+  },
+  {
+   "id": "tx10",
+   "params": {
+    "tx_hash": "0xabababababababababababababababababababababababababababababababab",
+    "chain": "ethereum"
+   },
+   "expect": {
+    "status": "not_found"
+   }
+  }
+ ]
+}

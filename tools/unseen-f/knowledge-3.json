@@ -1,0 +1,22 @@
+[
+ {"id": "kd01", "term": "miner", "params": {"question": "What is a Telegraph miner?"}, "kind": "doc", "pages": ["miners/miner-overview", "protocol/roles", "introduction", "protocol/how-it-works"], "expect": "suppl|expos|provide"},
+ {"id": "kd02", "term": "miner", "params": {"question": "What is a miner?"}, "kind": "doc", "pages": ["miners/miner-overview", "protocol/roles", "introduction", "protocol/how-it-works"], "expect": "suppl|expos|provide"},
+ {"id": "kd03", "term": "miner", "params": {"question": "Define a miner in Telegraph."}, "kind": "doc", "pages": ["miners/miner-overview", "protocol/roles", "introduction", "protocol/how-it-works"], "expect": "suppl|expos|provide"},
+ {"id": "kd04", "term": "validator", "params": {"question": "What is a validator?"}, "kind": "doc", "pages": ["protocol/roles", "introduction", "protocol/how-it-works"], "expect": "guarantor|scoring engine|grade"},
+ {"id": "kd05", "term": "validator", "params": {"question": "What's a Telegraph validator?"}, "kind": "doc", "pages": ["protocol/roles", "introduction", "protocol/how-it-works"], "expect": "guarantor|scoring engine|grade"},
+ {"id": "kd06", "term": "intent", "params": {"question": "What is an intent?"}, "kind": "doc", "pages": ["introduction", "using/intents", "protocol/how-it-works", "bounties/glossary"], "expect": "task|unit of|question|capability|category"},
+ {"id": "kd07", "term": "intent", "params": {"question": "What does intent mean on Telegraph?"}, "kind": "doc", "pages": ["introduction", "using/intents", "protocol/how-it-works", "bounties/glossary"], "expect": "task|unit of|question|capability|category"},
+ {"id": "kd08", "term": "epoch", "params": {"question": "What is an epoch?"}, "kind": "doc", "pages": ["protocol/addresses-and-params", "miners/miner-validation", "protocol/how-it-works"], "expect": "3 hours"},
+ {"id": "kd09", "term": "epoch", "params": {"question": "What is a Telegraph epoch?"}, "kind": "doc", "pages": ["protocol/addresses-and-params", "miners/miner-validation", "protocol/how-it-works"], "expect": "3 hours"},
+ {"id": "kd10", "term": "evaluator", "params": {"question": "What is an evaluator?"}, "kind": "doc", "pages": ["protocol/roles", "introduction", "scoring/build-a-scoring-module", "bounties/glossary"], "expect": "scor|measur"},
+ {"id": "kd11", "term": "evaluator", "params": {"question": "What is a Telegraph evaluator?"}, "kind": "doc", "pages": ["protocol/roles", "introduction", "scoring/build-a-scoring-module", "bounties/glossary"], "expect": "scor|measur"},
+ {"id": "kd12", "term": "evaluator", "params": {"question": "Explain what an evaluator is."}, "kind": "doc", "pages": ["protocol/roles", "introduction", "scoring/build-a-scoring-module", "bounties/glossary"], "expect": "scor|measur"},
+ {"id": "kd13", "term": "escrow", "params": {"question": "What is escrow?"}, "kind": "doc", "pages": ["using/escrow-inference", "using/mcp-server"], "expect": "deposit"},
+ {"id": "kd14", "term": "escrow", "params": {"question": "What is Telegraph escrow?"}, "kind": "doc", "pages": ["using/escrow-inference", "using/mcp-server"], "expect": "deposit"},
+ {"id": "kd15", "term": "escrow", "params": {"question": "What does escrow mean on Telegraph?"}, "kind": "doc", "pages": ["using/escrow-inference", "using/mcp-server"], "expect": "deposit"},
+ {"id": "kd16", "term": "receipt", "params": {"question": "What is a receipt?"}, "kind": "doc", "pages": ["using/websocket-signals", "using/x402-inference", "using/escrow-inference", "using/anjoman-skill"], "expect": "charg|payment|paid|proof"},
+ {"id": "kd17", "term": "receipt", "params": {"question": "What is a Telegraph receipt?"}, "kind": "doc", "pages": ["using/websocket-signals", "using/x402-inference", "using/escrow-inference", "using/anjoman-skill"], "expect": "charg|payment|paid|proof"},
+ {"id": "kd18", "term": "mcp", "params": {"question": "What is MCP?"}, "kind": "doc", "pages": ["using/mcp-server", "using/inference-paths"], "expect": "agent|Model Context Protocol|tools"},
+ {"id": "kd19", "term": "mcp", "params": {"question": "What is the Telegraph MCP server?"}, "kind": "doc", "pages": ["using/mcp-server", "using/inference-paths"], "expect": "agent|Model Context Protocol|tools"},
+ {"id": "kd20", "term": "mcp", "params": {"question": "What is MCP on Telegraph?"}, "kind": "doc", "pages": ["using/mcp-server", "using/inference-paths"], "expect": "agent|Model Context Protocol|tools"}
+]

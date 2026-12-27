@@ -57,7 +57,7 @@ Read from `GET https://devnode.telegraphprotocol.com/api/miners/7290/validation`
 
 "Our side" and "ours" are the node's words, about itself. No test answer was scored.
 
-## 27 December 2026, later: SLA, Filings and Unemployment accepted without a graded question
+## 27 December 2026, later: SLA and six more accepted without a graded question
 
 Read from `GET https://devnode.telegraphprotocol.com/api/miners/7292/validation`, `…/7276/validation` and `…/7275/validation`.
 
@@ -66,3 +66,7 @@ Read from `GET https://devnode.telegraphprotocol.com/api/miners/7292/validation`
 | 7292 | osuwon-sla | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: grade_error) | 2026-12-27T18:20:51Z |
 | 7276 | osuwon-filings | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:30:24Z |
 | 7275 | osuwon-unemployment | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:35:22Z |
+| 7291 | osuwon-tx | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:42:54Z |
+| 7278 | osuwon-forecast | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:43:55Z |
+| 7280 | osuwon-gas | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:46:57Z |
+| 7274 | osuwon-screening | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:49:27Z |

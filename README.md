@@ -2,7 +2,7 @@
 
 30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the records behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
 
-**30 are registered and 25 of them are live** (read from the node on 27 December 2026, 18:42 UTC).
+**30 are registered and 29 of them are live** (read from the node on 27 December 2026, 18:50 UTC).
 
 - **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
 - **Try a miner in the browser:** https://ace-coderr.github.io/osuwon/try/
@@ -47,18 +47,18 @@ States as the node gave them on 27 December 2026. The status page reads them aga
 | [citation](miners/osuwon-citation/SPEC.md) | ACADEMIC_SEARCH_GENERAL | 7118 | live, passed 5 of 5 |
 | [mailguard](miners/osuwon-mailguard/SPEC.md) | EMAIL_SECURITY_GENERAL | 7090 | live, no graded question |
 | [storm](miners/osuwon-storm/SPEC.md) | STORM_ALERT_GENERAL | 7277 | live, passed 3 of 5 |
-| [forecast](miners/osuwon-forecast/SPEC.md) | WEATHER_FORECAST_GENERAL | 7278 | waiting for the node |
-| [screening](miners/osuwon-screening/SPEC.md) | SANCTIONS_SCREENING_MATCH_GENERAL | 7274 | waiting for the node |
+| [forecast](miners/osuwon-forecast/SPEC.md) | WEATHER_FORECAST_GENERAL | 7278 | live, no graded question |
+| [screening](miners/osuwon-screening/SPEC.md) | SANCTIONS_SCREENING_MATCH_GENERAL | 7274 | live, no graded question |
 | [unemployment](miners/osuwon-unemployment/SPEC.md) | MACRO_ECONOMIC_INDICATOR_GENERAL | 7275 | live, no graded question |
 | [filings](miners/osuwon-filings/SPEC.md) | REGULATORY_FILING_MONITOR_GENERAL | 7276 | live, no graded question |
-| [gas](miners/osuwon-gas/SPEC.md) | GAS_PRICE_GENERAL | 7280 | waiting for the node |
+| [gas](miners/osuwon-gas/SPEC.md) | GAS_PRICE_GENERAL | 7280 | live, no graded question |
 | [balance](miners/osuwon-balance/SPEC.md) | WALLET_BALANCE_CHECK_GENERAL | 7281 | live, passed 3 of 3 |
 | [supply](miners/osuwon-supply/SPEC.md) | TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL | 7282 | live, passed 4 of 5 |
 | [hashprice](miners/osuwon-hashprice/SPEC.md) | MINING_HASHPRICE_VERIFY_GENERAL | 7279 | live, passed 4 of 4 |
 | [weather](miners/osuwon-weather/SPEC.md) | WEATHER_FORECAST_VERIFY_GENERAL | 7299 | live, passed 3 of 5 |
 | [sla](miners/osuwon-sla/SPEC.md) | SLA_COMPLIANCE_GENERAL | 7292 | live, no graded question |
 | [sensor](miners/osuwon-sensor/SPEC.md) | SENSOR_TELEMETRY_VERIFY_GENERAL | 7290 | live, no graded question |
-| [tx](miners/osuwon-tx/SPEC.md) | ONCHAIN_TX_LOOKUP_GENERAL | 7291 | waiting for the node |
+| [tx](miners/osuwon-tx/SPEC.md) | ONCHAIN_TX_LOOKUP_GENERAL | 7291 | live, no graded question |
 | [gridprice](miners/osuwon-gridprice/SPEC.md) | GRID_POWER_PRICE_GENERAL | 7300 | waiting for the node |
 | [travel](miners/osuwon-travel/SPEC.md) | TRAVEL_DISRUPTION_GENERAL | 7301 | live, passed 3 of 5 |
 | [currency](miners/osuwon-currency/SPEC.md) | CURRENCY_EXCHANGE_CONVERT | 7302 | live, passed 2 of 2 |
@@ -69,7 +69,7 @@ A registration number is not the same as being live. "No graded question" means 
 - **CVE** was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)).
 - **Mailguard** was rejected on 24 December (2 of 3 questions answered, no graded answer passed) and resubmitted on 25 December. It was then accepted with no graded question, because the node could not validate it within 24 hours ([record](evidence/mailguard-rejection.md)).
 - **Sensor** was accepted with no graded question on 27 December: the node says it could not be validated on its side within 24 hours ("last cause: ours").
-- **SLA** ("last cause: grade_error"), **Filings** and **Unemployment** ("last cause: adapter") were accepted the same way later that day, with no graded question.
+- **SLA** ("last cause: grade_error") and, with "last cause: adapter", **Filings**, **Unemployment**, **Transaction**, **Forecast**, **Gas** and **Screening** were accepted the same way later that day, with no graded question.
 - **Grid Price** was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)); the node has had it queued again since 27 December.
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.

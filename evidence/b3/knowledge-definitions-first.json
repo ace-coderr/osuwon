@@ -1,0 +1,122 @@
+{
+ "miner": "knowledge",
+ "cases": "knowledge-3.json",
+ "at": "2026-12-27T05:51:48.145Z",
+ "passed": 7,
+ "of": 20,
+ "results": [
+  {
+   "id": "kd01",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "kd02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kd03",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "kd04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kd05",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "kd06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kd07",
+   "status": 200,
+   "pass": false,
+   "why": "cited https://anjoman.ai/docs/using/intent-schema#list-the-intents"
+  },
+  {
+   "id": "kd08",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks 3 hours"
+  },
+  {
+   "id": "kd09",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "kd10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kd11",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "kd12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kd13",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks deposit"
+  },
+  {
+   "id": "kd14",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks deposit"
+  },
+  {
+   "id": "kd15",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks deposit"
+  },
+  {
+   "id": "kd16",
+   "status": 200,
+   "pass": false,
+   "why": "topic general"
+  },
+  {
+   "id": "kd17",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "kd18",
+   "status": 200,
+   "pass": false,
+   "why": "topic general"
+  },
+  {
+   "id": "kd19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kd20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "miner": "knowledge",
+ "cases": "knowledge-5.json",
+ "at": "2026-12-27T07:07:32.342Z",
+ "passed": 10,
+ "of": 12,
+ "results": [
+  {
+   "id": "ki01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki09",
+   "status": 200,
+   "pass": false,
+   "why": "said the docs do not say"
+  },
+  {
+   "id": "ki10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "ki11",
+   "status": 200,
+   "pass": false,
+   "why": "answer lacks MinerRegistered|registrationId"
+  },
+  {
+   "id": "ki12",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

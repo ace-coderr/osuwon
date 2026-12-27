@@ -1,0 +1,109 @@
+{
+ "miner": "knowledge",
+ "cases": "knowledge-4.json",
+ "at": "2026-12-27T07:08:14.867Z",
+ "passed": 20,
+ "of": 20,
+ "results": [
+  {
+   "id": "kh01",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh02",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh03",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh04",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh05",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh06",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh07",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh08",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh09",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh10",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh11",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh12",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh13",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh14",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh15",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh16",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh17",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh18",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh19",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "id": "kh20",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

@@ -105,7 +105,7 @@ export function readRequest(query: string, thisYear: number): { text: string; fr
   text = unwrap(text)
     .replace(/^\s*(?:please\s+)?(?:find|search for|search|show me|list|get|look up|what are)\s+/i, "")
     .replace(/^\s*(?:the\s+(?:paper|article)\s+(?:(?:titled|called|named)\s+)?|(?:paper|article)\s+(?:titled|called|named)\s+)/i, "")
-    .replace(/^\s*(?:(?:recent|some|any)\s+)?(?:(?:peer[- ]reviewed|scholarly|academic|research|scientific)\s+)*(?:papers?|articles?|studies|literature|publications|research)\s+(?:on|about|into|regarding)\s+/i, "")
+    .replace(/^\s*(?:(?:(?:the\s+)?(?:recent|latest|newest)|some|any)\s+)?(?:(?:peer[- ]reviewed|scholarly|academic|research|scientific)\s+)*(?:papers?|articles?|studies|literature|publications|research)\s+(?:on|about|into|regarding)\s+/i, "")
     .replace(/\bpublished\b\s*$/i, "")
     .replace(/[?.!\s]+$/g, "")
     .replace(/\s+/g, " ")
@@ -263,13 +263,21 @@ export function rank(text: string, lists: Paper[][], fromYear: number | null, wh
     });
   }
   const kept = [...scored.values()].filter(({ paper }) => {
-    if (/^(correction|erratum|corrigendum|retraction|reply|comment|withdrawal notice|author correction|publisher correction)\b\s*(:|to|—|-|of|notice)/i.test(paper.title)) return false;
+    if (/^(addendum|correction|erratum|corrigendum|retraction|reply|comment|withdrawal notice|author correction|publisher correction)\b\s*(:|to|—|-|of|notice)/i.test(paper.title)) return false;
     if (fromYear && !(paper.year !== null && paper.year >= fromYear)) return false;
     if (want.has(titleKey(paper.title))) return true;
     const have = new Set(words(`${paper.title} ${paper.authors.join(" ")} ${paper.year ?? ""} ${paper.venue ?? ""}`).map(stem));
     const inTitle = new Set(words(paper.title).map(stem));
     return asked.filter((w) => have.has(w)).length >= needed && asked.some((w) => inTitle.has(w));
   });
+  // How many of the results carry each word asked. A title with more of what most of them are about comes first, so
+  // one that lacks the subject ("drinking water" without "microplastics") is not listed above those that have it.
+  const titled = kept.map(({ paper }) => new Set(words(paper.title).map(stem)));
+  const carried = new Map(asked.map((w) => [w, titled.filter((t) => t.has(w)).length / (titled.length || 1)]));
+  const cover = (title: string) => {
+    const have = new Set(words(title).map(stem));
+    return Math.round(4 * asked.reduce((sum, w) => sum + (have.has(w) ? carried.get(w)! : 0), 0));
+  };
   const titles = new Map<string, { papers: Paper[]; score: number }>();
   for (const { paper, score } of kept) {
     const k = titleKey(paper.title);
@@ -279,11 +287,12 @@ export function rank(text: string, lists: Paper[][], fromYear: number | null, wh
   // Where recent work was asked for, it is listed before older work; a title asked word for word still comes first.
   const recent = (p: Paper) => recentFrom !== null && p.year !== null && p.year >= recentFrom;
   return [...titles.entries()]
-    .sort(([k1, a], [k2, b]) => Number(want.has(k2)) - Number(want.has(k1)) || Number(b.papers.some(recent)) - Number(a.papers.some(recent)) || b.score - a.score)
+    .sort(([k1, a], [k2, b]) => Number(want.has(k2)) - Number(want.has(k1)) || Number(b.papers.some(recent)) - Number(a.papers.some(recent)) || cover(k2) - cover(k1) || b.score - a.score)
     .flatMap(([k, { papers }]) => {
       // For a title not asked for word for word, the most cited record stands for it.
       if (!want.has(k)) return [[...papers].sort((a, b) => Number(recent(b)) - Number(recent(a)) || (b.cited_by ?? 0) - (a.cited_by ?? 0))[0]!];
-      return works(papers).flatMap(([first, ...copies]) => [first!, ...copies.slice(0, 2).map((c) => labelled(c, first!))]);
+      // A few words that many works use as their title read as a subject: two works of that name, then others.
+      return works(papers).slice(0, plainTitle(text).split(" ").length < 5 ? 2 : undefined).flatMap(([first, ...copies]) => [first!, ...copies.slice(0, 2).map((c) => labelled(c, first!))]);
     });
 }
 

@@ -157,3 +157,18 @@ test("recent or latest in a question lists recent papers first, and nothing else
   assert.deepEqual([plain.body.result.dois, asked.length], [["10.1/old"], 1]);
   assert.doesNotMatch(plain.body.result.answer, /listed first/);
 });
+
+test("a title without the subject comes after those with it, and an addendum is not listed", async () => {
+  const items = [
+    cr("10.1/water", "Health effects of drinking water"),
+    cr("10.1/add", "Addendum: microplastics in drinking water and health"),
+    cr("10.1/a", "Microplastics in drinking water"),
+    cr("10.1/b", "Microplastics and health: drinking water supplies"),
+    cr("10.1/c", "Microplastics in drinking water treatment"),
+  ];
+  const reply = (url: string) => (url.includes("api.crossref.org") ? json({ message: { items } }) : url.includes("export.arxiv.org") ? new Response("<feed></feed>") : json({ data: [] }));
+  const { body } = await ask("microplastics in drinking water health effects", reply);
+  assert.equal(body.result.dois.includes("10.1/add"), false);
+  assert.equal(body.result.dois.at(-1), "10.1/water");
+  assert.equal((await ask("latest research on microplastics in drinking water", reply)).body.result.searched.text, "microplastics in drinking water");
+});

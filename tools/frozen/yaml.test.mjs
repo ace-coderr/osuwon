@@ -25,7 +25,8 @@ const REGISTERED = {
 // written, but each is treated as registered from the handover, so no byte may change.
 const NOT_REGISTERED_YET = {
   "osuwon-weather": "3c5c8917cd4e22c2d5fe3410c8936499031480e2ed55d6c6fdb25784c409719f",
-  "osuwon-gridprice": "209aed160f68f9d70e5bcf26e042047c1df76593f4b93d337d2bff1ce452cb0c",
+  // Changed on 27 December, after the rejection: this is the hash to give updateMiner.
+  "osuwon-gridprice": "4e1969c62c5398b8615dfea7ff0d7b07dd35a938aef795a074fc4e9660bd2d03",
   "osuwon-travel": "a8818ca44e9de3c3208275f6d83521ffe7d41aa21045a50f9737495ae48c6e4f",
   "osuwon-currency": "8bcbe908fc2ba12486563f03d75a23c9c5e4b89491deb01cab32101eab5a4052",
   "osuwon-knowledge": "fa2d9e2f23460c28b16b8ccee9b9cfe126ae16796f4b88a131bccff869cd0c26",

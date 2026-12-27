@@ -19,7 +19,8 @@ resubmitted.
 
 ## Changed on 27 December
 - A time written with no offset is now read as UTC, and the answer says so; Pacific only when the question says Pacific,
-  PT, PST or PDT. **The published `miner.yaml` still says "Pacific when no offset is written"**, in two places.
+  PT, PST or PDT. The two lines of `miner.yaml` that said Pacific now say UTC, so its hash changed, from
+  `209aed16…` to `4e1969c62c5398b8615dfea7ff0d7b07dd35a938aef795a074fc4e9660bd2d03`.
 - A question naming only CAISO or California now gets the SP15 hub's figure, named as such.
 - 30 node and hour pairs, daylight saving changes among them, gave the same figure, hour and count of hours as CAISO's
   OASIS asked directly.

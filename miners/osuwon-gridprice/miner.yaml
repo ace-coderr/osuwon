@@ -44,7 +44,7 @@ endpoints:
             type: string
             intents:
               - '*'
-            description: "Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. Pacific when no offset is written."
+            description: "Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. UTC when no offset is written."
 semantics:
   signal_mapping:
     reason_field: answer
@@ -82,7 +82,7 @@ input_schema:
       description: "A CAISO pricing node or hub, e.g. NP15, SP15, PG&E or TH_NP15_GEN-APND."
     interval_start:
       type: string
-      description: "Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. Pacific when no offset is written."
+      description: "Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. UTC when no offset is written."
 output_schema:
   type: object
   required:

@@ -6,7 +6,7 @@ Intent `GRID_POWER_PRICE_GENERAL`.
 | Field | Type | Meaning |
 |---|---|---|
 | `node_or_zone` | string, required | A CAISO pricing node or hub, e.g. NP15, SP15, PG&E or TH_NP15_GEN-APND. |
-| `interval_start` | string, required | Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. Read as UTC when no offset is written, unless the question says Pacific, PT, PST or PDT. (The published `miner.yaml` still says "Pacific when no offset is written".) |
+| `interval_start` | string, required | Start of the hour, e.g. 2026-12-20T18:00:00-08:00; a date gives the day's average. Read as UTC when no offset is written, unless the question says Pacific, PT, PST or PDT. |
 
 ## Answer
 `answer`, then the Intent's fields `lmp_usd_per_mwh`, `node_or_zone`, `market`, `interval_start`, `currency`; and `interval_end`, `local_time`, `area`, `hours`, `energy_usd_per_mwh`, `congestion_usd_per_mwh`, `loss_usd_per_mwh`, `ghg_usd_per_mwh`.

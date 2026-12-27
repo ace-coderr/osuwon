@@ -420,6 +420,10 @@ html:not(.js) .mine:target,html:not(.js) .stage:not(:has(>:target))>.mine:first-
 .mine .tabbed{height:100%}
 .cap{color:var(--soft);font-size:.85rem}
 @media (max-width:60rem){.browsegrid{grid-template-columns:minmax(0,1fr)}.picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.picker a{border-left-width:3px;padding:.1rem .45rem}.mine{grid-template-columns:minmax(0,1fr)}.mine .card-dark{height:clamp(28rem,78svh,32rem)}}
+/* a long name needs half a phone's width, not a third */
+@media (max-width:28rem){.tabs,.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the list of miners is taller than the window, so the chosen one stays beside it */
+@media (min-width:60.01rem) and (min-height:44rem){.browsegrid>.stage{position:sticky;top:6.5rem}}
 
 /* the wall: one strip at a time */
 .wall .tablist{width:min(100% - 2.5rem,74rem);margin-inline:auto}

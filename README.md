@@ -1,44 +1,80 @@
 # osuwon
 
-Miners for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. **30 are registered and 21 of them are live** (read from the node on 27 December 2026). Each answer names the sources it used, states its limits and carries a hash; a matching hash shows the answer has not been altered since it was issued, not that it is correct.
+30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the research behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
 
-**Status page: https://ace-coderr.github.io/osuwon/** (read from the node when it opens)
+**30 are registered and 21 of them are live** (read from the node on 27 December 2026).
 
-**Supplier map: https://ace-coderr.github.io/osuwon/map/** — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link.
+- **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
+- **Try a miner in the browser:** https://ace-coderr.github.io/osuwon/try/
+- **Supplier map:** https://ace-coderr.github.io/osuwon/map/ — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link
+- **On X:** https://x.com/osuwon_xyz
 
-**On X: https://x.com/osuwon_xyz**
+## Run one miner
 
-On 26 December 2026 all thirteen were live. Mailguard, rejected on 24 December and resubmitted on 25 December, was accepted without a graded question: the node said it could not validate it on its side within 24 hours. CVE was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)). Footing was made routable without a graded question, and the network has scored it since.
+You need git and Node.js 24 or newer. The Gas miner needs no account, key or money: it reads two public endpoints.
 
-| Miner | Intent | Registration |
-|---|---|---|
-| [threat](miners/osuwon-threat/SPEC.md) | THREAT_INTELLIGENCE_INDICATOR | 6719 |
-| [url](miners/osuwon-url/SPEC.md) | URL_SCAN_VERDICT | 6720 |
-| [extract](miners/osuwon-extract/SPEC.md) | CONTENT_EXTRACTION_GENERAL | 6716 |
-| [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 |
-| [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665, live (passed 1 of 1, 25 December) |
-| [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 |
-| [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 |
-| [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 |
-| [footing](miners/osuwon-footing/SPEC.md) | DNS_RECORD_LOOKUP_GENERAL | 7039, live |
-| [registry](miners/osuwon-registry/SPEC.md) | CORPORATE_REGISTRY_LOOKUP_GENERAL | 7088, live (passed 3 of 3) |
-| [almanac](miners/osuwon-almanac/SPEC.md) | WEATHER_CHECK_TEMPERATURE | 7089, live (passed 3 of 3) |
-| [citation](miners/osuwon-citation/SPEC.md) | ACADEMIC_SEARCH_GENERAL | 7118, live (passed 5 of 5) |
-| [mailguard](miners/osuwon-mailguard/SPEC.md) (rejected 24 December, resubmitted 25 December) | EMAIL_SECURITY_GENERAL | 7090, live, accepted with no graded question (first answered 2 of 3, passed 0 of 3) |
+```sh
+git clone https://github.com/ace-coderr/osuwon
+cd osuwon
+npm ci
+cd miners/osuwon-gas
+npx wrangler dev
+```
+
+When it says it is ready, open http://localhost:8787/gas?chain=base. The answer gives the price, what each provider said, whether they agree, the sources, the limits and the hash.
+
+Every miner starts the same way from its own folder, and its `SPEC.md` says what to send. Extract, Covenant and Classify use Cloudflare Workers AI, so running those needs a Cloudflare login. Threat, URL, CVE, Krona, Screening and Footing also keep lists or saved copies in Cloudflare KV, which starts empty on your machine, so some of their answers are thinner there than on the live miner. For Threat and URL, `node tools/feeds/seed.mjs threat --local` (or `url`), run from the repository root, fills the local copy of the blocklists.
+
+Tests: `npm test` and `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`.
+
+## The 30 miners
+
+States as the node gave them on 27 December 2026. The status page reads them again when it opens.
+
+| Miner | Intent | Registration | State |
+|---|---|---|---|
+| [threat](miners/osuwon-threat/SPEC.md) | THREAT_INTELLIGENCE_INDICATOR | 6719 | live, passed 1 of 1 |
+| [url](miners/osuwon-url/SPEC.md) | URL_SCAN_VERDICT | 6720 | live, passed 3 of 3 |
+| [extract](miners/osuwon-extract/SPEC.md) | CONTENT_EXTRACTION_GENERAL | 6716 | live, passed 4 of 5 |
+| [covenant](miners/osuwon-covenant/SPEC.md) | CONTRACT_OBLIGATION_AUDIT_GENERAL | 6718 | live, no graded question |
+| [cve](miners/osuwon-cve/SPEC.md) | CVE_LOOKUP_CVSS | 6665 | live, passed 1 of 1 |
+| [classify](miners/osuwon-classify/SPEC.md) | TEXT_CLASSIFICATION_GENERAL | 6717 | live, no graded question |
+| [cert](miners/osuwon-cert/SPEC.md) | SSL_VERIFICATION_CERT | 6896 | live, passed 1 of 1 |
+| [krona](miners/osuwon-krona/SPEC.md) | FX_NOW_SEK | 6897 | live, passed 1 of 1 |
+| [footing](miners/osuwon-footing/SPEC.md) | DNS_RECORD_LOOKUP_GENERAL | 7039 | live, no graded question |
+| [registry](miners/osuwon-registry/SPEC.md) | CORPORATE_REGISTRY_LOOKUP_GENERAL | 7088 | live, passed 3 of 3 |
+| [almanac](miners/osuwon-almanac/SPEC.md) | WEATHER_CHECK_TEMPERATURE | 7089 | live, passed 3 of 3 |
+| [citation](miners/osuwon-citation/SPEC.md) | ACADEMIC_SEARCH_GENERAL | 7118 | live, passed 5 of 5 |
+| [mailguard](miners/osuwon-mailguard/SPEC.md) | EMAIL_SECURITY_GENERAL | 7090 | live, no graded question |
+| [storm](miners/osuwon-storm/SPEC.md) | STORM_ALERT_GENERAL | 7277 | live, passed 3 of 5 |
+| [forecast](miners/osuwon-forecast/SPEC.md) | WEATHER_FORECAST_GENERAL | 7278 | waiting for the node |
+| [screening](miners/osuwon-screening/SPEC.md) | SANCTIONS_SCREENING_MATCH_GENERAL | 7274 | waiting for the node |
+| [unemployment](miners/osuwon-unemployment/SPEC.md) | MACRO_ECONOMIC_INDICATOR_GENERAL | 7275 | waiting for the node |
+| [filings](miners/osuwon-filings/SPEC.md) | REGULATORY_FILING_MONITOR_GENERAL | 7276 | waiting for the node |
+| [gas](miners/osuwon-gas/SPEC.md) | GAS_PRICE_GENERAL | 7280 | waiting for the node |
+| [balance](miners/osuwon-balance/SPEC.md) | WALLET_BALANCE_CHECK_GENERAL | 7281 | live, passed 3 of 3 |
+| [supply](miners/osuwon-supply/SPEC.md) | TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL | 7282 | live, passed 4 of 5 |
+| [hashprice](miners/osuwon-hashprice/SPEC.md) | MINING_HASHPRICE_VERIFY_GENERAL | 7279 | live, passed 4 of 4 |
+| [weather](miners/osuwon-weather/SPEC.md) | WEATHER_FORECAST_VERIFY_GENERAL | 7299 | live, passed 3 of 5 |
+| [sla](miners/osuwon-sla/SPEC.md) | SLA_COMPLIANCE_GENERAL | 7292 | waiting for the node |
+| [sensor](miners/osuwon-sensor/SPEC.md) | SENSOR_TELEMETRY_VERIFY_GENERAL | 7290 | waiting for the node |
+| [tx](miners/osuwon-tx/SPEC.md) | ONCHAIN_TX_LOOKUP_GENERAL | 7291 | waiting for the node |
+| [gridprice](miners/osuwon-gridprice/SPEC.md) | GRID_POWER_PRICE_GENERAL | 7300 | waiting for the node |
+| [travel](miners/osuwon-travel/SPEC.md) | TRAVEL_DISRUPTION_GENERAL | 7301 | live, passed 3 of 5 |
+| [currency](miners/osuwon-currency/SPEC.md) | CURRENCY_EXCHANGE_CONVERT | 7302 | live, passed 2 of 2 |
+| [knowledge](miners/osuwon-knowledge/SPEC.md) | TELEGRAPH_KNOWLEDGE_GENERAL | 7303 | live, passed 4 of 5 |
+
+A registration number is not the same as being live. "No graded question" means the node accepted the miner without scoring a test answer.
+
+- **CVE** was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)).
+- **Mailguard** was rejected on 24 December (2 of 3 questions answered, no graded answer passed) and resubmitted on 25 December. It was then accepted with no graded question, because the node could not validate it within 24 hours ([record](evidence/mailguard-rejection.md)).
+- **Grid Price** was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)); the node has had it queued again since 27 December.
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 
-A registration number is not the same as being live: the status page says which the node has accepted. Read from the node on 27 December 2026 at 08:15 UTC, 21 of the 30 miners were live: the thirteen above, storm (7277, passed 3 of 5), hashprice (7279, 4 of 4), balance (7281, 3 of 3), supply (7282, 4 of 5), weather (7299, 3 of 5), travel (7301, 3 of 5), currency (7302, 2 of 2) and knowledge (7303, 4 of 5). Gridprice (7300) was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)). The other eight are registered and waiting for the node's validation.
-
-Five more miners are built, deployed and registered ([how they were tested](evidence/b1.md)): [storm](miners/osuwon-storm/), [forecast](miners/osuwon-forecast/), [screening](miners/osuwon-screening/), [unemployment](miners/osuwon-unemployment/) and [filings](miners/osuwon-filings/).
-
-A second batch of eight is built and deployed, all registered ([how they were tested](evidence/b2.md)): [gas](miners/osuwon-gas/), [balance](miners/osuwon-balance/), [supply](miners/osuwon-supply/), [hashprice](miners/osuwon-hashprice/), [weather](miners/osuwon-weather/), [sla](miners/osuwon-sla/), [sensor](miners/osuwon-sensor/) and [tx](miners/osuwon-tx/).
-
-A third batch of four is registered ([how they were tested](evidence/b3.md)): [gridprice](miners/osuwon-gridprice/), [travel](miners/osuwon-travel/) (United States only), [currency](miners/osuwon-currency/) and [knowledge](miners/osuwon-knowledge/). A fifth, asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)).
+How each group was tested before it was registered: [storm to filings](evidence/b1.md), [gas to transaction](evidence/b2.md), [grid price to knowledge](evidence/b3.md). A thirty-first miner, for asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)). Records of every other check are in [evidence](evidence).
 
 Uptime: one real question to every miner from outside Cloudflare, about every 45 minutes, on the [uptime-log branch](https://github.com/ace-coderr/osuwon/tree/uptime-log).
-
-Tests: `npm ci`, `npm test`, `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`. Records of every check are in [evidence](evidence).
 
 ## Licence
 

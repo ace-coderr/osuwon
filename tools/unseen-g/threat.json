@@ -1,0 +1,96 @@
+{
+ "intent": "THREAT_INTELLIGENCE_INDICATOR",
+ "note": "Written for this repository before the first run. Each case holds the parameters a node would send and what a right answer is.",
+ "cases": [
+  {
+   "id": "th01",
+   "params": {
+    "indicator": "8.8.8.8"
+   },
+   "expect": {
+    "malicious": false
+   }
+  },
+  {
+   "id": "th02",
+   "params": {
+    "indicator": "wikipedia.org"
+   },
+   "expect": {
+    "malicious": false
+   }
+  },
+  {
+   "id": "th03",
+   "params": {
+    "indicator": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+   },
+   "expect": {
+    "malicious": true
+   }
+  },
+  {
+   "id": "th04",
+   "params": {
+    "indicator": "44d88612fea8a8f36de82e1278abb02f"
+   },
+   "expect": {
+    "malicious": true
+   }
+  },
+  {
+   "id": "th05",
+   "params": {
+    "indicator": "CVE-2021-44228"
+   },
+   "expect": {
+    "malicious": true
+   }
+  },
+  {
+   "id": "th06",
+   "params": {
+    "indicator": "malware.wicar.org"
+   },
+   "expect": {
+    "malicious": true
+   }
+  },
+  {
+   "id": "th07",
+   "params": {
+    "indicator": "https://github.com/torvalds/linux"
+   },
+   "expect": {
+    "malicious": false
+   }
+  },
+  {
+   "id": "th08",
+   "params": {
+    "indicator": "192.168.1.1"
+   },
+   "expect": {
+    "malicious": false
+   }
+  },
+  {
+   "id": "th09",
+   "params": {
+    "indicator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "expect": {
+    "malicious": false
+   }
+  },
+  {
+   "id": "th10",
+   "params": {
+    "indicator": "CVE-2019-0708"
+   },
+   "expect": {
+    "malicious": true
+   }
+  }
+ ]
+}

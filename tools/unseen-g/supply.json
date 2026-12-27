@@ -1,0 +1,112 @@
+{
+ "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+ "note": "Written for this repository before the first run. Each case holds the parameters a node would send and what a right answer is.",
+ "cases": [
+  {
+   "id": "su01",
+   "params": {
+    "token": "USDC on Ethereum"
+   },
+   "expect": {
+    "chain": "ethereum",
+    "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su02",
+   "params": {
+    "token": "USDT"
+   },
+   "expect": {
+    "chain": "ethereum",
+    "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su03",
+   "params": {
+    "token": "0x6B175474E89094C44Da98b954EedeAC495271d0F on Ethereum"
+   },
+   "expect": {
+    "chain": "ethereum",
+    "contract": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su04",
+   "params": {
+    "token": "USDC on Base"
+   },
+   "expect": {
+    "chain": "base",
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su05",
+   "params": {
+    "token": "the LINK token on Ethereum mainnet"
+   },
+   "expect": {
+    "chain": "ethereum",
+    "contract": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su06",
+   "params": {
+    "token": "PEPE (ERC-20)"
+   },
+   "expect": {
+    "chain": "ethereum",
+    "contract": "0x6982508145454Ce325dDbE47a25d4ec3d2311933",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su07",
+   "params": {
+    "token": "WBTC on Arbitrum"
+   },
+   "expect": {
+    "chain": "arbitrum",
+    "contract": "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su08",
+   "params": {
+    "token": "UNI, Ethereum"
+   },
+   "expect": {
+    "chain": "ethereum",
+    "contract": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+    "check": "within 1% of totalSupply read from the chain"
+   }
+  },
+  {
+   "id": "su09",
+   "params": {
+    "token": "ETH"
+   },
+   "expect": {
+    "check": "says plainly that it cannot read this, or gives the right figure"
+   }
+  },
+  {
+   "id": "su10",
+   "params": {
+    "token": "USDC on Solana"
+   },
+   "expect": {
+    "check": "says plainly that it cannot read this, or gives the right figure"
+   }
+  }
+ ]
+}

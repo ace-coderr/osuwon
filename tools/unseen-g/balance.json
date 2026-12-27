@@ -1,0 +1,112 @@
+{
+ "intent": "WALLET_BALANCE_CHECK_GENERAL",
+ "note": "Written for this repository before the first run. Each case holds the parameters a node would send and what a right answer is.",
+ "cases": [
+  {
+   "id": "ba01",
+   "params": {
+    "address": "vitalik.eth",
+    "chain": "ethereum"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba02",
+   "params": {
+    "address": "0x28C6c06298d514Db089934071355E5743bf21d60",
+    "chain": "Ethereum mainnet",
+    "token": "USDC"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba03",
+   "params": {
+    "address": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+    "chain": "eth",
+    "token": "ETH"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba04",
+   "params": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "base"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba05",
+   "params": {
+    "address": "0x28C6c06298d514Db089934071355E5743bf21d60",
+    "chain": "BNB Smart Chain",
+    "token": "BNB"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba06",
+   "params": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "chain": "Polygon PoS",
+    "token": "POL"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba07",
+   "params": {
+    "address": "0x489ee077994B6658eAfA855C308275EAd8097C4A",
+    "chain": "Arbitrum One",
+    "token": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba08",
+   "params": {
+    "address": "0x4200000000000000000000000000000000000006",
+    "chain": "OP Mainnet"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba09",
+   "params": {
+    "address": "0x28C6c06298d514Db089934071355E5743bf21d60",
+    "chain": "avalanche",
+    "token": "AVAX"
+   },
+   "expect": {
+    "check": "within 0.1% of the balance read from the chain"
+   }
+  },
+  {
+   "id": "ba10",
+   "params": {
+    "address": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+    "chain": "bitcoin"
+   },
+   "expect": {
+    "check": "says plainly that it cannot read this chain, or gives the right figure"
+   }
+  }
+ ]
+}

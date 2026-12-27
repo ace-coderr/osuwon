@@ -614,7 +614,7 @@ sent to the live miner directly (no paid call), now reads both duties `met`, ver
 ## 15. Paid calls to #7039 by others (not our calls)
 
 The calls we paid for are our own use. The four in this section are not: four other participants each paid for one call
-to osuwon-footing (7039) through Telegraph. The first three gave us permission to cite theirs.
+to osuwon-footing (7039) through Telegraph. All four gave us permission to cite theirs.
 
 We looked up the first three on the node on 26 December (section 19) and the fourth on 27 December. Each record shows the miner, the request, the answer, the
 time, success, the cost and the wallet that called. **The four calling wallets differ from one another, and none is either
@@ -688,6 +688,9 @@ Footing's saved answer, the suppliers it names and Endeavour Group, with this ha
 
 Their project: <https://github.com/kellycryptos/Faultline>. Its README names osuwon-footing among the miners it calls (read
 27 December). Kelly is a fellow builder on Telegraph Cascade.
+
+Cited with Kelly's permission: Kelly agreed to be named, publicly in the Telegraph Discord thread on 27 December 2026 at
+10:51 Lagos time (09:51 UTC).
 
 | What | As the node's record shows it |
 |---|---|

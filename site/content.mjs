@@ -316,6 +316,8 @@ export const USED_BY = [
     how: "MrNetwork, who builds it, paid for one call on 24 December, asking about Woolworths Group to two steps. $0.01 in test USDC. Truvian is our partner: the two projects use and pay for each other’s miners, as Truvian announced on 26 December. Our first call to theirs was on 23 December." },
   { name: "Knock-on", record: "go-hard-sensei-knock-on", url: "https://34-153-169-35.sslip.io/", by: "Go Hard Sensei", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xf81aa69ac2eb6c159c32996b07460895b4f847a9d95f1497efb6649da6f6a1a8",
     how: "Go Hard Sensei, who builds it, paid for one call on 25 December, asking who sells to Woolworths Group and who relies on it, one step each way. Knock-on shows the saved answer with this receipt. $0.01 in test USDC." },
+  { name: "Faultline", record: "kelly-faultline", url: "https://github.com/kellycryptos/Faultline", by: "Kelly", kind: "Paid, through Telegraph", section: "15-paid-calls-to-7039-by-others-not-our-calls", receipt: "0xca0f1ec1a604bb645cbb1077dbad021638bc6ccd4ec5f19c29809b4e7ff0d71e",
+    how: "Kelly, who builds it, paid for one call on 27 December, asking about three Australian domains. $0.01 in test USDC. Kelly is a fellow builder on Telegraph Cascade." },
 ];
 
 /**

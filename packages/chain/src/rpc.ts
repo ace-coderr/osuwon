@@ -49,11 +49,27 @@ export async function read<T>(chain: Chain, at: number, method: string, params: 
   }
 }
 
-export const both = <T>(chain: Chain, method: string, params: unknown[], fetcher?: Fetcher) => Promise.all([read<T>(chain, 0, method, params, fetcher), read<T>(chain, 1, method, params, fetcher)]);
+/**
+ * Both providers' answers. With `graceMs`, once one has answered the other has only that long: one that hangs
+ * would otherwise hold the question for its whole time limit, twice over.
+ */
+export async function both<T>(chain: Chain, method: string, params: unknown[], fetcher?: Fetcher, graceMs?: number): Promise<Reading<T>[]> {
+  const runs = [read<T>(chain, 0, method, params, fetcher), read<T>(chain, 1, method, params, fetcher)];
+  if (graceMs === undefined) return Promise.all(runs);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  // Never settles when neither answers, so that each is then waited for to its own end.
+  const late = Promise.any(runs.map(async (run) => { if ((await run).value === null) throw new Error("no answer"); })).then(
+    () => new Promise<void>((done) => (timer = setTimeout(done, graceMs))),
+    () => new Promise<void>(() => {}),
+  );
+  const out = await Promise.all(runs.map((run, at) => Promise.race([run, late.then((): Reading<T> => ({ provider: PROVIDERS[at]!.name, value: null, error: "did not answer in time" }))])));
+  clearTimeout(timer);
+  return out;
+}
 
 /** The newest block both providers have, so that both can be asked about the same one. Null when neither answers. */
-export async function commonBlock(chain: Chain, fetcher?: Fetcher): Promise<number | null> {
-  const heads = (await both<string>(chain, "eth_blockNumber", [], fetcher)).flatMap((r) => (r.value ? [Number(BigInt(r.value))] : []));
+export async function commonBlock(chain: Chain, fetcher?: Fetcher, graceMs?: number): Promise<number | null> {
+  const heads = (await both<string>(chain, "eth_blockNumber", [], fetcher, graceMs)).flatMap((r) => (r.value ? [Number(BigInt(r.value))] : []));
   return heads.length ? Math.min(...heads) : null;
 }
 

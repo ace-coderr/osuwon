@@ -34,3 +34,13 @@ test("a disagreement is said, and a mistyped address or unread chain gets no bal
     assert.deepEqual([r.status, r.body.balance], [200, null], JSON.stringify(params));
   }
 });
+
+test("a provider that hangs is given two seconds after the other, and the answer says only one answered", async () => {
+  const p = providers(node(1_000_000_000_000_000_000n), node(1_000_000_000_000_000_000n));
+  const hanging = (url: string, init?: any) => (url.includes("publicnode") ? new Promise<Response>(() => {}) : p.fetcher(url, init));
+  const started = Date.now();
+  const { status, body } = await ask(worker, "/balance", { address: DEAD, chain: "ethereum" }, hanging);
+  assert.deepEqual([status, body.balance, body.agree], [200, 1, null]);
+  assert.match(body.answer, /Only Pocket Network answered/);
+  assert.ok(Date.now() - started < 6_000);
+});

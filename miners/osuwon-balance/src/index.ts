@@ -12,6 +12,8 @@ export interface Env extends CoreEnv {
 }
 
 const ENS_REGISTRY = "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e";
+/** How long the second provider has once the first has answered. */
+const GRACE_MS = 2_000;
 const LIMITS = [
   "The balance at the block given, read from two public providers. It can change with the next block.",
   "A token symbol is read only for the tokens on our short list, one contract per symbol and chain. Any other token is read by its contract address.",
@@ -21,7 +23,7 @@ const LIMITS = [
 ];
 
 async function firstOf(chain: Chain, to: string, data: string, fetcher?: Fetcher, block = "latest"): Promise<string | null> {
-  const [a, b] = await both<string>(chain, "eth_call", [{ to, data }, block], fetcher);
+  const [a, b] = await both<string>(chain, "eth_call", [{ to, data }, block], fetcher, GRACE_MS);
   return a!.value ?? b!.value;
 }
 
@@ -96,12 +98,12 @@ export const miner = createMiner<Env>({
 
     const token = await tokenFor(chain, tokenText, env.FETCHER);
     if (typeof token === "string") return nothing(token, now());
-    const block = await commonBlock(chain, env.FETCHER);
+    const block = await commonBlock(chain, env.FETCHER, GRACE_MS);
     if (block === null) throw upstreamError(`neither provider answered for ${chain.name} just now`);
     const at = "0x" + block.toString(16);
     const readings = token.address === null
-      ? await both<string>(chain, "eth_getBalance", [address, at], env.FETCHER)
-      : await both<string>(chain, "eth_call", [{ to: token.address, data: "0x70a08231" + word(address) }, at], env.FETCHER);
+      ? await both<string>(chain, "eth_getBalance", [address, at], env.FETCHER, GRACE_MS)
+      : await both<string>(chain, "eth_call", [{ to: token.address, data: "0x70a08231" + word(address) }, at], env.FETCHER, GRACE_MS);
     const usable = readings.map((r) => (r.value === "0x" ? { ...r, value: null, error: "no answer from the contract" } : r));
     const show = (v: string) => formatUnits(BigInt(v), token.decimals);
     const seen = compare<string>(usable, (a, b) => BigInt(a) === BigInt(b), show);

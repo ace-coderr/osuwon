@@ -9,6 +9,8 @@
   const receipt = weigher($("[data-receipt]"));
 
   const GAP = 52, MIN = 100, MAX = 190, HEAD = 56, BETWEEN = 8, PHONE = 640;
+  // From this width the details stand beside the map, where they cover nothing. Columns may be a little narrower to make room.
+  const BESIDE = 900, MIN_BESIDE = 88;
   const STEP_MS = 600, DRAW_MS = 450, FIRST = "Woolworths";
   const STATUS = { current: ["s-active", "Current"], unclear: ["s-pending", "Unclear"], historical: ["s-none", "Historical (ended)"] };
   const word = (s) => (STATUS[s] ? STATUS[s][1] : s);
@@ -21,8 +23,11 @@
   panel.tabIndex = -1;
   panel.setAttribute("aria-label", "Details of the selection");
   panel.hidden = true;
+  const beside = el("div", null, "mside"), hint = el("p", "The words behind what you select show here, and its path stays lit on the map.", "mhint");
+  beside.append(hint);
+  mapwrap.append(beside);
 
-  let tree = null, asking = 0, opener = null, listMode = false, width = 0;
+  let tree = null, asking = 0, opener = null, listMode = false, width = 0, seen = 0, small = false;
 
   // ---------- the answer as two trees
   function model(r) {
@@ -69,10 +74,13 @@
     const steps = chain(n);
     const supply = n.side === "s" ? steps : [...steps].reverse();
     const names = n.side === "s" ? [...steps.map((x) => x.name), tree.centre.name] : [tree.centre.name, ...[...steps].reverse().map((x) => x.name)];
+    // the path, in the order the supply goes
+    const path = el("ol", null, "path");
+    path.append(...names.map((name) => el("li", name)));
     return [
       el("h2", n.name),
       el("p", `${n.side === "s" ? "Supplier" : "Customer"}, ${n.order} step${n.order === 1 ? "" : "s"} from ${tree.centre.name}.`, "note"),
-      el("p", names.join(" → "), "path"),
+      path,
       ...supply.map((x) => linkBlock(x.link, x.entry)),
     ];
   }
@@ -85,6 +93,7 @@
     }
     box.classList.remove("drawing");
     box.classList.toggle("focusing", edges.size > 0);
+    for (const e of list.querySelectorAll("[data-row]")) e.classList.toggle("lit", nodes.has(e.dataset.row));
     for (const e of box.querySelectorAll("[data-edge]")) {
       e.classList.toggle("lit", edges.has(e.dataset.edge));
       if (edges.has(e.dataset.edge) && e.ownerSVGElement) e.parentNode.append(e);
@@ -95,25 +104,58 @@
   function close(back) {
     if (panel.hidden) return;
     panel.hidden = true;
+    hint.hidden = false;
     dock.prepend(panel);
     light(null);
     if (back && opener && opener.isConnected) opener.focus();
   }
 
+  /** Scrolls so the lit path is between the page's header and `bottom`; when it is too tall for that, the thing picked is. */
+  function show_path(from, bottom) {
+    const top = document.querySelector(".top").getBoundingClientRect().bottom + 8;
+    const lit = [...box.querySelectorAll(".mnode.lit")];
+    if (!lit.length) return;
+    const boxes = lit.map((e) => e.getBoundingClientRect());
+    let a = Math.min(...boxes.map((r) => r.top)), b = Math.max(...boxes.map((r) => r.bottom));
+    if (b - a > bottom - top) ({ top: a, bottom: b } = from.getBoundingClientRect());
+    if (a < top) scrollBy(0, a - top);
+    else if (b > bottom) scrollBy(0, b - bottom + 8);
+  }
+
+  /** On a narrow screen the sheet can be shrunk to the path alone. */
+  function size(to) {
+    small = to;
+    panel.classList.toggle("small", small);
+    const b = panel.querySelector(".size");
+    if (b) (b.textContent = small ? "Show details" : "Path only"), b.setAttribute("aria-expanded", String(!small));
+  }
+
   function open(blocks, from, n, onlyLink) {
     opener = from;
+    const docked = mapwrap.classList.contains("docked");
     panel.replaceChildren(button("Close", "shut", () => close(true)), ...blocks);
+    // the sheet's own button stands under the path it shrinks to
+    const path = panel.querySelector(".path");
+    if (path && !docked) path.after(button("", "size", () => {
+      size(!small);
+      if (box.contains(from)) show_path(from, dock.getBoundingClientRect().top - 8);
+    }));
     panel.hidden = false;
-    const item = listMode && from.closest("li");
-    if (item) item.append(panel); else dock.prepend(panel);
+    hint.hidden = true;
+    // In the text version under a drawn map the details open in their row; in place of a map they are a sheet.
+    const item = !listMode && from.closest("li");
+    if (item) item.append(panel); else if (docked) beside.append(panel); else dock.prepend(panel);
+    // on a short screen a sheet over the map starts as the path alone, so that the map's own path shows too
+    size(!docked && !listMode && innerHeight < 560 && !!path);
     light(n, onlyLink);
     panel.scrollTop = 0;
     panel.focus({ preventScroll: true });
     if (item) panel.scrollIntoView({ block: "nearest" });
-    else if (box.contains(from)) {
+    else if (box.contains(from)) show_path(from, docked ? innerHeight - dock.offsetHeight - 8 : dock.getBoundingClientRect().top - 8);
+    else if (listMode) {
       const hidden = from.getBoundingClientRect().bottom - dock.getBoundingClientRect().top + 12;
       if (hidden > 0) scrollBy(0, hidden);
-    } else panel.scrollIntoView({ block: "nearest" });
+    }
   }
 
   // ---------- the drawing
@@ -150,10 +192,12 @@
 
   const deepest = (side) => Math.max(0, ...tree.sides[side].map((n) => n.order));
   /** Columns left and right of the company: the same number each side where they fit, so it sits in the middle; else only those used. */
-  function columns(room) {
-    const fits = (a, b) => (room - (a + b) * GAP) / (a + b + 1) >= MIN;
+  function columns(room, min) {
+    const fits = (a, b) => (room - (a + b) * GAP) / (a + b + 1) >= min;
     const left = deepest("s"), right = deepest("r"), both = Math.max(left, right, 1);
-    return fits(both, both) ? [both, both] : fits(left, right) ? [left, right] : null;
+    // empty columns are kept only while the boxes stay wide enough for a name
+    const roomy = left === right || (room - 2 * both * GAP) / (2 * both + 1) >= 128;
+    return fits(both, both) && roomy ? [both, both] : fits(left, right) ? [left, right] : null;
   }
 
   function drawMap(animate) {
@@ -161,9 +205,19 @@
     box.textContent = "";
     box.style.height = "";
     mapwrap.hidden = false;
-    width = view.clientWidth;
-    const cols = innerWidth < PHONE ? null : columns(width);
+    const section = view.parentElement;
+    const lay = (docked) => {
+      section.classList.toggle("wide", docked);
+      mapwrap.classList.toggle("docked", docked);
+      return columns((width = box.clientWidth), docked ? MIN_BESIDE : MIN);
+    };
+    let cols = innerWidth >= BESIDE ? lay(true) : null;
+    if (!cols) cols = lay(false);
+    if (innerWidth < PHONE) cols = null;
+    width = box.clientWidth;
+    seen = view.clientWidth;
     listMode = !cols;
+    panel.classList.toggle("sheet", !mapwrap.classList.contains("docked"));
     mapwrap.hidden = listMode;
     textbox.hidden = listMode;
     (listMode ? $("[data-listmain]") : $("[data-listtext]")).append(list);
@@ -272,6 +326,7 @@
         const ul = el("ul", null, "steps");
         for (const n of at) {
           const li = el("li"), meta = el("p", null, "meta");
+          li.dataset.row = n.id;
           const name_ = button(n.name, "who", () => open(companyBlocks(n), name_, n));
           meta.append(chip(n.link.status), ` Document ${n.link.document_date ? `of ${n.link.document_date}` : "with no date"}. `, link(n.link.source_url, "Source"));
           li.append(name_, el("p", `${n.link.reads}: ${n.link.supplies}.`), meta);
@@ -369,6 +424,6 @@
   addEventListener("popstate", () => ask(asked(), false));
   addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
   let later;
-  addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (tree && view.clientWidth !== width) drawMap(false); }, 150); });
+  addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (tree && view.clientWidth !== seen) drawMap(false); }, 150); });
   ask(asked(), false);
 })();

@@ -26,6 +26,38 @@ export interface Lookup {
 
 export const host = (value: string) => value.trim().replace(/\.$/, "").toLowerCase();
 
+// A resolver hands back the records of a name in any order it likes. They are put in one fixed order here, before anything reads or cuts them.
+const compare = (a: string | number, b: string | number) => (a < b ? -1 : a > b ? 1 : 0);
+const byText = (a: string, b: string) => compare(host(a), host(b)) || compare(a, b);
+const spfFirst = (txt: string) => (/^v=spf1(\s|$)/i.test(txt) ? 0 : 1);
+const mxParts = (data: string): [number, string] => {
+  const [priority, name = ""] = data.trim().split(/\s+/);
+  return [Number(priority), host(name)];
+};
+
+/** MX by priority then name, TXT with SPF first and then by text, everything else by name. */
+export function ordered(type: RecordType, records: string[]): string[] {
+  return [...records].sort((a, b) => {
+    if (type === "TXT") return spfFirst(a) - spfFirst(b) || compare(a, b);
+    if (type === "MX") {
+      const [x, xName] = mxParts(a), [y, yName] = mxParts(b);
+      return compare(x, y) || compare(xName, yName) || compare(a, b);
+    }
+    return byText(a, b);
+  });
+}
+
+/** A CNAME chain is read from the name asked, link by link, so its last link is the name the addresses belong to. */
+function chained(from: string, cnames: Lookup["cnames"]): Lookup["cnames"] {
+  const left = [...cnames].sort((a, b) => compare(a.name, b.name) || compare(a.target, b.target));
+  const out: Lookup["cnames"] = [];
+  for (let at = host(from), i = left.findIndex((c) => c.name === at); i >= 0; i = left.findIndex((c) => c.name === at)) {
+    out.push(...left.splice(i, 1));
+    at = out[out.length - 1]!.target;
+  }
+  return [...left, ...out];
+}
+
 /** A TXT record arrives as one or more quoted strings; a long one is the pieces joined with nothing between. */
 export function txtValue(data: string): string {
   const parts = data.match(/"(?:[^"\\]|\\.)*"/g);
@@ -42,9 +74,11 @@ export async function lookup(name: string, type: RecordType, fetcher?: Fetcher, 
     const text = await res.text();
     out.read_at = new Date().toISOString();
     if (res.status !== 200 || text.length > 60_000) return out;
-    const body = JSON.parse(text) as { Status?: number; Answer?: { name?: string; type?: number; TTL?: number; data?: unknown }[] };
+    const body = JSON.parse(text) as { Status?: number; TC?: boolean; Answer?: { name?: string; type?: number; TTL?: number; data?: unknown }[] };
     if (typeof body?.Status !== "number") return out;
     if (body.Status !== 0 && body.Status !== 3) return out;
+    // An answer marked as cut short is not all the records, so nothing may be concluded from it.
+    if (body.TC === true) return out;
     out.state = body.Status === 3 ? "no such name" : "ok";
     for (const a of Array.isArray(body.Answer) ? body.Answer : []) {
       if (typeof a?.data !== "string") continue;
@@ -55,6 +89,8 @@ export async function lookup(name: string, type: RecordType, fetcher?: Fetcher, 
         if (ttl !== null) out.ttl = out.ttl === null ? ttl : Math.min(out.ttl, ttl);
       }
     }
+    out.records = ordered(type, out.records);
+    out.cnames = chained(name, out.cnames);
     return out;
   } catch {
     out.read_at ||= new Date().toISOString();

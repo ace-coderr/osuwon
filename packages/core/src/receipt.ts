@@ -16,6 +16,19 @@ export async function sha256Hex(text: string): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Said in the limits of an answer hashed this way, so whoever checks the hash knows the rule. */
+export const STEADY_HASH_NOTE = "sha256 covers the answer without its read times and TTLs, so the same records give the same sha256.";
+
+const CLOCK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+
+/** An answer without what changes from one reading to the next: times to the millisecond, `ttl`, and a TTL quoted in words. */
+export function withoutClock(value: unknown): unknown {
+  if (typeof value === "string") return value.replace(/\(TTL: [^)]*\)/g, "(TTL)");
+  if (Array.isArray(value)) return value.map(withoutClock);
+  if (value === null || typeof value !== "object") return value;
+  return Object.fromEntries(Object.entries(value).filter(([k, v]) => k !== "ttl" && !(typeof v === "string" && CLOCK.test(v))).map(([k, v]) => [k, withoutClock(v)]));
+}
+
 export interface Source {
   name: string;
   url?: string;
@@ -47,19 +60,23 @@ export async function describeInputs(inputs: Record<string, string>): Promise<Re
   return out;
 }
 
-export async function buildEnvelope<R>(body: Omit<Envelope<R>, "sha256" | "generated_at">, now = new Date()): Promise<Envelope<R>> {
-  const full = { ...body, generated_at: now.toISOString() };
-  return { ...full, sha256: await sha256Hex(canonicalJson(full)) };
+const hashOf = (full: unknown, steady: boolean) => sha256Hex(canonicalJson(steady ? withoutClock(full) : full));
+
+export async function buildEnvelope<R>(body: Omit<Envelope<R>, "sha256" | "generated_at">, now = new Date(), steady = false): Promise<Envelope<R>> {
+  const full = { ...body, ...(steady && { limits: [...body.limits, STEADY_HASH_NOTE] }), generated_at: now.toISOString() };
+  return { ...full, sha256: await hashOf(full, steady) };
 }
 
 /** The same record with the result's fields at the top level and first. A field of ours never overwrites one of the result's. */
-export async function sealFlat(result: Record<string, unknown>, about: Record<string, unknown>, now = new Date()): Promise<Record<string, unknown>> {
-  const full = { ...result, ...Object.fromEntries(Object.entries(about).filter(([k]) => !(k in result))), generated_at: now.toISOString() };
-  return { ...full, sha256: await sha256Hex(canonicalJson(full)) };
+export async function sealFlat(result: Record<string, unknown>, about: Record<string, unknown>, now = new Date(), steady = false): Promise<Record<string, unknown>> {
+  const said = steady && Array.isArray(about.limits) ? { ...about, limits: [...about.limits, STEADY_HASH_NOTE] } : about;
+  const full = { ...result, ...Object.fromEntries(Object.entries(said).filter(([k]) => !(k in result))), generated_at: now.toISOString() };
+  return { ...full, sha256: await hashOf(full, steady) };
 }
 
 /** True when the envelope's sha256 matches its contents. */
 export async function verifyEnvelope(envelope: Envelope<unknown>): Promise<boolean> {
   const { sha256, ...rest } = envelope;
-  return (await sha256Hex(canonicalJson(rest))) === sha256;
+  const steady = Array.isArray((rest as { limits?: unknown }).limits) && (rest as { limits: unknown[] }).limits.includes(STEADY_HASH_NOTE);
+  return (await hashOf(rest, steady)) === sha256;
 }

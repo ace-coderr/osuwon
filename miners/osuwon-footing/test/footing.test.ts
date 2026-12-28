@@ -776,3 +776,99 @@ test("a namesake is pointed out and not merged", () => {
   assert.match(r.reason, /not assumed to be the same: Asahi Beverages\./);
   assert.deepEqual(impact("Suntory").similar_names, ["Suntory Oceania"]);
 });
+
+// ---------- the same records in another order
+
+/** A fixed shuffle, so a failure can be run again. */
+const shuffled = <T,>(list: T[], seed: number): T[] => {
+  const out = [...list];
+  let s = seed;
+  for (let i = out.length - 1; i > 0; i--) {
+    s = (s * 48_271) % 2_147_483_647;
+    const j = s % (i + 1);
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+};
+
+/** Each call from its own address, so the limit of 30 a minute is not reached. */
+let ownAddresses = 0;
+const fresh = (path: string, zone: Zone) => call(path, zone, { headers: { "cf-connecting-ip": `10.9.0.${++ownAddresses}` } });
+
+const SPF_LAST = "v=spf1 include:spf.protection.outlook.com include:sendgrid.net -all";
+const NINETY_ONE = [...Array.from({ length: 80 }, (_, i) => `some-token-${String(i).padStart(2, "0")}=x`), ...Array.from({ length: 10 }, (_, i) => `google-site-verification=g${i}`), SPF_LAST];
+const many = (seed: number): Zone => ({
+  "NS many.org": shuffled(Array.from({ length: 14 }, (_, i) => `ns${i}.example-dns.net.`), seed),
+  "MX many.org": shuffled(Array.from({ length: 15 }, (_, i) => `${10 * (i % 3)} mx${String(i).padStart(2, "0")}.mail.example.net.`), seed),
+  "TXT many.org": shuffled(NINETY_ONE, seed),
+  "A many.org": shuffled(Array.from({ length: 20 }, (_, i) => `198.51.100.${i + 1}`), seed),
+  "A www.many.org": ["cname:edge.example.net>e1.example-edge.net", "cname:www.many.org>edge.example.net"],
+});
+
+/** The order as it comes, with the SPF record last, and twelve shuffles. */
+const ZONES = [{ ...many(1), "TXT many.org": NINETY_ONE }, ...Array.from({ length: 12 }, (_, i) => many(i + 2))];
+
+test("91 TXT records in any order, SPF last: all are read and the answer is the same", async () => {
+  const seen = new Set<string>();
+  for (const zone of ZONES) {
+    const { body } = await fresh("/footing?domains=many.org", zone);
+    const o = body.result.organisations[0];
+    assert.ok(!o.notes.includes("No SPF record."), "the SPF record is found wherever it is");
+    assert.equal(o.spf_records[0].record, SPF_LAST);
+    assert.equal(o.unrecognised_txt.length, 80);
+    const google = o.records.find((r: any) => r.record_type === "TXT");
+    assert.equal(1 + google.also.length, 10);
+    assert.equal(o.records.filter((r: any) => r.record_type === "NS").length, 14);
+    assert.equal(o.records.filter((r: any) => r.record_type === "MX").length, 15);
+    const a = o.records.find((r: any) => r.record_type === "A" && r.hostname === "many.org");
+    assert.equal(1 + a.also.length, 20, "every address is read");
+    assert.equal(await verifyEnvelope(body), true);
+    seen.add(body.sha256);
+  }
+  assert.equal(seen.size, 1, "one sha256 whatever the order, though the read times differ");
+});
+
+test("one TXT lookup of 91 records says how many it shows, with SPF among them", async () => {
+  const seen = new Set<string>();
+  for (const zone of ZONES) {
+    const { body } = await fresh("/footing?name=many.org&record_type=TXT", zone);
+    assert.equal(body.result.records.length, 20);
+    assert.equal(body.result.records[0], SPF_LAST);
+    assert.match(body.result.reason, /^Yes\. many\.org has 91 TXT record\(s\): v=spf1 /);
+    assert.match(body.result.reason, /Showing 20 of 91 TXT records, SPF first\.$/);
+    assert.ok(body.limits.includes("Showing 20 of 91 TXT records, SPF first."));
+    assert.equal(await verifyEnvelope(body), true);
+    seen.add(body.sha256);
+  }
+  assert.equal(seen.size, 1);
+  const mx = (await fresh("/footing?name=many.org&record_type=MX", ZONES[3]!)).body.result.records;
+  assert.deepEqual(mx.slice(0, 3), ["0 mx00.mail.example.net.", "0 mx03.mail.example.net.", "0 mx06.mail.example.net."]);
+});
+
+test('"No SPF record." is said only when every record was read', async () => {
+  const without = { ...many(1), "TXT many.org": NINETY_ONE.slice(0, -1) };
+  assert.ok((await fresh("/footing?domains=many.org", without)).body.result.organisations[0].notes.includes("No SPF record."));
+  const cut = async (url: string) => {
+    const res = await resolver(without)(url);
+    const reply = (await res.json()) as object;
+    return new Response(JSON.stringify({ ...reply, TC: url.includes("type=TXT") }), { status: 200 });
+  };
+  const res = await worker.fetch(new Request("https://osuwon-footing.test/footing?domains=many.org", { headers: { "cf-connecting-ip": "10.9.1.1" } }), { FETCHER: cut });
+  const o = ((await res.json()) as any).result.organisations[0];
+  assert.equal(o.lookups.TXT, "lookup failed");
+  assert.ok(!o.notes.includes("No SPF record."));
+});
+
+test("a simulated outage hides no record without saying so", async () => {
+  const chain = ["www.cut.org", "a.cdn.cloudflare.net", "b.cdn.cloudflare.net", "c.cdn.cloudflare.net", "d.cdn.cloudflare.net", "e.cdn.cloudflare.net"];
+  const zone: Zone = {
+    "NS cut.org": Array.from({ length: 5 }, (_, i) => `n${i}.ns.cloudflare.com.`),
+    "A www.cut.org": chain.slice(1).map((target, i) => `cname:${chain[i]}>${target}`),
+  };
+  const services = (await fresh("/footing?domains=cut.org&provider=cloudflare&duration=24h", zone)).body.result.outage.organisations[0].services;
+  const names = services.find((s: any) => s.service === "name lookup");
+  assert.equal(1 + names.records[0].also.length, 5, "the name servers folded under the first are listed");
+  const web = services.find((s: any) => s.service === "website" && s.hostname === "www.cut.org");
+  assert.equal(web.records.length, 3);
+  assert.equal(web.records_shown, "Showing 3 of 5.");
+});

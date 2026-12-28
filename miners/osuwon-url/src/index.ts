@@ -113,6 +113,7 @@ export const miner = createMiner<Env>({
       ? `No check flagged ${target.host}: ${checks.filter((c) => c.ran).length} checks ran and none found a listing or a deceptive link.${notes.length ? " " + notes.join(" ") : ""}`
       : `Unsafe: ${flags.join("; ")}.`;
     return {
+      steadyHash: true,
       inputs: { url: target.href },
       sources,
       method: "Checks the link and its host without loading the page: rules on the link (EICAR test files, an address hidden before an @), Cloudflare's malware-blocking resolver for the name, and the IPsum blocklist aggregate for the address. No language model.",

@@ -44,7 +44,8 @@ export async function resolveA(host: string, resolver: Resolver, fetcher?: Fetch
   const answers: any[] = Array.isArray(body.Answer) ? body.Answer : [];
   return {
     status: body.Status,
-    addresses: answers.filter((a) => a?.type === 1 && typeof a.data === "string").map((a) => a.data).slice(0, 16),
+    // every address is kept, in one order: a resolver may give them in any order, and each one is checked
+    addresses: answers.filter((a) => a?.type === 1 && typeof a.data === "string").map((a) => a.data as string).sort(),
     hasCname: answers.some((a) => a?.type === 5),
     comment: Array.isArray(body.Comment) ? body.Comment.join(" ").slice(0, 120) : "",
   };

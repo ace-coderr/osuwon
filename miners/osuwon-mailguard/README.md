@@ -25,7 +25,7 @@ The answer it gave on 26 December 2026, trimmed:
 }
 ```
 
-The full answer also carries `sources`, `method`, `limits`, `generated_at` and a `sha256` of the answer.
+The full answer also carries `sources`, `method`, `limits`, `generated_at` and a `sha256` of the answer. The hash leaves out read times and TTLs, so the same records give the same `sha256` ([why](../../evidence/record-order-fix.md)).
 
 ## When it refuses
 

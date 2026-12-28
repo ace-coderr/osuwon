@@ -168,3 +168,17 @@ test("a host with characters DNS does not carry is refused before any lookup", a
     assert.deepEqual(seen, [], `no lookup may be made for ${text}`);
   }
 });
+
+test("every address behind a name is checked, in whatever order they come", async () => {
+  const addresses = [...Array.from({ length: 24 }, (_, i) => `192.0.2.${i + 1}`), "45.9.148.1"];
+  const seen = new Set<string>();
+  for (const plain of [addresses, [...addresses].reverse(), [...addresses.slice(9), ...addresses.slice(0, 9)]]) {
+    DNS["many.example.test"] = { plain };
+    const { body } = await ask("http://many.example.test/");
+    assert.equal(body.result.safe, false);
+    assert.match(body.result.reason, /resolves to 45\.9\.148\.1/);
+    assert.equal(await verifyEnvelope(body), true);
+    seen.add(body.sha256);
+  }
+  assert.equal(seen.size, 1);
+});

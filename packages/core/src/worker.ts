@@ -16,6 +16,8 @@ export interface Answer {
   method: string;
   result: Record<string, unknown>;
   limits: string[];
+  /** Takes the sha256 over the answer without its read times and TTLs, and says so in the limits. */
+  steadyHash?: boolean;
 }
 
 export interface MinerConfig<Env> {
@@ -161,7 +163,7 @@ export function createMiner<Env extends CoreEnv>(config: MinerConfig<Env>) {
             method: answer.method,
             limits: answer.limits,
           };
-          return json(config.flat ? await sealFlat(answer.result, about) : await buildEnvelope({ ...about, result: answer.result }));
+          return json(config.flat ? await sealFlat(answer.result, about, new Date(), answer.steadyHash) : await buildEnvelope({ ...about, result: answer.result }, new Date(), answer.steadyHash));
         } catch (error) {
           if (error instanceof MinerError) return errorResponse(error);
           console.error("unhandled", (error as Error)?.name, (error as Error)?.message);

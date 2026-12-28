@@ -208,11 +208,11 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
   const records: Finding[] = [];
   const notes: string[] = [];
 
-  for (const data of ns.records.slice(0, 12)) {
+  for (const data of ns.records) {
     const target = host(data);
     records.push(finding("dns hosting", "NS", domain, data, target, "ns", target, "in use now", ns, domain));
   }
-  for (const data of mx.records.slice(0, 12)) {
+  for (const data of mx.records) {
     const target = host(data.trim().split(/\s+/)[1] ?? "");
     if (!target) notes.push("The MX record is null: the domain says it accepts no email.");
     else records.push(finding("incoming mail", "MX", domain, data, target, "mx", target, "in use now", mx, domain));
@@ -222,20 +222,21 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
   const webRead = webNames.map((hostname, i) => {
     const answers = web.slice(i * types.length, (i + 1) * types.length);
     for (const l of answers) {
-      for (const c of l.cnames.slice(0, 8)) {
+      for (const c of l.cnames) {
         if (seen.has(`${hostname} ${c.name} ${c.target}`)) continue;
         seen.add(`${hostname} ${c.name} ${c.target}`);
         records.push({ ...finding("web delivery", "CNAME", c.name, c.target, c.target, "cname", c.target, "in use now", { ttl: c.ttl, read_at: l.read_at }, domain), hostname });
       }
       const owner = l.cnames.at(-1)?.target ?? hostname;
-      for (const address of l.records.slice(0, 8)) records.push(addressed(l.type as "A" | "AAAA", owner, hostname, address, l, ranges));
+      for (const address of l.records) records.push(addressed(l.type as "A" | "AAAA", owner, hostname, address, l, ranges));
     }
     const failed = answers.some((l) => l.state === "failed");
     if (failed) notes.push(`An address lookup of ${hostname} failed.`);
     return { hostname, failed };
   });
 
-  const texts = txt.records.slice(0, 60);
+  // Every record is read: "No SPF record." is said only when all of them were.
+  const texts = txt.records;
   const spfs = texts.filter(isSpf);
   if (spfs.length > 1) notes.push(`The domain has ${spfs.length} SPF records, which mail servers treat as an error; all were read.`);
   if (txt.state === "ok" && spfs.length === 0) notes.push("No SPF record.");
@@ -285,7 +286,9 @@ async function readDomain(domain: string, ask: (name: string, type: RecordType) 
     const answers = await Promise.all(allowed.map(async (n) => ({ ...n, l: await ask(n.name, "TXT") })));
     level = answers.flatMap(({ name, via, l }) => {
       if (l.state === "failed") notes.push(`The SPF include ${name} could not be read.`);
-      return l.records.filter(isSpf).slice(0, 1).map((record) => ({ name, record, ttl: l.ttl, read_at: l.read_at, via }));
+      const all = l.records.filter(isSpf);
+      if (all.length > 1) notes.push(`${name} has ${all.length} SPF records, which mail servers treat as an error; all were read.`);
+      return all.map((record) => ({ name, record, ttl: l.ttl, read_at: l.read_at, via }));
     });
   }
   if (skipped) notes.push(`${skipped} SPF include(s) were not followed (the limit on lookups, depth or time was reached).`);

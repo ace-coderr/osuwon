@@ -80,6 +80,7 @@ async function recordAnswer(params: Record<string, string>, env: Env) {
   if (found.state === "failed") throw unavailable("the DNS resolver did not answer this lookup; try again shortly");
   const records = found.records.slice(0, 20).map((r) => r.slice(0, LONG[type] ?? 600));
   const listed = records.slice(0, 3).join(", ");
+  const cut = found.records.length > records.length ? `Showing ${records.length} of ${found.records.length} ${type} records${type === "TXT" ? ", SPF first" : ""}.` : null;
   const has = records.length > 0;
   return {
     inputs: { name, record_type: type },
@@ -95,10 +96,11 @@ async function recordAnswer(params: Record<string, string>, env: Env) {
       resolver: RESOLVER,
       read_at: found.read_at,
       reason: has
-        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${sentence(listed.length > 300 ? `${listed.slice(0, 299)}…` : listed)}`
+        ? `Yes. ${name} has ${found.records.length} ${type} record(s): ${sentence(listed.length > 300 ? `${listed.slice(0, 299)}…` : listed)}${cut ? ` ${cut}` : ""}`
         : found.state === "no such name" ? `No. ${name} does not exist in DNS, so it has no ${type} record.` : `No. ${name} exists but has no ${type} record.`,
     },
-    limits: [CACHE_NOTE, "Records are shown as published; they are not checked for correctness.", EXPOSURE],
+    limits: [CACHE_NOTE, "Records are shown as published; they are not checked for correctness.", ...(cut ? [cut] : []), EXPOSURE],
+    steadyHash: true,
   };
 }
 
@@ -115,6 +117,7 @@ async function footingAnswer(params: Record<string, string>, env: Env) {
   if (orgs.every((o) => o.state === "could not be read")) throw unavailable("the DNS resolver did not answer; try again shortly");
   const inputs = { domains: domains.join(", "), ...(query !== null && { provider: query }), ...(duration !== null && { duration }) };
   const common = {
+    steadyHash: true,
     inputs,
     sources: [DNS_SOURCE, LIST_SOURCE, ...(ranges?.header.sources.map((r) => ({ ...r, licence: "published by the provider for identifying its addresses; only a compact copy is kept" })) ?? [])],
     method: `Reads each domain's NS, MX and TXT records, and the CNAME chain and ${domains.length <= AAAA_DOMAINS ? "A and AAAA addresses" : "A addresses"} of the domain and of its www name, from public DNS (no other name is guessed). Follows SPF includes that name no known provider, matches host names against a versioned list, and matches addresses against the ranges AWS and Cloudflare publish. Nothing is scanned or probed, and no language model is used.`,

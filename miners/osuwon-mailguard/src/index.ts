@@ -68,8 +68,10 @@ export const miner = createMiner<Env>({
     const rest = !exists
       ? ""
       : ` Mail set-up of ${domain}: ${spf.present ? `SPF ${spf.all === "redirect" ? "redirects to another record" : spf.all ? `ends ${spf.all}` : "says nothing about other senders"}` : "no SPF"}; ${dmarc.present ? `DMARC p=${dmarc.policy ?? "invalid"}${dmarc.inherited_from ? ` (from ${dmarc.inherited_from})` : ""}` : "no DMARC"}; ${mail.null_mx ? "a null MX: it accepts no mail" : mail.present ? `${mail.hosts.length} MX host${mail.hosts.length === 1 ? "" : "s"}` : "no MX record"}. Protection against forged mail: ${level}.`;
-    const spoke = `${first}${rest}`;
+    const cut = records.length > 30 ? `Showing 30 of ${records.length} ${type} records${type === "TXT" ? ", SPF first" : ""}.` : null;
+    const spoke = `${first}${rest}${cut ? ` ${cut}` : ""}`;
     return {
+      steadyHash: true,
       inputs: { domain, record_type: type, ...(selector && { selector }) },
       sources: [{ name: `Public DNS, asked of Cloudflare's resolver (${RESOLVER})`, url: `https://${RESOLVER}/dns-query?name=${queryName}&type=${queryType}`, date: asked.read_at, licence: "public DNS records" }],
       method: "Reads the domain's DNS records over HTTPS and applies the SPF, DMARC and null MX rules of RFC 7208, 7489 and 7505. Nothing is sent to the domain. No language model.",
@@ -94,6 +96,7 @@ export const miner = createMiner<Env>({
         "A policy says what a receiver is asked to do, not what every receiver does. No message was examined.",
         "DKIM is checked only for a selector you send.",
         "A parent domain is found from a short list of shared suffixes, not the whole public suffix list.",
+        ...(cut ? [cut] : []),
       ],
     };
   },

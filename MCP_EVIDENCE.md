@@ -712,6 +712,8 @@ Cited with Kelly's permission: Kelly agreed to be named, publicly in the Telegra
 
 Our log has `GET /footing`, status 200, from the node's address at 09:27:37.261 UTC.
 
+Added 28 December: this answer was given before a [fix](evidence/record-order-fix.md). It found the SPF record of `woolworths.com.au` but read 60 of its 91 TXT records, so providers may be missing from it.
+
 ### Anthony (Countersign)
 
 Their project: <https://countersign.ink/cascade.html>. Its page names `osuwon-footing` among the miners it draws on (read

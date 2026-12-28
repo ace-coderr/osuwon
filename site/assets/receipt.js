@@ -4,6 +4,12 @@ window.Receipt = (() => {
   const canonical = (v) => v === null || typeof v !== "object" ? JSON.stringify(v)
     : Array.isArray(v) ? `[${v.map((x) => canonical(x ?? null)).join(",")}]`
     : `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`;
+  /** An answer whose limits say so is hashed without its read times and TTLs. The same rule as the miners'. */
+  const steady = (v) => typeof v === "string" ? v.replace(/\(TTL: [^)]*\)/g, "(TTL)")
+    : Array.isArray(v) ? v.map(steady)
+    : v === null || typeof v !== "object" ? v
+    : Object.fromEntries(Object.entries(v).filter(([k, x]) => k !== "ttl" && !(typeof x === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x))).map(([k, x]) => [k, steady(x)]));
+  const hashed = (rest) => canonical(Array.isArray(rest.limits) && rest.limits.includes("sha256 covers the answer without its read times and TTLs, so the same records give the same sha256.") ? steady(rest) : rest);
   const sha256 = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -33,7 +39,7 @@ window.Receipt = (() => {
       const mine = ++turn;
       const { sha256: claimed, ...rest } = receipt;
       if (tampered) rest.method = rest.method.replace(/\S+/, "Altered");
-      const worked = await sha256(canonical(rest));
+      const worked = await sha256(hashed(rest));
       if (mine !== turn) return;
       const same = worked === claimed, v = $("[data-verdict]");
       $("[data-claimed]").textContent = claimed;

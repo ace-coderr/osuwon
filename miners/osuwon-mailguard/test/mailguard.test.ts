@@ -82,3 +82,23 @@ test("a missing record and a missing domain are said in the first sentence", asy
 test("a record type that is neither a DNS type nor a mail record is refused", async () => {
   assert.equal((await ask("?domain=example.test&record_type=DKIM", zone)).status, 400);
 });
+
+test("91 TXT records and several MX hosts give one answer in any order", async () => {
+  const spf = "v=spf1 include:spf.example.net -all";
+  const txt = [...Array.from({ length: 90 }, (_, i) => `token-${String(i).padStart(2, "0")}=x`), spf];
+  const hosts = ["10 b.mx.example.test.", "5 c.mx.example.test.", "10 a.mx.example.test."];
+  const turned = <T,>(list: T[], n: number) => [...list.slice(n % list.length), ...list.slice(0, n % list.length)].reverse();
+  const seen = new Set<string>();
+  for (let n = 0; n < 7; n++) {
+    const many = { "many.test/MX": turned(hosts, n), "many.test/TXT": n ? turned(txt, n * 13) : txt, "_dmarc.many.test/TXT": ["v=DMARC1; p=reject"] };
+    const { body } = await ask("?domain=many.test&record_type=TXT", many);
+    assert.equal(body.result.spf.record, spf);
+    assert.equal(body.result.records.length, 30);
+    assert.equal(body.result.records[0], spf);
+    assert.match(body.result.reason, /Showing 30 of 91 TXT records, SPF first\./);
+    assert.deepEqual(body.result.mx.hosts.map((h: any) => h.host), ["c.mx.example.test", "a.mx.example.test", "b.mx.example.test"]);
+    assert.equal(await verifyEnvelope(body), true);
+    seen.add(body.sha256);
+  }
+  assert.equal(seen.size, 1);
+});

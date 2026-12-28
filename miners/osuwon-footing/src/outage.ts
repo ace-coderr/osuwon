@@ -27,7 +27,9 @@ export interface Effect {
   simulated: true;
   effect: string;
   basis: Basis[];
-  records: { record_type: string; hostname: string; name: string; record: string; ttl: number | null; read_at: string }[];
+  records: { record_type: string; hostname: string; name: string; record: string; also?: string[]; ttl: number | null; read_at: string }[];
+  /** Said when "records" holds only the first few. */
+  records_shown?: string;
 }
 
 const seen = (records: Finding[]) => {
@@ -45,7 +47,7 @@ function headOf(record: Finding, chain: Finding[]): Finding {
   return head;
 }
 const evidence = (records: Finding[]) =>
-  records.slice(0, 3).map((r) => ({ record_type: r.record_type, hostname: r.hostname, name: r.name, record: r.record, ttl: r.ttl, read_at: r.read_at }));
+  records.slice(0, 3).map((r) => ({ record_type: r.record_type, hostname: r.hostname, name: r.name, record: r.record, ...(r.also && { also: r.also }), ttl: r.ttl, read_at: r.read_at }));
 
 function nameLookup(domain: string, records: Finding[], duration: Duration): Pick<Effect, "effect" | "basis"> {
   if (duration === "24h") {
@@ -85,7 +87,7 @@ function services(org: Organisation, asked: Asked, duration: Duration): Effect[]
   const dnsAll = ns.length > 0 && nsHit.length === ns.length;
   const out: Effect[] = [];
   const add = (service: Service, relies: Relies, exposure: Effect["exposure"], text: string, basis: Basis[], records: Finding[], hostname = org.domain) =>
-    out.push({ service, hostname, relies, exposure, simulated: true, effect: `Simulated: ${text}`, basis, records: evidence(records) });
+    out.push({ service, hostname, relies, exposure, simulated: true, effect: `Simulated: ${text}`, basis, records: evidence(records), ...(records.length > 3 && { records_shown: `Showing 3 of ${records.length}.` }) });
 
   // Name lookup: the NS records.
   if (org.lookups.NS === "lookup failed") add("name lookup", "could not be read", "unknown", "the NS lookup failed, so nothing is said about it.", [], []);
@@ -111,7 +113,11 @@ function services(org: Organisation, asked: Asked, duration: Duration): Effect[]
     const addressHit = addresses.filter(hit);
     const unlisted = addresses.filter((r) => !r.provider);
     const edge = addresses.filter((r) => r.region === "edge");
-    const shown = (list: Finding[]) => list.slice(0, 3).map((r) => r.record).join(", ");
+    // Records of one kind are held as one finding, so the others under it are counted too.
+    const shown = (list: Finding[]) => {
+      const all = list.flatMap((r) => [r.record, ...(r.also ?? [])]);
+      return `${all.slice(0, 3).join(", ")}${all.length > 3 ? `; showing 3 of ${all.length}` : ""}`;
+    };
     if (cnameHit.length) {
       const head = headOf(cnameHit[0], chain);
       web("wholly", "full",

@@ -615,8 +615,8 @@ sent to the live miner directly (no paid call), now reads both duties `met`, ver
 
 The calls we paid for are our own use. The ones in this section are not. Five other participants each gave us one paid
 call of theirs to osuwon-footing (7039) through Telegraph, and permission to cite it. **The node's blocks show that
-some of them paid for many more**, and that most of Footing's paid calls come from one of them: up to epoch 290, 391 paid
-calls from 7 outside wallets, of which AdversarialEval 374, Faultline 9, Truvian 3, Knock-on 1, Countersign 1 and two
+some of them paid for many more**, and that most of Footing's paid calls come from one of them: up to epoch 292, 455 paid
+calls from 7 outside wallets, of which AdversarialEval 435, Faultline 12, Truvian 3, Knock-on 1, Countersign 1 and two
 wallets we cannot name 2 and 1. The count, per miner and payer, is in [evidence/paid-usage.md](evidence/paid-usage.md).
 
 **All five are fellow builders.** We restored Telegraph Cascade on 27 December as a community continuation and pay for its
@@ -885,3 +885,14 @@ through Telegraph and not how it does on questions we did not choose.
 | Q5 | osuwon-sla (7292) | SLA_COMPLIANCE_GENERAL | `GET /sla`, `service` `GitHub`, `period` `November 2026` | 99.3932% by GitHub's own status record, 11 counted incidents, 262 minutes; below the published 99.9%; 19:00:56 UTC | $0.01 | [`0x604fd860f1dacd307cdcc1ea33e6201db450525dfafde230e1faee8a5985fc8f`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x604fd860f1dacd307cdcc1ea33e6201db450525dfafde230e1faee8a5985fc8f) | `0xb1c8f878db4ce99f335fa110e9af7571a52039a8a827d8503daa9768c2bdcdb3` | 291 |
 | Q6 | osuwon-sensor (7290) | SENSOR_TELEMETRY_VERIFY_GENERAL | `GET /sensor`, `sensor` `44013`, `metric` `water temperature` | 9.4 degC observed 18:20 UTC at NDBC buoy 44013, 41 minutes old; 19:00:57 UTC | $0.01 | [`0x83374d3054e20cda4893e97e144f79dd51d7d700278e0f10c16d36bcdac4b071`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x83374d3054e20cda4893e97e144f79dd51d7d700278e0f10c16d36bcdac4b071) | `0x4767bef78704ea44dab2b21e76ef36c4f3cd110870d899ad1b78675e234884c4` | 291 |
 | Q7 | osuwon-tx (7291) | ONCHAIN_TX_LOOKUP_GENERAL | `GET /tx`, `tx_hash` `0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060`, `chain` `ethereum` | Confirmed in block 46147, 31337 wei; **the two providers differed**: one said not found, the other confirmed, and the answer says so; 19:01:01 UTC | $0.01 | [`0x3b76bd8ef6411e37d2bd99bd0b262ee598c4107744f36a9a3cf135b3c8e1d37b`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x3b76bd8ef6411e37d2bd99bd0b262ee598c4107744f36a9a3cf135b3c8e1d37b) | `0xa5aec5dbe185e08cc02001e330866abd1a873e26de7b51e95acb5dde8c5758c2` | 291 |
+
+## 23. Grid Price once the node had accepted it (2026-12-28, epoch 293)
+
+One call, $0.01 in test USDC from our own wallet, so own-team use. Tool `telegraph_ask_miner` calling the miner's own endpoint; client Claude Code 2.1.358 with the
+Telegraph MCP server 2.4.3 as its connector. The node had approved the miner five hours earlier, with 2 of 3 graded questions passed, after rejecting it on 26
+December ([record](evidence/gridprice-rejection.md)). The input is our own, tried free against the public address first, and the price and its parts were then read
+from CAISO's OASIS directly: the same figures. Escrow held $0.47 before it.
+
+| # | Miner (registration) | Intent | Input | Output (answer) | Cost | receipt_hash | signal_hash | Epoch |
+|---|---|---|---|---|---|---|---|---|
+| G1 | osuwon-gridprice (7300) | GRID_POWER_PRICE_GENERAL | `GET /gridprice`, `node_or_zone` `SP15`, `interval_start` `2026-12-27T18:00:00Z` | -$6.64 per MWh day-ahead at TH_SP15_GEN-APND for the hour from 18:00 UTC on 27 December: energy $20.93, congestion -$26.89, losses -$0.69; 06:50:03 UTC | $0.01 | [`0x502e2ab9674f1df4cc45b02877b91d65f135e6b6a4258ee2481e28e43387a64c`](https://devnode.telegraphprotocol.com/engine/v1/signal/0x502e2ab9674f1df4cc45b02877b91d65f135e6b6a4258ee2481e28e43387a64c) | `0xc112290599530922739a2f4524c27c61b21de4e7b788bbca8d1304f9ae406c59` | 293 |

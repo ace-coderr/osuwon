@@ -2,7 +2,7 @@
 
 30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the records behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
 
-**30 are registered and 29 of them are live** (read from the node on 27 December 2026, 18:50 UTC).
+**30 are registered and all 30 are live** (read from the node on 28 December 2026, 06:58 UTC).
 
 - **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
 - **Try a miner in the browser:** https://ace-coderr.github.io/osuwon/try/
@@ -59,7 +59,7 @@ States as the node gave them on 27 December 2026. The status page reads them aga
 | [sla](miners/osuwon-sla/SPEC.md) | SLA_COMPLIANCE_GENERAL | 7292 | live, no graded question |
 | [sensor](miners/osuwon-sensor/SPEC.md) | SENSOR_TELEMETRY_VERIFY_GENERAL | 7290 | live, no graded question |
 | [tx](miners/osuwon-tx/SPEC.md) | ONCHAIN_TX_LOOKUP_GENERAL | 7291 | live, no graded question |
-| [gridprice](miners/osuwon-gridprice/SPEC.md) | GRID_POWER_PRICE_GENERAL | 7300 | waiting for the node |
+| [gridprice](miners/osuwon-gridprice/SPEC.md) | GRID_POWER_PRICE_GENERAL | 7300 | live, passed 2 of 3 |
 | [travel](miners/osuwon-travel/SPEC.md) | TRAVEL_DISRUPTION_GENERAL | 7301 | live, passed 3 of 5 |
 | [currency](miners/osuwon-currency/SPEC.md) | CURRENCY_EXCHANGE_CONVERT | 7302 | live, passed 2 of 2 |
 | [knowledge](miners/osuwon-knowledge/SPEC.md) | TELEGRAPH_KNOWLEDGE_GENERAL | 7303 | live, passed 4 of 5 |
@@ -70,7 +70,7 @@ A registration number is not the same as being live. "No graded question" means 
 - **Mailguard** was rejected on 24 December (2 of 3 questions answered, no graded answer passed) and resubmitted on 25 December. It was then accepted with no graded question, because the node could not validate it within 24 hours ([record](evidence/mailguard-rejection.md)).
 - **Sensor** was accepted with no graded question on 27 December: the node says it could not be validated on its side within 24 hours ("last cause: ours").
 - **SLA** ("last cause: grade_error") and, with "last cause: adapter", **Filings**, **Unemployment**, **Transaction**, **Forecast**, **Gas** and **Screening** were accepted the same way later that day, with no graded question.
-- **Grid Price** was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)); the node has had it queued again since 27 December.
+- **Grid Price** was rejected on 26 December with 1 of 4 graded answers ([record](evidence/gridprice-rejection.md)); it was resubmitted on 27 December and accepted on 28 December, with 2 of 3 graded questions passed.
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 
@@ -80,9 +80,9 @@ Uptime: one real question to every miner from outside Cloudflare, about every 45
 
 ## Paid use
 
-The node's blocks list every paid call. Up to epoch 290 (27 December, 17:52 UTC) our miners had 437: 31 from our own wallets and 406 from 9 outside wallets, all in test USDC at $0.01 a call.
+The node's blocks list every paid call. Up to epoch 292 (28 December, 03:25 UTC) our miners had 508: 38 from our own wallets and 470 from 9 outside wallets, all in test USDC at $0.01 a call.
 
-**Most of it is one user calling one miner.** Of Footing's 391 outside calls, AdversarialEval made 374 (95%), Faultline 9, Truvian 3, Knock-on 1, Countersign 1, and two wallets we cannot name 2 and 1. Truvian is our partner, and all five named users are fellow builders in Telegraph Cascade, which we restored on 27 December and whose calls we pay for ([who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what)). Outsiders also paid for Knowledge (9 calls from one wallet), Registry (3), Extract, Threat and URL (1 each).
+**Most of it is one user calling one miner.** Of Footing's 455 outside calls, AdversarialEval made 435 (96%), Faultline 12, Truvian 3, Knock-on 1, Countersign 1, and two wallets we cannot name 2 and 1. Truvian is our partner, and all five named users are fellow builders in Telegraph Cascade, which we restored on 27 December and whose calls we pay for ([who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what)). Outsiders also paid for Knowledge (9 calls from one wallet), Registry (3), Extract, Threat and URL (1 each).
 
 Tables per miner and payer, and the script that repeats the count: [evidence/paid-usage.md](evidence/paid-usage.md). The rewards claimed from those calls: [evidence/rewards.md](evidence/rewards.md).
 

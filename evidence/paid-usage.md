@@ -1,23 +1,23 @@
-# Paid calls to our miners, counted from the node (27 December 2026)
+# Paid calls to our miners, counted from the node (28 December 2026)
 
 The node publishes a block for each epoch, and each block lists every paid call it settled: the payer's wallet, the miner,
 the amount and the receipt hash. This counts the calls to our thirty miners from epoch 237, in which we first registered,
-to epoch 290, the newest block published when we counted: 20 December 19:42 to 27 December 17:52 UTC. All of it is **test
+to epoch 292, the newest block published when we counted: 20 December 19:42 to 28 December 03:25 UTC. All of it is **test
 USDC** on Sepolia, $0.01 a call. No real money changed hands.
 
 ## What it shows
 
-- **437 paid calls:** 31 from our own wallets and 406 from 9 outside wallets.
-- **Most of Footing's calls come from one user: 95%.** Footing had 391 paid calls from 7 outside wallets: AdversarialEval
-  374, Faultline 9, Truvian 3, Knock-on 1, Countersign 1, and two wallets we cannot name, with 2 and 1. AdversarialEval's
-  374 calls carried 48 different requests.
+- **508 paid calls:** 38 from our own wallets and 470 from 9 outside wallets.
+- **Most of Footing's calls come from one user: 96%.** Footing had 455 paid calls from 7 outside wallets: AdversarialEval
+  435, Faultline 12, Truvian 3, Knock-on 1, Countersign 1, and two wallets we cannot name, with 2 and 1. AdversarialEval's
+  435 calls carried 48 different requests.
 - **Truvian is a partner.** The two projects use and pay for each other's miners, so its 8 calls here are real paid use
   and not use by someone with no tie to us.
 - **All five named users are fellow builders.** We restored Telegraph Cascade on 27 December as a community continuation
   and pay for its calls from our second wallet (below). Its list of
   [who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what) has a miner in it from AdversarialEval, Truvian, Countersign and Knock-on's
   author, and names Kelly (Faultline) for suggesting one. So none of the named use should be read as use by people with no
-  tie to us. We have paid for calls to Truvian's miners; no block up to 290 shows our wallets paying a miner of the other
+  tie to us. We have paid for calls to Truvian's miners; no block up to 292 shows our wallets paying a miner of the other
   three.
 - **Four outside wallets are unknown.** We do not know who holds them and do not guess. One of them sent Knowledge the
   same request nine times, all in epoch 289.
@@ -29,7 +29,7 @@ USDC** on Sepolia, $0.01 a call. No real money changed hands.
 
 | Miner | Paid calls | Ours | Outside | Outside wallets | Outside calls by payer |
 |---|---|---|---|---|---|
-| footing | 392 | 1 | 391 | 7 | AdversarialEval 374, Faultline 9, Truvian 3, unknown 1 2, Knock-on 1, unknown 3 1, Countersign 1 |
+| footing | 456 | 1 | 455 | 7 | AdversarialEval 435, Faultline 12, Truvian 3, unknown 1 2, Knock-on 1, unknown 3 1, Countersign 1 |
 | knowledge | 10 | 1 | 9 | 1 | unknown 4 9 |
 | registry | 4 | 1 | 3 | 1 | Truvian 3 |
 | extract | 4 | 3 | 1 | 1 | unknown 2 1 |
@@ -43,20 +43,27 @@ USDC** on Sepolia, $0.01 a call. No real money changed hands.
 | citation | 1 | 1 | 0 | 0 | - |
 | currency | 1 | 1 | 0 | 0 | - |
 | cve | 1 | 1 | 0 | 0 | - |
+| forecast | 1 | 1 | 0 | 0 | - |
+| gas | 1 | 1 | 0 | 0 | - |
 | hashprice | 1 | 1 | 0 | 0 | - |
 | krona | 1 | 1 | 0 | 0 | - |
 | mailguard | 1 | 1 | 0 | 0 | - |
+| screening | 1 | 1 | 0 | 0 | - |
+| sensor | 1 | 1 | 0 | 0 | - |
+| sla | 1 | 1 | 0 | 0 | - |
 | storm | 1 | 1 | 0 | 0 | - |
 | supply | 1 | 1 | 0 | 0 | - |
 | travel | 1 | 1 | 0 | 0 | - |
+| tx | 1 | 1 | 0 | 0 | - |
+| unemployment | 1 | 1 | 0 | 0 | - |
 | weather | 1 | 1 | 0 | 0 | - |
 
 ## Per outside payer
 
 | Payer | Paid calls | Miners | Epochs | Blocks dated | Different requests | Miner chosen by the node |
 |---|---|---|---|---|---|---|
-| AdversarialEval | 374 | footing 374 | 264 to 290 | 2026-12-24 to 2026-12-27 | footing 48 | - |
-| Faultline | 9 | footing 9 | 270 to 288 | 2026-12-25 to 2026-12-27 | footing 4 | - |
+| AdversarialEval | 435 | footing 435 | 264 to 291 | 2026-12-24 to 2026-12-27 | footing 48 | - |
+| Faultline | 12 | footing 12 | 270 to 291 | 2026-12-25 to 2026-12-27 | footing 4 | - |
 | unknown 4 | 9 | knowledge 9 | 289 to 289 | 2026-12-27 to 2026-12-27 | knowledge 1 | knowledge 9 |
 | Truvian | 8 | footing 3, registry 3, url 1, threat 1 | 265 to 280 | 2026-12-24 to 2026-12-26 | footing 3, registry 2, url 1, threat 1 | registry 3 |
 | unknown 1 | 2 | footing 2 | 267 to 271 | 2026-12-24 to 2026-12-25 | footing 1 | - |
@@ -69,14 +76,14 @@ USDC** on Sepolia, $0.01 a call. No real money changed hands.
 
 | Payer | Paid calls | Miners | Epochs | Blocks dated |
 |---|---|---|---|---|
-| our paying wallet | 31 | 21 miners | 248 to 285 | 2026-12-22 to 2026-12-27 |
+| our paying wallet | 38 | 28 miners | 248 to 291 | 2026-12-22 to 2026-12-27 |
 
 Our second wallet, `0x29d3ccf7926e49b5ba97a7ddfbaf1d8954884287`, pays for Telegraph Cascade's calls with our Anjoman key. It
-is counted as ours from its first call on 27 December. No block up to 290 shows a paid call from it.
+is counted as ours from its first call on 27 December. No block up to 292 shows a paid call from it.
 
-**After this count:** about 19:00 UTC on 27 December we paid for seven more calls of our own, from our paying wallet, one to
-each of seven miners ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 22). They are in epoch 291 and in none of the figures
-above, and they are our own use.
+**After this count:** at 06:50 UTC on 28 December we paid for one more call of our own, from our paying wallet, to Grid
+Price ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 23). It is in epoch 293 and in none of the figures above, and it is
+our own use.
 
 Our owner wallet, which holds the thirty registrations, paid for no call in these blocks.
 
@@ -85,10 +92,10 @@ Our owner wallet, which holds the thirty registrations, paid for no call in thes
 With Python 3.9 or later, from a clone of this repository. No key, account or payment is needed.
 
 ```
-python tools/paid-usage/count.py --to 290 --details
+python tools/paid-usage/count.py --to 292 --details
 ```
 
-Leave out `--to` to count every block published by now. By hand: `https://devnode.telegraphprotocol.com/v1/blocks/290`,
+Leave out `--to` to count every block published by now. By hand: `https://devnode.telegraphprotocol.com/v1/blocks/292`,
 field `body.deliveries`, keeping the entries whose `miner_id` is one of ours (the ids are in
 [site/data/status.json](../site/data/status.json)).
 

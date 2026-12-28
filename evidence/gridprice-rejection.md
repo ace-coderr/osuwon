@@ -24,3 +24,12 @@ resubmitted.
 - A question naming only CAISO or California now gets the SP15 hub's figure, named as such.
 - 30 node and hour pairs, daylight saving changes among them, gave the same figure, hour and count of hours as CAISO's
   OASIS asked directly.
+
+## Accepted on 28 December
+
+The miner was resubmitted with the new `miner.yaml` (hash `4e1969c6…`). At 02:05 UTC on 28 December the node approved it:
+3 graded questions asked and answered, 2 passed, 2 needed
+([node record](https://devnode.telegraphprotocol.com/api/miners/7300/validation)). The node does not publish its questions,
+so **we cannot show which change, if any, made the difference**. The changes above are what is different from the rejected
+registration.
+

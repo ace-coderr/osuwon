@@ -1,8 +1,8 @@
 """Counts every paid call to Osuwon's miners from the node's own block records.
 
     python tools/paid-usage/count.py                     every published block since our first registration
-    python tools/paid-usage/count.py --to 290            the figures in evidence/paid-usage.md
-    python tools/paid-usage/count.py --to 290 --details  also, from each call's own record: how many different requests,
+    python tools/paid-usage/count.py --to 292            the figures in evidence/paid-usage.md
+    python tools/paid-usage/count.py --to 292 --details  also, from each call's own record: how many different requests,
                                                         and whether the caller named the miner or the node chose it
 
 Each block (/v1/blocks/<epoch>) lists its paid deliveries: payer, miner_id, usdc, class and receipt_hash. A wallet is

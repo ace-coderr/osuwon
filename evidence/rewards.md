@@ -43,6 +43,7 @@ event names the registration.
 The paid calls behind these claims are counted from the node's blocks in [paid-usage.md](paid-usage.md) (epochs 237 to
 290; the last column above).
 
-- **95% of Footing's paid calls came from one user**, AdversarialEval: 374 of 392.
+- **Most of Footing's paid calls came from one user**, AdversarialEval: 374 of the 391 outside calls to epoch 290, and 435 of
+  455 (96%) when [counted again](paid-usage.md) to epoch 292.
 - For Almanac, Balance, Cert, Citation, Krona, Mailguard, Storm and Supply, the only paid call in those blocks is our own.
 - A claim is not by itself evidence of outside use.

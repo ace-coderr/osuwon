@@ -338,7 +338,7 @@ page("", {
   description: "Small services for AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash that shows whether it was altered after it was issued.",
   body: `<div class="band dark hero"><div class="wrap herogrid"><div><h1>Every answer says what it rests on.</h1>
 <p class="lead"><span lang="yo">Òṣùwọ̀n</span> is Yoruba for a scale or measure. ${Word(ALL)} small services, called miners, built to answer AI agents on the Telegraph test network. Each answer names its sources, states its limits and carries a hash. The panel shows which are live.</p>
-<p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}map/">Open the supplier map</a><a href="${BASE}evidence/">See the receipts</a></p></div>${panel}</div></div>${zone("acid")}
+<p class="actions"><a class="button" href="${BASE}try/">Try a miner</a><a href="${BASE}map/">Open the supplier map</a><a href="${BASE}evidence/">See the receipts</a>${link("https://youtu.be/4rDig20qyO8", "Watch the demo")}</p></div>${panel}</div></div>${zone("acid")}
 <div class="strip"><h2 class="hide">The ${word(ALL)} kinds of question we built for</h2><div class="rail intents"><div class="track">${[0, 1].map((copy) => `<ul class="set"${copy ? ' aria-hidden="true"' : ""}>${MINERS.map((m) => `<li><code>${m.intent}</code></li>`).join("")}</ul>`).join("")}</div></div><button type="button" class="hold" data-hold aria-pressed="false">Pause</button></div>
 ${glance()}
 ${browser()}

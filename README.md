@@ -4,6 +4,7 @@
 
 **30 are registered and all 30 are live** (read from the node on 28 December 2026, 06:58 UTC).
 
+- **Demo video (3 min 13 s):** https://youtu.be/4rDig20qyO8
 - **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
 - **Try a miner in the browser:** https://ace-coderr.github.io/osuwon/try/
 - **Supplier map:** https://ace-coderr.github.io/osuwon/map/ — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link
@@ -66,7 +67,7 @@ States as the node gave them on 27 December 2026. The status page reads them aga
 
 A registration number is not the same as being live. "No graded question" means the node accepted the miner without scoring a test answer.
 
-- **CVE** was rejected on 21 and 22 December and accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)).
+- **CVE** was rejected three times on its answers, on 21 and 22 December, and once more on 22 December because its file had no schemas. It was accepted on 25 December with its answer laid out flat ([record](evidence/cve-6665-flat-25dec.md)).
 - **Mailguard** was rejected on 24 December (2 of 3 questions answered, no graded answer passed) and resubmitted on 25 December. It was then accepted with no graded question, because the node could not validate it within 24 hours ([record](evidence/mailguard-rejection.md)).
 - **Sensor** was accepted with no graded question on 27 December: the node says it could not be validated on its side within 24 hours ("last cause: ours").
 - **SLA** ("last cause: grade_error") and, with "last cause: adapter", **Filings**, **Unemployment**, **Transaction**, **Forecast**, **Gas** and **Screening** were accepted the same way later that day, with no graded question.

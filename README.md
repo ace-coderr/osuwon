@@ -4,7 +4,7 @@
 
 **30 are registered and all 30 are live** (read from the node on 28 December 2026, 06:58 UTC).
 
-- **Demo video (3 min 13 s):** https://youtu.be/4rDig20qyO8
+- **Demo video (3 min 18 s):** https://youtu.be/X6uGriypM_4
 - **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
 - **Try a miner in the browser:** https://ace-coderr.github.io/osuwon/try/
 - **Supplier map:** https://ace-coderr.github.io/osuwon/map/ — type a company and see who sells to it and who relies on it, up to three steps, drawn from Footing's live answer with the words behind each link
@@ -81,7 +81,7 @@ Uptime: one real question to every miner from outside Cloudflare, about every 45
 
 ## Paid use
 
-The node's blocks list every paid call. Up to epoch 292 (28 December, 03:25 UTC) our miners had 508: 38 from our own wallets and 470 from 9 outside wallets, all in test USDC at $0.01 a call.
+The node's blocks list every paid call. Up to epoch 292 (28 December, 03:25 UTC) our miners had 508: 38 from our own wallets and 470 from 9 outside wallets, all in test USDC at $0.01 a call. Read to block 302 (29 December, 13:08 UTC), our paying wallet has paid for a test call to 29 of the 30 miners; Filings is the one without.
 
 **Most of it is one user calling one miner.** Of Footing's 455 outside calls, AdversarialEval made 435 (96%), Faultline 12, Truvian 3, Knock-on 1, Countersign 1, and two wallets we cannot name 2 and 1. Truvian is our partner, and all five named users are fellow builders in Telegraph Cascade, which we restored on 27 December and whose calls we pay for ([who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what)). Outsiders also paid for Knowledge (9 calls from one wallet), Registry (3), Extract, Threat and URL (1 each).
 

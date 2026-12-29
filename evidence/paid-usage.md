@@ -76,14 +76,15 @@ USDC** on Sepolia, $0.01 a call. No real money changed hands.
 
 | Payer | Paid calls | Miners | Epochs | Blocks dated |
 |---|---|---|---|---|
-| our paying wallet | 38 | 28 miners | 248 to 291 | 2026-12-22 to 2026-12-27 |
+| our paying wallet, read to block 302 | 39 | 29 miners | 248 to 293 | 2026-12-22 to 2026-12-28 |
 
 Our second wallet, `0x29d3ccf7926e49b5ba97a7ddfbaf1d8954884287`, pays for Telegraph Cascade's calls with our Anjoman key. It
 is counted as ours from its first call on 27 December. No block up to 292 shows a paid call from it.
 
-**After this count:** at 06:50 UTC on 28 December we paid for one more call of our own, from our paying wallet, to Grid
-Price ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 23). It is in epoch 293 and in none of the figures above, and it is
-our own use.
+**The row for our paying wallet is newer than the rest of this page.** It is read to block 302 (29 December, 13:08 UTC); every
+other figure here is counted to block 292, where that row was 38 calls to 28 miners. The one call since is to Grid Price, at
+06:50 UTC on 28 December ([MCP_EVIDENCE.md](../MCP_EVIDENCE.md), section 23), in block 293, and it is our own use. So we have
+paid for a test call to 29 of the 30 miners. Filings is the one without: both tries failed and neither was billed.
 
 Our owner wallet, which holds the thirty registrations, paid for no call in these blocks.
 

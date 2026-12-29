@@ -615,13 +615,15 @@ sent to the live miner directly (no paid call), now reads both duties `met`, ver
 
 The calls we paid for are our own use. The ones in this section are not. Five other participants each gave us one paid
 call of theirs to osuwon-footing (7039) through Telegraph, and permission to cite it. **The node's blocks show that
-some of them paid for many more**, and that most of Footing's paid calls come from one of them: up to epoch 292, 455 paid
+some of them paid for many more**, and that most of Footing's paid calls come from one of them: up to epoch 304, 455 paid
 calls from 7 outside wallets, of which AdversarialEval 435, Faultline 12, Truvian 3, Knock-on 1, Countersign 1 and two
 wallets we cannot name 2 and 1. The count, per miner and payer, is in [evidence/paid-usage.md](evidence/paid-usage.md).
 
 **All five are fellow builders.** We restored Telegraph Cascade on 27 December as a community continuation and pay for its
-calls. Its list of [who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what) has a miner in it from AdversarialEval, Truvian,
-Countersign and Knock-on's author, and names Kelly for suggesting one. So this is not use by people with no tie to us.
+calls. Its list of [who built what](https://github.com/ace-coderr/telegraph-cascade#who-built-what) has a miner in it from each of the five.
+Payments have also gone back: from block 291 to 304 our second wallet paid AdversarialEval's miners (#7054, #7055) for 30
+calls, Truvian's (#7052, #7065) for 41, Countersign's (#6762, #6596) for 16 and Knock-on's author's (#7040) for 3, and none
+of Kelly's. All 455 calls above were made by block 291. So this is not use by people with no tie to us.
 
 We looked up the first three on the node on 26 December (section 19) and the other two on 27 December. Each record shows the miner, the request, the answer, the
 time, success, the cost and the wallet that called. **The five calling wallets differ from one another, and none is one

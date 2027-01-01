@@ -163,3 +163,13 @@ Looked at and not used: **VIES** (its disclaimer forbids retransmission and any 
 | [Telegraph documentation](https://anjoman.ai/docs) ([terms](https://anjoman.ai/terms), updated 2026-11-02), read as Markdown from its public source, [telegraphprotocol/telegraph-docs](https://github.com/telegraphprotocol/telegraph-docs) | knowledge | the terms bar nothing about reading the pages by program; they grant no licence to republish, and the repository has no licence file | one short passage quoted per answer with a link to the page; we keep page titles and headings only, not the text |
 
 Looked at and not used: **Chainlink** proof-of-reserve feeds. The [Foundation’s terms](https://chain.link/terms) (version 6.0) bar automated access to its "Services", which they say include data feeds delivered to smart contracts; whether that reaches reading a public contract is not settled by their wording.
+
+## Sources for Lookalike and Payee (added 2027-01-01)
+
+PublicNode and Pocket Network are covered above. The others below are free public endpoints that need no key; **their terms have not been read**.
+
+| Item | Used by | Used for |
+|---|---|---|
+| Routescan free explorer API ([site](https://routescan.io)) | lookalike | a wallet's history on Ethereum and Avalanche C-Chain |
+| Tenderly public gateway, Flashbots RPC, Blast public API, BNB Chain dataseed, Ava Labs RPC, dRPC | payee | a second reading when one of the first two providers fails |
+| ENS contracts on Ethereum ([documentation](https://docs.ens.domains)) | payee | public on-chain name records |

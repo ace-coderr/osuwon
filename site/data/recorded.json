@@ -8983,5 +8983,226 @@
     "sha256": "1644f6766819a089d1202bbd175320b00de1e77d1c7ea4d55215477c433825df"
    }
   }
+ ],
+ "lookalike": [
+  {
+   "path": "/poisoning",
+   "params": {
+    "address": "0xD8DA6Bf200000000000000000000000000A96045",
+    "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Yes, this is a look-alike: 0xD8DA6Bf200000000000000000000000000A96045 is not 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045, although both start 0xd8da6bf2 and end a96045. Do not send to it.",
+    "poisoned": true,
+    "matched_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "signals": [
+     "The first 8 and last 6 characters after 0x match the intended address, and 25 of 40 differ. The chance of this by accident is about 1 in 72,057,594,037,927,936."
+    ],
+    "summary": "Yes, this is a look-alike: 0xD8DA6Bf200000000000000000000000000A96045 is not 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045, although both start 0xd8da6bf2 and end a96045. Do not send to it.",
+    "address": "0xD8DA6Bf200000000000000000000000000A96045",
+    "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "matching_start": 8,
+    "matching_end": 6,
+    "history_searched": null,
+    "miner": "osuwon-lookalike",
+    "version": "1.0.0",
+    "intent": "ADDRESS_POISONING_DETECTION_GENERAL",
+    "inputs": {
+     "address": "0xD8DA6Bf200000000000000000000000000A96045",
+     "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+     "chain": "ethereum"
+    },
+    "sources": [],
+    "method": "Compares the two addresses character by character, ignoring capital letters. A look-alike differs from the intended address but shares at least 3 characters at each end, or 8 in all.",
+    "limits": [
+     "A look-alike is judged by the first and last characters, the parts a wallet shows when it shortens an address. An address made to imitate only the middle is not marked.",
+     "poisoned: false does not mean the address is safe to pay. It means it was not found to imitate the intended address or a known counterparty.",
+     "Full wallet history comes from Routescan, for Ethereum and Avalanche C-Chain, and only as far back as stated. When it cannot be read, only recent listed-token transfers are searched, which can show a look-alike but cannot clear an address.",
+     "Only the history of the chain named is searched. Internal transfers made by contracts and NFT transfers are not read.",
+     "Chains: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Addresses of other chains are not judged."
+    ],
+    "generated_at": "2027-01-01T21:52:11.723Z",
+    "sha256": "24e64be48adee38c14ea8a555321aca513086817d40af2ce8000a6e5adc12477"
+   }
+  },
+  {
+   "path": "/poisoning",
+   "params": {
+    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "No: this is the intended address itself.",
+    "poisoned": false,
+    "matched_address": null,
+    "signals": [],
+    "summary": "No: this is the intended address itself.",
+    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "matching_start": 40,
+    "matching_end": 0,
+    "history_searched": null,
+    "miner": "osuwon-lookalike",
+    "version": "1.0.0",
+    "intent": "ADDRESS_POISONING_DETECTION_GENERAL",
+    "inputs": {
+     "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+     "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+     "chain": "ethereum"
+    },
+    "sources": [],
+    "method": "Compares the two addresses character by character, ignoring capital letters. A look-alike differs from the intended address but shares at least 3 characters at each end, or 8 in all.",
+    "limits": [
+     "A look-alike is judged by the first and last characters, the parts a wallet shows when it shortens an address. An address made to imitate only the middle is not marked.",
+     "poisoned: false does not mean the address is safe to pay. It means it was not found to imitate the intended address or a known counterparty.",
+     "Full wallet history comes from Routescan, for Ethereum and Avalanche C-Chain, and only as far back as stated. When it cannot be read, only recent listed-token transfers are searched, which can show a look-alike but cannot clear an address.",
+     "Only the history of the chain named is searched. Internal transfers made by contracts and NFT transfers are not read.",
+     "Chains: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Addresses of other chains are not judged."
+    ],
+    "generated_at": "2027-01-01T21:52:11.959Z",
+    "sha256": "44c4ae3af31cfec2abc5771cc6ab03c3b5bbcd121f1fe2666dd9a0fe826eba67"
+   }
+  }
+ ],
+ "payee": [
+  {
+   "path": "/verify",
+   "params": {
+    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "recipient": "vitalik.eth",
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Yes: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 is the address vitalik.eth resolves to on Ethereum, read from two providers. It is not a contract. The destination is a wallet delegated to the code at 0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d (EIP-7702): that code can act on what it receives.",
+    "verified": true,
+    "is_contract": false,
+    "resolved_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "summary": "Yes: 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 is the address vitalik.eth resolves to on Ethereum, read from two providers. It is not a contract. The destination is a wallet delegated to the code at 0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d (EIP-7702): that code can act on what it receives.",
+    "destination_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "recipient": "vitalik.eth",
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "asset": null,
+    "asset_contract": null,
+    "reasons": [],
+    "warnings": [
+     "The destination is a wallet delegated to the code at 0x5A7FC11397E9a8AD41BF10bf13F22B0a63f96f6d (EIP-7702): that code can act on what it receives."
+    ],
+    "block_number": 26760204,
+    "name_block_number": 26760204,
+    "miner": "osuwon-payee",
+    "version": "1.0.0",
+    "intent": "PAYMENT_DESTINATION_VERIFY_GENERAL",
+    "inputs": {
+     "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+     "recipient": "vitalik.eth",
+     "chain": "ethereum"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2027-01-01T21:52:12.053Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2027-01-01T21:52:12.053Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Resolves an ENS name through the ENS Universal Resolver on Ethereum and reads the destination's code on the payment chain, each from two independent public RPC providers at one block (PublicNode and Pocket Network, with a named backup when one does not answer). No language model.",
+    "limits": [
+     "verified: true means the destination is the address the recipient was matched to, not that the recipient is honest or expecting the payment.",
+     "Only ENS names, addresses and the tokens on our short list can be matched to a recipient. A person's or company's name cannot be confirmed.",
+     "ENS names: plain ASCII only, resolved on chain. Names that need an off-chain lookup are not covered.",
+     "For a contract destination it is not proven that the contract can receive or return the asset.",
+     "Chains: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read."
+    ],
+    "generated_at": "2027-01-01T21:52:12.053Z",
+    "sha256": "032683694b5e64993dc8aada10fad50be36e0595763d16a1a1f3b3141d150b0e"
+   }
+  },
+  {
+   "path": "/verify",
+   "params": {
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "recipient": "vitalik.eth",
+    "chain": "ethereum"
+   },
+   "method": "GET",
+   "status": 200,
+   "receipt": {
+    "answer": "Not verified: money sent to the destination is lost: it is a burn address, which nobody is known to control; also the destination 0x000000000000000000000000000000000000dEaD is not the address vitalik.eth resolves to on Ethereum, which is 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045. Do not send until this is resolved.",
+    "verified": false,
+    "is_contract": false,
+    "resolved_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "summary": "Not verified: money sent to the destination is lost: it is a burn address, which nobody is known to control; also the destination 0x000000000000000000000000000000000000dEaD is not the address vitalik.eth resolves to on Ethereum, which is 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045. Do not send until this is resolved.",
+    "destination_address": "0x000000000000000000000000000000000000dEaD",
+    "recipient": "vitalik.eth",
+    "chain": "Ethereum",
+    "chain_id": 1,
+    "asset": null,
+    "asset_contract": null,
+    "reasons": [
+     "money sent to the destination is lost: it is a burn address, which nobody is known to control",
+     "the destination 0x000000000000000000000000000000000000dEaD is not the address vitalik.eth resolves to on Ethereum, which is 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+    ],
+    "warnings": [],
+    "block_number": 26760204,
+    "name_block_number": 26760204,
+    "miner": "osuwon-payee",
+    "version": "1.0.0",
+    "intent": "PAYMENT_DESTINATION_VERIFY_GENERAL",
+    "inputs": {
+     "address": "0x000000000000000000000000000000000000dEaD",
+     "recipient": "vitalik.eth",
+     "chain": "ethereum"
+    },
+    "sources": [
+     {
+      "name": "PublicNode public RPC, Ethereum",
+      "url": "https://ethereum-rpc.publicnode.com",
+      "date": "2027-01-01T21:52:16.621Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Pocket Network public RPC, Ethereum",
+      "url": "https://eth.api.pocket.network",
+      "date": "2027-01-01T21:52:16.621Z",
+      "licence": "public endpoint, used within its terms"
+     },
+     {
+      "name": "Tenderly public RPC, Ethereum",
+      "url": "https://gateway.tenderly.co/public/mainnet",
+      "date": "2027-01-01T21:52:16.621Z",
+      "licence": "public endpoint, used within its terms"
+     }
+    ],
+    "method": "Resolves an ENS name through the ENS Universal Resolver on Ethereum and reads the destination's code on the payment chain, each from two independent public RPC providers at one block (PublicNode and Pocket Network, with a named backup when one does not answer). No language model.",
+    "limits": [
+     "verified: true means the destination is the address the recipient was matched to, not that the recipient is honest or expecting the payment.",
+     "Only ENS names, addresses and the tokens on our short list can be matched to a recipient. A person's or company's name cannot be confirmed.",
+     "ENS names: plain ASCII only, resolved on chain. Names that need an off-chain lookup are not covered.",
+     "For a contract destination it is not proven that the contract can receive or return the asset.",
+     "Chains: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Smart Chain and Avalanche C-Chain. Test networks are not read."
+    ],
+    "generated_at": "2027-01-01T21:52:16.621Z",
+    "sha256": "7807e43027df0900fc7981bf4f9e76e72aa9278fcd7d6a0d9c4dbaeea59e5a7d"
+   }
+  }
  ]
 }

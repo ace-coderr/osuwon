@@ -294,6 +294,24 @@ export const MINERS = [
     differs: "No language model, so it cannot state what the documentation does not: it quotes, links, or says the documentation does not say.",
     evidence: ["evidence/b3.md", "How it was tested, with the first scores"],
   },
+  {
+    key: "lookalike", name: "Lookalike", submitted: true, flat: true, intent: "ADDRESS_POISONING_DETECTION_GENERAL", ai: false, path: "/poisoning", param: "address",
+    does: "Says whether an address is a look-alike planted to be copied instead of the one you meant (address poisoning).",
+    sources: [["The two addresses given", "The verdict on two addresses is a comparison of characters; no outside source"], ["Routescan explorer API, for wallet history on Ethereum and Avalanche", "Free, no key"], ["Public RPC endpoints, for recent token transfers", "Free public endpoints, no key"]],
+    limits: ["“Not poisoned” does not mean an address is safe to pay.", "Give the intended address for a certain answer: wallet history often cannot be read in full, and the miner then answers with an error.", "A look-alike that imitates only the middle of an address is not marked.", "Seven chains; no test networks."],
+    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Address", "Look-alike?", "Answer"], row: (r) => [r.params.address, r.receipt.poisoned ? "Yes" : "No", r.receipt.answer] },
+    differs: "The node listed no other miner on this Intent on 1 January 2027 at 21:43 UTC, before we registered this one. It names the address being imitated and what the two share, and it answers with an error, never “no”, when it cannot tell.",
+    evidence: ["evidence/new-intents.md", "Our checks before registration"],
+  },
+  {
+    key: "payee", name: "Payee", submitted: true, flat: true, intent: "PAYMENT_DESTINATION_VERIFY_GENERAL", ai: false, path: "/verify", param: "address",
+    does: "Says whether an address is the right destination for a named recipient, on a chain, for an asset.",
+    sources: [["Public RPC endpoints", "PublicNode and Pocket Network, with backups from other public gateways; no key"], ["ENS, read through its Universal Resolver on Ethereum", "Public on-chain records"]],
+    limits: ["“Verified” means the destination matches the recipient, not that the recipient is honest or expects the payment.", "A person's or company's name cannot be confirmed.", "ENS names in plain ASCII only; names needing an off-chain lookup are not covered.", "Seven chains; no test networks."],
+    checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Destination", "Verified?", "Answer"], row: (r) => [r.params.address, r.receipt.verified ? "Yes" : "No", r.receipt.answer] },
+    differs: "The node listed no other miner on this Intent on 1 January 2027 at 21:43 UTC, before we registered this one. It answers “not verified” when only one provider answered or anything about the destination is unconfirmed.",
+    evidence: ["evidence/new-intents.md", "Our checks before registration"],
+  },
 ];
 
 /** The exact arguments of paid calls we made through the MCP in December 2026 (receipts on the Evidence page). */
@@ -377,4 +395,6 @@ export const DECISIONS = [
   ["2026-12-27 18:46", "Gas", "Accepted", "No graded question: the node could not validate it within 24 hours (last cause: adapter) and made it routable"],
   ["2026-12-27 18:49", "Screening", "Accepted", "No graded question: the node could not validate it within 24 hours (last cause: adapter) and made it routable"],
   ["2026-12-28 02:05", "Grid Price", "Accepted", "2 of 3 graded questions passed; 2 needed. This was a resubmission"],
+  ["2027-01-01 21:47", "Lookalike", "Accepted", "Active and routable with no graded question: the node had queued none"],
+  ["2027-01-01 21:53", "Payee", "Accepted", "Active and routable with no graded question: the node had queued none"],
 ];

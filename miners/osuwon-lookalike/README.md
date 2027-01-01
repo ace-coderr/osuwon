@@ -3,7 +3,7 @@
 Says whether an address is a look-alike planted to be copied instead of the one you meant (address poisoning).
 
 - **Intent:** `ADDRESS_POISONING_DETECTION_GENERAL`
-- **Telegraph registration:** not registered yet
+- **Telegraph registration:** 7992
 - **Live endpoint:** `https://osuwon-lookalike.ace-won.workers.dev/poisoning`, GET, no key and no account
 
 ## Try it

@@ -1,8 +1,8 @@
 # osuwon
 
-30 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the records behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
+32 small web services, called **miners**, that answer questions for AI agents on the Telegraph (Anjoman) test network, Season II Part 2, with the records behind them. An agent asks a question; Telegraph passes it to a miner registered for that kind of question, called an **Intent**; the miner answers with the sources it used, its limits and a hash. A matching hash shows the answer has not been altered since it was issued, not that it is correct. Òṣùwọ̀n is Yoruba for a scale or measure.
 
-**30 are registered and all 30 are live** (read from the node on 28 December 2026, 06:58 UTC).
+**32 are registered and all 32 are live** (30 read from the node on 28 December 2026, 06:58 UTC; lookalike and payee on 1 January 2027).
 
 - **Demo video (3 min 18 s):** https://youtu.be/X6uGriypM_4
 - **Status page:** https://ace-coderr.github.io/osuwon/ (read from the node when it opens)
@@ -28,9 +28,9 @@ Every miner starts the same way from its own folder, and its `SPEC.md` says what
 
 Tests: `npm test` and `npm run typecheck`. Site: `node site/build.mjs` writes `site/dist`.
 
-## The 30 miners
+## The 32 miners
 
-States as the node gave them on 27 December 2026. The status page reads them again when it opens.
+States as the node gave them on 27 December 2026, and for the last two on 1 January 2027. The status page reads them again when it opens.
 
 | Miner | Intent | Registration | State |
 |---|---|---|---|
@@ -64,6 +64,8 @@ States as the node gave them on 27 December 2026. The status page reads them aga
 | [travel](miners/osuwon-travel/SPEC.md) | TRAVEL_DISRUPTION_GENERAL | 7301 | live, passed 3 of 5 |
 | [currency](miners/osuwon-currency/SPEC.md) | CURRENCY_EXCHANGE_CONVERT | 7302 | live, passed 2 of 2 |
 | [knowledge](miners/osuwon-knowledge/SPEC.md) | TELEGRAPH_KNOWLEDGE_GENERAL | 7303 | live, passed 4 of 5 |
+| [lookalike](miners/osuwon-lookalike/SPEC.md) | ADDRESS_POISONING_DETECTION_GENERAL | 7992 | live, no graded question |
+| [payee](miners/osuwon-payee/SPEC.md) | PAYMENT_DESTINATION_VERIFY_GENERAL | 7993 | live, no graded question |
 
 A registration number is not the same as being live. "No graded question" means the node accepted the miner without scoring a test answer.
 
@@ -75,7 +77,7 @@ A registration number is not the same as being live. "No graded question" means 
 
 Covenant's risk level is an AI model's judgement. On 20 contracts committed with a pass mark before being run once, 17 levels were right and 9 of 10 risky ones caught, against marks of 16 and 9 ([record](evidence/covenant-risk-run.txt)). The judge's instructions and the contracts were both drafted with AI, so this is not an independent test. The word list it replaced caught none of 10 ([record](evidence/covenant-blind-run.txt)), and higher scores we recorded for that list (0.993, 1.000) were partly tuned on our own rows.
 
-How each group was tested before it was registered: [storm to filings](evidence/b1.md), [gas to transaction](evidence/b2.md), [grid price to knowledge](evidence/b3.md). A thirty-first miner, for asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)). Records of every other check are in [evidence](evidence).
+How each group was tested before it was registered: [storm to filings](evidence/b1.md), [gas to transaction](evidence/b2.md), [grid price to knowledge](evidence/b3.md), [lookalike and payee](evidence/new-intents.md). One more miner, for asset reserves, was built and then dropped because the data source's terms are unclear ([why](evidence/b3.md#reserve-built-then-dropped)). Records of every other check are in [evidence](evidence).
 
 Uptime: one real question to every miner from outside Cloudflare, about every 45 minutes, on the [uptime-log branch](https://github.com/ace-coderr/osuwon/tree/uptime-log).
 
@@ -95,7 +97,7 @@ Our own code is under the [MIT licence](LICENSE). The data the miners read, the 
 
 - [RULES.md](RULES.md): prizes, judging, MCP evidence and submission fields
 - [evidence/pool.md](evidence/pool.md): what we added to the pool, and a disclosure; the questions and answers are no longer in this repository
-- [Uptime](https://ace-coderr.github.io/osuwon/evidence/#uptime): a `/health` reading of each registered miner every 30 minutes by a Cloudflare cron ([tools/uptime](tools/uptime/worker.ts)); logging began on 22 December
+- [Uptime](https://ace-coderr.github.io/osuwon/evidence/#uptime): a `/health` reading of eight of the miners every 30 minutes by a Cloudflare cron ([tools/uptime](tools/uptime/worker.ts)); logging began on 22 December
 - [INTENT_PROPOSALS.md](INTENT_PROPOSALS.md): how new Intents work, with two drafts
 - [MCP_EVIDENCE.md](MCP_EVIDENCE.md): every MCP call, with receipts for the paid ones; a linked receipt opens the node’s own record of the call
 - [CHAIN.md](CHAIN.md): contract address, bonds, live endpoints, free-tier limits

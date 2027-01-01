@@ -3,7 +3,7 @@
 Says whether an address is the right destination for a named recipient, on a chain, for an asset.
 
 - **Intent:** `PAYMENT_DESTINATION_VERIFY_GENERAL`
-- **Telegraph registration:** not registered yet
+- **Telegraph registration:** 7993
 - **Live endpoint:** `https://osuwon-payee.ace-won.workers.dev/verify`, GET, no key and no account
 
 ## Try it

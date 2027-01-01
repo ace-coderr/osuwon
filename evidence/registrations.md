@@ -70,3 +70,14 @@ Read from `GET https://devnode.telegraphprotocol.com/api/miners/7292/validation`
 | 7278 | osuwon-forecast | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:43:55Z |
 | 7280 | osuwon-gas | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:46:57Z |
 | 7274 | osuwon-screening | **active (LIVE)** | inconclusive, routable true, asked 0 | could not be validated on our side within 24h0m0s (last cause: adapter) | 2026-12-27T18:49:27Z |
+
+## 1 January 2027: Lookalike and Payee
+
+Read from `GET https://devnode.telegraphprotocol.com/api/miners/<id>/validation` at 21:54 UTC.
+
+| Registration | Miner | activation_status | Intent state | Registered, as the node has it |
+|---|---|---|---|---|
+| 7992 | osuwon-lookalike | **active (LIVE)** | not_queued, routable true | 2027-01-01T21:47:39Z |
+| 7993 | osuwon-payee | **active (LIVE)** | not_queued, routable true | 2027-01-01T21:53:39Z |
+
+The node answered both with `"mode": "off"` and `"mode_reason": "migration 0051 not applied"`. No graded question had been asked or queued, so being active says nothing about the answers. [Checks](new-intents.md).

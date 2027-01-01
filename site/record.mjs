@@ -57,6 +57,8 @@ async function ask(job) {
 jobs.push(...[{ country: "Nigeria" }, { country: "United Kingdom", year: "2016" }, { country: "Kenya", year: "2030" }].map((p) => ({ miner: "unemployment", path: "/unemployment", params: { indicator: "unemployment rate", ...p }, method: "GET" })));
 // Filings and the second batch. None is recorded for tx: its answers name a sender's wallet, which is not ours to print.
 const listed = {
+  lookalike: ["/poisoning", [{ address: "0xD8DA6Bf200000000000000000000000000A96045", intended_address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", chain: "ethereum" }, { address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", intended_address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", chain: "ethereum" }]],
+  payee: ["/verify", [{ address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", recipient: "vitalik.eth", chain: "ethereum" }, { address: "0x000000000000000000000000000000000000dEaD", recipient: "vitalik.eth", chain: "ethereum" }]],
   filings: ["/filings", [{ entity: "Apple", period: "last 12 months" }, { entity: "Boeing", period: "last 12 months" }]],
   gas: ["/gas", [{ chain: "base" }, { chain: "ethereum" }, { chain: "polygon" }, { chain: "solana" }]],
   balance: ["/balance", [{ address: "0x00000000219ab540356cBB839Cbe05303d7705Fa", chain: "ethereum" }, { address: "0x000000000000000000000000000000000000dEaD", chain: "base", token: "USDC" }, { address: "ens.eth", chain: "ethereum" }]],
@@ -82,6 +84,6 @@ await Promise.all(Object.entries(byMiner).map(async ([miner, list]) => {
 }));
 const bad = Object.entries(out).flatMap(([m, rows]) => rows.filter((r) => r.status !== 200).map((r) => `${m} ${JSON.stringify(r.params).slice(0, 80)} ${r.status}`));
 if (bad.length) { console.error("not saved:", bad); process.exit(1); }
-const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor", "gridprice", "travel", "currency", "knowledge"];
+const order = ["threat", "url", "cve", "covenant", "extract", "classify", "cert", "krona", "footing", "registry", "almanac", "citation", "mailguard", "storm", "forecast", "screening", "unemployment", "filings", "gas", "balance", "supply", "hashprice", "weather", "sla", "sensor", "gridprice", "travel", "currency", "knowledge", "lookalike", "payee"];
 writeFileSync(new URL("site/data/recorded.json", root), JSON.stringify(Object.fromEntries(order.map((m) => [m, out[m] ?? []])), null, 1) + "\n");
 console.log("saved", Object.values(byMiner).flat().length, "answers");

@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "params": {
+        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "recipient": "vitalik.eth",
+        "chain": "ethereum"
+      }
+    },
+    {
+      "params": {
+        "address": "0x000000000000000000000000000000000000dEaD",
+        "recipient": "vitalik.eth",
+        "chain": "ethereum"
+      }
+    }
+  ]
+}

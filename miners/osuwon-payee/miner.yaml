@@ -1,0 +1,194 @@
+version: '1'
+kind: miner
+slug: osuwon-payee
+protocol: generic
+name: Osuwon Payee (payment destination check)
+description: >-
+  Says whether an address is the right destination for a named recipient on a chain. The recipient is an ENS name,
+  an address or a listed token. Reads the name and the destination's code from two public providers; burn addresses
+  and a token sent to a token contract are never verified. A person's name cannot be confirmed. No language model.
+base_url: https://osuwon-payee.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /verify
+    external_path: /verify
+    method: GET
+    description: "Whether a payment destination belongs to the intended recipient."
+    intents:
+      - PAYMENT_DESTINATION_VERIFY_GENERAL
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents:
+              - '*'
+            description: "Destination address or ENS name."
+          - name: recipient
+            type: string
+            intents:
+              - '*'
+            description: "Who or what the address should belong to: an ENS name, an address or a token symbol."
+          - name: chain
+            type: string
+            intents:
+              - '*'
+            description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+        optional:
+          - name: asset
+            type: string
+            intents:
+              - '*'
+            description: "Token symbol or contract to be sent."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - PAYMENT_DESTINATION_VERIFY_GENERAL
+intent_mapping:
+  PAYMENT_DESTINATION_VERIFY_GENERAL:
+    endpoint: /verify
+    input:
+      address:
+        from: address
+        how: "The destination the payment would be sent to, exactly as given."
+      recipient:
+        from: recipient
+        how: "The intended recipient: the ENS name, address or token named, without extra words."
+      chain:
+        from: chain
+        how: "The blockchain named, e.g. ethereum or base."
+      asset:
+        from: asset
+        how: "The token or coin to be sent, only if one is named."
+    output:
+      verified:
+        path: verified
+      is_contract:
+        path: is_contract
+      resolved_address:
+        path: resolved_address
+      summary:
+        path: summary
+input_schema:
+  type: object
+  required:
+    - address
+    - recipient
+    - chain
+  properties:
+    address:
+      type: string
+      description: "Destination address or ENS name."
+    recipient:
+      type: string
+      description: "Who or what the address should belong to: an ENS name, an address or a token symbol."
+    chain:
+      type: string
+      description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+    asset:
+      type: string
+      description: "Token symbol or contract to be sent."
+output_schema:
+  type: object
+  required:
+    - answer
+    - verified
+    - resolved_address
+    - summary
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: "The verdict in plain words."
+    verified:
+      type: boolean
+      description: "True only when the destination matches the recipient and nothing rules the payment out."
+    is_contract:
+      type:
+        - boolean
+        - "null"
+      description: "Whether the destination holds contract code; null when there is no destination address."
+    resolved_address:
+      type:
+        - string
+        - "null"
+      description: "The address the recipient resolves to."
+    summary:
+      type: string
+      description: "The same sentences as answer."
+    destination_address:
+      type:
+        - string
+        - "null"
+    recipient:
+      type: string
+    chain:
+      type: string
+    chain_id:
+      type: integer
+    asset:
+      type:
+        - string
+        - "null"
+    asset_contract:
+      type:
+        - string
+        - "null"
+    reasons:
+      type: array
+      items:
+        type: string
+    warnings:
+      type: array
+      items:
+        type: string
+    block_number:
+      type:
+        - integer
+        - "null"
+    name_block_number:
+      type:
+        - integer
+        - "null"
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

@@ -40,6 +40,8 @@ export const CHECKS = {
   screening: get("/screen", { name: "Banco Nacional de Cuba" }),
   unemployment: get("/unemployment", { indicator: "unemployment rate", country: "Nigeria" }),
   filings: get("/filings", { entity: "Apple", period: "last 12 months" }),
+  lookalike: get("/poisoning", { address: "0xD8DA6Bf200000000000000000000000000A96045", intended_address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", chain: "ethereum" }),
+  payee: get("/verify", { address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", recipient: "vitalik.eth", chain: "ethereum" }),
 };
 
 export async function check(name, { path, body }, fetcher = fetch) {

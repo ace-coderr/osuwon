@@ -1,0 +1,182 @@
+version: '1'
+kind: miner
+slug: osuwon-lookalike
+protocol: generic
+name: Osuwon Lookalike (address poisoning check)
+description: >-
+  Says whether an address is a look-alike planted to be copied instead of the one you meant. Compares it with
+  the intended address, or, given only a wallet on Ethereum or Avalanche, with the counterparties in its recent
+  history, and reports zero-value and dust transfers. Shortened addresses are refused. No language model.
+base_url: https://osuwon-lookalike.ace-won.workers.dev
+docs:
+  repository: https://github.com/ace-coderr/osuwon
+rate_limit_per_sec: 1
+cache_ttl_sec: 15
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+errors:
+  message_path: error.message
+  code_path: error.code
+limitations:
+  - code: RATE_PER_MINUTE
+    message: 40 requests per minute
+    property: rate
+    value_num: 40
+    window_seconds: 60
+endpoints:
+  - path: /poisoning
+    external_path: /poisoning
+    method: GET
+    description: "Whether an address is a poisoning look-alike."
+    intents:
+      - ADDRESS_POISONING_DETECTION_GENERAL
+    params:
+      query:
+        required:
+          - name: address
+            type: string
+            intents:
+              - '*'
+            description: "The full address to check, 0x and 40 characters."
+          - name: chain
+            type: string
+            intents:
+              - '*'
+            description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+        optional:
+          - name: intended_address
+            type: string
+            intents:
+              - '*'
+            description: "The full address it should be. Give this or wallet."
+          - name: wallet
+            type: string
+            intents:
+              - '*'
+            description: "A wallet whose recent history to search for the genuine counterparty. Give this or intended_address."
+semantics:
+  signal_mapping:
+    reason_field: answer
+  supported_intents:
+    - ADDRESS_POISONING_DETECTION_GENERAL
+intent_mapping:
+  ADDRESS_POISONING_DETECTION_GENERAL:
+    endpoint: /poisoning
+    input:
+      address:
+        from: address
+        how: "The address being checked, in full, exactly as given."
+      chain:
+        from: chain
+        how: "The blockchain named, e.g. ethereum or base."
+      intended_address:
+        from: intended_address
+        how: "The intended or genuine address, only if one is given."
+      wallet:
+        from: wallet
+        how: "The wallet whose history to search, only if one is given."
+    output:
+      poisoned:
+        path: poisoned
+      matched_address:
+        path: matched_address
+      signals:
+        path: signals
+      summary:
+        path: summary
+input_schema:
+  type: object
+  required:
+    - address
+    - chain
+  properties:
+    address:
+      type: string
+      description: "The full address to check, 0x and 40 characters."
+    chain:
+      type: string
+      description: "Chain by name or number: ethereum, base, arbitrum, optimism, polygon, bsc or avalanche."
+    intended_address:
+      type: string
+      description: "The full address it should be. Give this or wallet."
+    wallet:
+      type: string
+      description: "A wallet whose recent history to search for the genuine counterparty. Give this or intended_address."
+output_schema:
+  type: object
+  required:
+    - answer
+    - poisoned
+    - matched_address
+    - signals
+    - summary
+    - miner
+    - version
+    - intent
+    - sources
+    - limits
+    - sha256
+  properties:
+    answer:
+      type: string
+      description: "The verdict in one or two sentences."
+    poisoned:
+      type: boolean
+      description: "True when the address is a look-alike of the intended one, or was planted, and is not the same address."
+    matched_address:
+      type:
+        - string
+        - "null"
+      description: "The genuine address being imitated."
+    signals:
+      type: array
+      items:
+        type: string
+      description: "Look-alike, dust and zero-value evidence."
+    summary:
+      type: string
+      description: "The same sentences as answer."
+    address:
+      type: string
+    intended_address:
+      type:
+        - string
+        - "null"
+    chain:
+      type: string
+    chain_id:
+      type: integer
+    matching_start:
+      type:
+        - integer
+        - "null"
+    matching_end:
+      type:
+        - integer
+        - "null"
+    history_searched:
+      type:
+        - object
+        - "null"
+    miner:
+      type: string
+    version:
+      type: string
+    intent:
+      type: string
+    inputs:
+      type: object
+    sources:
+      type: array
+      items:
+        type: object
+    method:
+      type: string
+    limits:
+      type: array
+      items:
+        type: string
+    generated_at:
+      type: string
+    sha256:
+      type: string

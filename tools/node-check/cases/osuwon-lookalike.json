@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "params": {
+        "address": "0xD8DA6Bf200000000000000000000000000A96045",
+        "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "chain": "ethereum"
+      }
+    },
+    {
+      "params": {
+        "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "intended_address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+        "chain": "ethereum"
+      }
+    }
+  ]
+}

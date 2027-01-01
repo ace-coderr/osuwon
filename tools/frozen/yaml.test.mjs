@@ -42,6 +42,9 @@ const NOT_REGISTERED_YET = {
   "osuwon-screening": "51b62698cff436e91b8e1a022a88dfa1d64280423f8fddaf76ecdd750f581998",
   "osuwon-storm": "a696aaf8c37880801ebf163c406660b791712829a6c5139732ab0207f66ce04a",
   "osuwon-unemployment": "8ce18e5c4f7a58a6f7828c66b4e999faa1607f9a85c587e5168721dcc4d74cab",
+  // Built on 1 January 2027 and handed over for registration that day.
+  "osuwon-lookalike": "a0f0d8b2be29c8e370d61ccedbf753847044a7db1c0ea0673537a9f26f2663bf",
+  "osuwon-payee": "fab6ab1efcc23bebdb99b941823ed0e85cac4ee54e5e8fdf400cdb654b984d54",
 };
 const miners = new URL("../../miners/", import.meta.url);
 

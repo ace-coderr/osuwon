@@ -300,7 +300,7 @@ export const MINERS = [
     sources: [["The two addresses given", "The verdict on two addresses is a comparison of characters; no outside source"], ["Routescan explorer API, for wallet history on Ethereum and Avalanche", "Free, no key"], ["Public RPC endpoints, for recent token transfers", "Free public endpoints, no key"]],
     limits: ["“Not poisoned” does not mean an address is safe to pay.", "Give the intended address for a certain answer: wallet history often cannot be read in full, and the miner then answers with an error.", "A look-alike that imitates only the middle of an address is not marked.", "Seven chains; no test networks."],
     checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Address", "Look-alike?", "Answer"], row: (r) => [r.params.address, r.receipt.poisoned ? "Yes" : "No", r.receipt.answer] },
-    differs: "The node listed no other miner on this Intent on 1 January 2027 at 21:43 UTC, before we registered this one. It names the address being imitated and what the two share, and it answers with an error, never “no”, when it cannot tell.",
+    differs: "The node listed no other miner on this Intent on 1 January 2027 at 21:43 UTC, before it listed this one. It names the address being imitated and what the two share, and it answers with an error, never “no”, when it cannot tell.",
     evidence: ["evidence/new-intents.md", "Our checks before registration"],
   },
   {
@@ -309,7 +309,7 @@ export const MINERS = [
     sources: [["Public RPC endpoints", "PublicNode and Pocket Network, with backups from other public gateways; no key"], ["ENS, read through its Universal Resolver on Ethereum", "Public on-chain records"]],
     limits: ["“Verified” means the destination matches the recipient, not that the recipient is honest or expects the payment.", "A person's or company's name cannot be confirmed.", "ENS names in plain ASCII only; names needing an off-chain lookup are not covered.", "Seven chains; no test networks."],
     checks: { title: "Recorded questions and answers", note: "Questions of our own, not the node's.", head: ["Destination", "Verified?", "Answer"], row: (r) => [r.params.address, r.receipt.verified ? "Yes" : "No", r.receipt.answer] },
-    differs: "The node listed no other miner on this Intent on 1 January 2027 at 21:43 UTC, before we registered this one. It answers “not verified” when only one provider answered or anything about the destination is unconfirmed.",
+    differs: "The node listed no other miner on this Intent on 1 January 2027 at 21:43 UTC, before it listed this one. It answers “not verified” when only one provider answered or anything about the destination is unconfirmed.",
     evidence: ["evidence/new-intents.md", "Our checks before registration"],
   },
 ];

@@ -27,7 +27,8 @@ const NAMED_BURNS = new Set(["0x000000000000000000000000000000000000dead", "0xde
 /** Why funds sent here are lost, or null. Takes a valid address. Low numbers are the zero address and the chain's built-in functions. */
 export function burnReason(address: string): string | null {
   const lower = address.toLowerCase();
+  if (NAMED_BURNS.has(lower)) return "it is a burn address, which nobody is known to control";
   if (BigInt(lower) === 0n) return "it is the zero address, which nobody controls";
   if (BigInt(lower) < 0x10000n) return "it is a reserved low-numbered address used by the chain itself, which nobody controls";
-  return NAMED_BURNS.has(lower) ? "it is a burn address, which nobody is known to control" : null;
+  return null;
 }

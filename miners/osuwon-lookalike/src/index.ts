@@ -9,6 +9,7 @@ import { burnReason, typedAddress, type Typed } from "../../../packages/chain/sr
 import { COVERED, findChain, type Chain } from "../../../packages/chain/src/chains.ts";
 import { compareAddresses, judgeHistory, resembles, type Match } from "./logic.ts";
 import { HISTORY_CHAINS, readHistory, type History } from "./history.ts";
+import { readRecent, type Recent } from "./recent.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -17,7 +18,7 @@ export interface Env extends CoreEnv {
 const LIMITS = [
   "A look-alike is judged by the first and last characters, the parts a wallet shows when it shortens an address. An address made to imitate only the middle is not marked.",
   "poisoned: false does not mean the address is safe to pay. It means it was not found to imitate the intended address or a known counterparty.",
-  "Wallet history is searched on Ethereum and Avalanche C-Chain only, and only as far back as stated. Elsewhere give intended_address.",
+  "Full wallet history comes from Routescan, for Ethereum and Avalanche C-Chain, and only as far back as stated. When it cannot be read, only recent listed-token transfers are searched, which can show a look-alike but cannot clear an address.",
   "Only the history of the chain named is searched. Internal transfers made by contracts and NFT transfers are not read.",
   `Chains: ${COVERED}. Addresses of other chains are not judged.`,
 ];
@@ -39,13 +40,16 @@ export const miner = createMiner<Env>({
   path: "/poisoning",
   maxBodyBytes: 2_000,
   perMinute: 40,
-  deadlineMs: 20_000,
+  deadlineMs: 28_000,
   browser: true,
   flat: true,
-  health: () => ({ upstreams: ["api.routescan.io"], history_chains: HISTORY_CHAINS.map((c) => c.name) }),
+  health: () => ({ upstreams: ["api.routescan.io", "publicnode.com", "api.pocket.network"], history_chains: HISTORY_CHAINS.map((c) => c.name) }),
   async answer(params, env) {
-    const raw = requireText(params, "address", 200);
-    const intendedText = (params.intended_address ?? "").trim().slice(0, 200);
+    const asked = requireText(params, "address", 200);
+    // The two addresses may arrive together in the first field: "A given the intended address B".
+    const both = params.intended_address?.trim() ? null : /^(\S+) given the intended address (\S+?)[.?]?$/i.exec(asked);
+    const raw = both?.[1] ?? asked;
+    const intendedText = both?.[2] ?? (params.intended_address ?? "").trim().slice(0, 200);
     const walletText = (params.wallet ?? "").trim().slice(0, 200);
     const chainText = (params.chain ?? "").trim().slice(0, 100);
     if (!intendedText && !walletText) {
@@ -66,12 +70,19 @@ export const miner = createMiner<Env>({
 
     let history: History | null = null;
     let historyFailed = "";
+    let recent: Recent | null = null;
     if (wallet) {
       if (!HISTORY_CHAINS.some((c) => c.id === chain.id)) {
-        historyFailed = `wallet history is not searched on ${chain.name}; it is on ${HISTORY_CHAINS.map((c) => c.name).join(" and ")}`;
+        historyFailed = `the wallet's full history is not searched on ${chain.name}`;
       } else {
         history = await readHistory(wallet.lower, chain, env.FETCHER);
         if (history.failed.length) historyFailed = `the wallet's ${history.failed.join(" and ")} could not be read`;
+      }
+      if (historyFailed) {
+        const why = new Set(history?.why ? [history.why] : []);
+        recent = await readRecent(wallet.lower, chain, why, env.FETCHER);
+        historyFailed += recent ? `; only listed-token transfers since ${recent.since} were searched` : "; recent transfers could not be read either";
+        if (why.size) historyFailed += ` (${[...why].join("; ")})`;
       }
     }
 
@@ -79,7 +90,9 @@ export const miner = createMiner<Env>({
     let matched: string | null = null;
     let summary: string;
     let match: Match | null = null;
-    const seen = history && (history.transfers.length || !history.failed.length) ? judgeHistory(address.lower, wallet!.lower, history.transfers, chain, history.whole && !history.failed.length) : null;
+    const transfers = [...(history?.transfers ?? []), ...(recent?.transfers ?? [])];
+    const whole = Boolean(history && history.whole && !history.failed.length);
+    const seen = wallet && (transfers.length || whole) ? judgeHistory(address.lower, wallet.lower, transfers, chain, whole) : null;
     if (seen) signals.push(...seen.signals);
 
     if (intended) {
@@ -107,11 +120,11 @@ export const miner = createMiner<Env>({
         match = seen.imitates.match;
         signals.push(`The first ${match.prefix} and last ${match.suffix} characters after 0x match ${matched}, ${seen.imitates.how}, and ${match.differ} of 40 differ. The chance of this by accident is about 1 in ${match.odds}.`);
         summary = `Yes, this is a look-alike: ${address.checksummed} imitates ${matched}, ${seen.imitates.how}. Do not send to it; check the full address with the person you mean to pay.`;
-      } else if (!history || historyFailed) {
-        throw unavailable(`no verdict: ${historyFailed}. Give intended_address to compare the two addresses directly`);
-      } else if (seen!.planted) {
+      } else if (seen?.planted) {
         poisoned = true;
         summary = `Yes, this address was planted: it appears in the wallet's history through zero-value transfers made in its name, which is how look-alikes are placed, and the wallet has never paid it. The address it imitates was not found in the history read. Do not send to it.`;
+      } else if (!history || historyFailed) {
+        throw unavailable(`no verdict: ${historyFailed}, and nothing there shows a look-alike. Give intended_address to compare the two addresses directly`);
       } else {
         poisoned = false;
         const span = `${plural(history.tokenCount, "token transfer")} and ${plural(history.txCount, "transaction")}${history.since ? ` back to ${history.since}` : ""}${history.whole ? "" : " (the newest only; older ones were not read)"}`;
@@ -124,9 +137,10 @@ export const miner = createMiner<Env>({
     if (burnt) summary += ` Money sent there is lost: ${burnt}.`;
     summary += said;
 
-    const sources: Source[] = history
-      ? [{ name: `Routescan explorer API, ${chain.name}`, url: `https://routescan.io`, date: history.readAt, licence: "free public API, used within its terms" }]
-      : [];
+    const sources: Source[] = [
+      ...(history && history.failed.length < 2 ? [{ name: `Routescan explorer API, ${chain.name}`, url: "https://routescan.io", date: history.readAt, licence: "free public API, used within its terms" }] : []),
+      ...(recent ? [{ name: `${recent.provider} public RPC, ${chain.name}: token transfer logs`, date: new Date().toISOString(), licence: "public endpoint, used within its terms" }] : []),
+    ];
 
     return {
       inputs: { address: raw, ...(intendedText && { intended_address: intendedText }), ...(walletText && { wallet: walletText }), chain: chainText || "ethereum (assumed)" },
@@ -147,7 +161,7 @@ export const miner = createMiner<Env>({
         chain_id: chain.id,
         matching_start: match?.prefix ?? null,
         matching_end: match?.suffix ?? null,
-        history_searched: history ? { token_transfers: history.tokenCount, transactions: history.txCount, back_to: history.since, complete: history.whole && !history.failed.length } : null,
+        history_searched: history && history.failed.length < 2 ? { token_transfers: history.tokenCount, transactions: history.txCount, back_to: history.since, complete: history.whole && !history.failed.length } : null,
       },
     };
   },

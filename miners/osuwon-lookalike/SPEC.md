@@ -24,7 +24,7 @@ The wallet's newest 100 transactions and 100 token transfers are read from Route
 
 `poisoned` is true when the address meets the threshold against a genuine counterparty or the wallet itself, or when it appears only as the receiver of zero-value transfers of a listed token made in the wallet's name. Where two look-alikes were both dealt with, the one seen first is the original; if the history is cut off, neither is cleared.
 
-When a list cannot be read and nothing was found in the other, the answer is an error (503), not `false`.
+Routescan limits how often anonymous callers may ask, and Cloudflare's addresses are shared, so it often refuses (seen from the deployed Worker on 1 January 2027: most wallet searches were refused). Blockscout's public API answers a Worker with a browser challenge, so it is not a fallback. Then, and on the other five chains, the wallet's listed-token transfers in the last 9,000 blocks (Ethereum) or 1,900 blocks (other chains) are read from the chain itself. That can show a look-alike; it never clears an address: where nothing is found the answer is an error (503), not `false`.
 
 ## Answer
 

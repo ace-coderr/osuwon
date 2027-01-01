@@ -22,18 +22,22 @@ export interface History {
   whole: boolean;
   /** Which lists could not be read. */
   failed: string[];
+  why: string;
   readAt: string;
 }
 
 const ADDRESS = /^0x[0-9a-f]{40}$/;
 
-async function list(wallet: string, chain: Chain, action: "txlist" | "tokentx", fetcher?: Fetcher): Promise<any[] | null> {
+/** What the explorer answered when it gave no list, for the error message. */
+async function list(wallet: string, chain: Chain, action: "txlist" | "tokentx", why: Set<string>, fetcher?: Fetcher): Promise<any[] | null> {
   const url = `https://${HOST}/v2/network/mainnet/evm/${chain.id}/etherscan/api?module=account&action=${action}&address=${wallet}&page=1&offset=${PAGE}&sort=desc`;
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1, timeouts = 0; attempt <= 3 && timeouts < 2; attempt++) {
+    // The limit is per second and shared with everyone behind the same Cloudflare address: a short wait often clears it.
+    if (attempt > 1) await new Promise((done) => setTimeout(done, 700 * (attempt - 1)));
     try {
       const res = await safeFetch(url, {
         allow: [HOST],
-        timeoutMs: 5_000,
+        timeoutMs: 4_000,
         maxBytes: 3_000_000,
         headers: { accept: "application/json", "user-agent": "osuwon-chain/1.0 github.com/ace-coderr/osuwon" },
         fetcher,
@@ -41,8 +45,11 @@ async function list(wallet: string, chain: Chain, action: "txlist" | "tokentx", 
       const body = JSON.parse(res.text);
       // An error is also status "0" with no list; "No transactions found" is status "0" with an empty one.
       if (res.status === 200 && Array.isArray(body?.result)) return body.result;
-    } catch {
-      // Tried again below.
+      why.add(res.status === 429 ? "Routescan: too many requests" : `Routescan answered ${res.status}`);
+    } catch (error) {
+      // Tried again below, but an explorer that hangs is not waited for a third time.
+      if (/did not answer/.test((error as Error).message)) timeouts++;
+      why.add(`Routescan: ${(error as Error).message.slice(0, 80)}`);
     }
   }
   return null;
@@ -72,7 +79,8 @@ function payment(row: any, wallet: string, chain: Chain): Transfer | null {
 }
 
 export async function readHistory(wallet: string, chain: Chain, fetcher?: Fetcher): Promise<History> {
-  const [txs, tokens] = await Promise.all([list(wallet, chain, "txlist", fetcher), list(wallet, chain, "tokentx", fetcher)]);
+  const why = new Set<string>();
+  const [txs, tokens] = await Promise.all([list(wallet, chain, "txlist", why, fetcher), list(wallet, chain, "tokentx", why, fetcher)]);
   const transfers = [...(txs ?? []).map((r) => transfer(r, false)), ...(txs ?? []).map((r) => payment(r, wallet, chain)), ...(tokens ?? []).map((r) => transfer(r, true))].filter((t): t is Transfer => t !== null);
   // A cut list reaches back only to its own oldest entry; the two are complete from the later of those.
   const oldest = (rows: any[]) => Math.min(...rows.map((r) => Number(r?.timeStamp)).filter(Number.isFinite));
@@ -86,6 +94,7 @@ export async function readHistory(wallet: string, chain: Chain, fetcher?: Fetche
     since: Number.isFinite(from) ? new Date(from * 1000).toISOString().slice(0, 10) : null,
     whole: cut.length === 0,
     failed: [...(txs ? [] : ["transactions"]), ...(tokens ? [] : ["token transfers"])],
+    why: [...why].join("; "),
     readAt: new Date().toISOString(),
   };
 }

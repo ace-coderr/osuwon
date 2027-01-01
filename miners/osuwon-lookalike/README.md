@@ -28,7 +28,7 @@ No language model. Nothing is written to Workers KV.
 ## Limits
 
 - `poisoned: false` does not mean an address is safe to pay.
-- History is searched on Ethereum and Avalanche C-Chain only: the newest 100 transactions and 100 token transfers.
+- Full history (the newest 100 transactions and 100 token transfers) is on Ethereum and Avalanche C-Chain only, and Routescan often refuses calls from Cloudflare ("too many requests": its limit is shared by everyone behind the same address). Then only recent listed-token transfers are searched (about 30 hours on Ethereum, less elsewhere), which can show a look-alike but never clear an address, so a wallet-only question often gets an error (503). Give `intended_address` for a certain answer.
 - Blockscout's API answers automated callers with a browser challenge, so it is not used.
 - A look-alike that imitates only the middle of an address is not marked.
 - Shortened addresses cannot be judged.

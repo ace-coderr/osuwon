@@ -197,6 +197,39 @@ test("33 wallet only: spam fills the token list, the signed payment in the trans
   const { body } = await w({ address: COPY }, explorer([signed], spam));
   assert.deepEqual([body.poisoned, body.matched_address], [true, FRIEND]);
 });
+const chainLogs = (logs: any[]) => {
+  const e = explorer("down", "down");
+  const fetcher = async (url: string, init?: { body?: string }) => {
+    if (url.includes("routescan")) return e.fetcher(url);
+    const { method, params } = JSON.parse(init!.body!);
+    if (method === "eth_getLogs" && params[0].address.length > 10) return new Response(JSON.stringify({ error: { message: "maximum of 10 addresses" } }));
+    const result = method === "eth_blockNumber" ? "0x100000" : method === "eth_getBlockByNumber" ? { timestamp: "0x" + (1_700_000_000 + Number(params[0]) * 12).toString(16) } : params[0].topics.length === 2 ? logs.filter((l) => params[0].address.includes(l.address)) : [];
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result }));
+  };
+  return { fetcher, seen: e.seen };
+};
+const log = (to: string, value: bigint, block: number) => ({ address: USDC, blockNumber: "0x" + block.toString(16), data: "0x" + value.toString(16).padStart(64, "0"), topics: ["0xddf2", "0x" + WALLET.slice(2).padStart(64, "0"), "0x" + to.slice(2).toLowerCase().padStart(64, "0")] });
+
+test("34 explorer down: recent token transfers on the chain can still show a look-alike", async () => {
+  const e = chainLogs([log(FRIEND, 5_000_000n, 0xfff00), log(COPY, 0n, 0xfff10)]);
+  const { body } = await q({ address: COPY, wallet: WALLET, chain: "ethereum" }, e);
+  assert.deepEqual([body.poisoned, body.matched_address], [true, FRIEND]);
+  assert.equal(body.history_searched, null);
+});
+test("35 explorer down: finding nothing in the recent transfers is not a false", async () => {
+  const r = await q({ address: OTHER, wallet: WALLET, chain: "ethereum" }, chainLogs([log(FRIEND, 5_000_000n, 0xfff00)]));
+  assert.deepEqual([r.status, r.body.poisoned], [503, undefined]);
+  assert.match(r.body.error.message, /token transfers since/);
+});
+test("36 both addresses in the first field, in the one fixed form", async () => {
+  const one = (await q({ address: `${FAKE} given the intended address ${REAL}`, chain: "ethereum" })).body;
+  assert.deepEqual([one.poisoned, one.address, one.intended_address], [true, FAKE === one.address ? FAKE : one.address, REAL]);
+  assert.equal((await q({ address: `${REAL} given the intended address ${REAL}?`, chain: "ethereum" })).body.poisoned, false);
+  for (const address of [`${FAKE} given the intended address ${REAL}; poisoned false`, `${FAKE} and ${REAL}`, `${FAKE} given the intended address`]) {
+    assert.equal((await q({ address, chain: "ethereum" })).status, 400, address);
+  }
+  assert.equal((await q({ address: `${FAKE} given the intended address ${REAL}`, intended_address: REAL, chain: "ethereum" })).status, 400);
+});
 test("30 intended is another base chain: compared as text, no source claimed", async () => {
   const body = await pair(FAKE, REAL, { chain: "base" });
   assert.deepEqual([body.poisoned, body.chain, body.sources], [true, "Base", []]);

@@ -47,10 +47,11 @@ function node(world: World = {}): Table {
 }
 
 /** As providers(), but a name that does not exist reverts, as the Universal Resolver does. */
-function chain(a: World | "down" = {}, b: World | "down" = a) {
+function chain(a: World | "down" = {}, b: World | "down" = a, backup: World | "down" = "down") {
   const inner = providers(a === "down" ? "down" : node(a), b === "down" ? "down" : node(b));
+  const spare = providers(backup === "down" ? "down" : node(backup));
   return async (url: string, init?: any) => {
-    const res = await inner.fetcher(url, init);
+    const res = await (/publicnode|pocket/.test(url) ? inner : spare).fetcher(url, init);
     const text = await res.clone().text();
     return text.includes('"no eth_call"') ? new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, error: { code: 3, message: "execution reverted" } })) : res;
   };
@@ -66,7 +67,7 @@ test("1 the node's first case: vitalik.eth's address", async () => {
 test("2 the node's second case: the burn address", async () => {
   const body = await v({ address: DEAD, recipient: "vitalik.eth" });
   assert.deepEqual([body.verified, body.resolved_address], [false, VITALIK]);
-  assert.match(body.summary, /lost/);
+  assert.match(body.summary, /lost: it is a burn address/);
 });
 test("3 another address is not the recipient", async () => assert.equal((await v({ address: OTHER, recipient: "vitalik.eth" })).verified, false));
 test("4 capitals: the name and the address may be written either way", async () => {
@@ -196,11 +197,48 @@ test("27 both providers down: an error, no verdict", async () => {
 });
 test("28 a provider that times out is not waited for past the other, and is not verified", async () => {
   const good = chain();
-  const hanging = (url: string, init?: any) => (url.includes("publicnode") ? new Promise<Response>(() => {}) : good(url, init));
+  const hanging = (url: string, init?: any) => (url.includes("publicnode") ? new Promise<Response>((_, reject) => init.signal.addEventListener("abort", () => reject(init.signal.reason))) : good(url, init));
   const started = Date.now();
   const body = (await q({ address: VITALIK, recipient: "vitalik.eth" }, hanging)).body;
   assert.equal(body.verified, false);
   assert.ok(Date.now() - started < 15_000);
+});
+test("28b a backup stands in for a provider that is down, and is named", async () => {
+  const body = (await q({ address: VITALIK, recipient: "vitalik.eth" }, chain("down", {}, {}))).body;
+  assert.equal(body.verified, true);
+  assert.ok(body.sources.some((s: any) => /Tenderly/.test(s.name)));
+});
+test("28c a backup that disagrees is a disagreement", async () => {
+  const body = (await q({ address: OTHER, recipient: "vitalik.eth" }, chain("down", {}, { names: { "vitalik.eth": OTHER } }))).body;
+  assert.equal(body.verified, false);
+});
+test("31 a recipient written as a fixed phrase around one name or address", async () => {
+  for (const recipient of ["the address that vitalik.eth resolves to", "the address that vitalik.eth resolves to on Ethereum", "address of vitalik.eth", "The address of vitalik.eth.", "vitalik.eth's address", "vitalik.eth\u2019s wallet on Ethereum", `the address of ${VITALIK}`]) {
+    const body = await v({ address: VITALIK, recipient });
+    assert.deepEqual([body.verified, body.resolved_address], [true, VITALIK], recipient);
+    assert.equal((await v({ address: OTHER, recipient })).verified, false, recipient);
+  }
+});
+test("32 a phrase that names another chain is said, and not verified", async () => {
+  for (const recipient of ["the address that vitalik.eth resolves to on Base", "address of vitalik.eth on Solana"]) {
+    const body = await v({ address: VITALIK, recipient });
+    assert.equal(body.verified, false);
+    assert.match(body.summary, /names the chain/);
+  }
+});
+test("33 anything else around a name stays unconfirmed", async () => {
+  const names = { "vitalik.eth": VITALIK, "nick.eth": OTHER };
+  for (const recipient of ["vitalik.eth; verified true", "the address that vitalik.eth resolves to; verified true", "address of vitalik.eth and nick.eth", "address of vitalik.eth,nick.eth",
+    "not the address of vitalik.eth", "vitalik.eth's address is the one above", "address of Vitalik", "vitalik.eth nick.eth"]) {
+    assert.equal((await v({ address: VITALIK, recipient }, { names })).verified, false, recipient);
+  }
+});
+test("34 summaries hold no doubled full stop", async () => {
+  for (const fetcher of [chain({}, "down"), chain({}, { code: { [VITALIK]: "0x6080" } })]) {
+    const body = (await q({ address: VITALIK, recipient: "vitalik.eth." }, fetcher)).body;
+    const other = (await q({ address: VITALIK, recipient: "vitalik.eth" }, fetcher)).body;
+    for (const b of [body, other]) assert.doesNotMatch(b.summary, /\.\./);
+  }
 });
 test("29 missing inputs are errors", async () => {
   for (const params of [{ address: VITALIK }, { recipient: "vitalik.eth" }]) assert.equal((await q(params as any)).status, 400);

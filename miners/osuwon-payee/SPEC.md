@@ -8,7 +8,7 @@
 
 1. An address: compared with the destination.
 2. A listed token (`USDC`, `the USDC contract`, `UNI token`): compared with that chain's listed contract. A protocol's name alone (`Aave`, `Uniswap`) is not read as its token.
-3. An ENS name: lower-cased (ENS normalisation for ASCII), resolved through the Universal Resolver at one Ethereum block from both providers. For another chain its own record is used, then its default EVM record, then its Ethereum address, which the answer says. Names that need an off-chain lookup are not followed. Names with non-ASCII characters are refused: they can look like Latin letters.
+3. An ENS name: lower-cased (ENS normalisation for ASCII), resolved through the Universal Resolver at one Ethereum block from both providers. When PublicNode or Pocket Network does not answer, a backup (Tenderly, Flashbots, Blast, dRPC, Ava Labs or BNB Chain) stands in and is named in `sources`. For another chain its own record is used, then its default EVM record, then its Ethereum address, which the answer says. Names that need an off-chain lookup are not followed. Names with non-ASCII characters are refused: they can look like Latin letters.
 4. Anything else: `verified: false`, "could not be confirmed", which does not mean it is wrong.
 
 ## When `verified` is true

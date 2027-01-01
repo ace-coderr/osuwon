@@ -8,9 +8,10 @@ import { checksum } from "../../../packages/chain/src/abi.ts";
 import { burnReason, typedAddress } from "../../../packages/chain/src/address.ts";
 import { CHAINS, COVERED, findChain, type Chain } from "../../../packages/chain/src/chains.ts";
 import { ensName, resolveFor, type Resolved } from "../../../packages/chain/src/ens.ts";
-import { both, commonBlock, compare, sources } from "../../../packages/chain/src/rpc.ts";
+import { backupSources, reverted, twice } from "../../../packages/chain/src/quorum.ts";
+import { commonBlock, compare, sources } from "../../../packages/chain/src/rpc.ts";
 import { listedByAddress } from "../../../packages/chain/src/tokens.ts";
-import { assetNamed, codeKind, tokenNamed } from "./logic.ts";
+import { assetNamed, codeKind, recipientPhrase, tokenNamed } from "./logic.ts";
 
 export interface Env extends CoreEnv {
   FETCHER?: Fetcher;
@@ -27,19 +28,19 @@ const LIMITS = [
 
 type Code = { kind: "none" | "contract" | "delegated" | null; delegate: string | null; sure: boolean; note: string };
 
-async function codeAt(chain: Chain, address: string, block: string, fetcher?: Fetcher): Promise<Code> {
-  const seen = compare(await both<string>(chain, "eth_getCode", [address, block], fetcher, GRACE_MS), (a, b) => a.toLowerCase() === b.toLowerCase(), (v) => (v === "0x" ? "no code" : "code"));
+async function codeAt(chain: Chain, address: string, block: string, fetcher?: Fetcher, used?: Set<string>): Promise<Code> {
+  const seen = compare(await twice(chain, "eth_getCode", [address, block], fetcher, used), (a, b) => a.toLowerCase() === b.toLowerCase(), (v) => (v === "0x" ? "no code" : "code"));
   if (seen.value === null) return { kind: null, delegate: null, sure: false, note: seen.note };
   const { kind, delegate } = codeKind(seen.value);
   return { kind, delegate, sure: seen.agree === true, note: seen.note };
 }
 
 /** Whether a contract answers decimals() as a token does. Null when no provider answered and none reverted. */
-async function tokenLike(chain: Chain, address: string, block: string, fetcher?: Fetcher): Promise<{ token: boolean; sure: boolean } | null> {
-  const readings = await both<string>(chain, "eth_call", [{ to: address, data: "0x313ce567" }, block], fetcher, GRACE_MS);
+async function tokenLike(chain: Chain, address: string, block: string, fetcher?: Fetcher, used?: Set<string>): Promise<{ token: boolean; sure: boolean } | null> {
+  const readings = await twice(chain, "eth_call", [{ to: address, data: "0x313ce567" }, block], fetcher, used);
   const answers = readings.flatMap((r) => {
     if (r.value !== null) return [/^0x[0-9a-fA-F]{64}$/.test(r.value) && BigInt(r.value) <= 36n];
-    return /revert|invalid opcode/i.test(r.error ?? "") ? [false] : [];
+    return reverted(r) ? [false] : [];
   });
   if (!answers.length) return null;
   return { token: answers.some(Boolean), sure: answers.length === 2 && answers[0] === answers[1] };
@@ -60,7 +61,7 @@ export const miner = createMiner<Env>({
   path: "/verify",
   maxBodyBytes: 2_000,
   perMinute: 40,
-  deadlineMs: 20_000,
+  deadlineMs: 28_000,
   browser: true,
   flat: true,
   health: () => ({ upstreams: ["publicnode.com", "api.pocket.network"] }),
@@ -76,6 +77,8 @@ export const miner = createMiner<Env>({
 
     /** Why it is not verified. Empty at the end means verified. */
     const reasons: string[] = [];
+    /** Backups that stood in for a provider, for the list of sources. */
+    const used = new Set<string>();
     const warnings: string[] = [];
     /** Set when the only trouble is that nothing on record could confirm or deny the recipient. */
     let unconfirmed = false;
@@ -84,18 +87,23 @@ export const miner = createMiner<Env>({
     const destName = destTyped.ok || destTyped.shortened ? null : ensName(raw);
     if (!destTyped.ok && !destName) throw invalidInput(`address cannot be judged: ${destTyped.why}`);
 
-    const toTyped = typedAddress(recipient);
-    if (!toTyped.ok && (toTyped.shortened || /^0x/i.test(recipient.trim()))) {
+    const phrase = recipientPhrase(recipient);
+    const who = phrase?.subject ?? recipient;
+    if (phrase?.chainNamed && findChain(phrase.chainNamed)?.key !== chain.key) {
+      reasons.push(`the recipient text names the chain "${phrase.chainNamed}", but the payment is checked on ${chain.name}${chainText ? "" : " (no chain was given)"}`);
+    }
+    const toTyped = typedAddress(who);
+    if (!toTyped.ok && (toTyped.shortened || /^0x/i.test(who.trim()))) {
       throw invalidInput(`recipient cannot be judged: ${toTyped.why}`);
     }
-    const toToken = toTyped.ok ? null : tokenNamed(recipient, chain.key);
-    const toName = toTyped.ok || toToken ? null : ensName(recipient);
+    const toToken = toTyped.ok || phrase ? null : tokenNamed(who, chain.key);
+    const toName = toTyped.ok || toToken ? null : ensName(who);
 
     let mainBlock: Promise<number | null> | null = null;
     const nameAt = async (name: string) => {
       const block = await (mainBlock ??= commonBlock(mainnet, fetcher, GRACE_MS));
       if (block === null) throw upstreamError("neither provider answered, so no name could be resolved. Nothing is concluded");
-      const found = await resolveFor(name, chain, block, fetcher);
+      const found = await resolveFor(name, chain, block, fetcher, used);
       if (found.state === "down") throw upstreamError(`neither provider answered about ${name}. Nothing is concluded`);
       return { ...found, block };
     };
@@ -185,14 +193,14 @@ export const miner = createMiner<Env>({
       block = await commonBlock(chain, fetcher, GRACE_MS);
       if (block === null) throw upstreamError(`neither provider of ${chain.name} answered, so the destination could not be read. Nothing is concluded`);
       const at = "0x" + block.toString(16);
-      code = await codeAt(chain, destination, at, fetcher);
+      code = await codeAt(chain, destination, at, fetcher, used);
       if (code.kind === null) throw upstreamError(`neither provider of ${chain.name} could read the destination's code. Nothing is concluded`);
-      if (!code.sure) reasons.push(`the destination's code could not be cross-checked. ${code.note}`);
+      if (!code.sure) reasons.push(`the destination's code could not be cross-checked. ${code.note.replace(/\.$/, "")}`);
 
       if (asset.kind === "token") {
         // A listed token needs no check of its own; any other contract given as the asset does.
         if (!listedByAddress(chain.key, asset.address)) {
-          const real = await tokenLike(chain, asset.address, at, fetcher);
+          const real = await tokenLike(chain, asset.address, at, fetcher, used);
           if (!real) reasons.push(`the asset contract could not be read on ${chain.name}`);
           else if (!real.token) reasons.push(`there is no token contract at ${asset.address} on ${chain.name}`);
           else if (!real.sure) reasons.push("the asset contract could not be cross-checked");
@@ -204,7 +212,7 @@ export const miner = createMiner<Env>({
           reasons.unshift("the destination is a token contract, where tokens sent to it are lost");
           unconfirmed = false;
         } else if (code.kind === "contract") {
-          const itself = await tokenLike(chain, destination, at, fetcher);
+          const itself = await tokenLike(chain, destination, at, fetcher, used);
           if (itself?.token) reasons.unshift("the destination answers as a token contract, and tokens sent to a token contract are usually lost");
           else if (!itself) reasons.push("it could not be read whether the destination is itself a token contract");
           if (itself?.token) unconfirmed = false;
@@ -222,7 +230,7 @@ export const miner = createMiner<Env>({
 
       // A contract on Ethereum says nothing about who controls the same address elsewhere.
       if (ethereumOnly && !differs) {
-        const home = await codeAt(mainnet, destination, "0x" + nameBlock!.toString(16), fetcher);
+        const home = await codeAt(mainnet, destination, "0x" + nameBlock!.toString(16), fetcher, used);
         if (home.kind === null || !home.sure) reasons.push("it could not be cross-checked whether the Ethereum address is a wallet or a contract");
         else if (home.kind === "contract") reasons.push(`the Ethereum address of ${ethereumOnly} is a contract there, and the same address on ${chain.name} need not be under the same control`);
       }
@@ -233,15 +241,15 @@ export const miner = createMiner<Env>({
     const parts = verified
       ? [`Yes: ${destination} is ${matchedAs}${toTyped.ok ? "" : ", read from two providers"}.`, isContract ? "" : "It is not a contract."]
       : [
-        `Not verified: ${reasons.slice(0, 2).join("; also ")}.`,
+        `Not verified: ${reasons.slice(0, 2).map((r) => r.replace(/\.+$/, "")).join("; also ")}.`,
         unconfirmed ? "It could not be confirmed, which does not mean it is wrong." : "Do not send until this is resolved.",
       ];
     const summary = [...parts, ...warnings, chainText ? "" : "No chain was given, so Ethereum was used."].filter(Boolean).join(" ");
 
     return {
       inputs: { address: raw, recipient, chain: chainText || "ethereum (assumed)", ...(assetText && { asset: assetText }) },
-      sources: sources(chain, new Date().toISOString()).concat(chain.key !== "ethereum" && nameBlock !== null ? sources(mainnet, new Date().toISOString()) : []),
-      method: "Resolves an ENS name through the ENS Universal Resolver on Ethereum and reads the destination's code on the payment chain, each from two independent public RPC providers at one block. No language model.",
+      sources: (chain.key !== "ethereum" && nameBlock !== null ? [chain, mainnet] : [chain]).flatMap((c) => [...sources(c, new Date().toISOString()), ...backupSources(c, used, new Date().toISOString())]),
+      method: "Resolves an ENS name through the ENS Universal Resolver on Ethereum and reads the destination's code on the payment chain, each from two independent public RPC providers at one block (PublicNode and Pocket Network, with a named backup when one does not answer). No language model.",
       limits: LIMITS,
       result: {
         answer: summary,

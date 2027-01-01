@@ -3,7 +3,7 @@
 import type { Fetcher } from "../../core/src/safefetch.ts";
 import { checksum, namehash } from "./abi.ts";
 import { CHAINS, type Chain } from "./chains.ts";
-import { both } from "./rpc.ts";
+import { reverted, twice } from "./quorum.ts";
 
 const UNIVERSAL_RESOLVER = "0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe";
 const mainnet = () => CHAINS.find((c) => c.key === "ethereum")!;
@@ -72,17 +72,15 @@ export interface Looked {
   address: string | null;
 }
 
-const REVERTED = /revert/i;
-
-async function record(name: string, inner: string, coin: boolean, block: number, fetcher?: Fetcher): Promise<Looked> {
-  const readings = await both<string>(mainnet(), "eth_call", [{ to: UNIVERSAL_RESOLVER, data: resolveCall(name, inner) }, "0x" + block.toString(16)], fetcher, 2_000);
+async function record(name: string, inner: string, coin: boolean, block: number, fetcher?: Fetcher, used?: Set<string>): Promise<Looked> {
+  const readings = await twice(mainnet(), "eth_call", [{ to: UNIVERSAL_RESOLVER, data: resolveCall(name, inner) }, "0x" + block.toString(16)], fetcher, used);
   // A revert is the resolver's answer ("no such name", "ask off chain"), not a provider that failed.
   const answers = readings.map((r) => {
     if (r.value !== null) {
       const data = unwrap(r.value);
       return { answered: true, address: data === null ? null : addressIn(data, coin) };
     }
-    return { answered: REVERTED.test(r.error ?? ""), address: null };
+    return { answered: reverted(r), address: null };
   });
   const answered = answers.filter((a) => a.answered);
   if (!answered.length) return { state: "down", address: null };
@@ -100,14 +98,14 @@ export interface Resolved extends Looked {
 const DEFAULT_COIN = 0x80000000;
 
 /** The address a name gives for a payment on `chain`, read at one mainnet block. */
-export async function resolveFor(name: string, chain: Chain, block: number, fetcher?: Fetcher): Promise<Resolved> {
+export async function resolveFor(name: string, chain: Chain, block: number, fetcher?: Fetcher, used?: Set<string>): Promise<Resolved> {
   const node = namehash(name).slice(2);
-  const eth = () => record(name, "0x3b3b57de" + node, false, block, fetcher);
+  const eth = () => record(name, "0x3b3b57de" + node, false, block, fetcher, used);
   if (chain.key === "ethereum") {
     const found = await eth();
     return { ...found, from: found.address ? "ethereum" : null };
   }
-  const coin = (type: number) => record(name, "0xf1cb7e06" + node + hex(type), true, block, fetcher);
+  const coin = (type: number) => record(name, "0xf1cb7e06" + node + hex(type), true, block, fetcher, used);
   const [own, fallback, main] = await Promise.all([coin(DEFAULT_COIN + chain.id), coin(DEFAULT_COIN), eth()]);
   // A record that could not be read might name another address, so nothing after it is taken in its place.
   for (const [found, from] of [[own, "chain"], [fallback, "default"]] as const) {

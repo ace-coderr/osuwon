@@ -47,3 +47,24 @@ export function codeKind(code: string): { kind: "none" | "contract" | "delegated
   if (c.startsWith("0xef0100") && c.length === 48) return { kind: "delegated", delegate: checksum("0x" + c.slice(8)) };
   return { kind: "contract", delegate: null };
 }
+
+/** The whole text must be one of these, around one name or address. Anything more, or less, is left as it is. */
+const ON = "(?: on (?:the )?([a-z0-9 ]{2,30}?)(?: chain| network)?)?";
+const ONE = "([^\\s,;]+?)";
+const PHRASES = [
+  `(?:the )?address (?:that )?${ONE} resolves to${ON}`,
+  `(?:the )?(?:wallet |wallet address |address )of ${ONE}${ON}`,
+  `${ONE}(?:'s|\u2019s) (?:wallet address|address|wallet)${ON}`,
+].map((p) => new RegExp(`^${p}[.?]?$`, "i"));
+
+/** "the address that vitalik.eth resolves to on Ethereum" is vitalik.eth, with the chain it names. */
+export function recipientPhrase(text: string): { subject: string; chainNamed: string | null } | null {
+  for (const phrase of PHRASES) {
+    const found = phrase.exec(text.trim());
+    if (!found) continue;
+    const subject = found[1]!;
+    // One full address, or one thing shaped like a name.
+    if (typedAddress(subject).ok || (!/^0x/i.test(subject) && subject.includes("."))) return { subject, chainNamed: found[2] ?? null };
+  }
+  return null;
+}

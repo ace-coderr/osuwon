@@ -1,91 +1,91 @@
 {
  "since": "2026-12-26T05:48:21.646Z",
- "last": "2027-01-02T06:15:59.497Z",
- "readings": 183,
+ "last": "2027-01-02T07:01:41.803Z",
+ "readings": 184,
  "miners": [
   {
    "miner": "osuwon-almanac",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 859,
+   "median_ms": 858,
    "p95_ms": 1790,
    "last_http": 200
   },
   {
    "miner": "osuwon-balance",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
-   "median_ms": 1463,
+   "median_ms": 1485,
    "p95_ms": 3468,
    "last_http": 200
   },
   {
    "miner": "osuwon-cert",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 161,
+   "median_ms": 159,
    "p95_ms": 294,
    "last_http": 200
   },
   {
    "miner": "osuwon-citation",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 1547,
+   "median_ms": 1512,
    "p95_ms": 8914,
    "last_http": 200
   },
   {
    "miner": "osuwon-classify",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 3293,
+   "median_ms": 3283,
    "p95_ms": 5717,
    "last_http": 200
   },
   {
    "miner": "osuwon-covenant",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 1526,
+   "median_ms": 1515,
    "p95_ms": 1995,
    "last_http": 200
   },
   {
    "miner": "osuwon-currency",
-   "checks": 155,
+   "checks": 156,
    "failed": 0,
-   "median_ms": 2283,
+   "median_ms": 2272,
    "p95_ms": 10688,
    "last_http": 200
   },
   {
    "miner": "osuwon-cve",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 217,
-   "p95_ms": 890,
+   "p95_ms": 980,
    "last_http": 200
   },
   {
    "miner": "osuwon-extract",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 96,
+   "median_ms": 94,
    "p95_ms": 164,
    "last_http": 200
   },
   {
    "miner": "osuwon-filings",
-   "checks": 183,
+   "checks": 184,
    "failed": 8,
-   "median_ms": 198,
+   "median_ms": 197,
    "p95_ms": 385,
    "last_http": 200
   },
   {
    "miner": "osuwon-footing",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 96,
    "p95_ms": 182,
@@ -93,7 +93,7 @@
   },
   {
    "miner": "osuwon-forecast",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 126,
    "p95_ms": 230,
@@ -101,15 +101,15 @@
   },
   {
    "miner": "osuwon-gas",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
-   "median_ms": 1260,
+   "median_ms": 1283,
    "p95_ms": 6213,
    "last_http": 200
   },
   {
    "miner": "osuwon-gridprice",
-   "checks": 155,
+   "checks": 156,
    "failed": 0,
    "median_ms": 803,
    "p95_ms": 1233,
@@ -117,7 +117,7 @@
   },
   {
    "miner": "osuwon-hashprice",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
    "median_ms": 162,
    "p95_ms": 2123,
@@ -125,15 +125,15 @@
   },
   {
    "miner": "osuwon-knowledge",
-   "checks": 155,
+   "checks": 156,
    "failed": 0,
-   "median_ms": 245,
+   "median_ms": 243,
    "p95_ms": 387,
    "last_http": 200
   },
   {
    "miner": "osuwon-krona",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 999,
    "p95_ms": 1492,
@@ -141,7 +141,7 @@
   },
   {
    "miner": "osuwon-lookalike",
-   "checks": 8,
+   "checks": 9,
    "failed": 0,
    "median_ms": 83,
    "p95_ms": 208,
@@ -149,7 +149,7 @@
   },
   {
    "miner": "osuwon-mailguard",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 101,
    "p95_ms": 187,
@@ -157,17 +157,17 @@
   },
   {
    "miner": "osuwon-payee",
-   "checks": 8,
+   "checks": 9,
    "failed": 0,
-   "median_ms": 3194,
+   "median_ms": 3614,
    "p95_ms": 7219,
    "last_http": 200
   },
   {
    "miner": "osuwon-registry",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 883,
+   "median_ms": 882,
    "p95_ms": 1193,
    "last_http": 200
   },
@@ -181,7 +181,7 @@
   },
   {
    "miner": "osuwon-screening",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 362,
    "p95_ms": 473,
@@ -189,15 +189,15 @@
   },
   {
    "miner": "osuwon-sensor",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
-   "median_ms": 363,
+   "median_ms": 366,
    "p95_ms": 944,
    "last_http": 200
   },
   {
    "miner": "osuwon-sla",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
    "median_ms": 185,
    "p95_ms": 344,
@@ -205,15 +205,15 @@
   },
   {
    "miner": "osuwon-storm",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 733,
+   "median_ms": 730,
    "p95_ms": 1058,
    "last_http": 200
   },
   {
    "miner": "osuwon-supply",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
    "median_ms": 2505,
    "p95_ms": 6250,
@@ -221,7 +221,7 @@
   },
   {
    "miner": "osuwon-threat",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
    "median_ms": 383,
    "p95_ms": 507,
@@ -229,7 +229,7 @@
   },
   {
    "miner": "osuwon-travel",
-   "checks": 155,
+   "checks": 156,
    "failed": 0,
    "median_ms": 185,
    "p95_ms": 317,
@@ -237,7 +237,7 @@
   },
   {
    "miner": "osuwon-tx",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
    "median_ms": 995,
    "p95_ms": 4193,
@@ -245,23 +245,23 @@
   },
   {
    "miner": "osuwon-unemployment",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 136,
+   "median_ms": 135,
    "p95_ms": 317,
    "last_http": 200
   },
   {
    "miner": "osuwon-url",
-   "checks": 183,
+   "checks": 184,
    "failed": 0,
-   "median_ms": 384,
+   "median_ms": 382,
    "p95_ms": 484,
    "last_http": 200
   },
   {
    "miner": "osuwon-weather",
-   "checks": 162,
+   "checks": 163,
    "failed": 0,
    "median_ms": 282,
    "p95_ms": 3138,
